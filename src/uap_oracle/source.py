@@ -12,6 +12,35 @@ import yaml
 MAX_PDF_BYTES = 100 * 1024 * 1024
 
 
+def faa_narrative_span(text: str) -> tuple[int, int, str]:
+    """Select a verbatim narrative in a recognized FAA layout; otherwise keep the page.
+
+    Offsets are Python character offsets into unchanged page text, end-exclusive.
+    Unknown/continuation pages and empty narratives retain all text for review.
+    """
+    if text.lstrip().startswith("SKYWATCH INCIDENT REPORT"):
+        heading = "REMARKS"
+    elif text.lstrip().startswith("Washington Operations Center"):
+        heading = "DESCRIPTION"
+    else:
+        return 0, len(text), "full_page_unknown_layout"
+    match = re.search(rf"(?m)^\s*{heading}[ \t]*\r?$", text)
+    if not match:
+        return 0, len(text), "full_page_missing_narrative"
+    start, end = match.end(), len(text)
+    if heading == "REMARKS":
+        footer = re.search(r"(?m)^SKYWATCH INCIDENT REPORT[ \t]*\|", text[start:])
+        if footer:
+            end = start + footer.start()
+    while start < end and text[start].isspace():
+        start += 1
+    while end > start and text[end - 1].isspace():
+        end -= 1
+    if start == end:
+        return 0, len(text), "full_page_empty_narrative"
+    return start, end, "narrative"
+
+
 @dataclass(frozen=True)
 class PdfInput:
     name: str

@@ -5,7 +5,7 @@ import pytest
 
 from uap_oracle.chunk import make_chunks
 from uap_oracle.extract import extract_pages
-from uap_oracle.source import document_fields, inventory, safe_member
+from uap_oracle.source import document_fields, faa_narrative_span, inventory, safe_member
 
 
 def pdf_with_texts(*texts):
@@ -43,6 +43,46 @@ def test_multi_page_and_chunk_page_provenance():
     assert len(chunks) == 1
     assert (chunks[0]["page_start"], chunks[0]["page_end"]) == (1, 2)
     assert pages[0]["text"] in chunks[0]["text"]
+
+
+@pytest.mark.parametrize("header,heading,footer", [
+    ("SKYWATCH INCIDENT REPORT", "REMARKS", "\nSKYWATCH INCIDENT REPORT | PAGE 1 of 1"),
+    ("Washington Operations Center", "DESCRIPTION", ""),
+])
+def test_narrative_chunks_preserve_verbatim_offsets(header, heading, footer):
+    narrative = "The UFO is apparently tracking the aircraft.\nTwo Latitude labels remain unchanged."
+    text = f"{header}\nDate: 2007\n\n{heading}\n\n{narrative}\n{footer}"
+    pages = [{"page_number": 1, "text": text}]
+    chunk = make_chunks(pages, select_span=faa_narrative_span)[0]
+    assert chunk["text"] == narrative
+    span = chunk["metadata"]["page_spans"][0]
+    assert text[span["char_start"]:span["char_end"]] == narrative
+    assert span["selection"] == "narrative"
+    assert pages[0]["text"] == text
+
+
+@pytest.mark.parametrize("text,selection", [
+    ("Other document\nDESCRIPTION\nImportant content", "full_page_unknown_layout"),
+    ("SKYWATCH INCIDENT REPORT\nNo section", "full_page_missing_narrative"),
+    ("SKYWATCH INCIDENT REPORT\nREMARKS\n\nSKYWATCH INCIDENT REPORT | PAGE 1", "full_page_empty_narrative"),
+])
+def test_unrecognized_or_empty_narrative_preserves_page(text, selection):
+    chunk = make_chunks([{"page_number": 2, "text": text}], select_span=faa_narrative_span)[0]
+    assert chunk["text"] == text
+    assert chunk["metadata"]["page_spans"][0]["selection"] == selection
+    assert chunk["page_start"] == chunk["page_end"] == 2
+
+
+def test_long_narrative_and_continuation_page_offsets():
+    pages = [{"page_number": 1, "text": "Washington Operations Center\nDESCRIPTION\n" + "word " * 600},
+             {"page_number": 2, "text": "Continuation without a heading retains all its text."}]
+    chunks = make_chunks(pages, select_span=faa_narrative_span)
+    assert len(chunks) >= 2
+    for chunk in chunks:
+        spans = chunk["metadata"]["page_spans"]
+        assert chunk["text"] == "\n".join(pages[s["page_number"] - 1]["text"][s["char_start"]:s["char_end"]]
+                                            for s in spans)
+    assert chunks[-1]["metadata"]["page_spans"][-1]["selection"] == "full_page_unknown_layout"
 
 
 def test_ocr_fallback_on_blank_page(monkeypatch):

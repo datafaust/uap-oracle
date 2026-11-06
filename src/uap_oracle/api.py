@@ -1,48 +1,118 @@
 import hashlib
 from pathlib import Path
+from typing import Annotated
+from time import perf_counter
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
-from pgvector import Vector
 from pgvector.psycopg import register_vector
 
+from .query_hints import DEFAULT_QUERY_HINT, QueryHint, apply_hint
 from .db import connect
 from .embeddings import model, model_version
+from .glossary import DEFAULT_GLOSSARY, GlossaryProfile, prepare_query
+from .sentences import DEFAULT_RETRIEVAL, SENTENCE_VERSION, RetrievalMode, representations
+from .rerank import DEFAULT_CANDIDATE_LIMIT, DEFAULT_RERANKER, RerankerProfile, rerank_results
+from .query_policy import DEFAULT_QUERY_POLICY, RRF_K, QueryPolicy, formulations, fuse_reranked, policy_identity, union_candidates
+from .retrieval import retrieve_original
+from .text_views import DEFAULT_TEXT_VIEW, TextView, retrieve_spacing, text_view_identity
 from .settings import ASSET_DIR, MODEL_DIM, MODEL_NAME
 
 app = FastAPI(title="UAP Oracle local search")
 
 
+def _score(query, candidates, limit):
+    # Model input may use reviewed spacing; returned evidence always retains the raw parent chunk.
+    prepared = [{**item, "passage": item.get("derived_search_text", item["passage"])} for item in candidates]
+    ranked, metadata = rerank_results(query, prepared, limit)
+    originals = {item["chunk_id"]: item for item in candidates}
+    for item in ranked:
+        item["passage"] = originals[item["chunk_id"]]["passage"]
+    return ranked, metadata
+
+
 @app.get("/api/search")
 def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, ge=1, le=50),
-           collection_id: str | None = None):
-    vector = next(model().query_embed(q))
-    if len(vector) != MODEL_DIM:
+           collection_id: str | None = None, glossary: GlossaryProfile = DEFAULT_GLOSSARY,
+           retrieval: RetrievalMode = DEFAULT_RETRIEVAL,
+           reranker: RerankerProfile = DEFAULT_RERANKER,
+           candidate_limit: Annotated[int, Query(ge=1, le=50)] = DEFAULT_CANDIDATE_LIMIT,
+           query_policy: QueryPolicy = DEFAULT_QUERY_POLICY, text_view: TextView = DEFAULT_TEXT_VIEW,
+           query_hint: QueryHint = DEFAULT_QUERY_HINT):
+    if retrieval not in ("narrative", "narrative-sentences"):
+        raise ValueError(f"unknown retrieval mode: {retrieval}")
+    if reranker not in ("off", "minilm-v1"):
+        raise ValueError(f"unknown reranker: {reranker}")
+    if not 1 <= candidate_limit <= 50 or (reranker != "off" and limit > candidate_limit):
+        raise HTTPException(422, "candidate_limit must be 1–50 and at least limit when reranking")
+    if query_policy != "off" and reranker != "minilm-v1":
+        raise HTTPException(422, "query_policy requires reranker=minilm-v1")
+    policy = policy_identity(query_policy)
+    view = text_view_identity(text_view)
+    queries = formulations(q, query_policy)
+    preparations = [apply_hint(query, prepare_query(query, glossary), query_hint) for query in queries]
+    vectors = [next(model().query_embed(p["embedding_text"])) for p in preparations]
+    if any(len(v) != MODEL_DIM for v in vectors):
         raise RuntimeError("query embedding dimension differs from indexed dimension")
+    pool_limit = candidate_limit if reranker != "off" else limit
+    version = model_version()
+    pools = []
     with connect() as conn:
+        conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         register_vector(conn)
-        rows = conn.execute(
-            "SELECT c.chunk_id, d.document_id, d.title, c.text, c.page_start, c.page_end, "
-            "1 - (e.embedding <=> %s) AS score, a.asset_id, a.original_filename, a.sha256, "
-            "co.collection_id, co.source_system, co.catalog_url, d.source_url, "
-            "(SELECT bool_and(p.extraction_status = 'ok') FROM pages p WHERE p.document_id=d.document_id "
-            "AND p.page_number BETWEEN c.page_start AND c.page_end) AS extraction_ok "
-            "FROM chunk_embeddings e JOIN chunks c USING (chunk_id) "
-            "JOIN documents d ON d.document_id=c.document_id "
-            "JOIN collections co ON co.collection_id=d.collection_id "
-            "JOIN assets a ON a.document_id=d.document_id AND a.asset_type='original_pdf' "
-            "WHERE e.embedding_model=%s AND e.embedding_version=%s "
-            "AND (%s::text IS NULL OR co.collection_id=%s) "
-            "ORDER BY e.embedding <=> %s LIMIT %s",
-            (Vector(vector), MODEL_NAME, model_version(), collection_id, collection_id, Vector(vector), limit),
-        ).fetchall()
-    return {"query": q, "results": [
-        {"chunk_id": r[0], "document_id": r[1], "title": r[2], "passage": r[3],
-         "page_start": r[4], "page_end": r[5], "score": float(r[6]), "extraction_ok": r[14],
-         "source": {"system": r[11], "collection_id": r[10], "collection_url": r[12],
-                    "document_url": r[13], "original_filename": r[8], "sha256": r[9],
-                    "asset_url": f"/api/assets/{r[7]}"}}
-        for r in rows]}
+        if retrieval == "narrative-sentences":
+            chunks = conn.execute(
+                "SELECT c.chunk_id,c.text,c.metadata FROM chunks c JOIN documents d USING(document_id) "
+                "WHERE (%s::text IS NULL OR d.collection_id=%s)", (collection_id, collection_id)).fetchall()
+            for chunk_id, text, metadata in chunks:
+                expected = {x["sentence_id"] for x in representations(
+                    {"chunk_id": chunk_id, "text": text, "metadata": metadata})}
+                actual = {x[0] for x in conn.execute(
+                    "SELECT sentence_id FROM sentence_embeddings WHERE chunk_id=%s AND "
+                    "representation_version=%s AND embedding_model=%s AND embedding_version=%s",
+                    (chunk_id, SENTENCE_VERSION, MODEL_NAME, version))}
+                if expected != actual:
+                    raise HTTPException(409, "Sentence index incomplete; run uap index-sentences for this collection")
+        retrieve = retrieve_spacing if text_view != "original" else retrieve_original
+        for query, vector in zip(queries, vectors, strict=True):
+            pool = retrieve(conn, vector, version, collection_id, retrieval, pool_limit)
+            if query_policy != "off":
+                pool = [{**item, "retrieval_query": query, "query_retrieval_rank": i}
+                        for i, item in enumerate(pool, 1)]
+            pools.append(pool)
+    response = {"query_hint": preparations[0]["query_hint"], "query": q, "query_preparation": preparations[0], "text_view": view,
+                "query_policy": {**policy, "matched": len(queries) > 1, "formulations": queries},
+                "retrieval": {"mode": retrieval, "grouping": "maximum_score_per_document",
+                              "sentence_version": SENTENCE_VERSION if retrieval == "narrative-sentences" else None},
+                "results": pools[0]}
+    if reranker != "off":
+        try:
+            if len(queries) == 1:
+                response["results"], response["reranking"] = _score(q, pools[0], limit)
+            else:
+                started = perf_counter()
+                union = union_candidates(pools)
+                passes = [_score(query, union, len(union)) for query in queries]
+                response["results"] = fuse_reranked([ranked for ranked, _ in passes], limit)
+                first = passes[0][1]
+                response["reranking"] = {**first, "ordering": "fusion_score",
+                    "candidate_ordering": "original-first union pool position, not relevance rank",
+                    "elapsed_ms": (perf_counter() - started) * 1000,
+                    "passes": [{"query": query, **metadata} for query, (_, metadata) in zip(queries, passes, strict=True)]}
+                response["query_policy"].update({"rrf_k": RRF_K, "weights": [1, 1],
+                    "candidate_count": len(union), "max_union_candidates": 2 * candidate_limit,
+                    "retrievals": [{"query": query, "query_preparation": prep,
+                        "candidates": [{k: item[k] for k in ("chunk_id", "document_id", "page_start", "page_end", "source", "score", "query_retrieval_rank")}
+                                       for item in pool]}
+                        for query, prep, pool in zip(queries, preparations, pools, strict=True)]})
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        except Exception as exc:
+            raise HTTPException(503, "Reranker unavailable; retry or request reranker=off") from exc
+        response["reranking"]["candidate_limit"] = candidate_limit
+    else:
+        response["reranking"] = {"profile": "off"}
+    return response
 
 
 @app.get("/api/assets/{asset_id}")

@@ -12,7 +12,8 @@ from .db import connect
 from .embeddings import embed, model_version
 from .extract import extract_pages
 from .settings import ASSET_DIR, CHUNKING_VERSION, EXTRACTION_VERSION, MODEL_NAME
-from .source import PdfInput, document_fields, stable_id
+from .sentences import SENTENCE_VERSION, ensure_sentences
+from .source import PdfInput, document_fields, faa_narrative_span, stable_id
 
 
 def save_asset(collection_id: str, sha: str, data: bytes) -> Path:
@@ -53,10 +54,11 @@ def import_one(conn, collection_id: str, item: PdfInput) -> str:
             (doc_id, MODEL_NAME, model_version()),
         ).fetchone()[0]
         if indexed:
-            return "skipped"
+            return "processed" if ensure_sentences(conn, doc_id) else "skipped"
 
     pages = extract_pages(data)
-    chunks = make_chunks(pages)
+    chunks = make_chunks(pages, select_span=(faa_narrative_span
+                         if collection_id == "nara-493468575" else None))
     vectors = embed([x["text"] for x in chunks]) if chunks else []
     title, date, metadata = document_fields("\n".join(x["text"] for x in pages))
     asset_path = save_asset(collection_id, sha, data)
@@ -98,6 +100,7 @@ def import_one(conn, collection_id: str, item: PdfInput) -> str:
         "storage_uri, sha256, size_bytes) VALUES (%s,%s,'original_pdf','application/pdf',%s,%s,%s,%s)",
         (stable_id(doc_id, "original_pdf"), doc_id, item.name, str(asset_path), sha, len(data)),
     )
+    ensure_sentences(conn, doc_id)
     return "processed"
 
 
@@ -111,7 +114,7 @@ def ingest(collection: dict, files: list[PdfInput], *, source_description: str,
         conn.execute(
             "INSERT INTO processing_runs (run_id, collection_id, status, pipeline_version, config, file_count) "
             "VALUES (%s,%s,'running',%s,%s,%s)",
-            (run_id, collection["collection_id"], f"{EXTRACTION_VERSION}/{CHUNKING_VERSION}/{model_version()}",
+            (run_id, collection["collection_id"], f"{EXTRACTION_VERSION}/{CHUNKING_VERSION}/{SENTENCE_VERSION}/{model_version()}",
              Jsonb({"source": source_description, **(input_hashes or {})}), len(files)),
         )
         conn.commit()

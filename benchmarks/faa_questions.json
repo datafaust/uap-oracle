@@ -1,0 +1,429 @@
+{
+  "dataset_id": "faa-57-retrieval-draft-v2",
+  "collection_id": "nara-493468575",
+  "status": "draft_pending_user_review",
+  "labels_complete": false,
+  "evidence_basis": "Quotes checked against stored extracted page text; source PDFs remain authoritative.",
+  "questions": [
+    {
+      "number": 1,
+      "question": "are there any mentions of uap/ufo tracking aircraft?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00001.pdf",
+          "page": 1,
+          "evidence": [
+            "The UFO is apparently tracking the aircraft."
+          ]
+        }
+      ],
+      "paraphrase_group": "tracking-following"
+    },
+    {
+      "number": 2,
+      "question": "return mentions of aircraft being followed.",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00003.pdf",
+          "page": 1,
+          "evidence": [
+            "notmovingbutisfollowinghisflight."
+          ]
+        }
+      ],
+      "paraphrase_group": "tracking-following",
+      "notes": "Source text contains joined words; preserve them as extracted. Questions 1 and 2 share an intent and may share relevant sources."
+    },
+    {
+      "number": 3,
+      "question": "are there reports of a bright light alternating between rapid movement and remaining stationary?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00005.pdf",
+          "page": 1,
+          "evidence": [
+            "a bright light that moves rapidly then is stationary then moves\nrapidly again."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "question": "are there reports where a pilot explicitly described an object as neither round nor elliptical and said it was not a balloon?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00007.pdf",
+          "page": 1,
+          "evidence": [
+            "was not a balloon, not round, not elliptical and seemed to be an aircraft."
+          ]
+        }
+      ],
+      "notes": "Require explicit exclusions; an omitted shape description does not qualify."
+    },
+    {
+      "number": 5,
+      "question": "are there reports where a pilot described an unidentified object as resembling an aircraft?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00007.pdf",
+          "page": 1,
+          "evidence": [
+            "the aircraft was red and had structure, was not a balloon, not round, not elliptical and seemed to be an aircraft."
+          ]
+        }
+      ],
+      "notes": "The report says it seemed to be an aircraft; do not treat this as confirmed identification."
+    },
+    {
+      "number": 6,
+      "question": "Are there reports of basketball-sized unidentified objects?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00509.pdf",
+          "page": 1,
+          "evidence": [
+            "TWO BASKETBALL SIZED BALLOONS WITH WIRES."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "question": "are there any reports of multiple aircraft reporting the same sighting?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00512.pdf",
+          "page": 1,
+          "evidence": [
+            "TWO ADDITIONAL AIRCRAFT ALSO REPORTED SAME LIGHTS\nIN SAME LOCATION."
+          ]
+        },
+        {
+          "filename": "237UAP00610.pdf",
+          "page": 1,
+          "evidence": [
+            "OTHER ACFT TRAVELING E BOUND\nBETWEEN FL350-FL370 REPORTED THE SAME UAP."
+          ]
+        },
+        {
+          "filename": "237UAP00001.pdf",
+          "page": 1,
+          "evidence": [
+            "at least 12 aircraft are reporting a UFO"
+          ],
+          "review_status": "user_confirmed"
+        }
+      ],
+      "notes": "Broad question: additional reports may qualify; these sources are not exhaustive."
+    },
+    {
+      "number": 8,
+      "question": "are there any reports of sightings involving 3 white lights?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00514.pdf",
+          "page": 1,
+          "evidence": [
+            "PHENOMENON WITH 3 WHITE LIGHTS OFF THE LEFT SIDE"
+          ]
+        },
+        {
+          "filename": "237UAP00613.pdf",
+          "page": 1,
+          "evidence": [
+            "THREE WHITE LIGHTS MAKING TIGHT SPIRALS"
+          ],
+          "review_status": "user_confirmed"
+        }
+      ],
+      "notes": "Three white lights, rather than any three objects or lights of unspecified color."
+    },
+    {
+      "number": 9,
+      "question": "Are there reports describing triangular arrangements of lights?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00515.pdf",
+          "page": 1,
+          "evidence": [
+            "TRIANGLE LIGHTS BRIGHTENING AND DIMMING"
+          ]
+        }
+      ],
+      "notes": "Triangular arrangement is an interpretation of the source phrase triangle lights; it does not establish the shape of a solid object."
+    },
+    {
+      "number": 10,
+      "question": "are there any reports of brown objects?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00520.pdf",
+          "page": 1,
+          "evidence": [
+            "A LARGE, BROWN UNIDENTIFIED AERIAL PHENOMENON"
+          ]
+        },
+        {
+          "filename": "237UAP00518.pdf",
+          "page": 1,
+          "evidence": [
+            "REPORTED A LARGE BROWN OBJECT"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "question": "are there any reports of rapidly moving lights?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00603.pdf",
+          "page": 1,
+          "evidence": [
+            "2 WHITE AND RED RAPIDLY MOVING LIGHTS"
+          ]
+        },
+        {
+          "filename": "237UAP00611.pdf",
+          "page": 1,
+          "evidence": [
+            "3 BRIGHT LIGHTS MOVING VERY FAST"
+          ],
+          "review_status": "user_confirmed"
+        }
+      ],
+      "paraphrase_group": "fast-moving-lights",
+      "notes": "Broad question: other reports of fast-moving lights can also qualify."
+    },
+    {
+      "number": 12,
+      "question": "are there any reports of lights that move fast?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00603.pdf",
+          "page": 1,
+          "evidence": [
+            "2 WHITE AND RED RAPIDLY MOVING LIGHTS"
+          ]
+        },
+        {
+          "filename": "237UAP00611.pdf",
+          "page": 1,
+          "evidence": [
+            "3 BRIGHT LIGHTS MOVING VERY FAST"
+          ],
+          "review_status": "user_confirmed"
+        }
+      ],
+      "paraphrase_group": "fast-moving-lights",
+      "notes": "Paraphrase of question 11; use the same relevance criteria."
+    },
+    {
+      "number": 13,
+      "question": "are there any reports of ufo/uap dogfighting?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00604.pdf",
+          "page": 1,
+          "evidence": [
+            "AN UNIDENTIFIED AERIAL PHENOMENON\nOF ACFT DOGFIGHTING AT FL500"
+          ]
+        }
+      ],
+      "paraphrase_group": "apparent-dogfighting",
+      "notes": "Reported description, not confirmation that combat occurred."
+    },
+    {
+      "number": 14,
+      "question": "Are there reports of unidentified aircraft appearing to fight one another?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00604.pdf",
+          "page": 1,
+          "evidence": [
+            "AN UNIDENTIFIED AERIAL PHENOMENON\nOF ACFT DOGFIGHTING AT FL500"
+          ]
+        }
+      ],
+      "paraphrase_group": "apparent-dogfighting",
+      "notes": "Paraphrase of question 13; does not imply an attack on the reporting aircraft."
+    },
+    {
+      "number": 15,
+      "question": "Are there reports of lights orbiting at different altitudes?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00609.pdf",
+          "page": 1,
+          "evidence": [
+            "MULTIPLE LIGHTS ORBITING WELL AHEAD OF THE ACFT AND AT VARIOUS ALTITUDES."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "question": "are there any reports of lights circling?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00612.pdf",
+          "page": 1,
+          "evidence": [
+            "MULTIPLE LIGHTS MOVING AND CIRCLING AT FL370\nOR HIGHER."
+          ]
+        },
+        {
+          "filename": "237UAP00512.pdf",
+          "page": 1,
+          "evidence": [
+            "CIRCLING COUNTER CLOCKWISE AT HIGH ALTITUDE"
+          ],
+          "review_status": "user_confirmed"
+        }
+      ],
+      "notes": "Broad question; orbiting lights may also qualify. Relevance criteria remain subject to review."
+    },
+    {
+      "number": 17,
+      "question": "Are there reports of an unidentified object resembling a large kite?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00008.pdf",
+          "page": 1,
+          "evidence": [
+            "a UFO which resembles a very large kite."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "question": "Did any pilots report an unidentified object without navigation lights?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00004.pdf",
+          "page": 1,
+          "evidence": [
+            "Pilot stated that object did not have navigational lights."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "question": "Are there reports of a stationary light repeatedly turning on and off?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00517.pdf",
+          "page": 1,
+          "evidence": [
+            "A STATIONARY WHITE LIGHT THAT TURNED ON AND OFF\nPERIODICALLY."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "question": "Are there sightings reported by military fighter pilots?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00605.pdf",
+          "page": 1,
+          "evidence": [
+            "USAF RACER2, F16, REPORTED AN UNIDENTIFIED AERIAL PHENOMENON"
+          ]
+        }
+      ],
+      "notes": "Supports a military fighter aircraft reporting a sighting; no description of the phenomenon was provided."
+    },
+    {
+      "number": 21,
+      "question": "Are there reports where air traffic control radar detected a UAP, but the aircraft’s collision-avoidance system did not?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00611.pdf",
+          "page": 1,
+          "evidence": [
+            "UAP NOT OBSERVED ON TCAS. HOWEVER, UAP WAS OBSERVED ON ATC FACILITY RADAR."
+          ]
+        }
+      ],
+      "notes": "Requires both ATC radar observation and absence on TCAS in the same reported encounter."
+    },
+    {
+      "number": 22,
+      "question": "Did aircraft receive collision-avoidance alerts during any reported UAP encounters?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00632.pdf",
+          "page": 1,
+          "evidence": [
+            "PIC REPORTS RECEIVING A\nTCAS RA.",
+            "UNITED 1687 ALSO REPORTED RECEIVING TCAS RA\nIN THAT AREA"
+          ]
+        }
+      ],
+      "notes": "TCAS RA means a resolution advisory; the report does not establish what caused the alerts."
+    },
+    {
+      "number": 23,
+      "question": "Are there reports of a bright, smoking object that appeared to break apart?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00621.pdf",
+          "page": 1,
+          "evidence": [
+            "APPREARING TO BREAK UP OR DISAPPEAR.",
+            "THE DEVICE WAS VERY BRIGHT AND HAD SMOKE"
+          ]
+        }
+      ],
+      "notes": "Source preserves uncertainty: break up or disappear. The object was believed to be some type of rocket."
+    },
+    {
+      "number": 24,
+      "question": "Did a Navy aircraft report a spherical object approximately one to two meters across?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00626.pdf",
+          "page": 1,
+          "evidence": [
+            "USN CNV3460,\nC130",
+            "REPORTED AN ORB 1-2 METERS IN DIAMETER"
+          ]
+        }
+      ],
+      "notes": "Spherical is a question paraphrase of orb, not an independently verified shape."
+    },
+    {
+      "number": 25,
+      "question": "Are there reports of a small cylindrical object passing very close beneath an aircraft’s wing?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00636.pdf",
+          "page": 1,
+          "evidence": [
+            "TRAVEL 10 FEET BELOW\nRIGHT WING",
+            "A FOOTBALL SIZED, CYLINDRICAL SHAPE."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "question": "Do any reports mention a possible connection between observed lights and Starlink?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00637.pdf",
+          "page": 1,
+          "evidence": [
+            "OBJECT CORRELATES WITH STARLINK MAP."
+          ]
+        }
+      ],
+      "notes": "Reported correlation, not confirmed identification."
+    }
+  ],
+  "revision_notes": "Added five supporting source labels explicitly confirmed by the user after baseline review. Question text and original labels unchanged; relevance labels remain incomplete."
+}

@@ -10,6 +10,7 @@ def connect():
 
 
 def migrate():
-    sql = (Path(__file__).resolve().parents[2] / "migrations" / "001_initial.sql").read_text()
+    folder = Path(__file__).resolve().parents[2] / "migrations"
     with connect() as conn:
-        conn.execute(sql)
+        for path in sorted(folder.glob("*.sql")):
+            conn.execute(path.read_text())

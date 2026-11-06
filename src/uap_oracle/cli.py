@@ -7,6 +7,12 @@ import pymupdf
 
 from .db import migrate
 from .source import inventory, load_collection, load_source
+from .glossary import DEFAULT_GLOSSARY
+from .sentences import DEFAULT_RETRIEVAL
+from .rerank import DEFAULT_CANDIDATE_LIMIT, DEFAULT_RERANKER
+from .query_hints import DEFAULT_QUERY_HINT
+from .query_policy import DEFAULT_QUERY_POLICY
+from .text_views import DEFAULT_TEXT_VIEW
 
 
 def file_sha256(path: Path) -> str:
@@ -21,6 +27,19 @@ def main():
     parser = argparse.ArgumentParser(prog="uap")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("migrate")
+    sentences = sub.add_parser("index-sentences")
+    sentences.add_argument("--collection", default="nara-493468575")
+    evaluation = sub.add_parser("evaluate")
+    evaluation.add_argument("--questions", type=Path, default=Path("benchmarks/faa_questions.json"))
+    evaluation.add_argument("--limit", type=int, default=5, choices=range(1, 51), metavar="1-50")
+    evaluation.add_argument("--output-dir", type=Path, default=Path("benchmarks/results"))
+    evaluation.add_argument("--glossary", choices=("off", "aviation-v1"), default=DEFAULT_GLOSSARY)
+    evaluation.add_argument("--retrieval", choices=("narrative", "narrative-sentences"), default=DEFAULT_RETRIEVAL)
+    evaluation.add_argument("--reranker", choices=("off", "minilm-v1"), default=DEFAULT_RERANKER)
+    evaluation.add_argument("--candidate-limit", type=int, choices=range(1, 51), default=DEFAULT_CANDIDATE_LIMIT, metavar="1-50")
+    evaluation.add_argument("--query-policy", choices=("off", "follow-flights-v1"), default=DEFAULT_QUERY_POLICY)
+    evaluation.add_argument("--text-view", choices=("original", "reviewed-spacing-v1"), default=DEFAULT_TEXT_VIEW)
+    evaluation.add_argument("--query-hint", choices=["off", "dogfighting-v1", "aviation-v1"], default=DEFAULT_QUERY_HINT)
     for name in ("inventory", "ingest"):
         p = sub.add_parser(name)
         p.add_argument("--config", type=Path, default=Path("config/sources.yaml"))
@@ -31,6 +50,21 @@ def main():
         group.add_argument("--pdf-dir", type=Path)
         p.add_argument("--limit", type=int)
     args = parser.parse_args()
+    if args.command == "evaluate":
+        from .evaluate import evaluate
+        output, errors = evaluate(args.questions, args.limit, args.output_dir, args.glossary, args.retrieval,
+                                  args.reranker, args.candidate_limit, args.query_policy, args.text_view, args.query_hint)
+        print(f"Evaluation saved to {output}")
+        if errors:
+            raise SystemExit(1)
+        return
+    if args.command == "index-sentences":
+        from .sentences import index_sentences
+        result = index_sentences(args.collection)
+        print(json.dumps(result, indent=2))
+        if result["failed"]:
+            raise SystemExit(1)
+        return
     if args.command == "migrate":
         migrate()
         print("migration applied")

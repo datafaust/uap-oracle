@@ -7,4 +7,4 @@ MODEL_CACHE = Path(os.getenv("UAP_MODEL_CACHE", "data/cache/fastembed")).resolve
 MODEL_NAME = "BAAI/bge-small-en-v1.5"
 MODEL_DIM = 384
 EXTRACTION_VERSION = "pymupdf-native-ocr-v2"
-CHUNKING_VERSION = "page-aware-2000-v1"
+CHUNKING_VERSION = "page-aware-narrative-2000-v2"

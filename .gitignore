@@ -15,6 +15,20 @@ htmlcov/
 .mypy_cache/
 .tox/
 .nox/
+benchmarks/results/
 build/
 dist/
 *.egg-info/
+
+# Loose generated artifacts outside the normal data/cache directories.
+*.py[cod]
+.cache/
+.uv-cache/
+*.onnx
+*.safetensors
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm

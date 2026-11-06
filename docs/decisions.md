@@ -1,8 +1,68 @@
 # Phase 1 decisions
 
+- **Query glossary (2026-11-06):** Default `aviation-v1` appends matched, FAA-sourced terminology to query embedding input without changing stored vectors or passages. Responses/evaluations record the profile, hash, and derived query. An explicit `off` option preserves the narrative-only control. TCAS hints include both RA and TA vocabulary rather than equating every alert with an RA. The 26-question comparison improved hits @5 from 17 to 18 and MRR from 0.511 to 0.549; only Q21/Q22 triggered expansion. See `docs/aviation-glossary.md` and `benchmarks/baseline-003-glossary.md` for limitations.
+
 - **Local runtime:** `uv` runs Python; Compose supplies one PostgreSQL/pgvector database. An optional app image includes Tesseract for portable OCR. The database uses host port 5433 because 5432 was occupied on the development machine.
 - **Schema:** One SQL migration keeps collection, document, page, chunk, embedding, asset, and processing-run records separate. NARA mapping lives in `source.py`; raw collection JSON and original page text are retained. A source entry's collection ID and relative name determine document identity; a hash tracks bytes and detects changes.
 - **Embeddings:** FastEmbed's `BAAI/bge-small-en-v1.5` produces 384-dimensional vectors in a local test. The indexed model version records the FastEmbed version and resolved model snapshot commit. The same model/version is required for query results. Exact pgvector cosine search is the baseline; the HNSW index allows later growth.
 - **Chunks:** A deterministic page-aware 2000-character cap produces one chunk for short reports and multiple chunks for longer pages. Chunks keep PDF page ranges; page text stays separate. This is a baseline to review against a larger sample.
+- **Narrative baseline (2026-11-06):** `page-aware-narrative-2000-v2` selects verbatim REMARKS/DESCRIPTION spans for recognized layouts in collection `nara-493468575`, dropping SKYWATCH footers. Source selection lives in the NARA adapter; the core chunker accepts an optional span selector and otherwise retains full pages. Unknown/continuation pages and missing/empty narratives fall back to full text, with the reason and original character offsets in chunk metadata. Complete page text and PDFs are preserved. The version bump triggers reindexing through the existing importer. This adopts the measured narrative-only candidate, not the unhelpful maximum-score combination; see `benchmarks/full-narrative-001.md`. The model/revision and query preparation are unchanged. Existing chunk rows are replaced, while saved baseline results remain historical artifacts.
 - **Source links:** NARA series metadata has no verified direct URL for these PDFs. Search returns the collection URL separately and a local asset route for the original file. No document NAIDs are inferred from filenames.
 - **OCR:** Pages with under 12 native words attempt Tesseract OCR. Low confidence and failures are recorded. The threshold is an initial heuristic to revisit with scanned examples from the full archive.
+
+- **Additive sentence representations (2026-11-06):** Retain narrative chunks and
+  vectors and index verbatim sentence spans in a separate, cascading child table.
+  `punctuation-sentences-v1` uses deterministic punctuation boundaries, records
+  parent/page offsets, and shares the current model/revision with narrative search.
+  This avoids replacing active narrative identities or changing source extraction.
+  New ingestion indexes both; `uap index-sentences` backfills stored text and logs
+  per-document failures without extracting PDFs again. Default retrieval remains
+  `narrative`; opt-in `narrative-sentences` selects the maximum score per document
+  before top-k and returns parent context plus the winning sentence provenance.
+  Partial sentence indexes produce HTTP 409 rather than silent mixed coverage.
+  Both modes return unique documents. Migration files are additive and idempotent,
+  applied in filename order. Exact search and span validation favor correctness
+  over large-corpus performance. See `benchmarks/baseline-004-sentences.md`.
+
+- **Optional local reranker (2026-11-06):** Add opt-in `reranker=minilm-v1` after
+  existing unique-document cosine retrieval, with a default pool of ten reports
+  and stable ordering by raw cross-encoder score. Use FastEmbed's supported
+  MiniLM-L-6 cross-encoder with pinned Hugging Face revision and CPU inference;
+  no new model server, database schema, or index changes. Add huggingface-hub as
+  an explicit dependency for pinned snapshot downloading. First-stage glossary
+  preparation stays fixed; reranking reads the original question and complete
+  retrieved parent chunk. Preserve cosine scores and citation fields, expose
+  separate reranker scores/candidate ranks, and record model, settings, timing
+  and candidate-pool metrics. Oversized pairs fail instead of truncating evidence;
+  model failure fails explicitly without silent fallback. Keep the default off:
+  measured overall gains coexist with Q21 failure, early-rank regressions and
+  extra latency. See `benchmarks/baseline-005-reranker.md`.
+
+- **Optional narrow query policy and derived spacing view (2026-11-06):** Expose
+  `query_policy=follow-flights-v1` and `text_view=reviewed-spacing-v1`, defaulting
+  to off/original. Keep original-query candidates, union one bounded flights
+  variant for follow intent only, rerank the full union twice with existing
+  MiniLM, and fuse equal ranks at k=60. No additional model or index mutation.
+  Expose spacing separately because the successful experiment depended on two
+  reviewed space insertions; cache derived vectors in memory and preserve raw
+  returned passages and mapped original offsets. This avoids silently changing
+  ingestion or source text to reproduce a development-only gain. Corpus-wide
+  measured improvement is 22→23/26 hits@5, with no known-source regressions;
+  broader tracking expansion had regressed Q1 and remains excluded. Defaults
+  unchanged; see `benchmarks/baseline-006-follow-policy.md` for controls/limits.
+
+- **Optional dogfighting embedding hint (2026-11-06):** Add separate
+  `query_hint=dogfighting-v1`, default off, to query preparation only. Require
+  aircraft and exact phrase “fight one another”; conservatively skip recognized
+  negation. Preserve the original question for MiniLM and expose hint identity,
+  rule hash and actual prepared input. This reproduces the measured Q14 gain
+  without replacing source terms or introducing more retrieval/reranker passes.
+  The narrow rule is development-tuned; broader paraphrases need separate review.
+
+- **Optional combined aviation hints (2026-11-06):** Extend `query_hint` with
+  `aviation-v1`, retaining dogfighting and adding the tested broad military hint
+  behind military + fighter pilots matching and existing negation blocking.
+  Keep default off and preserve `dogfighting-v1` behavior/hash. Expose matched
+  and applied rules. This shares existing query preparation rather than adding
+  another independent toggle or changing source metadata. Live benchmark25/26;
+  the military rule remains narrow and experimental, not a complete vocabulary.
