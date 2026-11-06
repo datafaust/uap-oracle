@@ -1,0 +1,19 @@
+sources:
+  - id: nara-493468575
+    provider: nara
+    agency: FAA
+    description_level: series
+
+    naid: 493468575
+
+    catalog_url: https://catalog.archives.gov/id/493468575
+
+    metadata:
+      format: nara_catalog_json
+      path: data/raw/nara/493468575/catalog-export-493468575.json
+      url: https://catalog.archives.gov/medialz/bulk-downloads/uaps/JSON/catalog-export-493468575.json
+
+    documents:
+      format: pdf
+      path: data/raw/nara/493468575/pdfs/
+      recursive: true

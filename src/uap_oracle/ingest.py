@@ -1,0 +1,137 @@
+import hashlib
+import json
+import uuid
+from pathlib import Path
+
+from pgvector import Vector
+from pgvector.psycopg import register_vector
+from psycopg.types.json import Jsonb
+
+from .chunk import make_chunks
+from .db import connect
+from .embeddings import embed, model_version
+from .extract import extract_pages
+from .settings import ASSET_DIR, CHUNKING_VERSION, EXTRACTION_VERSION, MODEL_NAME
+from .source import PdfInput, document_fields, stable_id
+
+
+def save_asset(collection_id: str, sha: str, data: bytes) -> Path:
+    folder = ASSET_DIR / collection_id
+    folder.mkdir(parents=True, exist_ok=True)
+    path = folder / f"{sha}.pdf"
+    if path.exists() and hashlib.sha256(path.read_bytes()).hexdigest() != sha:
+        raise ValueError(f"stored asset hash mismatch: {path}")
+    if not path.exists():
+        tmp = path.with_suffix(".tmp")
+        tmp.write_bytes(data)
+        tmp.replace(path)
+    return path
+
+
+def upsert_collection(conn, item: dict):
+    keys = list(item)
+    values = [Jsonb(item[k]) if k == "raw_metadata" else item[k] for k in keys]
+    assignments = ", ".join(f"{k} = EXCLUDED.{k}" for k in keys if k != "collection_id")
+    conn.execute(
+        f"INSERT INTO collections ({', '.join(keys)}) VALUES ({', '.join(['%s'] * len(keys))}) "
+        f"ON CONFLICT (collection_id) DO UPDATE SET {assignments}", values,
+    )
+
+
+def import_one(conn, collection_id: str, item: PdfInput) -> str:
+    data = item.read()
+    sha = hashlib.sha256(data).hexdigest()
+    doc_id = stable_id(collection_id, item.name)
+    current = conn.execute(
+        "SELECT sha256, extraction_version, chunking_version FROM documents WHERE document_id = %s",
+        (doc_id,),
+    ).fetchone()
+    if current == (sha, EXTRACTION_VERSION, CHUNKING_VERSION):
+        indexed = conn.execute(
+            "SELECT EXISTS (SELECT 1 FROM chunks c JOIN chunk_embeddings e USING (chunk_id) "
+            "WHERE c.document_id = %s AND e.embedding_model = %s AND e.embedding_version = %s)",
+            (doc_id, MODEL_NAME, model_version()),
+        ).fetchone()[0]
+        if indexed:
+            return "skipped"
+
+    pages = extract_pages(data)
+    chunks = make_chunks(pages)
+    vectors = embed([x["text"] for x in chunks]) if chunks else []
+    title, date, metadata = document_fields("\n".join(x["text"] for x in pages))
+    asset_path = save_asset(collection_id, sha, data)
+    conn.execute(
+        "INSERT INTO documents (document_id, collection_id, original_filename, sha256, page_count, "
+        "title, document_date, metadata, extraction_version, chunking_version) "
+        "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s) "
+        "ON CONFLICT (document_id) DO UPDATE SET sha256=EXCLUDED.sha256, page_count=EXCLUDED.page_count, "
+        "title=EXCLUDED.title, document_date=EXCLUDED.document_date, metadata=EXCLUDED.metadata, "
+        "extraction_version=EXCLUDED.extraction_version, chunking_version=EXCLUDED.chunking_version, ingested_at=now()",
+        (doc_id, collection_id, item.name, sha, len(pages), title, date, Jsonb(metadata),
+         EXTRACTION_VERSION, CHUNKING_VERSION),
+    )
+    conn.execute("DELETE FROM assets WHERE document_id = %s", (doc_id,))
+    conn.execute("DELETE FROM chunks WHERE document_id = %s", (doc_id,))
+    conn.execute("DELETE FROM pages WHERE document_id = %s", (doc_id,))
+    for page in pages:
+        page_id = stable_id(doc_id, str(page["page_number"]))
+        conn.execute(
+            "INSERT INTO pages (page_id, document_id, page_number, text, extraction_method, "
+            "extraction_version, extraction_status, quality_metadata) VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
+            (page_id, doc_id, page["page_number"], page["text"], page["extraction_method"],
+             page["extraction_version"], page["extraction_status"], Jsonb(page["quality_metadata"])),
+        )
+    for chunk, vector in zip(chunks, vectors):
+        chunk_id = stable_id(doc_id, CHUNKING_VERSION, str(chunk["chunk_index"]))
+        conn.execute(
+            "INSERT INTO chunks (chunk_id, document_id, chunk_index, text, page_start, page_end, "
+            "chunking_strategy, chunking_version, metadata) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+            (chunk_id, doc_id, chunk["chunk_index"], chunk["text"], chunk["page_start"],
+             chunk["page_end"], chunk["chunking_strategy"], chunk["chunking_version"], Jsonb(chunk["metadata"])),
+        )
+        conn.execute(
+            "INSERT INTO chunk_embeddings VALUES (%s,%s,%s,%s)",
+            (chunk_id, MODEL_NAME, model_version(), Vector(vector)),
+        )
+    conn.execute(
+        "INSERT INTO assets (asset_id, document_id, asset_type, mime_type, original_filename, "
+        "storage_uri, sha256, size_bytes) VALUES (%s,%s,'original_pdf','application/pdf',%s,%s,%s,%s)",
+        (stable_id(doc_id, "original_pdf"), doc_id, item.name, str(asset_path), sha, len(data)),
+    )
+    return "processed"
+
+
+def ingest(collection: dict, files: list[PdfInput], *, source_description: str,
+           input_hashes: dict | None = None) -> dict:
+    run_id = str(uuid.uuid4())
+    counts = {"processed": 0, "skipped": 0, "failed": 0}
+    with connect() as conn:
+        register_vector(conn)
+        upsert_collection(conn, collection)
+        conn.execute(
+            "INSERT INTO processing_runs (run_id, collection_id, status, pipeline_version, config, file_count) "
+            "VALUES (%s,%s,'running',%s,%s,%s)",
+            (run_id, collection["collection_id"], f"{EXTRACTION_VERSION}/{CHUNKING_VERSION}/{model_version()}",
+             Jsonb({"source": source_description, **(input_hashes or {})}), len(files)),
+        )
+        conn.commit()
+        for item in files:
+            try:
+                status = import_one(conn, collection["collection_id"], item)
+                conn.commit()
+                counts[status] += 1
+            except Exception as exc:
+                conn.rollback()
+                counts["failed"] += 1
+                conn.execute(
+                    "INSERT INTO processing_events (run_id, original_filename, status, message) VALUES (%s,%s,'failed',%s)",
+                    (run_id, item.name, f"{type(exc).__name__}: {exc}"[:1000]),
+                )
+                conn.commit()
+        conn.execute(
+            "UPDATE processing_runs SET finished_at=now(), status=%s, success_count=%s, "
+            "skipped_count=%s, failure_count=%s WHERE run_id=%s",
+            ("partial_failure" if counts["failed"] else "completed", counts["processed"],
+             counts["skipped"], counts["failed"], run_id),
+        )
+    return {"run_id": run_id, **counts}

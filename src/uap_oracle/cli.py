@@ -1,0 +1,70 @@
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import pymupdf
+
+from .db import migrate
+from .source import inventory, load_collection, load_source
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(prog="uap")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("migrate")
+    for name in ("inventory", "ingest"):
+        p = sub.add_parser(name)
+        p.add_argument("--config", type=Path, default=Path("config/sources.yaml"))
+        p.add_argument("--source", default="nara-493468575")
+        p.add_argument("--metadata", type=Path)
+        group = p.add_mutually_exclusive_group()
+        group.add_argument("--zip", type=Path)
+        group.add_argument("--pdf-dir", type=Path)
+        p.add_argument("--limit", type=int)
+    args = parser.parse_args()
+    if args.command == "migrate":
+        migrate()
+        print("migration applied")
+        return
+    source = load_source(args.config, args.source)
+    metadata = args.metadata or Path(source["metadata"]["path"])
+    pdf_dir = args.pdf_dir if args.pdf_dir else (None if args.zip else Path(source["documents"]["path"]))
+    files = inventory(pdf_dir, args.zip)
+    if args.limit is not None:
+        if args.limit < 1:
+            parser.error("--limit must be positive")
+        files = files[:args.limit]
+    collection = load_collection(metadata, source)
+    input_hashes = {"metadata_sha256": file_sha256(metadata),
+                    "zip_sha256": file_sha256(args.zip) if args.zip else None}
+    if args.command == "inventory":
+        rows = []
+        for f in files:
+            try:
+                data = f.read()
+                with pymupdf.open(stream=data, filetype="pdf") as pdf:
+                    page_count = pdf.page_count
+                rows.append({"name": f.name, "size_bytes": len(data),
+                             "sha256": hashlib.sha256(data).hexdigest(), "page_count": page_count})
+            except Exception as exc:
+                rows.append({"name": f.name, "error": f"{type(exc).__name__}: {exc}"})
+        print(json.dumps({"collection_id": collection["collection_id"],
+                          "expected_item_count": collection["expected_item_count"],
+                          "file_count": len(files), **input_hashes, "files": rows}, indent=2))
+    else:
+        from .ingest import ingest
+        print(json.dumps(ingest(collection, files, source_description=str(args.zip or pdf_dir),
+                                input_hashes=input_hashes), indent=2))
+
+
+if __name__ == "__main__":
+    main()
