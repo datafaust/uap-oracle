@@ -1,5 +1,11 @@
 # Benchmark questions
 
+**Current Q21 disposition:** retain the tested optional 25/26 configuration and
+the current glossary; defer further tuning of the remaining known-source miss.
+Keep the explicit sensor checker experimental. Broader corpus validation and
+fresh human-reviewed queries take priority. See the
+[Q21 investigation summary and decision](q21-disposition-20261107.md).
+
 The active index now uses narrative chunks and the API defaults to the
 `aviation-v1` query glossary. See
 [baseline-003-glossary.md](baseline-003-glossary.md) for the on/off comparison;
@@ -113,3 +119,18 @@ against narrative-plus-sentence search, including Q21's continued failure.
 
 - [Optional combined aviation hints](baseline-008-aviation-hints.md): includes
   experimental military expansion;25/26 hits@5, Q20 third, default off.
+
+- [Q21 controlled glossary comparison](q21-glossary-comparison-20261107.md):
+  current/off/no-bundled-RA-TA comparison; removing RA/TA improves Q21 initial
+  rank from 7 to 6 but leaves all final top-five lists unchanged. Glossary-off
+  loses Q22. No application changes.
+
+- [Q21 fixed-pool reranker query preparation](q21-reranker-preparation-20261107.md):
+  five preparations across forward and reversed sensor conditions, same ten
+  reports; wording can recover Q21 but every tested preparation fails either
+  recovery or contradiction checks. Current glossary and application unchanged.
+
+- [Q21 explicit sensor-evidence experiment](q21-sensor-evidence-20261107.md):
+  bounded source-span checks isolate Q21 support in the fixed pool; separate
+  synthetic challenges expose paraphrase misses and false conjunction across
+  different incidents. Diagnostic only; annotations await human review.

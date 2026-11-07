@@ -296,3 +296,11 @@ Q14 and Q20 finish third, Q21 remains a miss. Q20 enters exactly at candidate
 rank10 and still has unsupported reports above it. Broader wording, military
 branches and larger corpora remain unvalidated. See
 `benchmarks/baseline-008-aviation-hints.md`.
+
+The [Q21 investigation and disposition](benchmarks/q21-disposition-20261107.md)
+documents the remaining miss, glossary and reranker experiments, and the decision
+to defer further tuning of that question. The current glossary and optional
+configuration are retained; the experimental sensor-evidence checker is not
+integrated. Broader corpus validation and fresh human-reviewed questions are
+the next priorities. The 25/26 result is a development known-source hit rate,
+not answer accuracy or proof of generalization.

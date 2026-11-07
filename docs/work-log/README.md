@@ -7,3 +7,4 @@ Distinguish implemented behavior from proposed next steps and measured results
 from assumptions. Preserve historical results when labels or models change.
 
 - [2026-11-06 — Workstation setup, ingestion verification, and retrieval baseline](2026-11-06.md)
+- [2026-11-07 — Q21 diagnosis and decision to defer](2026-11-07.md)

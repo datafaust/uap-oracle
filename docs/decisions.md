@@ -1,5 +1,16 @@
 # Phase 1 decisions
 
+- **Defer further Q21-specific tuning (2026-11-07):** Retain the current glossary
+  and saved optional configuration achieving 25/26 known-source hits @5. Preserve
+  Q21 as a documented failure and keep sensor-evidence rules diagnostic only.
+  Query wording can promote contradictory sources; the checker's cross-incident
+  failure was synthetic and was not demonstrated in production retrieval or
+  reviewed FAA reports. Resolving it is required before promoting that checker,
+  not before continuing Phase 1. Prioritize larger-batch ingestion and fresh
+  human-reviewed questions over further fitting to this development set.
+  Defaults remain unchanged. See the
+  [Q21 disposition](../benchmarks/q21-disposition-20261107.md).
+
 - **Query glossary (2026-11-06):** Default `aviation-v1` appends matched, FAA-sourced terminology to query embedding input without changing stored vectors or passages. Responses/evaluations record the profile, hash, and derived query. An explicit `off` option preserves the narrative-only control. TCAS hints include both RA and TA vocabulary rather than equating every alert with an RA. The 26-question comparison improved hits @5 from 17 to 18 and MRR from 0.511 to 0.549; only Q21/Q22 triggered expansion. See `docs/aviation-glossary.md` and `benchmarks/baseline-003-glossary.md` for limitations.
 
 - **Local runtime:** `uv` runs Python; Compose supplies one PostgreSQL/pgvector database. An optional app image includes Tesseract for portable OCR. The database uses host port 5433 because 5432 was occupied on the development machine.
