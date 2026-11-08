@@ -1,5 +1,57 @@
 # Benchmark questions
 
+The combined [v3 dataset](faa_questions_v3.json) contains all 50 questions.
+Q1–26 preserve the historical records unchanged; Q27–50 are the user-accepted
+proposals. Both input files remain unchanged. The first
+[v3 reference baseline](baseline-010-v3-176.md) achieves **42/50 known-source hits
+@5** on the unchanged 176 PDFs: **20/26 existing, 22/24 new**, zero errors.
+All historical result lists reproduce. New misses are Q36/Q41, both outside the
+candidate pool. Report the existing 26, new 24 and all 50 separately from saved
+per-question results; custom group summaries are not automatic in the current
+evaluator. Labels remain incomplete. Review Q46's two-page conjunction separately
+from the standard hit metric, and treat Q28's repeated report as one event.
+The first run verified Q46's complete labeled evidence on both returned pages.
+
+[Proposed additional 24 questions](../proposed_questions.json) are numbered
+27–50; this file preserves the proposal before user acceptance. All evidence quotes match fresh extraction from
+25 original PDFs (26 filename/page references); no retrieval evaluation ran.
+The draft records test focus, relevance criteria, source hashes and caveats
+for repeated narratives and a two-page attachment question. It is separate
+from the active 26-question dataset and is not an independent holdout.
+
+[Dense-preserving candidate union](hybrid-union-results-20261108.md), following
+a [frozen design](hybrid-union-design-20261108.md): candidate hits improve
+22→24/26 by adding Q20/Q25, but final hits decline 20→18/26 under MiniLM.
+Dense20 yields 17/26. Q25 finishes sixth; unchanged common-candidate scores and
+the same contradiction screens expose remaining ranking limits. No production
+change; all vector candidates preserved.
+
+[Dense/BM25/hybrid experiment](hybrid-176-results-20261108.md), following a
+[frozen design](hybrid-176-design-20261108.md): pre-rerank hits @5 are 15/10/19
+of 26; after MiniLM 20/13/16. BM25 recovers Q25 at final rank 3, but hybrid's
+fused cutoff excludes it at rank 11 and loses four existing hits overall.
+Saved contradiction/role screens still fail. No production changes.
+
+[Q25 candidate-depth comparison](q25-candidate-depth-20261108.md) runs original
+Q25 through API retrieval/MiniLM with pools 10, 25 and 50. Depth 50 admits the
+source at candidate rank 44 but ranks it seventh; all three remain misses @5.
+Common-candidate scores are unchanged; no production setting change followed.
+
+[Q25 shape/position queries](q25-query-components-20261108.md) compares three
+fixed questions against unchanged parents/sentences. Combined-mode source ranks:
+shape-only 106, position-only 36, original 44. Neither component reaches ten;
+no production rewrite, label changes or reranking followed.
+
+[Q25 contiguous-window probe](q25-window-probe-20261108.md) adds two-/three-sentence
+windows uniformly across 176 documents. The window containing position and shape
+slightly improves cosine; source ranks are 49, 39 and 44 for two, three and both
+window sizes, versus baseline 44. None reaches ten; no production change.
+
+[Q25 parent/sentence audit](q25-representation-audit-20261108.md) finds the
+supporting source at rank 42 parent-only, 21 sentence-only and 44 combined.
+Position and cylindrical shape are split across sentences; the parent still
+scores highest for the source. No window experiment or production change ran.
+
 **Corpus update (2026-11-07):** the local index now contains 176 PDFs across
 177 pages, following ingestion of 119 additional PDFs. The unchanged reference
 configuration now achieves **20/26 known-source hits @5**, down from 25/26 on
