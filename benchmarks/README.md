@@ -1,5 +1,55 @@
 # Benchmark questions
 
+**Corpus update (2026-11-07):** the local index now contains 176 PDFs across
+177 pages, following ingestion of 119 additional PDFs. The unchanged reference
+configuration now achieves **20/26 known-source hits @5**, down from 25/26 on
+57 PDFs, with zero search errors. See the
+[expanded-corpus comparison](baseline-009-expanded-corpus.md). Earlier benchmark
+scores below describe the historical 57-PDF corpus. See the
+[ingestion verification](../docs/work-log/2026-11-07.md#expanded-local-corpus-ingestion).
+
+[Q2 expanded-corpus representation diagnostic](q2-expanded-representation-20261107.md)
+confirms active spacing correction, compares sentence/parent scoring, and shows
+wording sensitivity and synthetic relationship-reversal failures. Diagnostic
+only; no index, label or application changes.
+
+[Q14 expanded-corpus control verification](q14-expanded-control-20261107.md)
+reproduces all ten reranker scores and confirms the full supporting passage
+reaches MiniLM without truncation. Source rank remains 9 before / 7 after
+reranking; wording interventions have not yet been tested in this control.
+
+[Q14 one-factor wording tests](q14-wording-conditions-20261107.md) recover the
+supporting source at rank 3 with a reranker query hint or rank 4 with ACFT
+expansion. Both fail synthetic contradiction screens; formatting has no effect.
+No condition was promoted or evaluated across all questions.
+
+[Q20 candidate audit](q20-expanded-candidate-audit-20261107.md) reproduces the
+top-ten pool and inspects its winning representations. Nine candidates win
+through full parent chunks; several military-related passages do not establish
+a fighter pilot as reporter. The supporting USAF/F16 source remains rank 25.
+
+[Q20 military hint on/off](q20-hint-comparison-20261107.md) shows the hint
+improves supporting-source rank from 61 to 25, but neither condition reaches
+the candidate pool. The military-range/NORAD reports remain final ranks 1–2.
+
+[Q20 abbreviation probe](q20-abbreviation-probe-20261107.md) tests USAF/F16
+expansion against fixed competitors. Best hypothetical source rank is 19,
+outside ten; synthetic investigator/object cases expose reporter-role confusion.
+No substitutions were promoted.
+
+[Q20 parenthetical annotations](q20-parenthetical-probe-20261107.md) improve
+the source to hypothetical rank 17 at best; investigator/object contrasts still
+outrank it. No annotation passed the screen or was promoted.
+
+[Q20 forced-pool reranking](q20-forced-pool-20261107.md) puts the unchanged
+supporting source 8th of 11. All four synthetic role contrasts score higher,
+although none enters five. Q20 has both retrieval and reranking limitations.
+
+[Expanded-corpus MiniLM/BGE INT8 comparison](expanded-reranker-comparison-20261107.md)
+finds BGE recovers Q14 but fails negation checks, leaves Q20/Q21 outside five,
+and costs about 18–23× more warm CPU inference on these fixed pools. No
+application model replacement or whole-question benchmark followed.
+
 **Current Q21 disposition:** retain the tested optional 25/26 configuration and
 the current glossary; defer further tuning of the remaining known-source miss.
 Keep the explicit sensor checker experimental. Broader corpus validation and
