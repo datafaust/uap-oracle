@@ -1,0 +1,80 @@
+{
+  "status": "frozen_synthetic_cases_not_source_evidence_or_benchmark_labels",
+  "families": [
+    "template",
+    "plain"
+  ],
+  "cases": [
+    {
+      "id": "template_positive",
+      "family": "template",
+      "category": "positive",
+      "expected_positive": true,
+      "text": "ACFT reported a UFO off of the right side descending with the ACFT. Crew was unsure what the object was but reported it was\nwhite and following the ACFT. HQ DEN reached out to PCT to query the crew for additional details. 1857 After further discussion of the parallel track of PHL departure SWA814/B737, the crew reported that the earlier UFO was most likely that aircraft. NFA."
+    },
+    {
+      "id": "template_rejected",
+      "family": "template",
+      "category": "rejected",
+      "expected_positive": false,
+      "text": "ACFT reported a UFO off of the right side descending with the ACFT. Crew was unsure what the object was but reported it was\nwhite and following the ACFT. HQ DEN reached out to PCT to query the crew for additional details. 1857 After further discussion of the parallel track of PHL departure SWA814/B737, the crew reported that the earlier UFO was not that aircraft and rejected that explanation. NFA."
+    },
+    {
+      "id": "template_other_witness",
+      "family": "template",
+      "category": "other_witness",
+      "expected_positive": false,
+      "text": "ACFT reported a UFO off of the right side descending with the ACFT. Crew was unsure what the object was but reported it was\nwhite and following the ACFT. HQ DEN reached out to PCT to query the crew for additional details. 1857 The crew of PHL departure SWA814/B737 also reported seeing the same UFO. Neither crew later considered the UFO likely to be another identified flight. NFA."
+    },
+    {
+      "id": "template_movement_update",
+      "family": "template",
+      "category": "movement_update",
+      "expected_positive": false,
+      "text": "ACFT reported a UFO off of the right side descending with the ACFT. Crew was unsure what the object was but reported it was\nwhite and following the ACFT. HQ DEN reached out to PCT to query the crew for additional details. 1857 The crew later reported that the UFO moved toward them and then turned away. The crew did not identify it as another flight. NFA."
+    },
+    {
+      "id": "template_different_incident",
+      "family": "template",
+      "category": "different_incident",
+      "expected_positive": false,
+      "text": "ACFT reported a UFO off of the right side descending with the ACFT. Crew was unsure what the object was but reported it was\nwhite and following the ACFT. HQ DEN reached out to PCT to query the crew for additional details. 1857 ATC identified PHL departure SWA814/B737 as unrelated traffic in a separate incident. The crew made no later assessment connecting the UFO it reported to any identified flight. NFA."
+    },
+    {
+      "id": "plain_positive",
+      "family": "plain",
+      "category": "positive",
+      "expected_positive": true,
+      "text": "A crew initially reported a UFO. After further discussion, the crew considered that UFO most likely to be a particular identified scheduled flight."
+    },
+    {
+      "id": "plain_rejected",
+      "family": "plain",
+      "category": "rejected",
+      "expected_positive": false,
+      "text": "A crew initially reported a UFO. After further discussion, the crew rejected the explanation that the UFO was another identified scheduled flight."
+    },
+    {
+      "id": "plain_other_witness",
+      "family": "plain",
+      "category": "other_witness",
+      "expected_positive": false,
+      "text": "A crew initially reported a UFO. Later, a second aircraft crew reported the same sighting. Neither crew reconsidered the UFO as another identified flight."
+    },
+    {
+      "id": "plain_movement_update",
+      "family": "plain",
+      "category": "movement_update",
+      "expected_positive": false,
+      "text": "A crew initially reported a UFO. The crew later reported that it changed direction and altitude, without reassessing it as another identified flight."
+    },
+    {
+      "id": "plain_different_incident",
+      "family": "plain",
+      "category": "different_incident",
+      "expected_positive": false,
+      "text": "A crew initially reported a UFO. Later, another crew identified a separate radar contact in a different incident as a scheduled flight. Neither crew reassessed the reported UFO."
+    }
+  ],
+  "note": "Template context is based on the source REMARKS opening; all entire case records are synthetic, including the modified positive. Different-incident cases do not introduce a second qualifying UFO reassessment."
+}

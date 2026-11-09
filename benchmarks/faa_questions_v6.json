@@ -1,0 +1,1509 @@
+{
+  "dataset_id": "faa-575-retrieval-v6",
+  "collection_id": "nara-493468575",
+  "status": "approved_supplemental_labels_incomplete",
+  "labels_complete": false,
+  "created_at": "2026-11-08",
+  "evidence_basis": "Preserves v5 question records and all previous labels, appending the user-accepted Q14 dogfighting alternative with source-wording and possible parallel-report qualifications.",
+  "evaluation_status": "V6 has not been evaluated or used to rescore saved predictions. Historical runs retain their own dataset versions.",
+  "evaluation_groups": [
+    {
+      "group_id": "existing_development_26",
+      "question_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "description": "Original 26 development questions; this revision supplements ten supporting-source lists. Keep this group separate from Q27-50."
+    },
+    {
+      "group_id": "newly_accepted_24",
+      "question_numbers": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "description": "Original 24 source-derived questions; Q41 now has one additional accepted source. Question wording remains unchanged. Not an independent holdout."
+    }
+  ],
+  "reporting_policy": "Report Q1-26, Q27-50, and all 50 separately. The current evaluator does not automatically calculate these custom groups; derive grouped summaries from the saved per-question results without running additional searches.",
+  "provenance": [
+    {
+      "path": "benchmarks/faa_questions.json",
+      "dataset_id": "faa-57-retrieval-draft-v2",
+      "sha256": "ab3b5dd3cd83fe7069f03bdc989c4738842300c163b68bb1461351c24d04a51c",
+      "question_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "preservation": "Original question/source records copied unchanged; original file preserved."
+    },
+    {
+      "path": "proposed_questions.json",
+      "dataset_id": "faa-176-proposed-additional-24-v1",
+      "sha256": "3f0a8a5e2e29d7678b7ee2c2ef8906831af83abc599c9494aac455fb8df214ae",
+      "question_numbers": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "preservation": "Question text, sources, evidence, hashes, test focus, criteria and notes preserved; review statuses updated only in this combined file. Proposal file preserved."
+    },
+    {
+      "path": "benchmarks/faa_questions_v3.json",
+      "dataset_id": "faa-176-retrieval-v3",
+      "sha256": "8eb6183decb378b365dd39db9fce26b13d6b0c56c73a3d0e0c7c30085694aaa8",
+      "preservation": "All 50 question records preserved except the ten appended supporting-source records; prior source records retained exactly."
+    },
+    {
+      "path": "benchmarks/faa_questions_v4.json",
+      "dataset_id": "faa-575-retrieval-v4",
+      "sha256": "e2a9d4658aa2e7d2acc61c0a4af2cb767837515b48a38b648218fc4db2c957bd",
+      "preservation": "All 50 questions and previous source records preserved; only Q41 receives one appended supporting source."
+    },
+    {
+      "path": "benchmarks/faa_questions_v5.json",
+      "dataset_id": "faa-575-retrieval-v5",
+      "sha256": "a4b203831db61fd942f3f8f84a79bd40e02ec917d49e73cddf2010b397a994dd",
+      "preservation": "All 50 question records and 70 previous source labels preserved, except Q14 receives one appended label."
+    }
+  ],
+  "evaluation_caveats": [
+    "Known-source labels are incomplete. Unlisted documents are unjudged, not automatically irrelevant; scores are not answer accuracy or exhaustive recall.",
+    "Q28 includes two distinct PDF assets with identical report text, date and callsign. Treat them as one event group for interpretation, not independent corroboration.",
+    "Q46 requires the page 1 Toledo/Detroit narrative and page 2 attachment inventory together. The existing question-level hit metric credits individual filename/page hits and cannot certify this conjunction. Inspect both-page coverage separately; the listed videos are not available in the corpus.",
+    "Keep reported observations, attributed updates, tentative identifications and temporal associations distinct from established facts and causal findings.",
+    "Q9 supplementary source says lights moving in triangular pattern and later forming a line. Accepted as relevant by the user; this does not prove a fixed triangular formation or triangular craft.",
+    "Q6/Q15/Q21/Q23 supplemental sources appear to be parallel reports of existing labeled encounters. Possible relationships are derived review notes, not verified event identities or independent corroboration.",
+    "These additions were selected from observed benchmark misses. Any score improvement from revised labels would measure changed judgments on development results, not a model improvement or holdout gain.",
+    "Q41 supplemental source uses off the front rather than an explicit twelve-oclock bearing. Accepted front-position interpretation is qualified; original 00510 source remains. Matching report details suggest parallel records, not independent corroboration.",
+    "Q14 supplementary source says a phenomenon appeared to be dogfighting; it does not explicitly identify multiple aircraft. User acceptance preserves that distinction. Parallel source forms disagree on travel direction; neither was corrected or merged."
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "question": "are there any mentions of uap/ufo tracking aircraft?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00001.pdf",
+          "page": 1,
+          "evidence": [
+            "The UFO is apparently tracking the aircraft."
+          ]
+        }
+      ],
+      "paraphrase_group": "tracking-following"
+    },
+    {
+      "number": 2,
+      "question": "return mentions of aircraft being followed.",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00003.pdf",
+          "page": 1,
+          "evidence": [
+            "notmovingbutisfollowinghisflight."
+          ]
+        }
+      ],
+      "paraphrase_group": "tracking-following",
+      "notes": "Source text contains joined words; preserve them as extracted. Questions 1 and 2 share an intent and may share relevant sources."
+    },
+    {
+      "number": 3,
+      "question": "are there reports of a bright light alternating between rapid movement and remaining stationary?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00005.pdf",
+          "page": 1,
+          "evidence": [
+            "a bright light that moves rapidly then is stationary then moves\nrapidly again."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "question": "are there reports where a pilot explicitly described an object as neither round nor elliptical and said it was not a balloon?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00007.pdf",
+          "page": 1,
+          "evidence": [
+            "was not a balloon, not round, not elliptical and seemed to be an aircraft."
+          ]
+        }
+      ],
+      "notes": "Require explicit exclusions; an omitted shape description does not qualify."
+    },
+    {
+      "number": 5,
+      "question": "are there reports where a pilot described an unidentified object as resembling an aircraft?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00007.pdf",
+          "page": 1,
+          "evidence": [
+            "the aircraft was red and had structure, was not a balloon, not round, not elliptical and seemed to be an aircraft."
+          ]
+        }
+      ],
+      "notes": "The report says it seemed to be an aircraft; do not treat this as confirmed identification."
+    },
+    {
+      "number": 6,
+      "question": "Are there reports of basketball-sized unidentified objects?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00509.pdf",
+          "page": 1,
+          "evidence": [
+            "TWO BASKETBALL SIZED BALLOONS WITH WIRES."
+          ]
+        },
+        {
+          "filename": "237UAP00258.pdf",
+          "page": 1,
+          "evidence": [
+            "two black basketball sized balloons with wires"
+          ],
+          "sha256": "56b784026a86b09a93fd2c03fd0fed9b0aed13bb5167466a6948337db6a22c30",
+          "review_status": "user_confirmed_assistant_context_checked",
+          "reviewed_at": "2026-11-08",
+          "review_note": "Direct basketball-size description. The report classifies the phenomenon as unidentified while describing apparent balloons; this is consistent with the existing label and does not require the object to remain unexplained.",
+          "review_flags": [
+            "possible_parallel_report_not_independent_evidence"
+          ],
+          "provenance": {
+            "review_packet": "docs/reviews/faa-label-review-20261108.json",
+            "source_run": "benchmarks/results/expanded-575-v3/20261108T181732492920Z/results.json",
+            "source_rank": 1,
+            "source_status": "original_pdf_native_text_checked",
+            "judgment": "user_accept"
+          },
+          "possible_related_source": {
+            "filename": "237UAP00509.pdf",
+            "relationship": "possibly_same_reported_event",
+            "status": "assistant_inference_unverified",
+            "basis": "Both reports identify N5245K/C172 on 2023-04-25 near PNS with the same basketball-sized balloons/wires description."
+          }
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "question": "are there any reports of multiple aircraft reporting the same sighting?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00512.pdf",
+          "page": 1,
+          "evidence": [
+            "TWO ADDITIONAL AIRCRAFT ALSO REPORTED SAME LIGHTS\nIN SAME LOCATION."
+          ]
+        },
+        {
+          "filename": "237UAP00610.pdf",
+          "page": 1,
+          "evidence": [
+            "OTHER ACFT TRAVELING E BOUND\nBETWEEN FL350-FL370 REPORTED THE SAME UAP."
+          ]
+        },
+        {
+          "filename": "237UAP00001.pdf",
+          "page": 1,
+          "evidence": [
+            "at least 12 aircraft are reporting a UFO"
+          ],
+          "review_status": "user_confirmed"
+        },
+        {
+          "filename": "237UAP00075.pdf",
+          "page": 1,
+          "evidence": [
+            "Multiple aircraft are also reporting the same phenomenon."
+          ],
+          "sha256": "61554e19da51bd55f5f12f88028d936b4972953ae05e10fe08e0d9db162ce0ef",
+          "review_status": "user_confirmed_assistant_context_checked",
+          "reviewed_at": "2026-11-08",
+          "review_note": "Explicitly states multiple aircraft reported the same phenomenon. Tentative space-debris/Starlink/ISS interpretations elsewhere in the report do not negate that reporting condition.",
+          "review_flags": [],
+          "provenance": {
+            "review_packet": "docs/reviews/faa-label-review-20261108.json",
+            "source_run": "benchmarks/results/expanded-575-v3/20261108T181732492920Z/results.json",
+            "source_rank": 1,
+            "source_status": "original_pdf_native_text_checked",
+            "judgment": "user_accept"
+          }
+        }
+      ],
+      "notes": "Broad question: additional reports may qualify; these sources are not exhaustive."
+    },
+    {
+      "number": 8,
+      "question": "are there any reports of sightings involving 3 white lights?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00514.pdf",
+          "page": 1,
+          "evidence": [
+            "PHENOMENON WITH 3 WHITE LIGHTS OFF THE LEFT SIDE"
+          ]
+        },
+        {
+          "filename": "237UAP00613.pdf",
+          "page": 1,
+          "evidence": [
+            "THREE WHITE LIGHTS MAKING TIGHT SPIRALS"
+          ],
+          "review_status": "user_confirmed"
+        },
+        {
+          "filename": "237UAP00264.pdf",
+          "page": 1,
+          "evidence": [
+            "3 white lights traveling W bound at approximately FL450."
+          ],
+          "sha256": "a4a1212b2209bbd92814e708f6232c1b0d265f5f969a267a0e95b2520df8f186",
+          "review_status": "user_confirmed_assistant_context_checked",
+          "reviewed_at": "2026-11-08",
+          "review_note": "Explicitly describes three white lights; no additional shape or movement condition is required by the question.",
+          "review_flags": [],
+          "provenance": {
+            "review_packet": "docs/reviews/faa-label-review-20261108.json",
+            "source_run": "benchmarks/results/expanded-575-v3/20261108T181732492920Z/results.json",
+            "source_rank": 1,
+            "source_status": "original_pdf_native_text_checked",
+            "judgment": "user_accept"
+          }
+        }
+      ],
+      "notes": "Three white lights, rather than any three objects or lights of unspecified color."
+    },
+    {
+      "number": 9,
+      "question": "Are there reports describing triangular arrangements of lights?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00515.pdf",
+          "page": 1,
+          "evidence": [
+            "TRIANGLE LIGHTS BRIGHTENING AND DIMMING"
+          ]
+        },
+        {
+          "filename": "237UAP00482.pdf",
+          "page": 1,
+          "evidence": [
+            "PILOTS REPORTED SEEING LIGHTS MOVING IN TRIANGULAR PATTERN",
+            "THEY ALSO REPORTED THEM FORMING A LINE."
+          ],
+          "sha256": "382c4620dd1fe2834225055122f9d898c85cd70f98f3750f4bdee59d4b67569e",
+          "review_status": "user_confirmed_assistant_context_checked",
+          "reviewed_at": "2026-11-08",
+          "review_note": "Accept under the user-reviewed broad relevance interpretation. \"Moving in triangular pattern\" may describe formation or motion; the following \"forming a line\" wording supports a spatial-pattern reading but does not prove a fixed triangular formation or triangular craft.",
+          "review_flags": [
+            "triangular_pattern_wording_ambiguity"
+          ],
+          "provenance": {
+            "review_packet": "docs/reviews/faa-label-review-20261108.json",
+            "source_run": "benchmarks/results/expanded-575-v3/20261108T181732492920Z/results.json",
+            "source_rank": 1,
+            "source_status": "original_pdf_native_text_checked",
+            "judgment": "user_accept"
+          }
+        }
+      ],
+      "notes": "Triangular arrangement is an interpretation of the source phrase triangle lights; it does not establish the shape of a solid object."
+    },
+    {
+      "number": 10,
+      "question": "are there any reports of brown objects?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00520.pdf",
+          "page": 1,
+          "evidence": [
+            "A LARGE, BROWN UNIDENTIFIED AERIAL PHENOMENON"
+          ]
+        },
+        {
+          "filename": "237UAP00518.pdf",
+          "page": 1,
+          "evidence": [
+            "REPORTED A LARGE BROWN OBJECT"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "question": "are there any reports of rapidly moving lights?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00603.pdf",
+          "page": 1,
+          "evidence": [
+            "2 WHITE AND RED RAPIDLY MOVING LIGHTS"
+          ]
+        },
+        {
+          "filename": "237UAP00611.pdf",
+          "page": 1,
+          "evidence": [
+            "3 BRIGHT LIGHTS MOVING VERY FAST"
+          ],
+          "review_status": "user_confirmed"
+        },
+        {
+          "filename": "237UAP00618.pdf",
+          "page": 1,
+          "evidence": [
+            "PHENOMENON WAS RAPIDLY MOVING DIM AND BRIGHT LIGHTS."
+          ],
+          "sha256": "acc157f35b8a137aa8092d343406fea7ce06bca24a685819d0a61c1bd32e6477",
+          "review_status": "user_confirmed_assistant_context_checked",
+          "reviewed_at": "2026-11-08",
+          "review_note": "Explicitly describes rapidly moving dim and bright lights; absence on ATC radar does not contradict the movement question.",
+          "review_flags": [],
+          "provenance": {
+            "review_packet": "docs/reviews/faa-label-review-20261108.json",
+            "source_run": "benchmarks/results/expanded-575-v3/20261108T181732492920Z/results.json",
+            "source_rank": 1,
+            "source_status": "original_pdf_native_text_checked",
+            "judgment": "user_accept"
+          }
+        }
+      ],
+      "paraphrase_group": "fast-moving-lights",
+      "notes": "Broad question: other reports of fast-moving lights can also qualify."
+    },
+    {
+      "number": 12,
+      "question": "are there any reports of lights that move fast?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00603.pdf",
+          "page": 1,
+          "evidence": [
+            "2 WHITE AND RED RAPIDLY MOVING LIGHTS"
+          ]
+        },
+        {
+          "filename": "237UAP00611.pdf",
+          "page": 1,
+          "evidence": [
+            "3 BRIGHT LIGHTS MOVING VERY FAST"
+          ],
+          "review_status": "user_confirmed"
+        }
+      ],
+      "paraphrase_group": "fast-moving-lights",
+      "notes": "Paraphrase of question 11; use the same relevance criteria."
+    },
+    {
+      "number": 13,
+      "question": "are there any reports of ufo/uap dogfighting?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00604.pdf",
+          "page": 1,
+          "evidence": [
+            "AN UNIDENTIFIED AERIAL PHENOMENON\nOF ACFT DOGFIGHTING AT FL500"
+          ]
+        }
+      ],
+      "paraphrase_group": "apparent-dogfighting",
+      "notes": "Reported description, not confirmation that combat occurred."
+    },
+    {
+      "number": 14,
+      "question": "Are there reports of unidentified aircraft appearing to fight one another?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00604.pdf",
+          "page": 1,
+          "evidence": [
+            "AN UNIDENTIFIED AERIAL PHENOMENON\nOF ACFT DOGFIGHTING AT FL500"
+          ]
+        },
+        {
+          "filename": "237UAP00347.pdf",
+          "page": 1,
+          "evidence": [
+            "Aircraft reported an unidentified aerial phenomenon",
+            "phenomenon appeared to be dogfighting at approximately FL500."
+          ],
+          "sha256": "07b120ae87c34d08be30d338526039fc4a065a5f66889642aa085db67ae5897f",
+          "review_status": "user_confirmed_assistant_context_checked",
+          "reviewed_at": "2026-11-08",
+          "review_note": "User accepted apparent dogfighting as supporting Q14. The source calls the observed subject a phenomenon, without explicitly identifying multiple aircraft; preserve this distinction and do not infer actual combat.",
+          "review_flags": [
+            "phenomenon_not_explicitly_identified_as_multiple_aircraft",
+            "possible_parallel_report_not_independent_evidence"
+          ],
+          "provenance": {
+            "source_run": "benchmarks/results/token-safe-575-reference/20261108T191834108334Z/v4-label-score.json",
+            "source_rank": 1,
+            "judgment": "user_accept"
+          },
+          "possible_related_source": {
+            "filename": "237UAP00604.pdf",
+            "relationship": "possibly_same_reported_event",
+            "status": "assistant_inference_unverified",
+            "basis": "Both identify EVA008, RCTP-SFO, January 27 2024, FL370, 450 NM west of SFO, apparent dogfighting at FL500 and absent ATC radar observation. Source forms differ in reported travel direction; preserve that inconsistency."
+          }
+        }
+      ],
+      "paraphrase_group": "apparent-dogfighting",
+      "notes": "Paraphrase of question 13; does not imply an attack on the reporting aircraft."
+    },
+    {
+      "number": 15,
+      "question": "Are there reports of lights orbiting at different altitudes?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00609.pdf",
+          "page": 1,
+          "evidence": [
+            "MULTIPLE LIGHTS ORBITING WELL AHEAD OF THE ACFT AND AT VARIOUS ALTITUDES."
+          ]
+        },
+        {
+          "filename": "237UAP00353.pdf",
+          "page": 1,
+          "evidence": [
+            "multiple lights orbiting well ahead and above at varying altitudes."
+          ],
+          "sha256": "73cb800e75f52ac252e7553319dea04d59dec60496501840b3381c83bf607a61",
+          "review_status": "user_confirmed_assistant_context_checked",
+          "reviewed_at": "2026-11-08",
+          "review_note": "Explicitly describes multiple lights orbiting at varying altitudes.",
+          "review_flags": [
+            "possible_parallel_report_not_independent_evidence"
+          ],
+          "provenance": {
+            "review_packet": "docs/reviews/faa-label-review-20261108.json",
+            "source_run": "benchmarks/results/expanded-575-v3/20261108T181732492920Z/results.json",
+            "source_rank": 1,
+            "source_status": "original_pdf_native_text_checked",
+            "judgment": "user_accept"
+          },
+          "possible_related_source": {
+            "filename": "237UAP00609.pdf",
+            "relationship": "possibly_same_reported_event",
+            "status": "assistant_inference_unverified",
+            "basis": "Both identify DAL757/DELTA 757, PHX-ATL, 2024-02-14, FL370, 50 W HSV and orbiting lights at varying altitudes."
+          }
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "question": "are there any reports of lights circling?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00612.pdf",
+          "page": 1,
+          "evidence": [
+            "MULTIPLE LIGHTS MOVING AND CIRCLING AT FL370\nOR HIGHER."
+          ]
+        },
+        {
+          "filename": "237UAP00512.pdf",
+          "page": 1,
+          "evidence": [
+            "CIRCLING COUNTER CLOCKWISE AT HIGH ALTITUDE"
+          ],
+          "review_status": "user_confirmed"
+        },
+        {
+          "filename": "237UAP00129.pdf",
+          "page": 1,
+          "evidence": [
+            "2-3 white lights circling at approximately FL740."
+          ],
+          "sha256": "9b3782070fbaa405b96fce01b56751add17c3af68f28a21c02e84b393b10c5da",
+          "review_status": "user_confirmed_assistant_context_checked",
+          "reviewed_at": "2026-11-08",
+          "review_note": "Explicitly describes two to three white lights circling. Preserve the reported FL740 without correcting or validating its physical accuracy.",
+          "review_flags": [],
+          "provenance": {
+            "review_packet": "docs/reviews/faa-label-review-20261108.json",
+            "source_run": "benchmarks/results/expanded-575-v3/20261108T181732492920Z/results.json",
+            "source_rank": 1,
+            "source_status": "original_pdf_native_text_checked",
+            "judgment": "user_accept"
+          }
+        }
+      ],
+      "notes": "Broad question; orbiting lights may also qualify. Relevance criteria remain subject to review."
+    },
+    {
+      "number": 17,
+      "question": "Are there reports of an unidentified object resembling a large kite?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00008.pdf",
+          "page": 1,
+          "evidence": [
+            "a UFO which resembles a very large kite."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "question": "Did any pilots report an unidentified object without navigation lights?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00004.pdf",
+          "page": 1,
+          "evidence": [
+            "Pilot stated that object did not have navigational lights."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "question": "Are there reports of a stationary light repeatedly turning on and off?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00517.pdf",
+          "page": 1,
+          "evidence": [
+            "A STATIONARY WHITE LIGHT THAT TURNED ON AND OFF\nPERIODICALLY."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "question": "Are there sightings reported by military fighter pilots?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00605.pdf",
+          "page": 1,
+          "evidence": [
+            "USAF RACER2, F16, REPORTED AN UNIDENTIFIED AERIAL PHENOMENON"
+          ]
+        }
+      ],
+      "notes": "Supports a military fighter aircraft reporting a sighting; no description of the phenomenon was provided."
+    },
+    {
+      "number": 21,
+      "question": "Are there reports where air traffic control radar detected a UAP, but the aircraft’s collision-avoidance system did not?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00611.pdf",
+          "page": 1,
+          "evidence": [
+            "UAP NOT OBSERVED ON TCAS. HOWEVER, UAP WAS OBSERVED ON ATC FACILITY RADAR."
+          ]
+        },
+        {
+          "filename": "237UAP00356.pdf",
+          "page": 1,
+          "evidence": [
+            "UAP was not observed on TCAS. The UAP was observed on ATC facility radar system."
+          ],
+          "sha256": "4674ab34a393c7396f157a2222df4de1b4ac726bc0a84d4b42731cc38511c675",
+          "review_status": "user_confirmed_assistant_context_checked",
+          "reviewed_at": "2026-11-08",
+          "review_note": "The same report explicitly states UAP not observed on TCAS and observed on ATC facility radar. This supports the requested direction; it does not establish a TCAS malfunction or independent sensor confirmation.",
+          "review_flags": [
+            "possible_parallel_report_not_independent_evidence"
+          ],
+          "provenance": {
+            "review_packet": "docs/reviews/faa-label-review-20261108.json",
+            "source_run": "benchmarks/results/expanded-575-v3/20261108T181732492920Z/results.json",
+            "source_rank": 1,
+            "source_status": "original_pdf_native_text_checked",
+            "judgment": "user_accept"
+          },
+          "possible_related_source": {
+            "filename": "237UAP00611.pdf",
+            "relationship": "possibly_same_reported_event",
+            "status": "assistant_inference_unverified",
+            "basis": "Both identify N151SD, LAS-TEB, 2024-02-18 near PUB/Lamar, and the same ATC-positive/TCAS-negative lights account, including AAL2514."
+          }
+        }
+      ],
+      "notes": "Requires both ATC radar observation and absence on TCAS in the same reported encounter."
+    },
+    {
+      "number": 22,
+      "question": "Did aircraft receive collision-avoidance alerts during any reported UAP encounters?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00632.pdf",
+          "page": 1,
+          "evidence": [
+            "PIC REPORTS RECEIVING A\nTCAS RA.",
+            "UNITED 1687 ALSO REPORTED RECEIVING TCAS RA\nIN THAT AREA"
+          ]
+        }
+      ],
+      "notes": "TCAS RA means a resolution advisory; the report does not establish what caused the alerts."
+    },
+    {
+      "number": 23,
+      "question": "Are there reports of a bright, smoking object that appeared to break apart?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00621.pdf",
+          "page": 1,
+          "evidence": [
+            "APPREARING TO BREAK UP OR DISAPPEAR.",
+            "THE DEVICE WAS VERY BRIGHT AND HAD SMOKE"
+          ]
+        },
+        {
+          "filename": "237UAP00363.pdf",
+          "page": 1,
+          "evidence": [
+            "then appeared to break up into pieces and/or disappear.",
+            "The device was\nvery bright and had smoke."
+          ],
+          "sha256": "bce371519aea69665d31867cd5b888f7261fc8446e318ba1cf59495a3da694b7",
+          "review_status": "user_confirmed_assistant_context_checked",
+          "reviewed_at": "2026-11-08",
+          "review_note": "The same narrative describes brightness, smoke and apparent breakup/disappearance. Preserve \"appeared\" and \"and/or disappear\"; actual physical fragmentation and rocket identity are not established.",
+          "review_flags": [
+            "possible_parallel_report_not_independent_evidence",
+            "apparent_breakup_or_disappearance_not_confirmed_fragmentation"
+          ],
+          "provenance": {
+            "review_packet": "docs/reviews/faa-label-review-20261108.json",
+            "source_run": "benchmarks/results/expanded-575-v3/20261108T181732492920Z/results.json",
+            "source_rank": 1,
+            "source_status": "original_pdf_native_text_checked",
+            "judgment": "user_accept"
+          },
+          "possible_related_source": {
+            "filename": "237UAP00621.pdf",
+            "relationship": "possibly_same_reported_event",
+            "status": "assistant_inference_unverified",
+            "basis": "Both describe the JCT/Junction VOR bright smoking rocket-like account, moving east near FL360 with apparent breakup/disappearance. Source dates are March 16 and March 15 with different displayed time contexts; no date field was normalized or changed."
+          }
+        }
+      ],
+      "notes": "Source preserves uncertainty: break up or disappear. The object was believed to be some type of rocket."
+    },
+    {
+      "number": 24,
+      "question": "Did a Navy aircraft report a spherical object approximately one to two meters across?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00626.pdf",
+          "page": 1,
+          "evidence": [
+            "USN CNV3460,\nC130",
+            "REPORTED AN ORB 1-2 METERS IN DIAMETER"
+          ]
+        }
+      ],
+      "notes": "Spherical is a question paraphrase of orb, not an independently verified shape."
+    },
+    {
+      "number": 25,
+      "question": "Are there reports of a small cylindrical object passing very close beneath an aircraft’s wing?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00636.pdf",
+          "page": 1,
+          "evidence": [
+            "TRAVEL 10 FEET BELOW\nRIGHT WING",
+            "A FOOTBALL SIZED, CYLINDRICAL SHAPE."
+          ]
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "question": "Do any reports mention a possible connection between observed lights and Starlink?",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00637.pdf",
+          "page": 1,
+          "evidence": [
+            "OBJECT CORRELATES WITH STARLINK MAP."
+          ]
+        },
+        {
+          "filename": "237UAP00357.pdf",
+          "page": 1,
+          "evidence": [
+            "Lights may correlate to StarLink satellites."
+          ],
+          "sha256": "fe6febd26635d5dd678567cd05df7a1ef371a0e7af84008bf0cbba29137b4760",
+          "review_status": "user_confirmed_assistant_context_checked",
+          "reviewed_at": "2026-11-08",
+          "review_note": "Explicitly states lights may correlate to StarLink satellites. This supports a possible connection, not a confirmed identification or cause.",
+          "review_flags": [
+            "possible_starlink_connection_not_confirmed_identification"
+          ],
+          "provenance": {
+            "review_packet": "docs/reviews/faa-label-review-20261108.json",
+            "source_run": "benchmarks/results/expanded-575-v3/20261108T181732492920Z/results.json",
+            "source_rank": 1,
+            "source_status": "original_pdf_native_text_checked",
+            "judgment": "user_accept"
+          }
+        }
+      ],
+      "notes": "Reported correlation, not confirmed identification."
+    },
+    {
+      "number": 27,
+      "question": "Are there reports of an aircraft striking a balloon without any damage or injuries?",
+      "test_focus": [
+        "physical_contact",
+        "negative_outcome"
+      ],
+      "relevance_criteria": "The same report must explicitly describe contact and the absence of damage or injuries.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00060.pdf",
+          "page": 1,
+          "evidence": [
+            "Aircraft struck an unidentified aerial phenomenon (balloon)",
+            "No damage or injuries."
+          ],
+          "sha256": "eba2001627049a31c34214211197af4c8e280fb273a6b8472a31d6285f56fd77",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "question": "Did a pilot report a near midair collision involving a balloon about 25 feet across?",
+      "test_focus": [
+        "aviation_abbreviation",
+        "size",
+        "near_collision"
+      ],
+      "relevance_criteria": "Require the reported balloon size and NMAC in the same report.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00079.pdf",
+          "page": 1,
+          "evidence": [
+            "a balloon 25 ft in diameter. PIC reported NMAC."
+          ],
+          "sha256": "f3c3807485379990cf4b7f2c28da6b74e9a91dad99119bd8aec32caa29598e61",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        },
+        {
+          "filename": "237UAP00080.pdf",
+          "page": 1,
+          "evidence": [
+            "a balloon 25 ft in diameter. PIC reported NMAC."
+          ],
+          "sha256": "11703bcfaba3e959dedbf49be89feb320614af40d1fe9a64eefc81c6d6082e43",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ],
+      "notes": "Near midair collision is a query expansion of NMAC. These two PDFs contain identical narratives; treat them as one event group rather than independent corroboration. Their original file hashes remain separate."
+    },
+    {
+      "number": 29,
+      "question": "Are there reports of an aircraft changing course to avoid a jetpack with red and green lights?",
+      "test_focus": [
+        "evasive_action",
+        "color",
+        "cross_sentence_evidence"
+      ],
+      "relevance_criteria": "Require an avoidance maneuver and both colors; routine no-evasive-action jetpack reports are partial matches.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00066.pdf",
+          "page": 1,
+          "evidence": [
+            "a jet pack with red and green lights.",
+            "Aircraft maneuvered south to avoid jet pack."
+          ],
+          "sha256": "c3229ec08385214d5ff47f0f3f8b3eeb86cc224521161722c3bf6fc9affcf861",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    },
+    {
+      "number": 30,
+      "question": "Are there reports of a green light near 50 feet while the reporting aircraft was flying at 300 feet?",
+      "test_focus": [
+        "relative_altitude",
+        "numeric_conditions",
+        "color"
+      ],
+      "relevance_criteria": "Both altitude references must belong to the same report; preserve approximate object altitude.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00102.pdf",
+          "page": 1,
+          "evidence": [
+            "while W bound at 300 feet",
+            "a green light traveling W bound at approximately 50 feet."
+          ],
+          "sha256": "5eeee31e0afc8e4b805df5d52ff5ab0ad3c5f35bbdb5d9332bb2cfd5cdf10875",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    },
+    {
+      "number": 31,
+      "question": "Was a green fireball reported by local residents and also seen by an air traffic controller on a break?",
+      "test_focus": [
+        "observer_roles",
+        "cross_sentence_evidence"
+      ],
+      "relevance_criteria": "Require both ground-resident reports and a controller observation; do not infer an aircraft observation.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00072.pdf",
+          "page": 1,
+          "evidence": [
+            "Harding County residents reported a green fire ball",
+            "a large green fire ball traveling like a shooting star.",
+            "a ZME Controller observed the\nphenomenon while on break."
+          ],
+          "sha256": "0c210e7e0eac54a3baa71911efdbc78a45d489ec00446ef2592f18242222e117",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    },
+    {
+      "number": 32,
+      "question": "Are there reports of a jellyfish-like object seen by tower personnel, with a radar target in the area but no aircraft observations?",
+      "test_focus": [
+        "appearance_paraphrase",
+        "observer_roles",
+        "sensor_evidence",
+        "explicit_absence"
+      ],
+      "relevance_criteria": "Require tower visual observation, the reported jellyfish resemblance, a primary target in the area, and explicit absence of aircraft observations.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00117.pdf",
+          "page": 1,
+          "evidence": [
+            "visually\nobserved by LSE ATCT",
+            "flashing green/red/blue lights and looking like a jelly fish",
+            "ZMP observes a primary target on RADAR in the area. No aircraft observations."
+          ],
+          "sha256": "822a2ccd98ddc0b8fd35b15fb313f3a618cff8d798a08952e68874d3e0361db9",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ],
+      "notes": "The report places a primary radar target in the area; it does not independently establish that radar identified the visually observed object."
+    },
+    {
+      "number": 33,
+      "question": "Which report describes both attitude-reference and autopilot failures during a sighting of lights overhead?",
+      "test_focus": [
+        "equipment_failures",
+        "cross_sentence_evidence",
+        "causal_restraint"
+      ],
+      "relevance_criteria": "Require both reported equipment failures in the same encounter.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00088.pdf",
+          "page": 1,
+          "evidence": [
+            "a string of bright lights at FL550.",
+            "LXJ359 experienced a double Attitude Reference System failure and a double Autopilot System failure while directly underneath\nof the UFO lights."
+          ],
+          "sha256": "62cc1f0773e520bf6c306e4e102aedd9a53e43be31a38948bfa884a39c95c4ac",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ],
+      "notes": "Temporal co-occurrence is reported; no causal connection between the lights and failures is established."
+    },
+    {
+      "number": 34,
+      "question": "Did any pilot stop a descent because an unidentified object occupied the altitude they were trying to descend through?",
+      "test_focus": [
+        "operational_response",
+        "spatial_relationship"
+      ],
+      "relevance_criteria": "Require explicit interruption of descent, not merely a nearby object or a general no-evasive-action statement.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00114.pdf",
+          "page": 1,
+          "evidence": [
+            "PIC had to stop their descent because the UFO was in the altitude the PIC was trying to descend through."
+          ],
+          "sha256": "b939f62bd0cc3fbd31bb1f259a3849c4ae74063808c6075e7e6652da1e5d6284",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    },
+    {
+      "number": 35,
+      "question": "Which report describes a radar target using beacon code 4245 that climbed and then hovered near an airport runway?",
+      "test_focus": [
+        "identifier_lookup",
+        "motion_sequence",
+        "radar_track"
+      ],
+      "relevance_criteria": "Require the specified beacon code and climb-then-hover sequence in the same radar account.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00031.pdf",
+          "page": 1,
+          "evidence": [
+            "a beacon code of 4245, climb from\n1,000 feet to 10,100 feet and then hover over the approach end of RWY 31L."
+          ],
+          "sha256": "567b68988dae09bb644cf2f7806bf62d41cec6ae13d7c50a54af27e01b510b60",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    },
+    {
+      "number": 36,
+      "question": "Are there reports where a crew initially described a UFO but later considered it likely to be another identified flight?",
+      "test_focus": [
+        "report_revision",
+        "tentative_identification"
+      ],
+      "relevance_criteria": "Require an explicit later reassessment linking the observation to a named conventional flight.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00030.pdf",
+          "page": 1,
+          "evidence": [
+            "ACFT reported a UFO off of the right side descending with the ACFT.",
+            "After further discussion\nand point out parallel track of PHL departure SWA814/B737, the crew reported that it was most likely the ACFT"
+          ],
+          "sha256": "c06460fbb923df7299ba09b0fec281b69078707538fbeba43bcefaf79195cb3c",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ],
+      "notes": "The crew assessment is tentative, not a confirmed identification. This tests report revision rather than the existing following-aircraft question."
+    },
+    {
+      "number": 37,
+      "question": "Which report was corrected after a tape review found that the pilot had not actually called the nearby object a UFO?",
+      "test_focus": [
+        "negation",
+        "attribution",
+        "report_correction"
+      ],
+      "relevance_criteria": "Require an explicit tape-review correction to attribution of the word UFO; proximity alone is insufficient.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00048.pdf",
+          "page": 1,
+          "evidence": [
+            "UPDATE/CLOSEOUT: ZID OM reviewed tapes and determined PIC did not state that object was a \"UFO\", but did\nstate that it passed within very close proximity to the ACFT."
+          ],
+          "sha256": "f797a4d7ed85a1a289fc37008c7b7e7b9dcc6ea64864586630036eae66105f6e",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    },
+    {
+      "number": 38,
+      "question": "Which report about a child believed to be aboard a UFO-shaped balloon later recorded that he had been found safe at home?",
+      "test_focus": [
+        "long_report",
+        "chronology",
+        "corrected_initial_claim"
+      ],
+      "relevance_criteria": "Require both the initial father report and the later recorded update.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00010.pdf",
+          "page": 1,
+          "evidence": [
+            "Father called ZDV directly to inform ATC that his six year old son had gone airborne in a helium filled balloonthat he had\nmade to resemble a UFO",
+            "2210: CNN reports boy found at home, safe and was never aboard the balloon."
+          ],
+          "sha256": "9853355e490a4c6c2d1f6933443e0cfe262dde27e3029515c09c478b2c5e8898",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ],
+      "notes": "The final update is explicitly attributed to CNN in the source. Do not present the initial belief as established fact; preserve the joined source word balloonthat in the evidence."
+    },
+    {
+      "number": 39,
+      "question": "Did a ground observer report an amber sphere that stopped in midair and then rose straight up?",
+      "test_focus": [
+        "ground_observer",
+        "color_shape",
+        "motion_sequence"
+      ],
+      "relevance_criteria": "Require a ground observer and the stop-then-ascend sequence; do not substitute an aircraft report of circling lights.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00128.pdf",
+          "page": 1,
+          "evidence": [
+            "they observed from the ground an amber glowing sphere moving at a high rate of speed from\nSW-NE, stop in mid air and ascend straight up."
+          ],
+          "sha256": "7983aabc23d08ca23c59b5c8ff20976cfb538184b7c6c8fbb8dba3a5dc445031",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    },
+    {
+      "number": 40,
+      "question": "Are there reports describing pulsating lights in both white and orange?",
+      "test_focus": [
+        "multiple_colors",
+        "light_behavior"
+      ],
+      "relevance_criteria": "Both colors and pulsating behavior must be reported together; one matching color is partial support.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00108.pdf",
+          "page": 1,
+          "evidence": [
+            "a series of white and orange pulsating lights"
+          ],
+          "sha256": "3137208de7f9c3e22ea05e02c2f9ad53070e454d10fffe53708bf7e73396302b",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    },
+    {
+      "number": 41,
+      "question": "Are there reports of a white oval object directly ahead of an aircraft?",
+      "test_focus": [
+        "shape",
+        "color",
+        "clock_position_paraphrase"
+      ],
+      "relevance_criteria": "Require white and oval, with the twelve-o'clock position supporting directly ahead; no range or collision claim is implied.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00510.pdf",
+          "page": 1,
+          "evidence": [
+            "A WHITE OVAL SHAPED UNIDENTIFIED AERIAL PHENOMENON FROM\nTHE 12 O'CLOCK POSITION"
+          ],
+          "sha256": "f653bae6748147fc7fe3b0ec9b94426cd26e35cc69f246e89ca2f6719d94e70a",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        },
+        {
+          "filename": "237UAP00259.pdf",
+          "page": 1,
+          "evidence": [
+            "Aircraft reported an unidentified aerial phenomenon off the front while E bound at FL430, 20NM W of GBN.",
+            "phenomenon was white and oval in shape traveling towards them at approximately FL430"
+          ],
+          "sha256": "480d2bd03d34e69b51183f8e7db1e221f2a30457016985299c9237ada9a584f9",
+          "review_status": "user_confirmed_assistant_context_checked",
+          "reviewed_at": "2026-11-08",
+          "review_note": "Accepted as additional support for white/oval/front-position wording. Off the front is less precise than explicit twelve oclock; the original labeled source remains retained. No precise bearing or independent encounter is inferred.",
+          "review_flags": [
+            "front_position_less_precise_than_explicit_twelve_oclock",
+            "possible_parallel_report_not_independent_evidence"
+          ],
+          "provenance": {
+            "review_note": "docs/reviews/q41-label-decision-20261108.md",
+            "source_run": "benchmarks/results/token-safe-575-reference/20261108T191834108334Z/v4-label-score.json",
+            "source_rank": 1,
+            "judgment": "user_accept"
+          },
+          "possible_related_source": {
+            "filename": "237UAP00510.pdf",
+            "relationship": "possibly_same_reported_event",
+            "status": "assistant_inference_unverified",
+            "basis": "Matching 2023-04-27 date, N899SC/G280, SNA-HOU, FL430, 20 W Gila Bend and white oval description; different reporting-system records."
+          }
+        }
+      ]
+    },
+    {
+      "number": 42,
+      "question": "Did an aircraft near Oakland report a black unidentified object only about 100 feet away?",
+      "test_focus": [
+        "location",
+        "color",
+        "proximity"
+      ],
+      "relevance_criteria": "Require Oakland context, black appearance and the reported 100-foot separation.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00619.pdf",
+          "page": 1,
+          "evidence": [
+            "OAKLAND, CA",
+            "REPORTED A\nBLACK UFO 100 FEET FROM THEIR 1 O'CLOCK POSITION",
+            "2 NNE OAK."
+          ],
+          "sha256": "bf9a54bdc831fb391189193ee5ce01afd49dd045e5dbd1b3088e305de5dd83c3",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ],
+      "notes": "This is reported proximity, not an independently measured distance or confirmed object identity."
+    },
+    {
+      "number": 43,
+      "question": "Are there reports of a silver object about 50 feet long that remained stationary for roughly 50 minutes before disappearing into clouds?",
+      "test_focus": [
+        "size_duration_distinction",
+        "color",
+        "event_sequence"
+      ],
+      "relevance_criteria": "Require both length and duration in their correct units, plus the cloud disappearance in the same report.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00630.pdf",
+          "page": 1,
+          "evidence": [
+            "OBJECT APPEARED TO BE SILVER IN COLOR AND APPROXIMATELY\n50 FEET IN LENGTH AND STATIONARY FOR 50 MINUTES BEFORE IT DISAPPEARED INTO THE CLOUDS."
+          ],
+          "sha256": "baeeda4ce750d15e15bc8b6990ad5ff7fcd9965a5e7000db01efd53cdfca216b",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    },
+    {
+      "number": 44,
+      "question": "Which report requested an audio review and later named previously unidentified aircraft reporting twinkling lights?",
+      "test_focus": [
+        "followup_update",
+        "identifier_recovery",
+        "cross_sentence_evidence"
+      ],
+      "relevance_criteria": "Require the missing callsigns, requested audio review, and subsequent identification in the same report.",
+      "notes": "The source requests a tape review and later provides callsigns; it does not explicitly describe how the review was conducted.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00125.pdf",
+          "page": 1,
+          "evidence": [
+            "Two other aircraft reported seeing twinkling lights\nprior to this report but OS did not have callsigns, HQ DEN requested OS review audio tapes and identify aircraft.",
+            "UPDATE:\nZMP reports UAL2059 and AAL276 were the aircraft that observed the phenomenon in the area around the same time."
+          ],
+          "sha256": "58fa35d84d9db14c5e1a598b1a72794eb004edcf827b705f7998df0084e7c8c8",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    },
+    {
+      "number": 45,
+      "question": "Which report lists individual reporting flights with observation times and flight levels for sightings near DSM?",
+      "test_focus": [
+        "structured_list",
+        "time_and_altitude",
+        "report_inventory"
+      ],
+      "relevance_criteria": "Require a flight-by-flight list with times and flight levels, not simply a general statement that multiple aircraft reported sightings.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00133.pdf",
+          "page": 1,
+          "evidence": [
+            "E bound at varying altitudes and distances from DSM.",
+            "Below is a list of flights that reported the phenomenon.",
+            "UAL1204 0922Z DSM246035 FL350",
+            "UPS957 0933Z DSM234155 FL390",
+            "DAL2683 0936Z DSM239117 FL350"
+          ],
+          "sha256": "4281cb820f13a963d2c5d70daaf9e139087cf8f99629d3a6759471f19082fcae",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    },
+    {
+      "number": 46,
+      "question": "Which report about sightings around Toledo and Detroit includes a list of attached video files?",
+      "test_focus": [
+        "multi_page_provenance",
+        "attachment_inventory"
+      ],
+      "relevance_criteria": "The document must connect the Toledo/Detroit narrative on page 1 with the attachment list on page 2.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00115.pdf",
+          "page": 1,
+          "evidence": [
+            "ZOB reported multiple reports of UFO activity in and around the Toledo and Detroit areas",
+            "JSEN provided attached replays."
+          ],
+          "sha256": "877a6912fcef2375a3cdd0dd09617f0fb43b42dc4983be27e7bd0f94c11d96f2",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        },
+        {
+          "filename": "237UAP00115.pdf",
+          "page": 2,
+          "evidence": [
+            "ATTACHED FILES",
+            "zau_9-27-2022_r35_pt1mp4.mp4",
+            "zob_9-27-2022_r45.mp4",
+            "zau_9-27-2022_r35_pt2.mp4"
+          ],
+          "sha256": "877a6912fcef2375a3cdd0dd09617f0fb43b42dc4983be27e7bd0f94c11d96f2",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ],
+      "notes": "This is a document-level conjunction requiring review of both pages. The existing evaluator credits page hits independently, so its hit metric alone cannot certify both-page coverage. Only filenames are available in this corpus; video contents were not inspected or imported."
+    },
+    {
+      "number": 47,
+      "question": "Which jetpack report says police could not search because they lacked personnel?",
+      "test_focus": [
+        "agency_response",
+        "resource_constraint",
+        "followup_update"
+      ],
+      "relevance_criteria": "Require the explicit police staffing limitation, not simply absence of a law-enforcement notification.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00059.pdf",
+          "page": 1,
+          "evidence": [
+            "Aircraft reported a Jet Pack LGB205004 at 5,400 ft.",
+            "Long Beach PD did not have the manpower to search for the\nindividual."
+          ],
+          "sha256": "faaff5167525d499ca377130ecd18572b8850ca01d0c32bd0d0d080b80732bdf",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    },
+    {
+      "number": 48,
+      "question": "Which report says a NASA website showed the space station would be visible in the area at the time of a sighting?",
+      "test_focus": [
+        "potential_explanation",
+        "external_reference_attribution"
+      ],
+      "relevance_criteria": "Require the report's reference to a NASA website and matching visibility time/location.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00033.pdf",
+          "page": 1,
+          "evidence": [
+            "internet search\nrevealed NASA website indicating the Space Station would be visible from that vicinity and in that time frame."
+          ],
+          "sha256": "b7a15b7c4720ec90f790f26362fa99ba6de13bff74e4810fda598c70a30a53e5",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ],
+      "notes": "A reported visibility explanation is not confirmation that the observed phenomenon was the space station."
+    },
+    {
+      "number": 49,
+      "question": "Are there reports where AMOC and DOD assigned very different speeds to the same tracked target?",
+      "test_focus": [
+        "sensor_source_attribution",
+        "numeric_disagreement"
+      ],
+      "relevance_criteria": "Require the distinct AMOC and DOD speed values in the same tracking account; do not swap the agency attributions.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00074.pdf",
+          "page": 1,
+          "evidence": [
+            "AMOC shows primary moving SE\nat 56 knots. DOD shows target SE at 10 knots."
+          ],
+          "sha256": "445bc68cdbc8ef2fd890a5a7ae6cfc85909a9c88de50a0e8cfa05185c4ea28a8",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    },
+    {
+      "number": 50,
+      "question": "Are there reports of a light flashing about once every 30 seconds near Parkersburg?",
+      "test_focus": [
+        "temporal_frequency",
+        "location"
+      ],
+      "relevance_criteria": "Require the reported cadence and Parkersburg context; generic flashing or periodically disappearing lights are partial matches.",
+      "review_status": "user_accepted_for_benchmark",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00020.pdf",
+          "page": 1,
+          "evidence": [
+            "a strobe light 20NM W Parkersburg at FL380, flashing about once every 30 seconds."
+          ],
+          "sha256": "d75c3424bdf949ec9375dadd0e2906b15a94a30739395b1e8943a898e0d88cbc",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ]
+    }
+  ],
+  "revision_notes": "Adds only 237UAP00347.pdf page 1 to Q14 alongside 237UAP00604.pdf page 1. All previous labels, questions and criteria remain unchanged. No changes to Q13 or other paraphrase labels are implied.",
+  "historical_parent_reference_corpus_snapshot": {
+    "document_count": 176,
+    "page_count": 177,
+    "fingerprint": "b28f91fcb77bd9431467b778c41586ee885ddbb69e3868149b0432e34c6a7d62"
+  },
+  "review_corpus_context": {
+    "document_count": 575,
+    "page_count": 576,
+    "source_run": "benchmarks/results/expanded-575-v3/20261108T181732492920Z/results.json",
+    "index_note": "Review candidates come from the frozen pre-token-upgrade v3 run. Original PDFs/page text remain unchanged after the subsequent token-safe upgrade."
+  },
+  "label_review": {
+    "reviewed_at": "2026-11-08",
+    "accepted_question_numbers": [
+      14
+    ],
+    "human_reviewer": "user",
+    "assistant_review": "User accepted apparent dogfighting as supporting Q14. The source calls the observed subject a phenomenon, without explicitly identifying multiple aircraft; preserve this distinction and do not infer actual combat.",
+    "scope": "One additional Q14 source; prior v4/v5 acceptances preserved. Labels remain incomplete."
+  },
+  "previous_label_review": {
+    "reviewed_at": "2026-11-08",
+    "accepted_question_numbers": [
+      41
+    ],
+    "human_reviewer": "user",
+    "assistant_review": "Accept as relevant front-position evidence with documented precision qualification; both original PDFs visually inspected and their hashes/native text checked.",
+    "review_note": "docs/reviews/q41-label-decision-20261108.md",
+    "scope": "One additional Q41 label; v4 ten-label review remains preserved as previous_label_review. Labels are incomplete."
+  },
+  "label_review_history": [
+    {
+      "reviewed_at": "2026-11-08",
+      "review_packet": "docs/reviews/faa-label-review-20261108.json",
+      "accepted_question_numbers": [
+        6,
+        7,
+        8,
+        9,
+        11,
+        15,
+        16,
+        21,
+        23,
+        26
+      ],
+      "human_reviewer": "user",
+      "assistant_review": "Independent contextual source review; no acceptance reversed. Qualifications retained on individual labels.",
+      "source_run": "benchmarks/results/expanded-575-v3/20261108T181732492920Z/results.json",
+      "source_run_sha256": "b44e571530fbbeb472683d744e0423cd40f43e0e7f9658b5cc30359e08a6823a",
+      "scope": "Ten new rank-one labels only; not exhaustive relevance judging or a precision/recall study."
+    },
+    {
+      "reviewed_at": "2026-11-08",
+      "accepted_question_numbers": [
+        41
+      ],
+      "human_reviewer": "user",
+      "assistant_review": "Accept as relevant front-position evidence with documented precision qualification; both original PDFs visually inspected and their hashes/native text checked.",
+      "review_note": "docs/reviews/q41-label-decision-20261108.md",
+      "scope": "One additional Q41 label; v4 ten-label review remains preserved as previous_label_review. Labels are incomplete."
+    }
+  ]
+}

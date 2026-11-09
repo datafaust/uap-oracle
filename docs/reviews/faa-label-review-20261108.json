@@ -1,0 +1,2080 @@
+{
+  "status": "thirteen_sources_accepted_92_candidates_without_human_decision",
+  "source_run": "benchmarks/results/expanded-575-v3/20261108T181732492920Z/results.json",
+  "source_run_sha256": "b44e571530fbbeb472683d744e0423cd40f43e0e7f9658b5cc30359e08a6823a",
+  "dataset_sha256": "8eb6183decb378b365dd39db9fce26b13d6b0c56c73a3d0e0c7c30085694aaa8",
+  "index_version_note": "Frozen pre-token-upgrade run; no new retrieval or rescoring. Original PDFs remain unchanged.",
+  "verification": "All 105 candidate passages and existing-label evidence match fresh native PDF page text; candidate PDF hashes match saved run.",
+  "allowed_decisions": [
+    "accept",
+    "partial",
+    "reject",
+    "defer"
+  ],
+  "questions": [
+    {
+      "number": 6,
+      "question": "Are there reports of basketball-sized unidentified objects?",
+      "priority": true,
+      "existing_labels": [
+        {
+          "filename": "237UAP00509.pdf",
+          "page": 1,
+          "evidence": [
+            "TWO BASKETBALL SIZED BALLOONS WITH WIRES."
+          ]
+        }
+      ],
+      "proposed_rank1_excerpt": "two black basketball sized balloons with wires",
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00258.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "56b784026a86b09a93fd2c03fd0fed9b0aed13bb5167466a6948337db6a22c30",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while SE bound at 1,500 feet, 15 NM NW of PNS. The unknown\nphenomenon appeared to be two black basketball sized balloons with wires. Direction and altitude not indicated.",
+          "already_labeled": false,
+          "review_status": "user_accepted_assistant_context_checked",
+          "reviewer": "user",
+          "decision": "accept",
+          "rationale": "Direct basketball-size description. The report classifies the phenomenon as unidentified while describing apparent balloons; this is consistent with the existing label and does not require the object to remain unexplained.",
+          "supporting_quotes": [
+            "two black basketball sized balloons with wires"
+          ],
+          "reviewed_at": "2026-11-08",
+          "assistant_review": {
+            "decision": "accept_with_qualification",
+            "flags": [
+              "possible_parallel_report_not_independent_evidence"
+            ],
+            "source_text_and_hash_verified": true,
+            "possible_related_source": {
+              "filename": "237UAP00509.pdf",
+              "relationship": "possibly_same_reported_event",
+              "status": "assistant_inference_unverified",
+              "basis": "Both reports identify N5245K/C172 on 2023-04-25 near PNS with the same basketball-sized balloons/wires description."
+            }
+          }
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00266.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "8c20ba220a23bb7823e47178e52e5ac18c7cad89e0584dbfdd6a2960a435e11d",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while NE bound at FL 190, 10 NM S of JFK. The unknown phenomenon was\na white cylindrical shape, approximately size of three bowling balls, traveling E bound at approximately FL 190. PIC reported as\na near miss. No evasive maneuvers taken.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00306.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "2237fd73d3eb99c6677de678f69dbcea9a460be46207df9df81d9fd0ac303f8b",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the right side while inbound to ACK descending through FL180. The\nunknown phenomenon was silver and the size of a softball and was moving W/SW bound.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00585.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "ba96bfeb3cfe1fd88140fe3fb020831f551f7785d9b38ec8e3415c6b1e1a545a",
+          "passage": "PRELIM INFO FROM FAA OPS: MUSCLE SHOALS, AL/UFO-UAP ACTIVITY/1653C/MEMPHIS ARTCC ADVISED N90CW,\nHONDA HDJT, NASHVILLE, TN (JWN) - MOBILE, AL (MOB), REPORTED AN UNIDENTIFIED AERIAL PHENOMENON OF 2\nOBJECTS APPEARING AS LIGHTS MOVING SIDE TO SIDE FROM THE 12 O'CLOCK POSITION WHILE S BOUND AT\nFL380 25 S MSL. PIC REPORTED OBJECTS AT FL480 AND FL580. NO EVASIVE ACTION TAKEN. NO LEO\nNOTIFICATION. WOC 7-3333 RC/KC",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00516.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "d7b7a9b24cb6d9e0cd14b5bdf94e4febe51741f2875a3322dfb0fcef697b7182",
+          "passage": "PRELIM INFO FROM FAA OPS: NEW YORK, NY/UFO-UAP ACTIVITY/1810E/NEW YORK ARTCC ADVISED LGM\nENTERPRISES 785, CESSNA C25A, SAV - POU, REPORTED AN UNIDENTIFIED AERIAL PHENOMENON WHITE AND\nCYLINDRICAL SHAPED THE SIZE OF THREE BOWLING BALLS FROM THE RIGHT SIDE WHILE W BOUND AT FL190 10\nS JFK. NO EVASIVE ACTION TAKEN. NO LEO NOTIFICATION. WOC 7-3333 MC/RC",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "question": "are there any reports of multiple aircraft reporting the same sighting?",
+      "priority": true,
+      "existing_labels": [
+        {
+          "filename": "237UAP00512.pdf",
+          "page": 1,
+          "evidence": [
+            "TWO ADDITIONAL AIRCRAFT ALSO REPORTED SAME LIGHTS\nIN SAME LOCATION."
+          ]
+        },
+        {
+          "filename": "237UAP00610.pdf",
+          "page": 1,
+          "evidence": [
+            "OTHER ACFT TRAVELING E BOUND\nBETWEEN FL350-FL370 REPORTED THE SAME UAP."
+          ]
+        },
+        {
+          "filename": "237UAP00001.pdf",
+          "page": 1,
+          "evidence": [
+            "at least 12 aircraft are reporting a UFO"
+          ],
+          "review_status": "user_confirmed"
+        }
+      ],
+      "proposed_rank1_excerpt": "Multiple aircraft are also reporting the same phenomenon.",
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00075.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "61554e19da51bd55f5f12f88028d936b4972953ae05e10fe08e0d9db162ce0ef",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the right side while W bound at 18,000 feet, directly over BWZ. The\nunknown phenomenon was reported looking like space debris (burning flames) entering from the atmosphere above and\ntraveling E bound. Multiple aircraft are also reporting the same phenomenon. No space debris re-entry scheduled. 0001 ZOB\nreported receiving a phone call from a pilot at home in Carroll County, seeing a long white object moving W to E, near the\nPittsburg area. Pilot later called back and stated he thinks it is Starlink satellites. Various other reports of the ISS going across\nthe sky possibly reflecting light at approximately the same time. NFA. JH notified.",
+          "already_labeled": false,
+          "review_status": "user_accepted_assistant_context_checked",
+          "reviewer": "user",
+          "decision": "accept",
+          "rationale": "Explicitly states multiple aircraft reported the same phenomenon. Tentative space-debris/Starlink/ISS interpretations elsewhere in the report do not negate that reporting condition.",
+          "supporting_quotes": [
+            "Multiple aircraft are also reporting the same phenomenon."
+          ],
+          "reviewed_at": "2026-11-08",
+          "assistant_review": {
+            "decision": "accept",
+            "flags": [],
+            "source_text_and_hash_verified": true
+          }
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00300.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "a76612aeae59d51533bdaf3aa04fa0a9cde4f4a723eb5a43e6d56c088827b067",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the12 o'clock while W bound at 36,000 feet, at 4312N/7535W. The\nunknown phenomenon was multiple lights orbiting. They appear to be similar to aircraft landing lights. The lights appear to be 25\ndegrees above the horizon in the vicinity of the Big Dipper constellation. Multiple other aircraft reported a similar sighting.\nLXJ652-GLF6, FL410, DAL2685-BCS1, FL360, CMP422-B738, FL380, UAE5WR-B77W, FL290. AWO notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00012.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "df39476c562c86d8dd1db44b6af5530c34402c70be5a5eeab5310b384e7dc20c",
+          "passage": "Multiple aircraft reporting UFOs in the vicinity of AMG. NORAD investigating.Two aircraft reported the sitings, LN30LJ, N27JH,\ndescribed as two fast moving targets very bright light, too bright to be a satellite. Checked with EADS and NORAD, no reported\nmilitary activity in vicinity. No other reports received. Suggested ZJX interview PICs and provide appropriate UFO forms should\npilots elect to file.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00314.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "cac7888079e6d198f6c3535ae4ae4182e99e998efdd37812734d8f2009306d65",
+          "passage": "Multiple aircraft reported an unidentified aerial phenomenon while at FL280/340/450. Object was on ARG324080 between FL900\nand FL500 and reported as changing altitudes erratically. The unknown phenomenon had flashing lights.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00361.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "3e209244286fd544fa917f6cc85f573800b8ab6ac58c32ed378226efe81a965d",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while E bound at FL 410, near MCK. The unknown phenomenon was bright\nlights then dim, rapid moving and wiggling around at approximately FL 410. Multiple aircraft reporting similar phenomena in\nvicinity of MCK. The UAP was not observed on ATC facility radar system.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "question": "are there any reports of sightings involving 3 white lights?",
+      "priority": true,
+      "existing_labels": [
+        {
+          "filename": "237UAP00514.pdf",
+          "page": 1,
+          "evidence": [
+            "PHENOMENON WITH 3 WHITE LIGHTS OFF THE LEFT SIDE"
+          ]
+        },
+        {
+          "filename": "237UAP00613.pdf",
+          "page": 1,
+          "evidence": [
+            "THREE WHITE LIGHTS MAKING TIGHT SPIRALS"
+          ],
+          "review_status": "user_confirmed"
+        }
+      ],
+      "proposed_rank1_excerpt": "3 white lights traveling W bound at approximately FL450.",
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00264.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "a4a1212b2209bbd92814e708f6232c1b0d265f5f969a267a0e95b2520df8f186",
+          "passage": "Aircraft reported an unidentified aerial phenomenon 12 O'clock while N bound at FL350, 50 NM E of SAT. The unknown\nphenomenon was 3 white lights traveling W bound at approximately FL450. Lights would travel W for 3 to 5 seconds then\nimmediately move back to start point.",
+          "already_labeled": false,
+          "review_status": "user_accepted_assistant_context_checked",
+          "reviewer": "user",
+          "decision": "accept",
+          "rationale": "Explicitly describes three white lights; no additional shape or movement condition is required by the question.",
+          "supporting_quotes": [
+            "3 white lights traveling W bound at approximately FL450."
+          ],
+          "reviewed_at": "2026-11-08",
+          "assistant_review": {
+            "decision": "accept",
+            "flags": [],
+            "source_text_and_hash_verified": true
+          }
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00263.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "9fec8626237b184e63599ad8b7b31c6c01a55e21f65e6ae0a4d60a599affd15f",
+          "passage": "Aircraft reported an unidentified aerial phenomenon left while NE bound at FL390, 5 NM N of VCT. The unknown phenomenon\nwas 3 white lights traveling W bound at approximately FL450. Lights would travel W for 3 to 5 seconds then immediately move\nback to start point.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00558.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "6711d1898b1f1fd8684350dbd6faaea1630549af615b940a28ead03154bcb5d7",
+          "passage": "PRELIM INFO FROM FAA OPS: SCOTTSBLUFF, NE/UFO-UAP ACTIVITY/LATE REPORT-0300M/C-ROC ADVISED UNITED\n2710, B739, SFO - ORD, REPORTED THREE BRIGHT WHITE LIGHTS FROM THE 10 O'CLOCK POSITION 45 SW BFF. NO\nEVASIVE ACTION TAKEN. NO LEO NOTIFICATION REPORTED. WOC 7-3333 JG/MO",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00303.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "bc30849ae94d8356a6f5185d1e9b2ed868ab7011c5e97c6c3632008ff09894c1",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the left side at FL350, 42 NM NE of BFF. The unknown phenomenon was\nthree bright white lights, not moving or changing altitude, blinking left to right and right to left.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00302.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "5b2fa3b64968e505226307d9a965adec3848e6c8478c77e857b917ded0ee9552",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the left side while at FL390, 83NM NE of BFF. The unknown phenomenon\nwas three bright white lights, not moving or changing altitude, blinking left to right and right to left.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "question": "Are there reports describing triangular arrangements of lights?",
+      "priority": true,
+      "existing_labels": [
+        {
+          "filename": "237UAP00515.pdf",
+          "page": 1,
+          "evidence": [
+            "TRIANGLE LIGHTS BRIGHTENING AND DIMMING"
+          ]
+        }
+      ],
+      "proposed_rank1_excerpt": "PILOTS REPORTED SEEING LIGHTS MOVING IN TRIANGULAR PATTERN",
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00482.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "382c4620dd1fe2834225055122f9d898c85cd70f98f3750f4bdee59d4b67569e",
+          "passage": "PRELIM INFO FROM FAA OPS: BROWNLEE, ID/UFO-UAP ACTIVITY/2220M/W-ROC ADVISED UNITED 1325, B739, DEN -\nPDX, PILOTS REPORTED SEEING LIGHTS MOVING IN TRIANGULAR PATTERN AT THE 12 O'CLOCK POSITION AND\nABOUT 15 TO 20 DEGREES ABOVE THE HORIZON. LIGHTS WERE MOVING AT A HIGH RATE OF SPEED. REPORTED\nSEEING AS MANY AS 2 TO 4 LIGHTS. THEY ALSO REPORTED THEM FORMING A LINE. ONE LIGHT GOT REALLY\nBRIGHT THEN DISAPPEARED. ACFT WAS AT UNKN ALTITUDE VCNTY OF THE BROWNLEE RESERVOIR. WOC 7-3333\nHM/JO",
+          "already_labeled": false,
+          "review_status": "user_accepted_assistant_context_checked",
+          "reviewer": "user",
+          "decision": "accept",
+          "rationale": "Accept under the user-reviewed broad relevance interpretation. \"Moving in triangular pattern\" may describe formation or motion; the following \"forming a line\" wording supports a spatial-pattern reading but does not prove a fixed triangular formation or triangular craft.",
+          "supporting_quotes": [
+            "PILOTS REPORTED SEEING LIGHTS MOVING IN TRIANGULAR PATTERN",
+            "THEY ALSO REPORTED THEM FORMING A LINE."
+          ],
+          "reviewed_at": "2026-11-08",
+          "assistant_review": {
+            "decision": "accept_with_qualification",
+            "flags": [
+              "triangular_pattern_wording_ambiguity"
+            ],
+            "source_text_and_hash_verified": true
+          }
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00481.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "fd1e3b65e57db34ff8b76cb8bdcfdaff761e062943a0e13eeae7c057265744bb",
+          "passage": "PRELIM INFO FROM FAA OPS: BROWNLEE, ID/UFO-UAP ACTIVITY/2220M/W-ROC ADVISED DELTA 1156, A319, SLC -\nVANCOUVER, CANADA (CYVR), PILOTS REPORTED SEEING LIGHTS MOVING IN TRIANGULAR PATTERN AT THE 12\nO'CLOCK POSITION AND ABOUT 15 TO 20 DEGREES ABOVE THE HORIZON. LIGHTS WERE MOVING AT A HIGH RATE\nOF SPEED. REPORTED SEEING AS MANY AS 2 TO 4 LIGHTS. THEY ALSO REPORTED THEM FORMING A LINE. ONE\nLIGHT GOT REALLY BRIGHT THEN DISAPPEARED. ACFT WAS AT UNKN ALTITUDE VCNTY OF THE BROWNLEE\nRESERVOIR. WOC 7-3333 HM/JO",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00226.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "ad6db412545d85b400ca1bb8039f8a72601acaefb84d0dde6df226d2ce44f34d",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the front side while NW bound at FL350, vicinity of BOI. The unknown\nphenomenon was lights in triangular/linear pattern approximately 15-20 degrees above horizon. Lights are consistent with known\nStarlink satellite train.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00127.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "e277f7816e0fb6b34215a4c32cb77f11eb11e904eb23ee8b23b2bde20bf28382",
+          "passage": "Aircraft reported an unidentified aerial phenomenon being observed off of the horizon W of Chicago, IL. 3 bright lights in a\ntriangular shape moving in an erratic motion in all directions, dimming and brightening lights. SWA1976 and SWA2316 reported\nthe same observation. AWO notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00215.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "970b7f712101d74549e26fb491acfeebfc7f9e2fc47874c59be5311163272a48",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while E bound at FL350, 43NM NW of BTV. The unknown phenomenon was\na light estimated to be above FL600 flying in an erratic pattern at an unspecified distance ahead. 3 lights appeared to create a\ntriangle and came together as one light, repeating the process several times. A second aircraft northbound to CZUL reported the\nsame observation. AWO notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "question": "are there any reports of rapidly moving lights?",
+      "priority": true,
+      "existing_labels": [
+        {
+          "filename": "237UAP00603.pdf",
+          "page": 1,
+          "evidence": [
+            "2 WHITE AND RED RAPIDLY MOVING LIGHTS"
+          ]
+        },
+        {
+          "filename": "237UAP00611.pdf",
+          "page": 1,
+          "evidence": [
+            "3 BRIGHT LIGHTS MOVING VERY FAST"
+          ],
+          "review_status": "user_confirmed"
+        }
+      ],
+      "proposed_rank1_excerpt": "PHENOMENON WAS RAPIDLY MOVING DIM AND BRIGHT LIGHTS.",
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00618.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "acc157f35b8a137aa8092d343406fea7ce06bca24a685819d0a61c1bd32e6477",
+          "passage": "PRELIM INFO FROM FAA OPS: MC COOK, NE/UFO-UAP ACTIVITY/0356C/DENVER ARTCC ADVISED NETJETS 316,\nE55P, LAS - OMA, REPORTED UNIDENTIFIED AERIAL PHENOMENON WHILE E BOUND AT FL410 VCNTY MCK.\nPHENOMENON WAS RAPIDLY MOVING DIM AND BRIGHT LIGHTS. MULTIPLE ACFT REPORTING SEEING SIMILAR\nPHENOMENA. UAP WAS NOT OBSERVED ON ATC RADAR SYSTEMS. WOC 7-3333 MO/TJ",
+          "already_labeled": false,
+          "review_status": "user_accepted_assistant_context_checked",
+          "reviewer": "user",
+          "decision": "accept",
+          "rationale": "Explicitly describes rapidly moving dim and bright lights; absence on ATC radar does not contradict the movement question.",
+          "supporting_quotes": [
+            "PHENOMENON WAS RAPIDLY MOVING DIM AND BRIGHT LIGHTS."
+          ],
+          "reviewed_at": "2026-11-08",
+          "assistant_review": {
+            "decision": "accept",
+            "flags": [],
+            "source_text_and_hash_verified": true
+          }
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00482.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "382c4620dd1fe2834225055122f9d898c85cd70f98f3750f4bdee59d4b67569e",
+          "passage": "PRELIM INFO FROM FAA OPS: BROWNLEE, ID/UFO-UAP ACTIVITY/2220M/W-ROC ADVISED UNITED 1325, B739, DEN -\nPDX, PILOTS REPORTED SEEING LIGHTS MOVING IN TRIANGULAR PATTERN AT THE 12 O'CLOCK POSITION AND\nABOUT 15 TO 20 DEGREES ABOVE THE HORIZON. LIGHTS WERE MOVING AT A HIGH RATE OF SPEED. REPORTED\nSEEING AS MANY AS 2 TO 4 LIGHTS. THEY ALSO REPORTED THEM FORMING A LINE. ONE LIGHT GOT REALLY\nBRIGHT THEN DISAPPEARED. ACFT WAS AT UNKN ALTITUDE VCNTY OF THE BROWNLEE RESERVOIR. WOC 7-3333\nHM/JO",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00481.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "fd1e3b65e57db34ff8b76cb8bdcfdaff761e062943a0e13eeae7c057265744bb",
+          "passage": "PRELIM INFO FROM FAA OPS: BROWNLEE, ID/UFO-UAP ACTIVITY/2220M/W-ROC ADVISED DELTA 1156, A319, SLC -\nVANCOUVER, CANADA (CYVR), PILOTS REPORTED SEEING LIGHTS MOVING IN TRIANGULAR PATTERN AT THE 12\nO'CLOCK POSITION AND ABOUT 15 TO 20 DEGREES ABOVE THE HORIZON. LIGHTS WERE MOVING AT A HIGH RATE\nOF SPEED. REPORTED SEEING AS MANY AS 2 TO 4 LIGHTS. THEY ALSO REPORTED THEM FORMING A LINE. ONE\nLIGHT GOT REALLY BRIGHT THEN DISAPPEARED. ACFT WAS AT UNKN ALTITUDE VCNTY OF THE BROWNLEE\nRESERVOIR. WOC 7-3333 HM/JO",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00296.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "22a59ee70d7279e2d7dea43e150961c59cbf5f30bcf5e4d835292cf03232032e",
+          "passage": "Aircraft reported an unidentified aerial phenomenon at their 11 O'clock to 1 O'clock while S bound at FL400, 3NM S of OAL. The\nunknown phenomenon was moving lights. No law enforcement notification. No impact to flight or NAS operation. Report appears\nto correlate with StarLink satellite constellations.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00616.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "41399f2e87ae0131c59fc8a8f2298cfc0f639632ad1f45a3ccf021045bcf0d12",
+          "passage": "PRELIM INFO FROM FAA OPS: PRESQUE ISLE, ME/UFO-UAP ACTIVITY/0240E/BOSTON ARTCC ADVISED CANADA\nREGISTERED SUNWING 381, B738, VARADERO, CUBA (MUVR) - QUEBEC CITY, CANADA (CYQB), REPORTED AN\nUNIDENTIFIED AERIAL PHENOMENON VCNTY PRESQUE ISLE. THE UAP WAS DESCRIBED AS MULTIPLE BRIGHT\nWHITE LIGHTS AT FL550. THE LIGHTS APPEARED TO BE MOVING RAPIDLY AND CHANGING DIRECTIONS. WOC 7-\n3333 HM/MC",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "question": "Are there reports of lights orbiting at different altitudes?",
+      "priority": true,
+      "existing_labels": [
+        {
+          "filename": "237UAP00609.pdf",
+          "page": 1,
+          "evidence": [
+            "MULTIPLE LIGHTS ORBITING WELL AHEAD OF THE ACFT AND AT VARIOUS ALTITUDES."
+          ]
+        }
+      ],
+      "proposed_rank1_excerpt": "multiple lights orbiting well ahead and above at varying altitudes.",
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00353.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "73cb800e75f52ac252e7553319dea04d59dec60496501840b3381c83bf607a61",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off their front while E bound at FL370, 50NM W of HSV. The unknown\nphenomenon was described as multiple lights orbiting well ahead and above at varying altitudes. The UAP was not observed on\nATC facility radar system.",
+          "already_labeled": false,
+          "review_status": "user_accepted_assistant_context_checked",
+          "reviewer": "user",
+          "decision": "accept",
+          "rationale": "Explicitly describes multiple lights orbiting at varying altitudes.",
+          "supporting_quotes": [
+            "multiple lights orbiting well ahead and above at varying altitudes."
+          ],
+          "reviewed_at": "2026-11-08",
+          "assistant_review": {
+            "decision": "accept_with_qualification",
+            "flags": [
+              "possible_parallel_report_not_independent_evidence"
+            ],
+            "source_text_and_hash_verified": true,
+            "possible_related_source": {
+              "filename": "237UAP00609.pdf",
+              "relationship": "possibly_same_reported_event",
+              "status": "assistant_inference_unverified",
+              "basis": "Both identify DAL757/DELTA 757, PHX-ATL, 2024-02-14, FL370, 50 W HSV and orbiting lights at varying altitudes."
+            }
+          }
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00202.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "1c0069f3a32ae8c003d8a0df7d0c6175c90487dd1494335e6c4033ab1bf266f0",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the left and high above while E bound at FL450, 184 NM W of MCI. The\nunknown phenomenon was multiple bright lights at high altitude changing directions traveling N and S bound. Other aircraft in\nthe vicinity report that the lights appear to be satellites.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00107.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "9daab0bcb7ec8ea9f8322e6751ae8e0db0e20d2e43ad9f5e97695d3df2e8c081",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while NE bound at FL390, in the vicinity of LIT. The unknown phenomenon\nwas reported as 2 and 3 blinking lights at an altitude well above FL390 steady over LIT. Multiple ACFT observed the lights.\nNORAD reports Starlink satellites in the area. AWO advised.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00198.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "3e3a9486840e5df8287978ac21174497112c70174ed31b4ae934ee934fc13643",
+          "passage": "Aircraft reported an unidentified aerial phenomenon above them while WNW bound at FL380, 60NM E of BIL. The unknown\nphenomenon had lights and was reported as orbiting. No evasive action reported. AWO advised.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00292.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "e708ee8f2feb82e2fff800cc050d88d1279107c1fd1be718a844de3f45b7decb",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while E bound at FL 270, in the vicinity of LIT. The unknown phenomenon\nwas described as dim white lights that would get brighter, and moved in circles and up and down patterns. Altitude not reported.\nJBU358 reported seeing the same phenomenon in that vicinity.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "question": "are there any reports of lights circling?",
+      "priority": true,
+      "existing_labels": [
+        {
+          "filename": "237UAP00612.pdf",
+          "page": 1,
+          "evidence": [
+            "MULTIPLE LIGHTS MOVING AND CIRCLING AT FL370\nOR HIGHER."
+          ]
+        },
+        {
+          "filename": "237UAP00512.pdf",
+          "page": 1,
+          "evidence": [
+            "CIRCLING COUNTER CLOCKWISE AT HIGH ALTITUDE"
+          ],
+          "review_status": "user_confirmed"
+        }
+      ],
+      "proposed_rank1_excerpt": "2-3 white lights circling at approximately FL740.",
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00129.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "9b3782070fbaa405b96fce01b56751add17c3af68f28a21c02e84b393b10c5da",
+          "passage": "Aircraft reported unidentified aerial phenomenon above while N bound at FL360, 74NM W of ELY. The unknown phenomenon\nwas 2-3 white lights circling at approximately FL740. Additional aircraft reporting at same time from same location: FDX1879,\nB763, OAK-SLC, E bound at FL370.",
+          "already_labeled": false,
+          "review_status": "user_accepted_assistant_context_checked",
+          "reviewer": "user",
+          "decision": "accept",
+          "rationale": "Explicitly describes two to three white lights circling. Preserve the reported FL740 without correcting or validating its physical accuracy.",
+          "supporting_quotes": [
+            "2-3 white lights circling at approximately FL740."
+          ],
+          "reviewed_at": "2026-11-08",
+          "assistant_review": {
+            "decision": "accept",
+            "flags": [],
+            "source_text_and_hash_verified": true
+          }
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00357.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "fe6febd26635d5dd678567cd05df7a1ef371a0e7af84008bf0cbba29137b4760",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the 12 o'clock while E bound at FL370, 20 NM ENE of MTU. The\nunknown phenomenon was described as multiple lights moving and circling high above. The UAP was not observed on ATC\nfacility radar system. Lights may correlate to StarLink satellites.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00284.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "c0cae2f801869461cd0c6b8447843db2c974e4a280df959ee323fe4027378aab",
+          "passage": "Aircraft reported an unidentified aerial phenomenon between FL400 and FL600 while at 31,000 located on the CRG070127. The\nunknown phenomenon was bright circling lights and maneuvering for 1-2 min.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00292.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "e708ee8f2feb82e2fff800cc050d88d1279107c1fd1be718a844de3f45b7decb",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while E bound at FL 270, in the vicinity of LIT. The unknown phenomenon\nwas described as dim white lights that would get brighter, and moved in circles and up and down patterns. Altitude not reported.\nJBU358 reported seeing the same phenomenon in that vicinity.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00262.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "df41333a5237c098ac9d0dc0e0ed7770bb867764d190595b090698310b08e0c8",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the right side while N bound at FL350, over FAY. The unknown\nphenomenon was circling lights high above and to the NE. Appears to correlate with Star Link satellites. No LEO information\nprovided.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "question": "Are there reports where air traffic control radar detected a UAP, but the aircraft’s collision-avoidance system did not?",
+      "priority": true,
+      "existing_labels": [
+        {
+          "filename": "237UAP00611.pdf",
+          "page": 1,
+          "evidence": [
+            "UAP NOT OBSERVED ON TCAS. HOWEVER, UAP WAS OBSERVED ON ATC FACILITY RADAR."
+          ]
+        }
+      ],
+      "proposed_rank1_excerpt": "The\nUAP was not observed on TCAS. The UAP was observed on ATC facility radar system.",
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00356.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "4674ab34a393c7396f157a2222df4de1b4ac726bc0a84d4b42731cc38511c675",
+          "passage": "Aircraft reported an unidentified aerial phenomenon at their 12 O'clock while E bound at FL410, PUB120050. The unknown\nphenomenon was described as three lights traveling ahead of the flight moving erratically at approximately FL510 or higher. The\nUAP was not observed on TCAS. The UAP was observed on ATC facility radar system. AAL2514 (A21N, SFO..CLT) reported\nsame lights.",
+          "already_labeled": false,
+          "review_status": "user_accepted_assistant_context_checked",
+          "reviewer": "user",
+          "decision": "accept",
+          "rationale": "The same report explicitly states UAP not observed on TCAS and observed on ATC facility radar. This supports the requested direction; it does not establish a TCAS malfunction or independent sensor confirmation.",
+          "supporting_quotes": [
+            "UAP was not observed on TCAS. The UAP was observed on ATC facility radar system."
+          ],
+          "reviewed_at": "2026-11-08",
+          "assistant_review": {
+            "decision": "accept_with_qualification",
+            "flags": [
+              "possible_parallel_report_not_independent_evidence"
+            ],
+            "source_text_and_hash_verified": true,
+            "possible_related_source": {
+              "filename": "237UAP00611.pdf",
+              "relationship": "possibly_same_reported_event",
+              "status": "assistant_inference_unverified",
+              "basis": "Both identify N151SD, LAS-TEB, 2024-02-18 near PUB/Lamar, and the same ATC-positive/TCAS-negative lights account, including AAL2514."
+            }
+          }
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00318.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "3dd1c9605678a0453bbaa20ad8a4eca9ed3345333948f03ff78c819952ec4e4b",
+          "passage": "Multiple aircraft reported an unidentified aerial phenomenon off in the vicinity of LAL306084, NW of TPA. The unknown\nphenomenon was described as an object the size of an aircraft at approximately FL250 to FL310. The UAP was not observed on\nATC facility radar system. This incident was initially reported by 5 aircraft observing the same white object. No evasive\nmaneuvers reported, no impact to operations.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00342.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "d719c2f390ef8635bfe713be4ba81c6ed19693edb1c6ea087e2bd8840240623c",
+          "passage": "Aircraft reported an unidentified aerial phenomenon below them while N bound at FL370 (Also reported by N157PH, CL35,\nFL450). The unknown phenomenon was two red streaking lights described as bright for about 15-20 seconds then disappeared.\nThe UAP was not observed on ATC facility radar system. 2002 HQ DEN contacted the Eastern ROC. ROC reports pilot stated\nobserving UAP continuously from TPA to SAV.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00374.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "27cc9523e5d944aa8ae9ce77d10b985b19016d00e6ba4ad54da7ff80fdd5c800",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the front side while W bound at FL 260, 40 NM N of FOE. PIC reports\nreceiving a TCAS RA and saw a flight of 2 followed by a single aircraft, all slow moving, opposite direction at FL 300, light grey in\ncolor. PIC could not discern type of aircraft or provide more description. UAL1687 also reports receiving a TCAS RA in that area\nbut did not acquire traffic visually. There were no primary or secondary radar returns depicted on ATC facility radar. Western Air\nDefense reports no aircraft in vicinity. 2119 UPDATE: 5 more aircraft reported seeing traffic in close proximity on TCAS in the\nvicinity of Fort Riley, KS. Negative visual contact. No know GPS testing in that area. No corresponding traffic depicted on radar.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00606.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "e09da2a620136c643b9ac37807549eb74a2815b1486328c5bbf1cb7ec7953ab0",
+          "passage": "PRELIM INFO FROM FAA OPS: WASHINGTON, DC/UFO-UAP ACTIVITY/0400E/NATIONAL ATCT REPORTED AN\nUNIDENTIFIED AERIAL PHENOMENON OF 3 LIGHTS FLYING AROUND AT FL300 E DCA. UAP NOT OBSERVED ON ATC\nRADAR. NO ACFT INVOLVED. WOC 7-3333 RC/DD",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "question": "Are there reports of a bright, smoking object that appeared to break apart?",
+      "priority": true,
+      "existing_labels": [
+        {
+          "filename": "237UAP00621.pdf",
+          "page": 1,
+          "evidence": [
+            "APPREARING TO BREAK UP OR DISAPPEAR.",
+            "THE DEVICE WAS VERY BRIGHT AND HAD SMOKE"
+          ]
+        }
+      ],
+      "proposed_rank1_excerpt": "The device was\nvery bright and had smoke.",
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00363.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "bce371519aea69665d31867cd5b888f7261fc8446e318ba1cf59495a3da694b7",
+          "passage": "OMIC reports, multiple aircraft in the vicinity of JCT VOR reported an unidentified aerial phenomenon believed to be some type\nof rocket. The device passed from below to above and then appeared to break up into pieces and/or disappear. The device was\nvery bright and had smoke. Report was at 36,000 feet and device was moving west to east. The UAP was not observed on ATC\nfacility radar system. NORAD notified. ZHU will file MOR and attach FALCON replay.",
+          "already_labeled": false,
+          "review_status": "user_accepted_assistant_context_checked",
+          "reviewer": "user",
+          "decision": "accept",
+          "rationale": "The same narrative describes brightness, smoke and apparent breakup/disappearance. Preserve \"appeared\" and \"and/or disappear\"; actual physical fragmentation and rocket identity are not established.",
+          "supporting_quotes": [
+            "then appeared to break up into pieces and/or disappear.",
+            "The device was\nvery bright and had smoke."
+          ],
+          "reviewed_at": "2026-11-08",
+          "assistant_review": {
+            "decision": "accept_with_qualification",
+            "flags": [
+              "possible_parallel_report_not_independent_evidence",
+              "apparent_breakup_or_disappearance_not_confirmed_fragmentation"
+            ],
+            "source_text_and_hash_verified": true,
+            "possible_related_source": {
+              "filename": "237UAP00621.pdf",
+              "relationship": "possibly_same_reported_event",
+              "status": "assistant_inference_unverified",
+              "basis": "Both describe the JCT/Junction VOR bright smoking rocket-like account, moving east near FL360 with apparent breakup/disappearance. Source dates are March 16 and March 15 with different displayed time contexts; no date field was normalized or changed."
+            }
+          }
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00276.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "712d18aeccb76dd59b6713884f9152c25f9ebd6875c087587b48b995c5cb6806",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while E bound at 14,000 feet, 16NM WSW of CMA. The unknown\nphenomenon was described as multiple lights appearing to separate. No evasive action taken. HQ DEN requested NORAD to\ncheck their systems, negative results. AWO advised.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00352.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "ba877346c535e64a06e9b3adc0151c940c5047b3e110e924e49cec2b0e0e4585",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the right side while N bound at FL230, 20NM NE of JAX. The unknown\nphenomenon was described as a fireball that appeared to be falling. The UAP was not observed on ATC facility radar system.\nAWO/JSEN notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00525.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "8a30a06d807dab84de3d1baf428eda159800257de4aa3e413bf4af41ea777aad",
+          "passage": "PRELIM INFO FROM FAA OPS: CAMARILLO, CA/UFO-UAP ACTIVITY/2153P/LOS ANGELES ARTCC ADVISED AMERICAN\n266, A321, LIH - LAX, REPORTED AN UNIDENTIFIED AERIAL PHENOMENON WHILE E BOUND AT 14,000 FEET 16 WSW\nCMA. PHENOMENON DESCRIBED AS MULTIPLE LIGHTS APPEARING TO SEPARATE. NO EVASIVE ACTION TAKEN.\nWOC 7-3333 MO/JG",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00314.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "cac7888079e6d198f6c3535ae4ae4182e99e998efdd37812734d8f2009306d65",
+          "passage": "Multiple aircraft reported an unidentified aerial phenomenon while at FL280/340/450. Object was on ARG324080 between FL900\nand FL500 and reported as changing altitudes erratically. The unknown phenomenon had flashing lights.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "question": "Do any reports mention a possible connection between observed lights and Starlink?",
+      "priority": true,
+      "existing_labels": [
+        {
+          "filename": "237UAP00637.pdf",
+          "page": 1,
+          "evidence": [
+            "OBJECT CORRELATES WITH STARLINK MAP."
+          ]
+        }
+      ],
+      "proposed_rank1_excerpt": "Lights may correlate to StarLink satellites.",
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00357.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "fe6febd26635d5dd678567cd05df7a1ef371a0e7af84008bf0cbba29137b4760",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the 12 o'clock while E bound at FL370, 20 NM ENE of MTU. The\nunknown phenomenon was described as multiple lights moving and circling high above. The UAP was not observed on ATC\nfacility radar system. Lights may correlate to StarLink satellites.",
+          "already_labeled": false,
+          "review_status": "user_accepted_assistant_context_checked",
+          "reviewer": "user",
+          "decision": "accept",
+          "rationale": "Explicitly states lights may correlate to StarLink satellites. This supports a possible connection, not a confirmed identification or cause.",
+          "supporting_quotes": [
+            "Lights may correlate to StarLink satellites."
+          ],
+          "reviewed_at": "2026-11-08",
+          "assistant_review": {
+            "decision": "accept_with_qualification",
+            "flags": [
+              "possible_starlink_connection_not_confirmed_identification"
+            ],
+            "source_text_and_hash_verified": true
+          }
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00355.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "dc933cfd19883777adf2ce7bf9b9af8af3fb623d0a7943b1aeea96021d2edeef",
+          "passage": "From 0950 to 1008, multiple pilots reported seeing lights off in the distance around or past RZC VOR (ADM360020, 37,000 feet,\n075 heading). It appeared that there were 1-5 white lights with different brightness moving vertically and horizontally. It would\nappear and disappear quickly. All the aircraft that reported this were traveling east bound on a heading of about a 070-090 and\naltitudes between FL350-FL370. Starlink does have these characteristics.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00273.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "7da0b1db2052014ef149c5c988dcf39b20f6c51301bb15a8f6b5bec0f9e0036c",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while NW bound at FL380, 81 NM SE of MEM. The unknown phenomenon\nwas a string of lights high above them with an unknown direction of travel. String of lights appears to correlate with Starlink\nsatellites. No LEO notification.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00380.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "add28a80ccce0c0bbe5761aae8d00fd4062a65006b3c2150ac9f56c6ce1a9f85",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the left side while N bound at FL400, 16NM SW of LAX. The unknown\nphenomenon was bright lights orbiting and stationary at approximately FL600. The UAP was not observed on ATC facility radar\nsystem. Objects correlate with StarLink map.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00296.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "22a59ee70d7279e2d7dea43e150961c59cbf5f30bcf5e4d835292cf03232032e",
+          "passage": "Aircraft reported an unidentified aerial phenomenon at their 11 O'clock to 1 O'clock while S bound at FL400, 3NM S of OAL. The\nunknown phenomenon was moving lights. No law enforcement notification. No impact to flight or NAS operation. Report appears\nto correlate with StarLink satellite constellations.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "question": "return mentions of aircraft being followed.",
+      "priority": false,
+      "existing_labels": [
+        {
+          "filename": "237UAP00003.pdf",
+          "page": 1,
+          "evidence": [
+            "notmovingbutisfollowinghisflight."
+          ]
+        }
+      ],
+      "proposed_rank1_excerpt": null,
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00075.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "61554e19da51bd55f5f12f88028d936b4972953ae05e10fe08e0d9db162ce0ef",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the right side while W bound at 18,000 feet, directly over BWZ. The\nunknown phenomenon was reported looking like space debris (burning flames) entering from the atmosphere above and\ntraveling E bound. Multiple aircraft are also reporting the same phenomenon. No space debris re-entry scheduled. 0001 ZOB\nreported receiving a phone call from a pilot at home in Carroll County, seeing a long white object moving W to E, near the\nPittsburg area. Pilot later called back and stated he thinks it is Starlink satellites. Various other reports of the ISS going across\nthe sky possibly reflecting light at approximately the same time. NFA. JH notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00146.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "be4aade7125dc028e585bf75213f8b5df464e696f3fd52ba031c1f4d21253fa8",
+          "passage": "Aircraft reported 2-3 sets of unidentified aerial phenomenon moving right to left and left to right, possibly over ARG. AAL2547\nwas at FL370 eastbound and described the objects as \"looking like a star turning on and off every minute or so\". The location\nwas too far away to confirm location over ARG. Altitude was unknown but they were above NKS2252 at FL390. Multiple aircraft\ncould be heard reporting the incident on other frequencies. AWO notified. MOR: ZME-M-2023/01/29-0003.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00105.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "7c87028c93329f18dce9a5f8920033f2c608d504af5bfb11303fc478832e156d",
+          "passage": "Aircraft reported an unidentified aerial phenomenon from the front side while NE bound at FL390, 38 NM S of FAY. The unknown\nphenomenon was a bright light in a holding pattern in the upper atmosphere in the vicinity of 37:49N/78:01W, approximately 40\nNM NW of RIC. Two other aircraft reported seeing same object. At 0450 SWA1875, B737, MIA-BWI, from the left side, while NE\nbound at FL390, 9 NM S of LVL. At 0455 SWG603, B738, MUCC-CYUL, from the front side, while N bound at FL380, 26 NM\nSW of LVL. 0540 Additional aircraft reported seeing same object, SWG411, B38M, MDPP-CYYZ, from front side, while N bound\nat FL 370, 38 NM NW of RIC. PIC indicated they though phenomenon was star link satellites reflecting sunlight. TY/AWO\nnotified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00091.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "3978a75c081100cb1912227b74bbad7af919f9a7cb4d3cda35433f7d0ec50bba",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the 12 o'clock while NE bound at FL310 over CSN VORTAC. The\nunknown phenomenon was an equally spaced line of very bright lights moving Eastward away from their aircraft high above their\naltitude. LEO notification was not made. The flight crew was given the website address to report their sighting. VTE611 reported\nthe same sighting. AWO notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00090.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "ad6ad8b8564c2faa4214565a4ad24451bfedacd8c1b24dfba9d7c9bf440a9879",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the 12 o'clock while NE bound at FL390 over CSN VORTAC. The\nunknown phenomenon was an equally spaced line of very bright lights moving Eastward away from their aircraft high above their\naltitude. LEO notification was not made. The flight crew was given the website address to report their sighting. UPS1114\nreported the same sighting. AWO notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "question": "are there reports of a bright light alternating between rapid movement and remaining stationary?",
+      "priority": false,
+      "existing_labels": [
+        {
+          "filename": "237UAP00005.pdf",
+          "page": 1,
+          "evidence": [
+            "a bright light that moves rapidly then is stationary then moves\nrapidly again."
+          ]
+        }
+      ],
+      "proposed_rank1_excerpt": null,
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00277.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "871f2fbb010f2b2f969ad7562bc3664bf4364b129ac34e7e3031d30080619aa9",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while S bound at 14,200 feet, 20NM SW of LAX. The unknown phenomenon\nwas described as multiple stationary lights appearing to be synchronized. No evasive action taken. HQ DEN requested NORAD\nto check their systems, negative results. AWO advised.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00482.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "382c4620dd1fe2834225055122f9d898c85cd70f98f3750f4bdee59d4b67569e",
+          "passage": "PRELIM INFO FROM FAA OPS: BROWNLEE, ID/UFO-UAP ACTIVITY/2220M/W-ROC ADVISED UNITED 1325, B739, DEN -\nPDX, PILOTS REPORTED SEEING LIGHTS MOVING IN TRIANGULAR PATTERN AT THE 12 O'CLOCK POSITION AND\nABOUT 15 TO 20 DEGREES ABOVE THE HORIZON. LIGHTS WERE MOVING AT A HIGH RATE OF SPEED. REPORTED\nSEEING AS MANY AS 2 TO 4 LIGHTS. THEY ALSO REPORTED THEM FORMING A LINE. ONE LIGHT GOT REALLY\nBRIGHT THEN DISAPPEARED. ACFT WAS AT UNKN ALTITUDE VCNTY OF THE BROWNLEE RESERVOIR. WOC 7-3333\nHM/JO",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00481.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "fd1e3b65e57db34ff8b76cb8bdcfdaff761e062943a0e13eeae7c057265744bb",
+          "passage": "PRELIM INFO FROM FAA OPS: BROWNLEE, ID/UFO-UAP ACTIVITY/2220M/W-ROC ADVISED DELTA 1156, A319, SLC -\nVANCOUVER, CANADA (CYVR), PILOTS REPORTED SEEING LIGHTS MOVING IN TRIANGULAR PATTERN AT THE 12\nO'CLOCK POSITION AND ABOUT 15 TO 20 DEGREES ABOVE THE HORIZON. LIGHTS WERE MOVING AT A HIGH RATE\nOF SPEED. REPORTED SEEING AS MANY AS 2 TO 4 LIGHTS. THEY ALSO REPORTED THEM FORMING A LINE. ONE\nLIGHT GOT REALLY BRIGHT THEN DISAPPEARED. ACFT WAS AT UNKN ALTITUDE VCNTY OF THE BROWNLEE\nRESERVOIR. WOC 7-3333 HM/JO",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00616.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "41399f2e87ae0131c59fc8a8f2298cfc0f639632ad1f45a3ccf021045bcf0d12",
+          "passage": "PRELIM INFO FROM FAA OPS: PRESQUE ISLE, ME/UFO-UAP ACTIVITY/0240E/BOSTON ARTCC ADVISED CANADA\nREGISTERED SUNWING 381, B738, VARADERO, CUBA (MUVR) - QUEBEC CITY, CANADA (CYQB), REPORTED AN\nUNIDENTIFIED AERIAL PHENOMENON VCNTY PRESQUE ISLE. THE UAP WAS DESCRIBED AS MULTIPLE BRIGHT\nWHITE LIGHTS AT FL550. THE LIGHTS APPEARED TO BE MOVING RAPIDLY AND CHANGING DIRECTIONS. WOC 7-\n3333 HM/MC",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00523.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "c9791d39658183363615784421ece9529936f8c84dc218aa701eb87f86da96ab",
+          "passage": "PRELIM INFO FROM FAA OPS: LOS ANGELES, CA/UFO-UAP ACTIVITY/2152P/LOS ANGELES ARTCC ADVISED DELTA\n2054, B738, SFO - LAX, REPORTED AN UNIDENTIFIED AERIAL PHENOMENON WHILE S BOUND AT 14,200 FEET 20 SW\nLAX. PHENOMENON DESCRIBED AS MULTIPLE STATIONARY LIGHTS APPEARING TO BE SYNCHRONIZED. NO\nEVASIVE ACTION TAKEN. LEO NOTIFICATION NOT REPORTED. WOC 7-3333 MO/JG",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "question": "are there reports where a pilot described an unidentified object as resembling an aircraft?",
+      "priority": false,
+      "existing_labels": [
+        {
+          "filename": "237UAP00007.pdf",
+          "page": 1,
+          "evidence": [
+            "the aircraft was red and had structure, was not a balloon, not round, not elliptical and seemed to be an aircraft."
+          ]
+        }
+      ],
+      "proposed_rank1_excerpt": null,
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00230.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "d5e6da51e1b5f74bdf808399b1ce7590cdbf33ef7becf0d89ffa39ffd32515ce",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the right side while W bound at FL360, 73 NM NNE of MCI. The unknown\nphenomenon was pilot reported flashes that may be space junk N of their position. No LEO information provided on MOR.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00105.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "7c87028c93329f18dce9a5f8920033f2c608d504af5bfb11303fc478832e156d",
+          "passage": "Aircraft reported an unidentified aerial phenomenon from the front side while NE bound at FL390, 38 NM S of FAY. The unknown\nphenomenon was a bright light in a holding pattern in the upper atmosphere in the vicinity of 37:49N/78:01W, approximately 40\nNM NW of RIC. Two other aircraft reported seeing same object. At 0450 SWA1875, B737, MIA-BWI, from the left side, while NE\nbound at FL390, 9 NM S of LVL. At 0455 SWG603, B738, MUCC-CYUL, from the front side, while N bound at FL380, 26 NM\nSW of LVL. 0540 Additional aircraft reported seeing same object, SWG411, B38M, MDPP-CYYZ, from front side, while N bound\nat FL 370, 38 NM NW of RIC. PIC indicated they though phenomenon was star link satellites reflecting sunlight. TY/AWO\nnotified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00312.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "a521a8d030f2db35c46478b9c6946109b0e87f4243785f12a5a1b30b443f4103",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while SW bound at FL 190, 3 NM NW of ARD. The unknown phenomenon\nwas approximately 1,200 feet above the reporting aircraft. PIC reported lights indicating the target was an aircraft. Target was\nobserved by facility as primary only, not in communication.",
+          "already_labeled": false,
+          "review_status": "user_accepted_assistant_context_checked",
+          "reviewer": "user",
+          "decision": "accept",
+          "rationale": "User accepted pilot-reported lights indicating an aircraft as support for Q5. This is an aircraft interpretation from lights, not an explicit aircraft-shaped outline or independently confirmed identification.",
+          "supporting_quotes": [
+            "PIC reported lights indicating the target was an aircraft."
+          ],
+          "reviewed_at": "2026-11-08",
+          "assistant_review": {
+            "decision": "accept_with_qualification",
+            "flags": [
+              "aircraft_interpretation_from_lights_not_explicit_outline"
+            ],
+            "source_text_and_hash_verified": true
+          }
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00063.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "e3da55c82bb360187187dc7772312d687b5dd0446c045ddf489f5233f06930b8",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off of left side while SW bound at FL200, 10 NM NE of ISO. No other\ninformation was given by the pilot or facility. National UFO reporting number called. AWO/CM notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00300.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "a76612aeae59d51533bdaf3aa04fa0a9cde4f4a723eb5a43e6d56c088827b067",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the12 o'clock while W bound at 36,000 feet, at 4312N/7535W. The\nunknown phenomenon was multiple lights orbiting. They appear to be similar to aircraft landing lights. The lights appear to be 25\ndegrees above the horizon in the vicinity of the Big Dipper constellation. Multiple other aircraft reported a similar sighting.\nLXJ652-GLF6, FL410, DAL2685-BCS1, FL360, CMP422-B738, FL380, UAE5WR-B77W, FL290. AWO notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": [],
+          "assistant_review": {
+            "decision": "partial_support_proposal",
+            "rationale": "Source compares observed lights with aircraft landing lights; it does not explicitly describe the whole object as resembling an aircraft. Pending human decision; not included in known_supporting_sources."
+          }
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "question": "Are there reports of unidentified aircraft appearing to fight one another?",
+      "priority": false,
+      "existing_labels": [
+        {
+          "filename": "237UAP00604.pdf",
+          "page": 1,
+          "evidence": [
+            "AN UNIDENTIFIED AERIAL PHENOMENON\nOF ACFT DOGFIGHTING AT FL500"
+          ]
+        }
+      ],
+      "proposed_rank1_excerpt": null,
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00347.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "07b120ae87c34d08be30d338526039fc4a065a5f66889642aa085db67ae5897f",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the 12 o'clock while E bound at FL370, 450 NM W of SFO. The unknown\nphenomenon appeared to be dogfighting at approximately FL500. The UAP was not observed on ATC facility radar system.",
+          "already_labeled": false,
+          "review_status": "user_accepted_assistant_context_checked",
+          "reviewer": "user",
+          "decision": "accept",
+          "rationale": "User accepted apparent dogfighting as supporting Q14. The source calls the observed subject a phenomenon, without explicitly identifying multiple aircraft; preserve this distinction and do not infer actual combat.",
+          "supporting_quotes": [
+            "Aircraft reported an unidentified aerial phenomenon",
+            "phenomenon appeared to be dogfighting at approximately FL500."
+          ],
+          "reviewed_at": "2026-11-08",
+          "assistant_review": {
+            "decision": "accept_with_qualification",
+            "flags": [
+              "phenomenon_not_explicitly_identified_as_multiple_aircraft",
+              "possible_parallel_report_not_independent_evidence"
+            ],
+            "source_text_and_hash_verified": true,
+            "possible_related_source": {
+              "filename": "237UAP00604.pdf",
+              "relationship": "possibly_same_reported_event",
+              "status": "assistant_inference_unverified",
+              "basis": "Both identify EVA008, RCTP-SFO, January 27 2024, FL370, 450 NM west of SFO, apparent dogfighting at FL500 and absent ATC radar observation. Source forms differ in reported travel direction; preserve that inconsistency."
+            }
+          }
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00300.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "a76612aeae59d51533bdaf3aa04fa0a9cde4f4a723eb5a43e6d56c088827b067",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the12 o'clock while W bound at 36,000 feet, at 4312N/7535W. The\nunknown phenomenon was multiple lights orbiting. They appear to be similar to aircraft landing lights. The lights appear to be 25\ndegrees above the horizon in the vicinity of the Big Dipper constellation. Multiple other aircraft reported a similar sighting.\nLXJ652-GLF6, FL410, DAL2685-BCS1, FL360, CMP422-B738, FL380, UAE5WR-B77W, FL290. AWO notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00105.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "7c87028c93329f18dce9a5f8920033f2c608d504af5bfb11303fc478832e156d",
+          "passage": "Aircraft reported an unidentified aerial phenomenon from the front side while NE bound at FL390, 38 NM S of FAY. The unknown\nphenomenon was a bright light in a holding pattern in the upper atmosphere in the vicinity of 37:49N/78:01W, approximately 40\nNM NW of RIC. Two other aircraft reported seeing same object. At 0450 SWA1875, B737, MIA-BWI, from the left side, while NE\nbound at FL390, 9 NM S of LVL. At 0455 SWG603, B738, MUCC-CYUL, from the front side, while N bound at FL380, 26 NM\nSW of LVL. 0540 Additional aircraft reported seeing same object, SWG411, B38M, MDPP-CYYZ, from front side, while N bound\nat FL 370, 38 NM NW of RIC. PIC indicated they though phenomenon was star link satellites reflecting sunlight. TY/AWO\nnotified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00146.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "be4aade7125dc028e585bf75213f8b5df464e696f3fd52ba031c1f4d21253fa8",
+          "passage": "Aircraft reported 2-3 sets of unidentified aerial phenomenon moving right to left and left to right, possibly over ARG. AAL2547\nwas at FL370 eastbound and described the objects as \"looking like a star turning on and off every minute or so\". The location\nwas too far away to confirm location over ARG. Altitude was unknown but they were above NKS2252 at FL390. Multiple aircraft\ncould be heard reporting the incident on other frequencies. AWO notified. MOR: ZME-M-2023/01/29-0003.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00075.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "61554e19da51bd55f5f12f88028d936b4972953ae05e10fe08e0d9db162ce0ef",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the right side while W bound at 18,000 feet, directly over BWZ. The\nunknown phenomenon was reported looking like space debris (burning flames) entering from the atmosphere above and\ntraveling E bound. Multiple aircraft are also reporting the same phenomenon. No space debris re-entry scheduled. 0001 ZOB\nreported receiving a phone call from a pilot at home in Carroll County, seeing a long white object moving W to E, near the\nPittsburg area. Pilot later called back and stated he thinks it is Starlink satellites. Various other reports of the ISS going across\nthe sky possibly reflecting light at approximately the same time. NFA. JH notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "question": "Are there sightings reported by military fighter pilots?",
+      "priority": false,
+      "existing_labels": [
+        {
+          "filename": "237UAP00605.pdf",
+          "page": 1,
+          "evidence": [
+            "USAF RACER2, F16, REPORTED AN UNIDENTIFIED AERIAL PHENOMENON"
+          ]
+        }
+      ],
+      "proposed_rank1_excerpt": null,
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00076.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "39b9329ee5daf114eccc61caf7a950d5c12c52779bc33d0845f2c12c4f289319",
+          "passage": "At 1000 aircraft reported an unidentified aerial phenomenon off the left while SE bound at FL370, 10 NM S of MHK. The\nunknown phenomenon was reported as airborne lights traveling left to right. ATC queried pilot for additional information and\nverified pilot did not think it was lasers. Nearby military range was queried and no range activity or flares deployed at the time of\nsighting. No other sightings or reports.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00012.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "df39476c562c86d8dd1db44b6af5530c34402c70be5a5eeab5310b384e7dc20c",
+          "passage": "Multiple aircraft reporting UFOs in the vicinity of AMG. NORAD investigating.Two aircraft reported the sitings, LN30LJ, N27JH,\ndescribed as two fast moving targets very bright light, too bright to be a satellite. Checked with EADS and NORAD, no reported\nmilitary activity in vicinity. No other reports received. Suggested ZJX interview PICs and provide appropriate UFO forms should\npilots elect to file.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00300.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "a76612aeae59d51533bdaf3aa04fa0a9cde4f4a723eb5a43e6d56c088827b067",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the12 o'clock while W bound at 36,000 feet, at 4312N/7535W. The\nunknown phenomenon was multiple lights orbiting. They appear to be similar to aircraft landing lights. The lights appear to be 25\ndegrees above the horizon in the vicinity of the Big Dipper constellation. Multiple other aircraft reported a similar sighting.\nLXJ652-GLF6, FL410, DAL2685-BCS1, FL360, CMP422-B738, FL380, UAE5WR-B77W, FL290. AWO notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00230.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "d5e6da51e1b5f74bdf808399b1ce7590cdbf33ef7becf0d89ffa39ffd32515ce",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the right side while W bound at FL360, 73 NM NNE of MCI. The unknown\nphenomenon was pilot reported flashes that may be space junk N of their position. No LEO information provided on MOR.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00034.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "1d306c1529cb7b9e2287b97b79304afa040f74c1c9db9afcae85b3227c431cd1",
+          "passage": "1545 UPDATE; DoD reported a couple F22s in the area but are unsure whether they are the cause of the issue. Spoke with ZDC\nand they have had no further reports. Will continue to monitor. 1456 ZDC reporting 5 UFO reports over the Patuxent (PXT) VOR\nbetween FL320 and FL350, objects are showing up on TCAS displays of other aircraft in the area. Requested DoD organization\non the DEN to check for military activity in the area.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "question": "Did aircraft receive collision-avoidance alerts during any reported UAP encounters?",
+      "priority": false,
+      "existing_labels": [
+        {
+          "filename": "237UAP00632.pdf",
+          "page": 1,
+          "evidence": [
+            "PIC REPORTS RECEIVING A\nTCAS RA.",
+            "UNITED 1687 ALSO REPORTED RECEIVING TCAS RA\nIN THAT AREA"
+          ]
+        }
+      ],
+      "proposed_rank1_excerpt": null,
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00366.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "3ff78c95eed37dc01b1d1c1b2436d9d883471b85a7538d2253c4f17944723a7f",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while SW bound at 4,000 feet, 22NM NE of VCT. The unknown phenomenon\nwas a white object traveling around the aircraft at 4,000 feet. No evasive maneuvers. The UAP was not observed on ATC facility\nradar system. TY notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00356.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "4674ab34a393c7396f157a2222df4de1b4ac726bc0a84d4b42731cc38511c675",
+          "passage": "Aircraft reported an unidentified aerial phenomenon at their 12 O'clock while E bound at FL410, PUB120050. The unknown\nphenomenon was described as three lights traveling ahead of the flight moving erratically at approximately FL510 or higher. The\nUAP was not observed on TCAS. The UAP was observed on ATC facility radar system. AAL2514 (A21N, SFO..CLT) reported\nsame lights.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00342.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "d719c2f390ef8635bfe713be4ba81c6ed19693edb1c6ea087e2bd8840240623c",
+          "passage": "Aircraft reported an unidentified aerial phenomenon below them while N bound at FL370 (Also reported by N157PH, CL35,\nFL450). The unknown phenomenon was two red streaking lights described as bright for about 15-20 seconds then disappeared.\nThe UAP was not observed on ATC facility radar system. 2002 HQ DEN contacted the Eastern ROC. ROC reports pilot stated\nobserving UAP continuously from TPA to SAV.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00318.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "3dd1c9605678a0453bbaa20ad8a4eca9ed3345333948f03ff78c819952ec4e4b",
+          "passage": "Multiple aircraft reported an unidentified aerial phenomenon off in the vicinity of LAL306084, NW of TPA. The unknown\nphenomenon was described as an object the size of an aircraft at approximately FL250 to FL310. The UAP was not observed on\nATC facility radar system. This incident was initially reported by 5 aircraft observing the same white object. No evasive\nmaneuvers reported, no impact to operations.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00509.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "ca5606ef906278cc42287704331002412b4fed9d953a3fa41b8352adf3c96513",
+          "passage": "PRELIM INFO FROM FAA OPS: PENSACOLA, FL/UFO-UAP ACTIVITY/0856C/PENSACOLA TRACON ADVISED N5245K,\nCESSNA C172, REPORTED A UNIDENTIFIED AERIAL PHENOMENON WHILE SE BOUND AT 1,500 FEET 15 NW PNS.\nPILOT REPORTED PHENOMENON AS TWO BASKETBALL SIZED BALLOONS WITH WIRES. FOLLOWING ACFT DID NOT\nOBSERVE UAP. NO EVASIVE ACTION TAKEN. LEO NOTIFICATION NOT REPORTED. WOC 7-3333 TJ/DJ",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "question": "Did a Navy aircraft report a spherical object approximately one to two meters across?",
+      "priority": false,
+      "existing_labels": [
+        {
+          "filename": "237UAP00626.pdf",
+          "page": 1,
+          "evidence": [
+            "USN CNV3460,\nC130",
+            "REPORTED AN ORB 1-2 METERS IN DIAMETER"
+          ]
+        }
+      ],
+      "proposed_rank1_excerpt": null,
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00054.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "339350d9a0f7d66cc6472f9a7c2446c75718588c20334f8f41afe25c0ad4eb52",
+          "passage": "Aircraft reported an unidentified aerial phenomenon, a glowing white cylindrical object, off the right side while NE bound at\nFL450, 29 NM SW of GCN. The unknown phenomenon was paralleling the aircraft at the same speed approximately 3,000 feet\nabove. PIC stated he was taking pictures and video of the object.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00290.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "066781c4aaf7273a886b7747ce992e2443ce5558d13237495b187ea3657f5f12",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the left side while E bound at FL370, 11NM SW of PCU. The unknown\nphenomenon was a round, black and white oblong object approximately the size of an Embraer E-145 aircraft. The object was\ntraveling W bound at approximately FL360 to FL370. No evasive maneuvers and no additional operational impact reported. AWO\nnotified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00376.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "f7f52d65cfb6dd33ddeda87dfe0029bf53e32b59eb743a3817022136df29211d",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while SW bound at 40,000 feet, 20 NM NE of ILM. The unknown\nphenomenon was White/Metallic cylindrical object near the aircraft at approximately 38,000 feet. The UAP was not observed on\nATC facility radar system.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00266.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "8c20ba220a23bb7823e47178e52e5ac18c7cad89e0584dbfdd6a2960a435e11d",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while NE bound at FL 190, 10 NM S of JFK. The unknown phenomenon was\na white cylindrical shape, approximately size of three bowling balls, traveling E bound at approximately FL 190. PIC reported as\na near miss. No evasive maneuvers taken.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00272.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "1772a8be5fa0e7dd03e8b431c25a7bd43c59a5dbe1c38a46b340545ac7ca7d8a",
+          "passage": "Aircraft reported an unidentified aerial phenomenon 200 feet below while SE bound at FL 240 OVHD ALB. The unknown\nphenomenon was a brown, stationary object the size of a Volkswagon. No impact to operations. AWO notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "question": "Are there reports of a small cylindrical object passing very close beneath an aircraft’s wing?",
+      "priority": false,
+      "existing_labels": [
+        {
+          "filename": "237UAP00636.pdf",
+          "page": 1,
+          "evidence": [
+            "TRAVEL 10 FEET BELOW\nRIGHT WING",
+            "A FOOTBALL SIZED, CYLINDRICAL SHAPE."
+          ]
+        }
+      ],
+      "proposed_rank1_excerpt": null,
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00376.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "f7f52d65cfb6dd33ddeda87dfe0029bf53e32b59eb743a3817022136df29211d",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while SW bound at 40,000 feet, 20 NM NE of ILM. The unknown\nphenomenon was White/Metallic cylindrical object near the aircraft at approximately 38,000 feet. The UAP was not observed on\nATC facility radar system.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00054.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "339350d9a0f7d66cc6472f9a7c2446c75718588c20334f8f41afe25c0ad4eb52",
+          "passage": "Aircraft reported an unidentified aerial phenomenon, a glowing white cylindrical object, off the right side while NE bound at\nFL450, 29 NM SW of GCN. The unknown phenomenon was paralleling the aircraft at the same speed approximately 3,000 feet\nabove. PIC stated he was taking pictures and video of the object.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00094.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "51efd6339cd1f889272f97656f124474cfc1b22ddd6d5e940ed79f280ce9af35",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the 12 o'clock while W bound at FL340, 35 miles SE of LBF. The\nunknown phenomenon was stationary and untethered with no lights. Unknown color or size as it passed underneath of the\naircraft.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00272.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "1772a8be5fa0e7dd03e8b431c25a7bd43c59a5dbe1c38a46b340545ac7ca7d8a",
+          "passage": "Aircraft reported an unidentified aerial phenomenon 200 feet below while SE bound at FL 240 OVHD ALB. The unknown\nphenomenon was a brown, stationary object the size of a Volkswagon. No impact to operations. AWO notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00290.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "066781c4aaf7273a886b7747ce992e2443ce5558d13237495b187ea3657f5f12",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the left side while E bound at FL370, 11NM SW of PCU. The unknown\nphenomenon was a round, black and white oblong object approximately the size of an Embraer E-145 aircraft. The object was\ntraveling W bound at approximately FL360 to FL370. No evasive maneuvers and no additional operational impact reported. AWO\nnotified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 36,
+      "question": "Are there reports where a crew initially described a UFO but later considered it likely to be another identified flight?",
+      "priority": false,
+      "existing_labels": [
+        {
+          "filename": "237UAP00030.pdf",
+          "page": 1,
+          "evidence": [
+            "ACFT reported a UFO off of the right side descending with the ACFT.",
+            "After further discussion\nand point out parallel track of PHL departure SWA814/B737, the crew reported that it was most likely the ACFT"
+          ],
+          "sha256": "c06460fbb923df7299ba09b0fec281b69078707538fbeba43bcefaf79195cb3c",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ],
+      "proposed_rank1_excerpt": null,
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00047.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "c51a59fa8c751fed75903aac4d66a61109a9ff55635621eae89729f1f5966fd1",
+          "passage": "At 0539 PIC reported seeing a UFO in the vicinity of ISO (approximately ISO230040), two bright lights between ORF and RIC\nthat appeared like a formation flight flying overhead northeast bound. At approximately 0543Z, they reported to the controller that\nthe formation appeared to fly toward them, then turned around. UFO reporting center notified. JH notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00040.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "d0018427de7d07eb4a34540ed4f9edb27b373e77eb1876bcda22bd273f46afcf",
+          "passage": "PIC reported a UFO, described as a string of white lights, off their left side at approximately FL350 while at FL240 W bound\n30NM SE of Talladega, AL. No evasive action taken. UFO Reporting Center notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00410.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "b044cb35955b2a7613d7e5b14886ca3ddf801369b31fefa89a893ef2be9a57f0",
+          "passage": "PRELIM INFO FROM FAA OPS: WILMINGTON, NC/MISCELLANEOUS/0322E/REPORTED POSSIBLE UFO LOCATED AT\n11 O'CLOCK POSITION AT FL450 WHILE WESTBOUND 95 SE ILM. THE PILOT DESCRIBED IT AS 3 LIGHTS IN A ROW\nABOVE THEM THEY SAID THE LIGHTS WERE IN A GEOSYNCHRONOUS ORBIT. SEVERAL OTHER AIRCRAFT\nREPORTED THE SAME SIGHTING. WOC 7-3333 EC/TB",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00046.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "c6ae6f10d77958ed5d30c1c8e2e0edab2f4fbf04adc8ed74e8337095252e8948",
+          "passage": "1918 PIC reported UFO at FL360 while WB TAD180030. It was described as a long cylindrical object that was EB and went over\nthe top of the aircraft. UFO reporting center notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00143.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "08e02ba70778da501e70a03460bdc4e42b34ed4c4b036173b5603e413d19ab29",
+          "passage": "Via MOR: Aircraft reported an unidentified aerial phenomenon off their front while NW bound at FL380, 40NM SW of PIE. The\nunknown phenomenon had changed altitude, vertical speed and light intensity. UFO Reporting Center notified. AWO advised.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 40,
+      "question": "Are there reports describing pulsating lights in both white and orange?",
+      "priority": false,
+      "existing_labels": [
+        {
+          "filename": "237UAP00108.pdf",
+          "page": 1,
+          "evidence": [
+            "a series of white and orange pulsating lights"
+          ],
+          "sha256": "3137208de7f9c3e22ea05e02c2f9ad53070e454d10fffe53708bf7e73396302b",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ],
+      "proposed_rank1_excerpt": null,
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00239.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "bc7b6b96f372c9b78500fc7846e9a9b03b1c3bcb382a2dbe23ccaf8688d2295c",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off their front while NE bound at FL330, 70NM NE of ACK. The unknown\nphenomenon was described as stationary pulsating lights at approximately FL500. AWO advised.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00137.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "cdaea7c52f827dd02a82e8a6754313afcab12fb55d5f0dc58fc85f6a81dc0580",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while E bound at FL390, 38NM NW MCI. The unknown phenomenon was\ndescribed as red, green, and white lights fading in and out, high above. Possible satellites. TY notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00138.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "14602f1dfc9c68f3baa4b8202fa595c9f4f39bed1a8a2a61e42a37e2b8502595",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while E bound at FL390, 118NM W MCI. The unknown phenomenon was\ndescribed as red, green, and white lights fading in and out, high above. Possible satellites. TY notified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00292.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "e708ee8f2feb82e2fff800cc050d88d1279107c1fd1be718a844de3f45b7decb",
+          "passage": "Aircraft reported an unidentified aerial phenomenon while E bound at FL 270, in the vicinity of LIT. The unknown phenomenon\nwas described as dim white lights that would get brighter, and moved in circles and up and down patterns. Altitude not reported.\nJBU358 reported seeing the same phenomenon in that vicinity.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00221.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "19f14cb62b110e0d801f5e14d2319292c696201ee6ff542c93dca6a059fe4fc6",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the 12 o'clock while SE bound at FL410, 30NM S of AMN. The unknown\nphenomenon was described as white lights maneuvering above FL410.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    },
+    {
+      "number": 41,
+      "question": "Are there reports of a white oval object directly ahead of an aircraft?",
+      "priority": false,
+      "existing_labels": [
+        {
+          "filename": "237UAP00510.pdf",
+          "page": 1,
+          "evidence": [
+            "A WHITE OVAL SHAPED UNIDENTIFIED AERIAL PHENOMENON FROM\nTHE 12 O'CLOCK POSITION"
+          ],
+          "sha256": "f653bae6748147fc7fe3b0ec9b94426cd26e35cc69f246e89ca2f6719d94e70a",
+          "review_status": "assistant_evidence_checked_user_accepted_for_benchmark"
+        }
+      ],
+      "proposed_rank1_excerpt": null,
+      "candidates": [
+        {
+          "rank": 1,
+          "filename": "237UAP00259.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "480d2bd03d34e69b51183f8e7db1e221f2a30457016985299c9237ada9a584f9",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the front while E bound at FL430, 20NM W of GBN. The unknown\nphenomenon was white and oval in shape traveling towards them at approximately FL430, then turned away and climbed to\nabout FL470. The object was identified on TCAS but did not issue an RA. Closest proximity was 10NM.",
+          "already_labeled": false,
+          "review_status": "user_accepted_assistant_context_checked",
+          "reviewer": "user",
+          "decision": "accept",
+          "rationale": "Accepted as additional support for white/oval/front-position wording. Off the front is less precise than explicit twelve oclock; the original labeled source remains retained. No precise bearing or independent encounter is inferred.",
+          "supporting_quotes": [
+            "Aircraft reported an unidentified aerial phenomenon off the front while E bound at FL430, 20NM W of GBN.",
+            "phenomenon was white and oval in shape traveling towards them at approximately FL430"
+          ],
+          "reviewed_at": "2026-11-08",
+          "assistant_review": {
+            "decision": "accept_with_qualification",
+            "flags": [
+              "front_position_less_precise_than_explicit_twelve_oclock",
+              "possible_parallel_report_not_independent_evidence"
+            ],
+            "source_text_and_hash_verified": true,
+            "possible_related_source": {
+              "filename": "237UAP00510.pdf",
+              "relationship": "possibly_same_reported_event",
+              "status": "assistant_inference_unverified",
+              "basis": "Matching 2023-04-27 date, N899SC/G280, SNA-HOU, FL430, 20 W Gila Bend and white oval description; different reporting-system records."
+            }
+          }
+        },
+        {
+          "rank": 2,
+          "filename": "237UAP00344.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "e3f04b3920d628387a4f9b75258020b934f0fce9a44629d6ce209b8a808f334a",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the front side while W bound at FL380, 26 NM E of CKW. The unknown\nphenomenon was three white lights turning on and off consistently, directly in front and well above the aircraft. SKW5152, CRJ2\nat FL320 observed the same phenomenon. The UAP was not observed on ATC facility radar system.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 3,
+          "filename": "237UAP00290.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "066781c4aaf7273a886b7747ce992e2443ce5558d13237495b187ea3657f5f12",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the left side while E bound at FL370, 11NM SW of PCU. The unknown\nphenomenon was a round, black and white oblong object approximately the size of an Embraer E-145 aircraft. The object was\ntraveling W bound at approximately FL360 to FL370. No evasive maneuvers and no additional operational impact reported. AWO\nnotified.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 4,
+          "filename": "237UAP00386.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "516ab8f47c9111f363e005bce5c9db4f2860ca3537cdd5fcc6fad1743212a44b",
+          "passage": "Aircraft reported an unidentified aerial phenomenon off the front side while W bound at FL360, 170 NM W of RSW. The unknown\nphenomenon was white lights circling above the aircraft at approximately FL370. The UAP was not observed on ATC facility\nradar system.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        },
+        {
+          "rank": 5,
+          "filename": "237UAP00283.pdf",
+          "page_start": 1,
+          "page_end": 1,
+          "sha256": "22f5919c87c851330e38b92a698456f201c2da6c4ffabcf3468d019dda9ea39f",
+          "passage": "Multiple aircraft reported multiple bright white unidentified aerial phenomenon performing rapid maneuvers (circles and altitude\nchanges) in an area extending around Jacksonville, FL 40nm and to the east of Jacksonville 100-150NM E over the ocean. The\nobjects are reported as \"difficult to identify\" and operating from approximately 33,000 to 41,000 feet. The unknown phenomenon\nwas bright white flashing lights traveling in circles at various altitudes. EJA631 and AJT523 also reported these UAPs.",
+          "already_labeled": false,
+          "review_status": "unreviewed",
+          "reviewer": null,
+          "decision": null,
+          "rationale": null,
+          "supporting_quotes": []
+        }
+      ]
+    }
+  ],
+  "reviewed_at": "2026-11-08",
+  "accepted_dataset": "benchmarks/faa_questions_v7.json",
+  "accepted_question_numbers": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    14,
+    15,
+    16,
+    21,
+    23,
+    26,
+    41
+  ],
+  "review_scope_note": "Thirteen alternatives accepted: ten initial priority rank-one sources, Q41/Q14 rank one, and Q5 rank three. Ninety-two other candidate entries have no human decision; Q5 rank five has an assistant partial-support proposal only."
+}

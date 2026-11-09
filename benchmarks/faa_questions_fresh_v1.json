@@ -1,0 +1,306 @@
+{
+  "dataset_id": "faa-575-fresh-evaluation-v1",
+  "collection_id": "nara-493468575",
+  "status": "ordinary_questions_accepted_challenge_questions_pending",
+  "labels_complete": false,
+  "created_at": "2026-11-09",
+  "evidence_basis": "Ten user-accepted ordinary searches and primary sources. Exact quotations, complete page-one native extraction and original/asset SHA-256 hashes verified against local stored source records. No new human visual or graded passage adjudication is asserted.",
+  "evaluation_status": "Not run against retrieval or reranking. No scores or ranks used to create this file. Preserve this pre-run version; add ten approved challenge questions before comparative evaluation.",
+  "selection_notes": "Source-derived questions developed collaboratively after exposure to the existing fifty-question development benchmark and diagnostics. Eight final questions were user-proposed/revised; two replacements were assistant-proposed and accepted. This fresh supplement is not an independently authored or representative-traffic holdout. Historical exposure to every source has not been exhaustively audited. Source assertions are not established UAP findings.",
+  "numbering_note": "Numbers 1-10 are local to this separate dataset. Reserve 11-20 for harder searches; these are not existing development benchmark question numbers.",
+  "planned_question_count": 20,
+  "evaluation_groups": [
+    {
+      "group_id": "ordinary_searches",
+      "question_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "description": "Ten accepted ordinary information needs; report separately from planned relationship/constraint challenges."
+    }
+  ],
+  "pending_groups": [
+    {
+      "group_id": "relationship_constraint_challenges",
+      "planned_question_numbers": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "status": "not_yet_authored_or_accepted",
+      "focus": [
+        "reporter_roles",
+        "multiple_conditions",
+        "negation",
+        "updates_across_passages"
+      ]
+    }
+  ],
+  "reporting_policy": "Keep separate from the fifty-question development set. Complete and freeze twenty questions before comparing API defaults and the optional reference. Report ordinary/challenge groups separately. Existing evaluator measures filename/page hits, not graded passage relevance; separately review evidence completeness and compared top-five passages before precision/nDCG claims. Unlisted sources are unjudged, not irrelevant.",
+  "provenance": {
+    "existing_development_dataset": {
+      "path": "benchmarks/faa_questions_v7.json",
+      "sha256": "88aad877281b4fc4f1648f463d6ee073820dc34c156953a6bf3baa1ae46b0914",
+      "relationship": "context_only_not_merged_or_modified"
+    },
+    "source_system": "NARA",
+    "collection_url": "https://catalog.archives.gov/id/493468575",
+    "direct_document_urls_verified": false,
+    "source_pdf_directory": "data/raw/nara/493468575/pdfs",
+    "verification": "Read-only original PDF, asset and database checks; no inference or index writes."
+  },
+  "evaluation_caveats": [
+    "Supporting labels are intentionally non-exhaustive.",
+    "Size, motion, formation, shapes, colors and sensor topics overlap some development questions. New wording or source identity alone does not prove event independence.",
+    "Question 6 has a probable parallel report, 237UAP00447.pdf, outside positive labels pending review.",
+    "Grade what the returned passage contains, not just its filename/page.",
+    "Question and primary source acceptance does not constitute human grading of future returned passages."
+  ],
+  "questions": [
+    {
+      "number": 1,
+      "question": "Show reports of small UFOs.",
+      "evaluation_group": "ordinary_searches",
+      "test_focus": [
+        "reported_small_size"
+      ],
+      "relevance_criteria": "Require explicit small physical size, either qualitative or measured. Do not infer physical size solely from apparent angular size or distance.",
+      "review_status": "user_accepted_question_and_primary_source",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00024.pdf",
+          "page": 1,
+          "evidence": [
+            "were small,low,and stationary."
+          ],
+          "sha256": "a3001d9da98f0a40c4fced5aeca3021dd7e2c508aec82d12b17c4d4549dfa645",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "notes": "Small is qualitative; no measured dimensions are provided."
+    },
+    {
+      "number": 2,
+      "question": "Show reports of slow-moving UFOs.",
+      "evaluation_group": "ordinary_searches",
+      "test_focus": [
+        "reported_slow_movement"
+      ],
+      "relevance_criteria": "Require explicit slow movement of the phenomenon. The speed of a reporting aircraft or an uncorrelated nearby radar target alone is insufficient.",
+      "review_status": "user_accepted_question_and_primary_source",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00037.pdf",
+          "page": 1,
+          "evidence": [
+            "UFO had a white flashing light, slow moving"
+          ],
+          "sha256": "0a929cdf2df8ab7d272de16dc6c870d80e0a902840054c818c393f6b87c4d494",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "notes": "Do not automatically assign the nearby primary target's reported 20 knots to the observed object."
+    },
+    {
+      "number": 3,
+      "question": "Are there reports of UFOs appearing to fly in formation?",
+      "evaluation_group": "ordinary_searches",
+      "test_focus": [
+        "apparent_formation"
+      ],
+      "relevance_criteria": "Require apparent formation flight or coordinated formation movement. Multiple lights or multiple reporting aircraft alone are insufficient.",
+      "review_status": "user_accepted_question_and_primary_source",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00047.pdf",
+          "page": 1,
+          "evidence": [
+            "that appeared like a formation flight flying overhead northeast bound."
+          ],
+          "sha256": "c51a59fa8c751fed75903aac4d66a61109a9ff55635621eae89729f1f5966fd1",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "notes": "Preserve the observer's qualification; formation is not confirmed."
+    },
+    {
+      "number": 4,
+      "question": "Are there reports of pilots photographing or filming UFOs?",
+      "evaluation_group": "ordinary_searches",
+      "test_focus": [
+        "pilot_recording_activity"
+      ],
+      "relevance_criteria": "Require a pilot reporting taking photos or video of the phenomenon. Media availability is not required. A request for footage, attached media without pilot attribution, or recording only by nonpilots is insufficient.",
+      "review_status": "user_accepted_question_and_primary_source",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00054.pdf",
+          "page": 1,
+          "evidence": [
+            "PIC stated he was taking pictures and video of the object."
+          ],
+          "sha256": "339350d9a0f7d66cc6472f9a7c2446c75718588c20334f8f41afe25c0ad4eb52",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "notes": "Recording activity does not establish availability or authenticity of the media."
+    },
+    {
+      "number": 5,
+      "question": "Show reports of diamond-shaped UFOs.",
+      "evaluation_group": "ordinary_searches",
+      "test_focus": [
+        "reported_diamond_shape"
+      ],
+      "relevance_criteria": "Require an object explicitly described as diamond shaped or equivalent wording. A diamond arrangement of lights without an object-shape description does not fully support this question.",
+      "review_status": "user_accepted_question_and_primary_source",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00056.pdf",
+          "page": 1,
+          "evidence": [
+            "described as white and diamond shaped"
+          ],
+          "sha256": "7dc9e6354fa1a3aba543c4bd371ff00dc644113cf922078a7da1ff2a4b8000fd",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "notes": "Reported appearance does not establish the object's identity."
+    },
+    {
+      "number": 6,
+      "question": "Are there reports of UFO lights changing colors?",
+      "evaluation_group": "ordinary_searches",
+      "test_focus": [
+        "reported_color_change"
+      ],
+      "relevance_criteria": "Require explicit changes in light color over time. Multiple differently colored lights, brightness changes, flashing or pulsation alone are insufficient.",
+      "review_status": "user_accepted_question_and_primary_source",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00148.pdf",
+          "page": 1,
+          "evidence": [
+            "Lights were changing colors and\nbrightness"
+          ],
+          "sha256": "736df4c50f30db2a2982c564096c6a2b1b8a25412738e79364b475fa635ab84f",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "notes": "237UAP00447.pdf appears to be a parallel account; it remains a review candidate outside positive labels.",
+      "related_source_review_candidates": [
+        {
+          "filename": "237UAP00447.pdf",
+          "page": 1,
+          "relationship": "appears_to_be_parallel_report_same_event",
+          "status": "not_in_positive_labels",
+          "rationale": "Matching AAL2399, 2023-02-01, position west of BNA, flight level and changing red/green/white lights. Separate archival assets; do not count as independent corroboration."
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "question": "Were any UFO reports later traced to errors in radar data?",
+      "evaluation_group": "ordinary_searches",
+      "test_focus": [
+        "radar_data_error_explanation"
+      ],
+      "relevance_criteria": "Require a later assessment attributing the report to erroneous radar data. Non-observation, lack of correlation alone, or an unspecified false alarm is insufficient. Do not infer equipment malfunction.",
+      "review_status": "user_accepted_question_and_primary_source",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00201.pdf",
+          "page": 1,
+          "evidence": [
+            "2239\nCLOSEOUT: Report determined to be erroneous and uncorrelated radar data."
+          ],
+          "sha256": "dd8158d521e5e2987455a7d1f4c91c1366356f3cbdf0eefe7a45fef079f444bf",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "notes": "This is a radar-originated report, not a confirmed visual sighting or proven hardware failure."
+    },
+    {
+      "number": 8,
+      "question": "Show reports of UFOs described as metallic.",
+      "evaluation_group": "ordinary_searches",
+      "test_focus": [
+        "reported_metallic_appearance"
+      ],
+      "relevance_criteria": "Require an explicit metallic or metal-like appearance. Silver color alone is insufficient. Reported appearance does not establish composition.",
+      "review_status": "user_accepted_question_and_primary_source",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00299.pdf",
+          "page": 1,
+          "evidence": [
+            "was described as metallic."
+          ],
+          "sha256": "aaac082bbc8816132addb75fbfbd29147cb3269fcb966a7872497211d76c1b44",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "notes": "The pilot could not identify the object."
+    },
+    {
+      "number": 9,
+      "question": "Show reports of UFOs climbing very rapidly.",
+      "evaluation_group": "ordinary_searches",
+      "test_focus": [
+        "reported_rapid_ascent"
+      ],
+      "relevance_criteria": "Require explicit rapid upward movement of the phenomenon. Fast horizontal motion, unspecified maneuvering, high altitude or the reporting aircraft climbing is insufficient. Qualitative speed descriptions qualify.",
+      "review_status": "user_accepted_question_and_primary_source",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00338.pdf",
+          "page": 1,
+          "evidence": [
+            "climbing 5,000 to 6,000 feet\n\"faster than anything he has ever experienced.\""
+          ],
+          "sha256": "94df08bee4b1792ad579ddfe40f0121785d1acd13abe05ac7760346cb1cce76d",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "notes": "A reported exceptional climb is not an instrumentally verified climb rate."
+    },
+    {
+      "number": 10,
+      "question": "Are there reports where pilots saw UFOs that were not observed on air traffic control radar?",
+      "evaluation_group": "ordinary_searches",
+      "test_focus": [
+        "aircraft_visual_report_atc_radar_nonobservation"
+      ],
+      "relevance_criteria": "Require an aircraft visual account and explicit ATC radar non-observation for the same encounter. Silence about radar, TCAS non-observation alone or ground-only observation is insufficient.",
+      "review_status": "user_accepted_question_and_primary_source",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00384.pdf",
+          "page": 1,
+          "evidence": [
+            "unknown phenomenon was several orbs traveling multiple directions at approximately FL400 to FL600.",
+            "The UAP was not\nobserved on ATC facility radar system."
+          ],
+          "sha256": "7b3295d9dd7147897192b645260e8a6850a8cab281fb6be7dcb7c9dc4a411158",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "notes": "Radar non-observation does not establish stealth. Existing Q21 instead requires ATC detection and TCAS non-detection."
+    }
+  ]
+}

@@ -1,6 +1,29 @@
 # UAP Oracle: local retrieval foundation
 
-Local semantic search over original NARA FAA PDFs. The API returns source-backed passages, not generated answers. Report text describes claims in records; it is not an official finding.
+Local document retrieval over original NARA FAA PDFs. The API returns source-backed passages, not generated answers. Report text describes claims in records; it is not an official finding.
+
+## Current state and navigation
+
+The supplied 575-PDF collection has been imported and the token-safe retrieval
+foundation is implemented. Commits `2b1a7a3` and `3542846` preserve the foundation
+and opt-in hybrid integration respectively. This documentation includes remaining
+local evidence and work-log updates; it does not imply all files are committed.
+
+| Path | Supported behavior |
+| --- | --- |
+| `uap inventory`, `uap ingest`, `uap migrate` | Configurable local inputs, repeatable import, ordered SQL migrations |
+| `/api/search` (omitted mode or `standard`) | Narrative vectors and aviation glossary by default; other selectors remain optional |
+| `/api/search?search_mode=hybrid-v1` | Fixed evaluated BM25/vector fusion + MiniLM preset; opt-in |
+| `context=adjacent`, `/api/assets/{asset_id}` | Optional cited neighbors and original local PDF recovery |
+| `uap index-sentences`, `uap audit-tokens`, `uap evaluate` | Sentence backfill, token audit and known-source regression evaluation |
+
+Use the [documentation map](docs/README.md) for implementation notes and open
+handoff gaps. [Regression guidance](benchmarks/REGRESSION.md) identifies the
+reviewed questions and judgments to preserve. `benchmarks/diagnostics/` contains
+historical experiments and explicit reproduction helpers, not an alternate
+application or a recommended tuning backlog. Dated reports retain their original
+results and paths. Further experiments and feature development are outside this
+consolidation.
 
 ## Setup
 
@@ -14,7 +37,7 @@ uv run uap migrate
 
 Compose exposes PostgreSQL with pgvector on `127.0.0.1:5433`. The application defaults to `postgresql://uap:uap_local@localhost:5433/uap_oracle`; set `DATABASE_URL` to override it. The first embedding run downloads `BAAI/bge-small-en-v1.5` into `data/cache/fastembed`. Original PDFs are copied unchanged to `data/assets` and never stored in PostgreSQL. `data/` is ignored by Git.
 
-The supplied local sample uses `data/raw/nara/493468575/catalog-export-493468575.json` and `data/raw/nara/493468575/pdfs/`. Override either input path when working with the full archive:
+The supplied local corpus uses `data/raw/nara/493468575/catalog-export-493468575.json` and `data/raw/nara/493468575/pdfs/`. Override either input path when working with the full archive:
 
 ```sh
 uv run uap inventory --zip /absolute/path/to/493468575.zip --metadata /absolute/path/to/catalog-export-493468575.json
@@ -22,7 +45,7 @@ uv run uap ingest --limit 1
 uv run uap ingest --zip /absolute/path/to/493468575.zip --metadata /absolute/path/to/catalog-export-493468575.json
 ```
 
-`--pdf-dir` accepts an extracted directory instead of `--zip`; `--limit` processes a small first slice. `inventory` reports names, sizes, and hashes without writing to the database. Ingestion records per-file failures in `processing_events` and prints processed/skipped/failed counts. Re-running unchanged files skips them. The full ZIP has not yet been inspected, so its actual entries and count remain to be verified.
+`--pdf-dir` accepts an extracted directory instead of `--zip`; `--limit` processes a small first slice. `inventory` reports names, sizes, and hashes without writing to the database. Ingestion records per-file failures in `processing_events` and prints processed/skipped/failed counts. Re-running unchanged files skips them. The supplied extracted directory contains 575 PDFs; the original ZIP path remains unspecified. A newly supplied ZIP still requires inventory and entry validation.
 
 Start local search:
 
@@ -32,32 +55,6 @@ curl 'http://127.0.0.1:8000/api/search?q=hovering%20lights&limit=5'
 ```
 
 Each result includes a PDF page range, collection URL, nullable direct document URL, original filename, hash, extraction status summary, and `/api/assets/{asset_id}` link to the local original PDF. The collection page is never presented as a direct document citation. Use `collection_id=nara-493468575` to restrict a search.
-
-The FAA collection now indexes verbatim `REMARKS` / `DESCRIPTION` narratives
-under chunking version `page-aware-narrative-2000-v2`. Complete extracted page
-text and original PDFs remain intact. Chunk metadata records end-exclusive
-character offsets into page text. Recognized SKYWATCH footers are excluded;
-unknown layouts, continuation pages, missing headings, and empty narratives
-fall back to full-page text with an explicit selection reason. Other collections
-retain full-page chunking. The 2,000-character cap and page references still apply.
-
-To upgrade an existing index, run `uv run uap ingest` with the same input paths.
-The changed chunking version rebuilds chunks and embeddings; a second unchanged
-run skips them. No SQL migration is needed. Existing stored chunks are replaced,
-so old chunk IDs in saved results are historical references; original document
-identities, page text, and PDFs are retained. Earlier benchmark reports remain
-available for comparison. Narrative chunking does not add sentence windows,
-lexical retrieval, or rank fusion.
-
-Search now uses the versioned [aviation query glossary](docs/aviation-glossary.md)
-by default. It adds matched aviation definitions only to query embedding input;
-the original question and source passages remain unchanged. Use
-`glossary=off` on `/api/search`, or `uap evaluate --glossary off`, to reproduce
-unexpanded queries. No reindexing is needed. Responses and evaluation artifacts
-record the glossary identity and actual derived input. In the
-[glossary comparison](benchmarks/baseline-003-glossary.md), Q22 improved from rank
-12 to 1 and hits @5 rose from 17/26 to 18/26 with no lost top-five hits. Only two
-questions triggered expansion; broader vocabulary needs further evaluation.
 
 ### Optional hybrid search
 
@@ -89,6 +86,66 @@ explain the fixed settings, score meanings and request-local lexical index. The
 full support for 14/20 questions versus 11/20 under the optional reference;
 complex relationships remain imperfect. This mode is opt-in, with defaults unchanged.
 
+### Optional neighboring context
+
+Add `context=adjacent` to expose neighboring chunks from each returned document:
+
+```sh
+curl --get 'http://127.0.0.1:8000/api/search' \
+  --data-urlencode 'q=Which report about a child believed to be aboard a UFO-shaped balloon later recorded that he had been found safe at home?' \
+  --data 'collection_id=nara-493468575' --data 'context=adjacent'
+```
+
+The default is `context=off`; omitted/off requests retain the existing response
+shape. With `adjacent`, each result gains `context.profile`, `context.passages`,
+`context.added_characters` and the configured bounds. Results without neighbors
+have an empty `context.passages` list.
+
+The versioned `adjacent-chunks-v1` policy adds at most the previous and next
+chunk from the same document/chunking version, with at most 4,000 added source
+characters per result. Whole chunks are skipped if they exceed that budget;
+text is not clipped. Each additional excerpt has its own `chunk_id`, PDF page
+range, `page_spans`, original-PDF `source` link and `extraction_ok` status. It is
+marked `ranked: false` and has no relevance score. Neighbors appear previous
+then next; the ranked primary excerpt remains in `passage`.
+
+Context is attached after final ranking/fusion and is never embedded or sent
+to the reranker. Primary scores, matches, page ranges and ordering stay intact.
+This improves context within returned documents; it does not retrieve different
+documents or recover sources ranked below the result cutoff. It works with both
+retrieval modes, reranking off/on, the spacing view and the multi-query policy.
+If the primary source changes between search and context loading, the optional
+request returns HTTP 409 and asks the client to repeat the query. No migration,
+reindex or additional model is needed. See the
+[API implementation and verification](docs/adjacent-context-api-20261108.md).
+
+The FAA collection now indexes verbatim `REMARKS` / `DESCRIPTION` narratives
+under chunking version `page-aware-narrative-token-v3`. Complete extracted page
+text and original PDFs remain intact. Chunk metadata records end-exclusive
+character offsets into page text. Recognized SKYWATCH footers are excluded;
+unknown layouts, continuation pages, missing headings, and empty narratives
+fall back to full-page text with an explicit selection reason. Other collections
+retain full-page selection. The 2,000-character cap and page references still apply,
+with additional checks against both actual model tokenizers. Overlong spans split
+at fitting whitespace boundaries, with a character fallback for unbroken text.
+
+To upgrade an existing index, run `uv run uap ingest` with the same input paths.
+The changed chunking version rebuilds chunks and embeddings; a second unchanged
+run skips them. No SQL migration is needed. Existing stored chunks are replaced,
+so old chunk IDs in saved results are historical references; original document
+identities, page text, and PDFs are retained. Earlier benchmark reports remain
+available for comparison. Narrative chunking is separate from sentence retrieval and the optional hybrid ranking preset.
+
+Search now uses the versioned [aviation query glossary](docs/aviation-glossary.md)
+by default. It adds matched aviation definitions only to query embedding input;
+the original question and source passages remain unchanged. Use
+`glossary=off` on `/api/search`, or `uap evaluate --glossary off`, to reproduce
+unexpanded queries. No reindexing is needed. Responses and evaluation artifacts
+record the glossary identity and actual derived input. In the
+[glossary comparison](benchmarks/baseline-003-glossary.md), Q22 improved from rank
+12 to 1 and hits @5 rose from 17/26 to 18/26 with no lost top-five hits. Only two
+questions triggered expansion; broader vocabulary needs further evaluation.
+
 ## OCR and container option
 
 Native PyMuPDF extraction runs first. Pages with fewer than 12 words invoke Tesseract OCR; page records retain method, status, word count, and OCR confidence. Install Tesseract on the host, or use the optional app container (which includes it):
@@ -102,7 +159,7 @@ docker compose --profile app up -d app
 
 The container reads the repository's `data/` directory. For an external ZIP or JSON path, copy it under `data/` or add a local volume mount. On the current workstation, Tesseract 5.3.4 and English language data have been verified; the container remains an alternative to installing host OCR dependencies.
 
-## Checks and known limits
+## Checks, index state and known limits
 
 ```sh
 uv run pytest -q
@@ -110,16 +167,81 @@ UAP_TEST_DB=1 uv run pytest -q  # includes database idempotence and duplicate-ha
 docker compose run --rm app pytest -q
 ```
 
-The current local batch contains 176 PDFs across 177 pages (175 single-page reports and one two-page report), all ingested with native extraction status `ok`. The expansion added 119 PDFs and retained the existing 57; a repeat run skipped all 176 without failures. Original hashes, PDF page counts, and chunk text/page spans were verified, with 176 narrative chunk embeddings and 731 sentence embeddings. Representative pages, including both pages of the two-page report, were visually compared with extracted text. See the [ingestion work log](docs/work-log/2026-11-07.md#expanded-local-corpus-ingestion). A generated image-only PDF exercises real Tesseract OCR; scanned pages from the full archive still need review. The NARA JSON is series-level metadata and reports 575 items, not per-file titles or document URLs. The importer preserves both source fields labeled `Latitude` without relabeling either. Parsed document dates and titles are derived from page text and should be reviewed on broader samples. The unchanged best reference configuration achieved 20/26 known-source hits @5 on the expanded corpus, versus 25/26 on 57 PDFs, with zero errors; see the [expanded-corpus benchmark](benchmarks/baseline-009-expanded-corpus.md). Relevance labels remain incomplete. Review NARA rights and restrictions before public PDF redistribution.
+The local index contains all 575 supplied PDFs across 576 pages, matching the series metadata's item count. The [initial full ingestion report](docs/full-corpus-ingestion-20261108.md) records the staged import and frozen historical index. The subsequent [token-safe upgrade](docs/token-safe-indexing-20261108.md) rebuilt representations into 578 parent embeddings and 2,248 sentence embeddings. Both imports had zero failures; the latest repeat skipped all 575 without changing document data. Original document identities/metadata, page text and PDF assets remain intact; chunk/sentence identities changed with their processing versions.
+
+All pages use native extraction with status `ok`; none requires the current OCR fallback. The existing image-only fixture separately exercises real Tesseract OCR. The token-safe upgrade fixes the earlier long-report embedding truncation and focused MiniLM HTTP 422 failure. Parents and sentences now fit BGE's 512-token input and MiniLM's pair budget, including the optional spacing view. MiniLM reserves 128 content tokens for each query/formulation; over-budget queries return HTTP 422 with a shortening instruction. Prepared embedding queries are separately checked after glossary/hints and fail explicitly above 512 tokens. No input is silently clipped by these paths.
+
+Upgrade an existing index using the same original input paths, then audit it:
+
+```sh
+uv run uap ingest --pdf-dir data/raw/nara/493468575/pdfs \
+  --metadata data/raw/nara/493468575/catalog-export-493468575.json
+uv run uap audit-tokens --collection nara-493468575
+```
+
+Snapshot the database before upgrading if historical chunk identities are needed.
+The upgrade replaces chunks/sentences; `index-sentences` alone cannot repair
+oversized parent chunks. No SQL migration is needed. Ingestion uses the pinned
+MiniLM tokenizer for sizing even when reranking is disabled; it downloads only
+that tokenizer when needed, without initializing the reranker inference model.
+The read-only audit checks stored/derived budgets, sentence completeness/spans,
+tokenizer identity and runtime token IDs. Run it after ingestion finishes; mixed
+old/new versions during an upgrade fail the audit explicitly.
+
+Before the token-safe upgrade, the unchanged optional reference achieved **29/50 known-source hits @5** on 575 PDFs, versus 42/50 on 176. Existing questions changed 20→8/26; new questions 22→21/24, with zero search errors. The [fresh token-safe reference](benchmarks/baseline-013-token-safe-575.md) reproduces 29/50 under v3 and 39/50 under the reviewed v4 labels. Several unjudged new passages directly support questions whose historical filenames were missed; labels remain incomplete. See the [full-corpus comparison](benchmarks/baseline-011-full-575.md). The NARA JSON is series-level metadata, not per-file titles or document URLs. Original repeated `Latitude` labels are preserved. Parsed dates/titles are derived and remain reviewable. Review source rights/restrictions before public PDF redistribution.
 
 See [overview.md](overview.md) for Phase 1 scope and [docs/decisions.md](docs/decisions.md) for implementation choices.
 
-Draft retrieval benchmark questions and supporting evidence are in
-[benchmarks/](benchmarks/README.md). Run the current 26-question development baseline:
+The separate [new twenty-question evaluation set](benchmarks/faa_questions_fresh_v2.json)
+is finalized: ten ordinary and ten harder searches, including the approved Q20
+replacement. The [first evaluation](benchmarks/baseline-015-fresh-v2-defaults-vs-reference-20261109.md)
+measures **8/20 defaults versus 9/20 optional-reference known-source hits @5**:
+ordinary 3/10→4/10, harder 5/10→5/10. Reference gains Q2/Q7 and loses Q1.
+Five repetitions are stable; warm in-process p50/p95 are 36.45/41.00 ms versus
+822.81/956.50 ms. Integrity checks pass and defaults remain unchanged. The
+[blinded passage review](benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.md)
+is complete (164/164 user-confirmed cards). The [judged followup](benchmarks/fresh-v2-judged-review-20261109.md)
+finds full-support Precision@5 **15% versus 16%**, with at least one full result
+for **12/20 versus 11/20 questions**. This was assistant-assisted, configuration-masked
+review; partial support remains separate. Defaults remain unchanged. Keep these
+source-derived group results separate from the existing development set.
+
+Retrieval benchmark questions and supporting evidence are in
+[benchmarks/](benchmarks/README.md). The latest [v7 labels](benchmarks/faa_questions_v7.json)
+retain earlier additions and add Q5's rank-three source alongside its original.
+The [fresh v7 defaults/reference comparison](benchmarks/baseline-014-defaults-vs-reference-v7.md)
+measures **30/50 (60%) known-source hits @5 under actual API defaults** and
+**42/50 (84%) under the optional reference**, gaining thirteen questions and
+losing Q22. Warm in-process median times are about 36/882 ms; these are single-pass
+observations, not load tests. Both runs have zero search errors and verified
+citations; Q38 still needs neighboring context for complete evidence. Defaults
+remain unchanged. The subsequent twenty-question passage review is complete;
+those exposed questions now serve as regressions.
+Q5's rank-five partial candidate remains outside the
+positive labels; see the [Q5 decision](docs/reviews/q5-label-decision-20261108.md),
+the [Q14 review](docs/reviews/q14-label-decision-20261108.md),
+the [Q41 review](docs/reviews/q41-label-decision-20261108.md)
+and the [earlier review qualifications](docs/reviews/faa-label-decisions-20261108.md).
+The [label-only rescore](benchmarks/baseline-012-v4-label-rescore.md) gives
+**39/50 known-source hits @5 (78%)**, versus 29/50, on the same saved rankings
+from before the token-safe upgrade. This changes evaluation credit, not model
+behavior. A [fresh run on the token-safe index](benchmarks/baseline-013-token-safe-575.md)
+reproduces 29/50 with v3 and 39/50 with v4, with zero errors or truncation.
+Q38 still returns the correct PDF and safe-at-home update, but its smaller chunk
+omits the earlier UFO-shaped-balloon context; unchanged hit counts do not imply
+unchanged passage completeness. A separate [offline neighboring-context experiment](benchmarks/neighbor-context-results-20261108.md)
+restores that missing context with one cited neighboring chunk. The optional
+`context=adjacent` API feature now exposes that context after ranking. Run the latest dataset with application defaults:
 
 ```sh
-uv run uap evaluate --questions benchmarks/faa_questions.json --limit 5
+uv run uap evaluate --questions benchmarks/faa_questions_v7.json --limit 5
 ```
+
+Historical v3 results and label bytes remain preserved. The measured optional reference uses the explicit command in the
+[full-corpus report](benchmarks/baseline-011-full-575.md). Preserve the original
+26-question JSON for historical comparisons and report v3's existing/new groups
+separately. Dataset metadata records its pre-run creation snapshot; dated run
+artifacts record actual evaluations.
 
 This uses the same search function as the API without needing a server. It saves
 ranked passages, configuration, corpus fingerprints, errors, and known-source
@@ -131,7 +253,7 @@ The [updated label report](benchmarks/baseline-001-labels-v2.md) records the res
 after five additional supporting labels were confirmed. Dated implementation and
 verification notes are maintained in the [work log](docs/work-log/README.md).
 
-The current [narrative baseline](benchmarks/baseline-002-narrative.md) records the
+The historical [narrative baseline](benchmarks/baseline-002-narrative.md) records the
 verified reindex: known-source hits @5 increased from 15/26 to 17/26 and MRR @5
 from 0.310 to 0.511. Q2 and Q22 regressed; Q1 still misses at five. Labels and
 questions were unchanged, and these remain development-set measurements.
@@ -141,7 +263,7 @@ questions were unchanged, and these remain development-set measurements.
 Ingestion now retains the complete narrative embedding and also stores a vector
 for each verbatim sentence in a separate `sentence_embeddings` table. Sentence
 records include the parent chunk, model/revision, representation version
-`punctuation-sentences-v1`, chunk offsets and original page character spans.
+`punctuation-token-safe-v2`, chunk offsets and original page character spans.
 PDFs, page text, narrative chunks and narrative vectors remain intact.
 
 Apply the additive migration, then backfill an existing collection from stored
@@ -184,7 +306,8 @@ a collection filter). Narrative-only mode remains usable. No frontend toggle is
 required.
 
 Sentence splitting uses punctuation followed by whitespace/end, preserves
-verbatim source spans, and leaves decimals intact. Abbreviations can split
+verbatim source spans, and leaves decimals intact. Overlong sentences also split
+to fit the token budgets. Abbreviations can split
 incorrectly; sentences spanning existing chunk boundaries remain separate
 fragments. Narrative vectors retain context for relationships spanning sentences.
 Exact maximum-score search and completeness checks suit this small local corpus;
@@ -221,9 +344,9 @@ Both `retrieval` modes support reranking. `reranker=off` remains the default.
 least the requested result `limit`. The pool contains unique documents selected
 by the existing cosine search. The reranker reads the original question, without
 appended glossary definitions, together with each candidate's entire parent
-chunk. These chunks contain the complete narratives in the current 57-report
-corpus; longer future reports may have several chunks, and only the retrieved
-parent chunk is reviewed. The first-stage aviation glossary remains unchanged.
+chunk. Reports can have several token-safe chunks; only the retrieved parent
+chunk is reviewed, and related evidence can span other chunks. The first-stage
+aviation glossary remains unchanged.
 
 Returned passages, parent chunk IDs, first-stage `match` provenance and original
 PDF references are retained. `score` remains the original cosine similarity;
@@ -236,16 +359,59 @@ token counts and reranking duration. Evaluations also save candidate known-sourc
 metrics and total query latency.
 
 Reranker failure returns HTTP 503 rather than silently falling back to another
-ordering. Query/passage pairs exceeding its 512-token limit return HTTP 422
-instead of silently clipping evidence. The largest tested benchmark pair was
-178 tokens. A reranker cannot recover a document outside its candidate pool, and
+ordering. Queries exceeding 128 content tokens or query/passage pairs exceeding
+512 tokens return HTTP 422 instead of silently clipping evidence. The documented
+[token-safe verification](docs/token-safe-indexing-20261108.md) captured 40 actual
+pairs, with a maximum of 392 tokens in that run; configured limits remain the contract.
+A reranker cannot recover a document outside its candidate pool, and
 relevance scoring does not certify facts or logical consistency.
 
-On the current development benchmark, top-10 reranking improved hits @5 from
+On the historical 26-question development benchmark, top-10 reranking improved hits @5 from
 21/26 to 22/26 and MRR from 0.647 to 0.734, recovering Q25. It did not recover
 Q21 and regressed Q5/Q22 within five. Median warm query time increased from about
 44 ms to 287 ms on this machine. See the [reranking report](benchmarks/baseline-005-reranker.md)
 for actual runs, provenance, and limitations. The profile remains optional.
+
+The [Q22 fixed-pool diagnosis](benchmarks/q22-ranking-results-20261108.md)
+recovers received-alert reports with query definitions or passage acronym
+expansion, but both fail negation and sensor-relation checks. These transformations
+remain diagnostic; production reranker inputs are unchanged.
+
+The [Q36 layout experiment](benchmarks/q36-remarks-layout-results-20261108.md)
+finds that verbatim REMARKS-only input moves its source from eighth to first in
+a fixed eleven-source pool and from rank 253 to 35 in combined retrieval. The
+source still misses the ten-candidate cutoff. One page matches this layout.
+The subsequent [temporal/negation screen](benchmarks/q36-temporal-screen-results-20261108.md)
+fails: all eight unsupported synthetic cases rank first separately, and positives
+beat only 3/8 matched negatives. The layout transformation remains experimental;
+these results do not justify further question-specific tuning or production adoption.
+
+The [Q24 Navy/USN test](benchmarks/q24-navy-terminology-results-20261108.md)
+recovers its manually included source through passage acronym expansion, but
+fails reporter-role, shape/size and negation checks, newly promoting a wrong-size
+case. Query-side definition alone leaves the source sixth. Neither preparation
+is adopted; first-stage candidate retrieval remains unresolved.
+
+The [Q3 depth comparison](benchmarks/q3-candidate-depth-results-20261108.md)
+recovers its original source at final rank one with twenty candidates instead
+of ten, without changing the query or passages. Shared scores remain exact.
+The subsequent [temporal/conjunction screen](benchmarks/q3-temporal-screen-results-20261108.md)
+fails: all fourteen unsupported synthetic cases rank first separately, and positives
+beat only 2/14 matched negatives. Source recovery stands as a narrow finding;
+production candidate depth remains unchanged pending broader evaluation.
+
+The [Q40 color/pulsation screen](benchmarks/q40-conjunction-screen-results-20261108.md)
+also fails despite reproducing its depth-fifteen source recovery. All sixteen
+unsupported synthetic cases rank first separately; positives win 14/32 matched
+comparisons. Both source recoveries remain narrow findings, without establishing
+reliable conjunction matching or justifying a production depth change.
+
+The proposed [broader reranker/relevance evaluation](benchmarks/reranker-relevance-evaluation-design-20261108.md)
+separates balanced semantic controls, human-judged real passages and end-to-end
+model/depth comparisons. It inventories the existing controls, addresses the
+cached alternative's batching sensitivity and defines proposed acceptance gates.
+The broader alternative-model study remains a plan. The separate fresh-v2 review
+and hybrid integration are complete; see the current documentation map.
 
 ### Optional narrow multi-query policy
 
@@ -321,9 +487,10 @@ uv run uap evaluate --retrieval narrative-sentences --reranker minilm-v1 \
   --text-view reviewed-spacing-v1 --query-hint aviation-v1
 ```
 
-This optional combination gives25/26 known-source hits@5 on the development set;
+This optional combination gave 25/26 known-source hits@5 on the historical
+26-question development set;
 Q14 and Q20 finish third, Q21 remains a miss. Q20 enters exactly at candidate
-rank10 and still has unsupported reports above it. Broader wording, military
+rank 10 and still has unsupported reports above it. Broader wording, military
 branches and larger corpora remain unvalidated. See
 `benchmarks/baseline-008-aviation-hints.md`.
 
@@ -331,6 +498,6 @@ The [Q21 investigation and disposition](benchmarks/q21-disposition-20261107.md)
 documents the remaining miss, glossary and reranker experiments, and the decision
 to defer further tuning of that question. The current glossary and optional
 configuration are retained; the experimental sensor-evidence checker is not
-integrated. Broader corpus validation and fresh human-reviewed questions are
-the next priorities. The 25/26 result is a development known-source hit rate,
+integrated. Subsequent full-corpus validation and twenty-question review are
+documented above; this disposition preserves the earlier decision. The 25/26 result is a development known-source hit rate,
 not answer accuracy or proof of generalization.

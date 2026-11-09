@@ -1,0 +1,297 @@
+{
+  "status": "design_and_local_input_inventory_only_no_new_scores",
+  "plan": {
+    "path": "benchmarks/reranker-relevance-evaluation-design-20261108.md",
+    "sha256": "1dcd5e374b22976690ac38320b87b75cc4ba0adbafbad299679db50bbbcdf11f"
+  },
+  "datasets": {
+    "development": {
+      "path": "benchmarks/faa_questions_v7.json",
+      "sha256": "88aad877281b4fc4f1648f463d6ee073820dc34c156953a6bf3baa1ae46b0914",
+      "question_count": 50,
+      "supporting_source_page_records": 72,
+      "labels_complete": false,
+      "new_graded_judgments": "not yet created"
+    },
+    "fresh": {
+      "planned_answerable_queries": 20,
+      "planned_optional_insufficient_evidence_diagnostics": 4,
+      "status": "not authored/reviewed/frozen"
+    }
+  },
+  "recent_controls": [
+    {
+      "question_group": "q22",
+      "exposure": "development_seen",
+      "kind": "synthetic_control_file",
+      "case_count": 10,
+      "positive_count": 2,
+      "unsupported_count": 8,
+      "files": [
+        {
+          "path": "benchmarks/diagnostics/q22/cases.json",
+          "sha256": "8cbc3835d9ef04ad91c946c9da15457a7cd177f626e9c38c6121ec830a4b3f05",
+          "exists": true,
+          "git_ignored_artifact": false
+        },
+        {
+          "path": "benchmarks/results/q22-ranking/20261109T000621035275Z/results.json",
+          "sha256": "6879e15eca3bf34cf744d9fe5140f3fc817021ddd273af8465d48db73b2b8bcc",
+          "exists": true,
+          "git_ignored_artifact": true
+        },
+        {
+          "path": "benchmarks/q22-ranking-results-20261108.md",
+          "sha256": "41c343e815ddd91ef0dae5a63b684731e6d22499b5cbd244f41c0014791ae115",
+          "exists": true,
+          "git_ignored_artifact": false
+        }
+      ],
+      "normalization_status": "pending reviewed schema/pair mapping; preserve original scores and condition identities"
+    },
+    {
+      "question_group": "q24",
+      "exposure": "development_seen",
+      "kind": "synthetic_control_file",
+      "case_count": 16,
+      "positive_count": 2,
+      "unsupported_count": 14,
+      "files": [
+        {
+          "path": "benchmarks/diagnostics/q24/navy_cases.json",
+          "sha256": "59d74bedf43f24e37ee3b2b549241a95db30cc0a374c4c83aa10b80385e9e0a1",
+          "exists": true,
+          "git_ignored_artifact": false
+        },
+        {
+          "path": "benchmarks/results/q24-navy-terminology/20261109T005029806956Z/results.json",
+          "sha256": "b699f08d34fb4dd9236e1d60e5a872c1c224274c9a14cd40ac67bc3d4cad1eb5",
+          "exists": true,
+          "git_ignored_artifact": true
+        },
+        {
+          "path": "benchmarks/q24-navy-terminology-results-20261108.md",
+          "sha256": "b649fc5dc800ca1b9fd360b6277e3e0e346782c37997e3fab01524938519ef90",
+          "exists": true,
+          "git_ignored_artifact": false
+        }
+      ],
+      "normalization_status": "pending reviewed schema/pair mapping; preserve original scores and condition identities"
+    },
+    {
+      "question_group": "q36",
+      "exposure": "development_seen",
+      "kind": "synthetic_control_file",
+      "case_count": 10,
+      "positive_count": 2,
+      "unsupported_count": 8,
+      "files": [
+        {
+          "path": "benchmarks/diagnostics/q36/temporal_cases.json",
+          "sha256": "17ca081750c3c11e85ca5e6ca625ad88b66a6b5c2b3b758aa2116eb40a66c6ca",
+          "exists": true,
+          "git_ignored_artifact": false
+        },
+        {
+          "path": "benchmarks/results/q36-temporal-screen/20261109T003838937651Z/results.json",
+          "sha256": "3d39aff11ea27f2f7363e2665a2f2bd7d076fc74ff6c5e770af1a916ff5bd430",
+          "exists": true,
+          "git_ignored_artifact": true
+        },
+        {
+          "path": "benchmarks/q36-temporal-screen-results-20261108.md",
+          "sha256": "e3eebde25d21b48fd100f2f168bf4dae4134796a8c01a8bfe52a82bb3961562e",
+          "exists": true,
+          "git_ignored_artifact": false
+        }
+      ],
+      "normalization_status": "pending reviewed schema/pair mapping; preserve original scores and condition identities"
+    },
+    {
+      "question_group": "q3",
+      "exposure": "development_seen",
+      "kind": "synthetic_control_file",
+      "case_count": 16,
+      "positive_count": 2,
+      "unsupported_count": 14,
+      "files": [
+        {
+          "path": "benchmarks/diagnostics/q3/temporal_cases.json",
+          "sha256": "ccbe495dd737b101d76e918b7eb731cc796269771f8d6e30716cfd55272d631b",
+          "exists": true,
+          "git_ignored_artifact": false
+        },
+        {
+          "path": "benchmarks/results/q3-temporal-screen/20261109T010143350294Z/results.json",
+          "sha256": "1480791278410bd67fea2714d337512781dfb6732c0179a833e9a7e244b82266",
+          "exists": true,
+          "git_ignored_artifact": true
+        },
+        {
+          "path": "benchmarks/q3-temporal-screen-results-20261108.md",
+          "sha256": "c5ee9409cce27c05806e9d31ba67890b38ecabd0bb85f38adf9cc64db3a17af9",
+          "exists": true,
+          "git_ignored_artifact": false
+        }
+      ],
+      "normalization_status": "pending reviewed schema/pair mapping; preserve original scores and condition identities"
+    },
+    {
+      "question_group": "q40",
+      "exposure": "development_seen",
+      "kind": "synthetic_control_file",
+      "case_count": 20,
+      "positive_count": 4,
+      "unsupported_count": 16,
+      "files": [
+        {
+          "path": "benchmarks/diagnostics/q40/conjunction_cases.json",
+          "sha256": "7adf232e5dc76a56c208cd60b4d840f9ab2174723813726cc8ab4d8a46bf00be",
+          "exists": true,
+          "git_ignored_artifact": false
+        },
+        {
+          "path": "benchmarks/results/q40-conjunction-screen/20261109T010642848056Z/results.json",
+          "sha256": "ebef11b173a4b794c99d1101d052ac874be2390ae2502276a45d9e50b3b50660",
+          "exists": true,
+          "git_ignored_artifact": true
+        },
+        {
+          "path": "benchmarks/q40-conjunction-screen-results-20261108.md",
+          "sha256": "22ab1faed9fa0e1c2e66b0b6dfe2ea63bec71f346a8c8903d9ef3d0d657a35fb",
+          "exists": true,
+          "git_ignored_artifact": false
+        }
+      ],
+      "normalization_status": "pending reviewed schema/pair mapping; preserve original scores and condition identities"
+    }
+  ],
+  "recent_counts": {
+    "cases": 72,
+    "positives": 12,
+    "unsupported": 60
+  },
+  "additional_control_inputs": [
+    {
+      "question_group": "q5",
+      "path": "benchmarks/diagnostics/q5/semantic_role_cases.json",
+      "sha256": "30e79cc2e2ad135aece08abda9f1871656d7984d2f34d3b6126705581491d949",
+      "inventory_item_count": 12,
+      "notes": "embedding-role controls; four families, three variants each; requires reranker adaptation",
+      "adoption_status": "pending semantic mapping/review",
+      "exposure": "development_seen"
+    },
+    {
+      "question_group": "q2",
+      "path": "benchmarks/results/q2-expanded-representation/20261108T022745073855Z/results.json",
+      "sha256": "1f871831c9e738343a433cdcf9524fb494f661f8c5d3b5f34aef83ecbc046c9b",
+      "inventory_item_count": 8,
+      "notes": "eight source variants plus query reversals; not all variants are synthetic negatives",
+      "adoption_status": "pending semantic mapping/review",
+      "exposure": "development_seen"
+    },
+    {
+      "question_group": "q14",
+      "path": "benchmarks/results/q14-wording-conditions/20261108T023946960948Z/results.json",
+      "sha256": "3a0acf69e62c96e89d11e46b391350f5905201ec047932a57188de27057ca121",
+      "inventory_item_count": 7,
+      "notes": "seven synthetic control-condition cases plus one real-source case; normalize historical synthetic identities",
+      "adoption_status": "pending semantic mapping/review",
+      "exposure": "development_seen"
+    },
+    {
+      "question_group": "q20",
+      "path": "benchmarks/results/q20-forced-pool/20261108T030111813005Z/results.json",
+      "sha256": "6652f19f5809f9eceac6ea2771404a54acf540dddb45718d220cbe98340fb1f0",
+      "inventory_item_count": 4,
+      "notes": "four synthetic reporter-role replacements plus real source; legacy 176-document pool",
+      "adoption_status": "pending semantic mapping/review",
+      "exposure": "development_seen"
+    },
+    {
+      "question_group": "q21",
+      "path": "benchmarks/diagnostics/q21/sensor_evidence_labels.json",
+      "sha256": "0addebffd2eeb4d2c8a68969030d36956eeace7b50e39e3737f8b0cc6f180ba1",
+      "inventory_item_count": 17,
+      "notes": "seventeen assertion-extraction fixtures; human_reviewed=false; not automatically ranking relevance labels",
+      "adoption_status": "pending semantic mapping/review",
+      "exposure": "development_seen"
+    }
+  ],
+  "additional_sources": [
+    {
+      "path": "benchmarks/results/token-safe-575-reference/20261108T191834108334Z/v4-label-score.json",
+      "sha256": "5760a51586573004ab4c575802926935c26e26f3949b2e5a89ed4609dba46881"
+    },
+    {
+      "path": "benchmarks/results/expanded-reranker-comparison/20261108T030713681857Z/results.json",
+      "sha256": "494c656e7faf6003c2eade9084f5c7d891fcc7630a8a43fa5dfd5f4afa2008d5"
+    },
+    {
+      "path": "docs/reviews/faa-label-review-20261108.json",
+      "sha256": "e46e116dd5a55b476bc575f0e4f364e75be4086784260bef4d0551d30b8279f8"
+    },
+    {
+      "path": "benchmarks/diagnostics/q21/reranker_query_preparation.py",
+      "sha256": "0cba05486311007b00adf3a77c748dca1660fa8ca9b5340fad4f7bf710ea2327"
+    }
+  ],
+  "models": [
+    {
+      "id": "minilm",
+      "weight_path": "data/cache/fastembed/rerank/models--Xenova--ms-marco-MiniLM-L-6-v2/snapshots/a09144355adeed5f58c8ed011d209bf8ee5a1fec/onnx/model.onnx",
+      "exists": true,
+      "weight_sha256": "c623d0bcb99f4622beb413eaef00cfbe5db20df9f1dd982da4b4f26022881870",
+      "bytes": 90992115,
+      "preflight_status": "not run; weight bytes read only"
+    },
+    {
+      "id": "bge_int8",
+      "weight_path": "data/cache/fastembed/rerank-experiments/models--onnx-community--bge-reranker-v2-m3-ONNX/snapshots/6f5ff65298512715a1e669753bc754d2bc8f367b/onnx/model_int8.onnx",
+      "exists": true,
+      "weight_sha256": "912fc1215c2dbff6499700534bd8d31253af01573861abbfc43afd1fab6cce5d",
+      "bytes": 570727094,
+      "preflight_status": "not run; weight bytes read only"
+    }
+  ],
+  "planned_arms": {
+    "canonical_batch_size": 1,
+    "batching_preflight": [
+      1,
+      16
+    ],
+    "provider": "CPUExecutionProvider",
+    "threads": 2,
+    "pipeline_candidate_depths": [
+      10,
+      20
+    ],
+    "final_limit": 5,
+    "q2_note": "Depth applies per formulation; union/fusion may contain more candidates. Historical 15/20 fixture pools are not primary pipeline arms."
+  },
+  "acceptance_policy": {
+    "status": "proposed_freeze_before_scoring_not_observed_results",
+    "control_pairwise_macro_min": 0.9,
+    "control_pairwise_per_group_min": 0.8,
+    "critical_contradiction_rank1_max": 0,
+    "fresh_ndcg5_absolute_gain_min": 0.05,
+    "full_support_precision5_max_decline": 0.02,
+    "development_known_source_net_loss_max": 1,
+    "reranker_p95_ms_max": 2000,
+    "reranker_p95_minilm_ratio_max": 3
+  },
+  "not_implemented": [
+    "normalized_control_registry",
+    "balanced_pools",
+    "human_graded_judgments",
+    "fresh_query_set",
+    "arbitrary_model_and_graded_metric_runner",
+    "new_comparative_scoring"
+  ],
+  "provenance_notes": [
+    "Modern historical fixtures are not independent holdout data.",
+    "Local ignored artifacts are required; plan does not make them reproducible from a clean checkout.",
+    "Legacy item counts have different meanings and must not be summed as accepted relevance cases.",
+    "No original labels, sources, index, application defaults or model cache contents changed."
+  ]
+}

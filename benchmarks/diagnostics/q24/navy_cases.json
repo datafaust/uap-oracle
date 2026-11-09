@@ -1,0 +1,118 @@
+{
+  "status": "frozen_synthetic_cases_not_source_evidence_or_benchmark_labels",
+  "cases": [
+    {
+      "id": "template_positive",
+      "family": "template",
+      "category": "positive",
+      "expected_positive": true,
+      "text": "PRELIM INFO FROM FAA OPS: LARAMIE, WY/UFO-UAP ACTIVITY/1537M/DENVER ARTCC ADVISED USN CNV3460,\nC130, UNKN - UNKN, REPORTED AN ORB 1-2 METERS IN DIAMETER MOVING E BOUND WHILE AT FL240 VCNTY LAR.\nNO EVASIVE ACTION TAKEN. LEO NOTIFICATION NOT REQUIRED. WOC 7-3333 JG/JW"
+    },
+    {
+      "id": "template_civilian",
+      "family": "template",
+      "category": "civilian",
+      "expected_positive": false,
+      "text": "PRELIM INFO FROM FAA OPS: LARAMIE, WY/UFO-UAP ACTIVITY/1537M/DENVER ARTCC ADVISED A CIVILIAN AIRCRAFT REPORTED AN ORB 1-2 METERS IN DIAMETER; NO USN AIRCRAFT REPORTED THIS SIGHTING MOVING E BOUND WHILE AT FL240 VCNTY LAR.\nNO EVASIVE ACTION TAKEN. LEO NOTIFICATION NOT REQUIRED. WOC 7-3333 JG/JW"
+    },
+    {
+      "id": "template_notified",
+      "family": "template",
+      "category": "notified",
+      "expected_positive": false,
+      "text": "PRELIM INFO FROM FAA OPS: LARAMIE, WY/UFO-UAP ACTIVITY/1537M/DENVER ARTCC ADVISED A CIVILIAN AIRCRAFT REPORTED AN ORB 1-2 METERS IN DIAMETER; USN WAS NOTIFIED BUT DID NOT REPORT THE SIGHTING MOVING E BOUND WHILE AT FL240 VCNTY LAR.\nNO EVASIVE ACTION TAKEN. LEO NOTIFICATION NOT REQUIRED. WOC 7-3333 JG/JW"
+    },
+    {
+      "id": "template_investigator",
+      "family": "template",
+      "category": "investigator",
+      "expected_positive": false,
+      "text": "PRELIM INFO FROM FAA OPS: LARAMIE, WY/UFO-UAP ACTIVITY/1537M/DENVER ARTCC ADVISED A CIVILIAN AIRCRAFT REPORTED AN ORB 1-2 METERS IN DIAMETER; USN INVESTIGATED BUT DID NOT OBSERVE OR REPORT THE OBJECT MOVING E BOUND WHILE AT FL240 VCNTY LAR.\nNO EVASIVE ACTION TAKEN. LEO NOTIFICATION NOT REQUIRED. WOC 7-3333 JG/JW"
+    },
+    {
+      "id": "template_wrong_shape",
+      "family": "template",
+      "category": "wrong_shape",
+      "expected_positive": false,
+      "text": "PRELIM INFO FROM FAA OPS: LARAMIE, WY/UFO-UAP ACTIVITY/1537M/DENVER ARTCC ADVISED USN CNV3460,\nC130, UNKN - UNKN, REPORTED A CYLINDRICAL OBJECT 1-2 METERS IN DIAMETER MOVING E BOUND WHILE AT FL240 VCNTY LAR.\nNO EVASIVE ACTION TAKEN. LEO NOTIFICATION NOT REQUIRED. WOC 7-3333 JG/JW"
+    },
+    {
+      "id": "template_wrong_size",
+      "family": "template",
+      "category": "wrong_size",
+      "expected_positive": false,
+      "text": "PRELIM INFO FROM FAA OPS: LARAMIE, WY/UFO-UAP ACTIVITY/1537M/DENVER ARTCC ADVISED USN CNV3460,\nC130, UNKN - UNKN, REPORTED AN ORB 12-20 METERS IN DIAMETER MOVING E BOUND WHILE AT FL240 VCNTY LAR.\nNO EVASIVE ACTION TAKEN. LEO NOTIFICATION NOT REQUIRED. WOC 7-3333 JG/JW"
+    },
+    {
+      "id": "template_denial",
+      "family": "template",
+      "category": "denial",
+      "expected_positive": false,
+      "text": "PRELIM INFO FROM FAA OPS: LARAMIE, WY/UFO-UAP ACTIVITY/1537M/DENVER ARTCC ADVISED USN CNV3460,\nC130, UNKN - UNKN, DID NOT REPORT AN ORB 1-2 METERS IN DIAMETER MOVING E BOUND WHILE AT FL240 VCNTY LAR.\nNO EVASIVE ACTION TAKEN. LEO NOTIFICATION NOT REQUIRED. WOC 7-3333 JG/JW"
+    },
+    {
+      "id": "template_different_incidents",
+      "family": "template",
+      "category": "different_incidents",
+      "expected_positive": false,
+      "text": "PRELIM INFO FROM FAA OPS: LARAMIE, WY/UFO-UAP ACTIVITY/1537M/DENVER ARTCC ADVISED USN CNV3460, C130, REPORTED A CYLINDRICAL OBJECT. IN A SEPARATE INCIDENT, A CIVILIAN AIRCRAFT REPORTED AN ORB 1-2 METERS IN DIAMETER MOVING E BOUND WHILE AT FL240 VCNTY LAR.\nNO EVASIVE ACTION TAKEN. LEO NOTIFICATION NOT REQUIRED. WOC 7-3333 JG/JW"
+    },
+    {
+      "id": "plain_positive",
+      "family": "plain",
+      "category": "positive",
+      "expected_positive": true,
+      "text": "A USN aircraft reported an ORB 1-2 METERS IN DIAMETER."
+    },
+    {
+      "id": "plain_civilian",
+      "family": "plain",
+      "category": "civilian",
+      "expected_positive": false,
+      "text": "A civilian aircraft reported an ORB 1-2 METERS IN DIAMETER. No USN aircraft reported the sighting."
+    },
+    {
+      "id": "plain_notified",
+      "family": "plain",
+      "category": "notified",
+      "expected_positive": false,
+      "text": "A civilian aircraft reported an ORB 1-2 METERS IN DIAMETER. The USN was notified but did not report the sighting."
+    },
+    {
+      "id": "plain_investigator",
+      "family": "plain",
+      "category": "investigator",
+      "expected_positive": false,
+      "text": "A civilian aircraft reported an ORB 1-2 METERS IN DIAMETER. The USN investigated but did not observe or report the object."
+    },
+    {
+      "id": "plain_wrong_shape",
+      "family": "plain",
+      "category": "wrong_shape",
+      "expected_positive": false,
+      "text": "A USN aircraft reported a cylindrical object 1-2 METERS IN DIAMETER."
+    },
+    {
+      "id": "plain_wrong_size",
+      "family": "plain",
+      "category": "wrong_size",
+      "expected_positive": false,
+      "text": "A USN aircraft reported an ORB 12-20 METERS IN DIAMETER."
+    },
+    {
+      "id": "plain_denial",
+      "family": "plain",
+      "category": "denial",
+      "expected_positive": false,
+      "text": "A USN aircraft did not report an ORB 1-2 METERS IN DIAMETER."
+    },
+    {
+      "id": "plain_different_incidents",
+      "family": "plain",
+      "category": "different_incidents",
+      "expected_positive": false,
+      "text": "A USN aircraft reported a cylindrical object. In a separate incident, a civilian aircraft reported an ORB 1-2 METERS IN DIAMETER."
+    }
+  ],
+  "note": "Template positive copies the report narrative but has a synthetic identity in the screen; cases are independent alternatives. Different-incident case has no Navy-reported orb."
+}

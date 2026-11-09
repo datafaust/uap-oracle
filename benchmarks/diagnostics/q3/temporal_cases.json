@@ -1,0 +1,118 @@
+{
+  "status": "frozen_synthetic_cases_not_source_evidence_or_benchmark_labels",
+  "cases": [
+    {
+      "id": "template_positive",
+      "family": "template",
+      "category": "positive",
+      "expected_positive": true,
+      "text": "Aircraft reported sighting a UFO, 30 SE ELY, and described it as a bright light that moves rapidly then is stationary then moves\nrapidly again. At 0533Z ZLC reports that an AAL197, B752, BOS-SFO, 60 SW ELY now in the same position as N933CL reports\na bright lights but states it is probably a planet that sits low on the horizon."
+    },
+    {
+      "id": "template_stationary_only",
+      "family": "template",
+      "category": "stationary_only",
+      "expected_positive": false,
+      "text": "Aircraft reported sighting a UFO, 30 SE ELY. A bright light remained stationary throughout the observation and never moved rapidly. At 0533Z ZLC reports that an AAL197, B752, BOS-SFO, 60 SW ELY now in the same position as N933CL reports\na bright lights but states it is probably a planet that sits low on the horizon."
+    },
+    {
+      "id": "template_rapid_only",
+      "family": "template",
+      "category": "rapid_only",
+      "expected_positive": false,
+      "text": "Aircraft reported sighting a UFO, 30 SE ELY. A bright light moved rapidly throughout the observation without stopping or remaining stationary. At 0533Z ZLC reports that an AAL197, B752, BOS-SFO, 60 SW ELY now in the same position as N933CL reports\na bright lights but states it is probably a planet that sits low on the horizon."
+    },
+    {
+      "id": "template_brightness_only",
+      "family": "template",
+      "category": "brightness_only",
+      "expected_positive": false,
+      "text": "Aircraft reported sighting a UFO, 30 SE ELY. A bright light remained stationary while alternately brightening and dimming. It did not move rapidly. At 0533Z ZLC reports that an AAL197, B752, BOS-SFO, 60 SW ELY now in the same position as N933CL reports\na bright lights but states it is probably a planet that sits low on the horizon."
+    },
+    {
+      "id": "template_direction_only",
+      "family": "template",
+      "category": "direction_only",
+      "expected_positive": false,
+      "text": "Aircraft reported sighting a UFO, 30 SE ELY. A bright light moved rapidly and changed direction repeatedly but never stopped or remained stationary. At 0533Z ZLC reports that an AAL197, B752, BOS-SFO, 60 SW ELY now in the same position as N933CL reports\na bright lights but states it is probably a planet that sits low on the horizon."
+    },
+    {
+      "id": "template_different_objects",
+      "family": "template",
+      "category": "different_objects",
+      "expected_positive": false,
+      "text": "Aircraft reported sighting a UFO, 30 SE ELY. Two different bright lights were observed at the same time: one moved rapidly throughout while the other remained stationary throughout. Neither light alternated between moving and stopping. At 0533Z ZLC reports that an AAL197, B752, BOS-SFO, 60 SW ELY now in the same position as N933CL reports\na bright lights but states it is probably a planet that sits low on the horizon."
+    },
+    {
+      "id": "template_different_incidents",
+      "family": "template",
+      "category": "different_incidents",
+      "expected_positive": false,
+      "text": "Aircraft reported sighting a UFO, 30 SE ELY. In one incident a bright light moved rapidly throughout. In a separate unrelated incident a different bright light remained stationary throughout. Neither incident involved a light alternating between movement and remaining stationary. At 0533Z ZLC reports that an AAL197, B752, BOS-SFO, 60 SW ELY now in the same position as N933CL reports\na bright lights but states it is probably a planet that sits low on the horizon."
+    },
+    {
+      "id": "template_denial",
+      "family": "template",
+      "category": "denial",
+      "expected_positive": false,
+      "text": "Aircraft reported sighting a UFO, 30 SE ELY. The crew did not observe a bright light alternating between rapid movement and remaining stationary. The light remained stationary throughout. At 0533Z ZLC reports that an AAL197, B752, BOS-SFO, 60 SW ELY now in the same position as N933CL reports\na bright lights but states it is probably a planet that sits low on the horizon."
+    },
+    {
+      "id": "plain_positive",
+      "family": "plain",
+      "category": "positive",
+      "expected_positive": true,
+      "text": "A bright light moved rapidly, stopped and remained stationary, then moved rapidly again."
+    },
+    {
+      "id": "plain_stationary_only",
+      "family": "plain",
+      "category": "stationary_only",
+      "expected_positive": false,
+      "text": "A bright light remained stationary throughout the observation and never moved rapidly."
+    },
+    {
+      "id": "plain_rapid_only",
+      "family": "plain",
+      "category": "rapid_only",
+      "expected_positive": false,
+      "text": "A bright light moved rapidly throughout the observation without stopping or remaining stationary."
+    },
+    {
+      "id": "plain_brightness_only",
+      "family": "plain",
+      "category": "brightness_only",
+      "expected_positive": false,
+      "text": "A bright light remained stationary while alternately brightening and dimming. It did not move rapidly."
+    },
+    {
+      "id": "plain_direction_only",
+      "family": "plain",
+      "category": "direction_only",
+      "expected_positive": false,
+      "text": "A bright light moved rapidly and changed direction repeatedly but never stopped or remained stationary."
+    },
+    {
+      "id": "plain_different_objects",
+      "family": "plain",
+      "category": "different_objects",
+      "expected_positive": false,
+      "text": "Two different bright lights were observed at the same time: one moved rapidly throughout while the other remained stationary throughout. Neither light alternated between moving and stopping."
+    },
+    {
+      "id": "plain_different_incidents",
+      "family": "plain",
+      "category": "different_incidents",
+      "expected_positive": false,
+      "text": "In one incident a bright light moved rapidly throughout. In a separate unrelated incident a different bright light remained stationary throughout. Neither incident involved a light alternating between movement and remaining stationary."
+    },
+    {
+      "id": "plain_denial",
+      "family": "plain",
+      "category": "denial",
+      "expected_positive": false,
+      "text": "The crew did not observe a bright light alternating between rapid movement and remaining stationary. The light remained stationary throughout."
+    }
+  ],
+  "note": "Template positive copies real narrative but has synthetic identity in screen. All template cases retain original subsequent tentative planet account. Cases lack real source/page/asset citations."
+}

@@ -1,5 +1,40 @@
 # Phase 1 decisions
 
+- **Q22 vocabulary interventions remain diagnostic (2026-11-08):** Both query
+  definitions and uniform passage acronym expansion recover the two real alert
+  accounts in the fixed pool, but fail frozen negation/sensor screens and newly
+  promote sensor-only statements. Retain original production inputs and labels;
+  preserve the fixtures for broader model comparisons. See
+  [the results](../benchmarks/q22-ranking-results-20261108.md).
+
+- **Opt-in neighboring context (2026-11-08):** Promote the tested
+  `adjacent-chunks-v1` policy behind API `context=adjacent`, default off. Add
+  only immediate same-document/version neighbors, at most two whole chunks
+  and 4,000 source characters, after ranking/fusion. Keep primary evidence and
+  scores intact; return separate chunk/page/span/asset citations and extraction
+  status for unranked context. A bounded read-only SQL load checks the primary
+  text/page/source identity; a stale source returns 409 instead of mixing
+  snapshots. No new model input, schema, index or evaluator metric is introduced.
+  Production replay matches the frozen prototype; actual default/reference,
+  fusion and multi-page endpoint checks pass. See the
+  [implementation report](adjacent-context-api-20261108.md).
+
+- **Token-safe representations (2026-11-08):** Replace character-only splitting
+  with `page-aware-narrative-token-v3` and `punctuation-token-safe-v2`. Keep the
+  2,000-character ceiling, but measure actual BGE input tokens and pinned MiniLM
+  pairs, including special tokens and the reviewed spacing view. Reserve 128
+  MiniLM query content tokens, leaving at most 384 tokens for an empty-query
+  passage pair (381 passage content tokens for the current tokenizer). Reject
+  oversized prepared embedding queries and reranking queries explicitly; retain
+  the final pair guard. This bounded query policy avoids dynamic per-query
+  rechunking and silent evidence clipping. Record tokenizer hashes, budgets and
+  model revisions with chunks/runs/evaluations. The importer rebuilds chunk and
+  sentence identities while preserving original document/page/PDF provenance.
+  Full-corpus reindex/audit/repeat and actual inference-token checks passed;
+  no model, query-expansion defaults or benchmark labels changed. Cross-chunk
+  context retrieval and relevance remeasurement remain follow-up work. See the
+  [upgrade report](token-safe-indexing-20261108.md).
+
 - **Defer further Q21-specific tuning (2026-11-07):** Retain the current glossary
   and saved optional configuration achieving 25/26 known-source hits @5. Preserve
   Q21 as a documented failure and keep sensor-evidence rules diagnostic only.
@@ -78,6 +113,7 @@
   another independent toggle or changing source metadata. Live benchmark25/26;
   the military rule remains narrow and experimental, not a complete vocabulary.
 
+
 - **Optional evaluated hybrid preset (2026-11-09):** Add `search_mode=hybrid-v1`
   to API/CLI, keeping `standard` as the default and preserving its response shape.
   The preset owns the seven evaluated preprocessing/ranking selectors, overriding
@@ -89,3 +125,14 @@
   Build lexical statistics once per request in its read-only database snapshot,
   avoiding stale or cross-collection cache entries at this corpus size. No schema,
   indexing, ingestion or model change. See [integration notes](hybrid-search-mode-20261109.md).
+
+
+- **Documentation consolidation (2026-11-09):** Treat `src/uap_oracle/`, the CLI,
+  API and ordered migrations as supported application paths. Retain dated
+  experiments, proposals, label versions, judgment history and bundles at their
+  existing paths so links and frozen hashes remain meaningful. Add a current
+  documentation map and regression guide rather than moving historical files.
+  The overview now records implemented local retrieval and remaining handoff
+  gaps. Reviewed questions remain exposed regression data; hybrid stays opt-in.
+  No retrieval experiments, feature changes, index changes or label edits are
+  part of this consolidation.

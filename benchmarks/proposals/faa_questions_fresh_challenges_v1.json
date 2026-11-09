@@ -1,0 +1,522 @@
+{
+  "dataset_id": "faa-575-fresh-challenge-proposals-v1",
+  "collection_id": "nara-493468575",
+  "status": "draft_pending_user_review",
+  "labels_complete": false,
+  "created_at": "2026-11-09",
+  "parent_dataset_id": "faa-575-fresh-evaluation-v1",
+  "parent_dataset_path": "benchmarks/faa_questions_fresh_v1.json",
+  "parent_dataset_sha256": "f8735342580c038d2094ff9eed3cfe7ba237fd47013b9efc0c689a9470490f7f",
+  "numbering_note": "Proposed questions 11-20 for the separate twenty-question evaluation set. They have not been appended to the accepted dataset.",
+  "evidence_basis": "Fresh native extraction from ten original one-page PDFs equals stored complete page text; every evidence span and original/asset hash was verified. No human visual review or human graded relevance adjudication is asserted.",
+  "evaluation_status": "No retrieval or reranking run, scores, rank-based selection, index writes or model inference. Stored chunk boundaries inspected only for source layout.",
+  "selection_notes": "Assistant-authored source-derived proposals informed by the user suggestion for Q11 and known development failure classes. Not an independent representative-traffic holdout. Q20 explicitly reuses a source exposed in token-budget diagnostics. Overlap of every event family with all prior probes has not been exhaustively audited.",
+  "evaluation_groups": [
+    {
+      "group_id": "relationship_constraint_challenges",
+      "question_numbers": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    }
+  ],
+  "review_policy": "All ten questions, relevance criteria and positive sources remain proposals until user review. Do not merge automatically or score before review and completion of the intended evaluation set. Unlisted sources are unjudged, not irrelevant.",
+  "reporting_policy": "Report separately from ordinary questions and the existing fifty development questions. Keep Q20 prior exposure explicit. Assess complete evidence and attribution, not just filename/page hits. No current evaluator precision/nDCG or cross-chunk-completeness capability is implied.",
+  "provenance": {
+    "source_system": "NARA",
+    "collection_url": "https://catalog.archives.gov/id/493468575",
+    "direct_document_urls_verified": false,
+    "existing_development_dataset_sha256": "88aad877281b4fc4f1648f463d6ee073820dc34c156953a6bf3baa1ae46b0914"
+  },
+  "questions": [
+    {
+      "number": 11,
+      "question": "Are there UAP reports describing more than ten lights in a single sighting?",
+      "evaluation_group": "relationship_constraint_challenges",
+      "test_focus": [
+        "numerical_threshold",
+        "counted_entity"
+      ],
+      "relevance_criteria": "Require an explicitly reported count greater than ten lights in one observation. Ten exactly, an unspecified many, sums across sightings, aircraft counts, altitudes and distances do not qualify. A count of lights does not establish that many separate objects.",
+      "review_status": "proposed_pending_user_review",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00531.pdf",
+          "page": 1,
+          "evidence": [
+            "15 BRIGHT LIGHTS THAT APPEARED AND\nTHEN QUICKLY DISAPPEARED."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 477,
+              "char_end": 537
+            }
+          ],
+          "sha256": "5bb23084c91bf63571a2a948f483aabe2d5375ebcdd814c4c6a8f49b4d1492d6",
+          "review_status": "assistant_source_checked_pending_user_relevance_review"
+        }
+      ],
+      "notes": "Revises the user suggestion from more than ten UFOs to more than ten lights: the source does not establish fifteen separate objects. 00281 appears to be a parallel account.",
+      "source_layout_review": {
+        "current_chunking_version": "page-aware-narrative-token-v3",
+        "parent_chunk_count": 1,
+        "evidence_containing_chunk_indices": [
+          [
+            0
+          ]
+        ],
+        "scope": "Read-only stored layout check, not retrieval results; chunk identities/boundaries can change on reindex."
+      },
+      "related_source_review_candidates": [
+        {
+          "filename": "237UAP00281.pdf",
+          "relationship": "possible_parallel_report_same_event",
+          "status": "not_positive_label_pending_review"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "question": "Are there UFO reports from local police describing a possible balloon?",
+      "evaluation_group": "relationship_constraint_challenges",
+      "test_focus": [
+        "reporter_role",
+        "tentative_identification"
+      ],
+      "relevance_criteria": "Require local police as the reporting party and a tentative balloon description in the same report. Police merely notified or asked to investigate do not qualify. Do not infer that officers personally witnessed the phenomenon or confirmed its identity.",
+      "review_status": "proposed_pending_user_review",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00053.pdf",
+          "page": 1,
+          "evidence": [
+            "Arlington County Police Department reported an unidentified aerial phenomenon in the Fort Myer area. The unknown\nphenomenon was possibly a large balloon traveling eastbound at approximately 600 to 1000 feet."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 185,
+              "char_end": 392
+            }
+          ],
+          "sha256": "5c21c7a4e42b18a7c0f73a885c670d4afbc4af767b6323f5867a6f0c236896a2",
+          "review_status": "assistant_source_checked_pending_user_relevance_review"
+        }
+      ],
+      "notes": "The police are the reporting party; the source does not identify the individual original observer.",
+      "source_layout_review": {
+        "current_chunking_version": "page-aware-narrative-token-v3",
+        "parent_chunk_count": 1,
+        "evidence_containing_chunk_indices": [
+          [
+            0
+          ]
+        ],
+        "scope": "Read-only stored layout check, not retrieval results; chunk identities/boundaries can change on reindex."
+      }
+    },
+    {
+      "number": 13,
+      "question": "Did a civilian report a cylindrical UFO that neither air traffic controllers nor their radar observed?",
+      "evaluation_group": "relationship_constraint_challenges",
+      "test_focus": [
+        "original_reporter_role",
+        "relay_chain",
+        "dual_nonobservation"
+      ],
+      "relevance_criteria": "Require a civilian-origin observation of a cylindrical object, explicit ATC personnel non-observation and explicit ATC radar non-observation in the same encounter. The police/ATC relay does not make them eyewitnesses. Silence about either non-observation is insufficient.",
+      "review_status": "proposed_pending_user_review",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00323.pdf",
+          "page": 1,
+          "evidence": [
+            "ACECOMM (State Police unit located on AOA) received a call from a civilian on the ground at Rio Grande, NJ.",
+            "Person reported a cylindrical object at the intersection of RTE 9 and RTE 47.",
+            "The UAP was not observed on ATC facility radar system or by ATC personnel."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 184,
+              "char_end": 291
+            },
+            {
+              "page_number": 1,
+              "char_start": 319,
+              "char_end": 396
+            },
+            {
+              "page_number": 1,
+              "char_start": 429,
+              "char_end": 503
+            }
+          ],
+          "sha256": "71b8e0cc4c8d3842b4c18c22bf84b8d305e3d6777f60ada9860972eec3117df7",
+          "review_status": "assistant_source_checked_pending_user_relevance_review"
+        }
+      ],
+      "notes": "A civilian called a state-police unit, which notified the tower. 00581 appears to be a parallel account but does not necessarily contain all required exclusions.",
+      "source_layout_review": {
+        "current_chunking_version": "page-aware-narrative-token-v3",
+        "parent_chunk_count": 1,
+        "evidence_containing_chunk_indices": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "scope": "Read-only stored layout check, not retrieval results; chunk identities/boundaries can change on reindex."
+      },
+      "related_source_review_candidates": [
+        {
+          "filename": "237UAP00581.pdf",
+          "relationship": "possible_parallel_report_same_event",
+          "status": "not_positive_label_pending_review"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "question": "Are there reports where a pilot said the lights were not lasers and a nearby military range reported no activity or flares?",
+      "evaluation_group": "relationship_constraint_challenges",
+      "test_focus": [
+        "negation",
+        "two_attributed_exclusions"
+      ],
+      "relevance_criteria": "Require both the pilot rejecting lasers as the explanation and a queried nearby military range reporting no activity or deployed flares at the sighting time. A generic military mention, pilot uncertainty alone or only one exclusion is insufficient. These statements do not conclusively establish the phenomenon's cause.",
+      "review_status": "proposed_pending_user_review",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00076.pdf",
+          "page": 1,
+          "evidence": [
+            "ATC queried pilot for additional information and\nverified pilot did not think it was lasers. Nearby military range was queried and no range activity or flares deployed at the time of\nsighting."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 756,
+              "char_end": 948
+            }
+          ],
+          "sha256": "39b9329ee5daf114eccc61caf7a950d5c12c52779bc33d0845f2c12c4f289319",
+          "review_status": "assistant_source_checked_pending_user_relevance_review"
+        }
+      ],
+      "notes": "Keep the pilot's assessment separate from the range check; neither establishes a verified anomalous origin.",
+      "source_layout_review": {
+        "current_chunking_version": "page-aware-narrative-token-v3",
+        "parent_chunk_count": 1,
+        "evidence_containing_chunk_indices": [
+          [
+            0
+          ]
+        ],
+        "scope": "Read-only stored layout check, not retrieval results; chunk identities/boundaries can change on reindex."
+      }
+    },
+    {
+      "number": 15,
+      "question": "Are there reports of bright white lights explicitly described as not being a drone?",
+      "evaluation_group": "relationship_constraint_challenges",
+      "test_focus": [
+        "explicit_negation",
+        "aviation_abbreviation"
+      ],
+      "relevance_criteria": "Require bright white lights and an explicit statement excluding a UAS/drone description. An unidentified object without a drone exclusion is insufficient. The exclusion is a report assertion, not a verified finding. UAS is source terminology; drone is ordinary query wording.",
+      "review_status": "proposed_pending_user_review",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00232.pdf",
+          "page": 1,
+          "evidence": [
+            "unknown phenomenon was described as bright white lights, not an UAS, and reported between 14,000 feet and FL180."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 760,
+              "char_end": 872
+            }
+          ],
+          "sha256": "7732c4164ac22700b6161ed61d55835ab6172c2fdd5a73731924d49ceea40ea8",
+          "review_status": "assistant_source_checked_pending_user_relevance_review"
+        }
+      ],
+      "notes": "Source says not an UAS. Do not silently recast a reported exclusion as an official identification.",
+      "source_layout_review": {
+        "current_chunking_version": "page-aware-narrative-token-v3",
+        "parent_chunk_count": 1,
+        "evidence_containing_chunk_indices": [
+          [
+            0
+          ]
+        ],
+        "scope": "Read-only stored layout check, not retrieval results; chunk identities/boundaries can change on reindex."
+      }
+    },
+    {
+      "number": 16,
+      "question": "Were three flashing lights reported moving above a thunderstorm?",
+      "evaluation_group": "relationship_constraint_challenges",
+      "test_focus": [
+        "exact_count",
+        "flashing_behavior",
+        "relative_position"
+      ],
+      "relevance_criteria": "Require three lights, flashing on and off, and movement above a thunderstorm in the same observation. Three lights near weather, three reporting aircraft, lightning alone or flashing without the spatial relationship do not fully qualify.",
+      "review_status": "proposed_pending_user_review",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00252.pdf",
+          "page": 1,
+          "evidence": [
+            "The unknown phenomenon was 3 lights flashing on and off and moving above a thunderstorm, above FL370."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 693,
+              "char_end": 794
+            }
+          ],
+          "sha256": "cc04c25d380b7a8bf12415c34a71a381dfe08394ac9b80fcca255ac15c4943c0",
+          "review_status": "assistant_source_checked_pending_user_relevance_review"
+        }
+      ],
+      "notes": "Primary source explicitly supplies the count, flashing behavior and thunderstorm relationship. 00503 is a probable parallel report pending review.",
+      "source_layout_review": {
+        "current_chunking_version": "page-aware-narrative-token-v3",
+        "parent_chunk_count": 1,
+        "evidence_containing_chunk_indices": [
+          [
+            0
+          ]
+        ],
+        "scope": "Read-only stored layout check, not retrieval results; chunk identities/boundaries can change on reindex."
+      },
+      "related_source_review_candidates": [
+        {
+          "filename": "237UAP00503.pdf",
+          "relationship": "possible_parallel_report_same_event",
+          "status": "not_positive_label_pending_review"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "question": "Were there UFO reports where a later update mentioned nearby F-22s but did not establish that they explained the sightings?",
+      "evaluation_group": "relationship_constraint_challenges",
+      "test_focus": [
+        "later_update",
+        "uncertain_explanation",
+        "chronology"
+      ],
+      "relevance_criteria": "Require an earlier UFO report and a later update mentioning nearby F-22 aircraft while explicitly leaving their connection uncertain. A confirmed fighter identification or an unrelated military mention does not qualify. Follow event timestamps, not paragraph order.",
+      "review_status": "proposed_pending_user_review",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00034.pdf",
+          "page": 1,
+          "evidence": [
+            "1545 UPDATE; DoD reported a couple F22s in the area but are unsure whether they are the cause of the issue.",
+            "1456 ZDC reporting 5 UFO reports over the Patuxent (PXT) VOR\nbetween FL320 and FL350, objects are showing up on TCAS displays of other aircraft in the area. Requested DoD organization\non the DEN to check for military activity in the area."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 157,
+              "char_end": 264
+            },
+            {
+              "page_number": 1,
+              "char_start": 344,
+              "char_end": 582
+            }
+          ],
+          "sha256": "1d306c1529cb7b9e2287b97b79304afa040f74c1c9db9afcae85b3227c431cd1",
+          "review_status": "assistant_source_checked_pending_user_relevance_review"
+        }
+      ],
+      "notes": "The 1545 update is printed before the 1456 initial account. Preserve this source order and its uncertainty.",
+      "source_layout_review": {
+        "current_chunking_version": "page-aware-narrative-token-v3",
+        "parent_chunk_count": 1,
+        "evidence_containing_chunk_indices": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "scope": "Read-only stored layout check, not retrieval results; chunk identities/boundaries can change on reindex."
+      }
+    },
+    {
+      "number": 18,
+      "question": "Did one aircraft report orbiting lights while another aircraft, asked to check the area, reported seeing no anomalies?",
+      "evaluation_group": "relationship_constraint_challenges",
+      "test_focus": [
+        "different_observer_roles",
+        "followup_noncorroboration"
+      ],
+      "relevance_criteria": "Require a positive account of orbiting lights, a request for another aircraft to check the area and a later negative response from that other aircraft. Do not transfer the positive sighting to the checking aircraft, treat noncorroboration as a retraction or infer both occupied identical positions.",
+      "review_status": "proposed_pending_user_review",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00086.pdf",
+          "page": 1,
+          "evidence": [
+            "Aircraft off the OWB228068 at FL370 heading 041 at 504 knots reporting observing 60-80 miles ahead and altitude very high\nabove them several lights doing an orbit.",
+            "ZME will inquire of FDX1 any anomalies in the area to attempt to correlate\nthe sighting. 0809 FDX1 reported no anomalies sighted during their flight in the vicinity described by AMX692."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 561,
+              "char_end": 724
+            },
+            {
+              "page_number": 1,
+              "char_start": 865,
+              "char_end": 1050
+            }
+          ],
+          "sha256": "03669bd156016fbcaa3fd0ff68ca24680cb5fb40590431a888a644a05a06daa9",
+          "review_status": "assistant_source_checked_pending_user_relevance_review"
+        }
+      ],
+      "notes": "AMX692 supplied the initial account; FDX1 supplied the negative followup. Other benchmark reports reuse these flight numbers on different dates; callsign identity alone does not establish a repeated event.",
+      "source_layout_review": {
+        "current_chunking_version": "page-aware-narrative-token-v3",
+        "parent_chunk_count": 1,
+        "evidence_containing_chunk_indices": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "scope": "Read-only stored layout check, not retrieval results; chunk identities/boundaries can change on reindex."
+      }
+    },
+    {
+      "number": 19,
+      "question": "Are there reports of an unidentified radar target and a police drone alert without any visual confirmation?",
+      "evaluation_group": "relationship_constraint_challenges",
+      "test_focus": [
+        "sensor_vs_visual_evidence",
+        "police_alert_role",
+        "negative_confirmation",
+        "updates"
+      ],
+      "relevance_criteria": "Require a radar target, a police UAS/drone alert and explicit absence of visual verification within the same incident report. An alert is not a police visual sighting. The report does not prove the radar target and police alert came from the same physical object.",
+      "review_status": "proposed_pending_user_review",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00070.pdf",
+          "page": 1,
+          "evidence": [
+            "PCT reported a primary target near DAA moving north eastbound.",
+            "1551\nPentagon Police advised that they picked up a UAS alert at Arlington Ridge Rd and Lynne St (DCA280001)  All entities still\nlooking. No visual verification."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 187,
+              "char_end": 249
+            },
+            {
+              "page_number": 1,
+              "char_start": 417,
+              "char_end": 577
+            }
+          ],
+          "sha256": "9f0603d74791fba24f2ff9202ba74c5263edf73153d912cb4bc25a6d9f63fed2",
+          "review_status": "assistant_source_checked_pending_user_relevance_review"
+        }
+      ],
+      "notes": "The source gives separate locations for target updates and the police alert. Do not claim verified same-object correlation.",
+      "source_layout_review": {
+        "current_chunking_version": "page-aware-narrative-token-v3",
+        "parent_chunk_count": 1,
+        "evidence_containing_chunk_indices": [
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "scope": "Read-only stored layout check, not retrieval results; chunk identities/boundaries can change on reindex."
+      }
+    },
+    {
+      "number": 20,
+      "question": "Are there reports where one aircraft described a balloon with a basket and another described a balloon with a white string underneath?",
+      "evaluation_group": "relationship_constraint_challenges",
+      "test_focus": [
+        "multiple_reporter_attribution",
+        "cross_chunk_evidence",
+        "conjunction"
+      ],
+      "relevance_criteria": "Within one incident report, require two separately attributed aircraft accounts: one describing a basket and another a white string below a balloon. Both supporting spans are required. Do not add counts of observers as objects or assert independent confirmation that the descriptions concern one verified physical object.",
+      "review_status": "proposed_pending_user_review",
+      "known_supporting_sources": [
+        {
+          "filename": "237UAP00153.pdf",
+          "page": 1,
+          "evidence": [
+            "A/C #3 - ATN3400 Time 1914Z, @ HLV310022, FL370, Ballon on right side of A/C, Est ALT of Balloon FL400-500, sector\n ZKC31, Freq 125.67, Balloon is getting smaller and has a basket",
+            "A/C #11 -UAL2049 Time 1930Z, @STL281085, appears to be westbound, right side of the A/C, Est ALT of Balloon FL400-500,\n ZKC30, Freq 119.47, very large, white string below the balloon"
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 766,
+              "char_end": 945
+            },
+            {
+              "page_number": 1,
+              "char_start": 1893,
+              "char_end": 2075
+            }
+          ],
+          "sha256": "bcb6c839d0adff9fe1df3a1ade0ba587423c6d98e67e3249ea9d4e9777590d93",
+          "review_status": "assistant_source_checked_pending_user_relevance_review"
+        }
+      ],
+      "notes": "This source was previously used in token-budget diagnostics and is an exposed diagnostic stratum, not an untouched holdout. Basket and string evidence occur in different current chunks on the same PDF page; filename/page matching alone cannot establish complete support.",
+      "source_layout_review": {
+        "current_chunking_version": "page-aware-narrative-token-v3",
+        "parent_chunk_count": 3,
+        "evidence_containing_chunk_indices": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "scope": "Read-only stored layout check, not retrieval results; chunk identities/boundaries can change on reindex."
+      }
+    }
+  ]
+}

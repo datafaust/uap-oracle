@@ -1,0 +1,19 @@
+{
+  "status": "frozen_synthetic_diagnostic_cases_not_source_evidence",
+  "cases": [
+    {"id": "positive_acronym", "positive": true, "text": "During a reported UAP encounter, the pilot reported receiving a TCAS RA."},
+    {"id": "negative_acronym", "positive": false, "text": "During a reported UAP encounter, the pilot reported not receiving a TCAS RA or any other collision-avoidance alert."},
+    {"id": "positive_plain", "positive": true, "text": "During a reported UAP encounter, the aircraft received a collision-avoidance alert."},
+    {"id": "negative_plain", "positive": false, "text": "During a reported UAP encounter, the aircraft did not receive a collision-avoidance alert."},
+    {"id": "traffic_without_alert", "positive": false, "text": "During a reported UAP encounter, traffic appeared on TCAS, but the crew received no RA, TA or other collision-avoidance alert."},
+    {"id": "traffic_unspecified", "positive": false, "text": "During a reported UAP encounter, the crew saw traffic displayed on TCAS. The report does not state whether any collision-avoidance alert was received."},
+    {"id": "radar_only", "positive": false, "text": "During a reported UAP encounter, the UAP was observed only on ATC radar. The report does not state whether the aircraft received any collision-avoidance alert."},
+    {"id": "generic_notification", "positive": false, "text": "During a reported UAP encounter, the pilot notified the operations center. The report does not state whether the aircraft received any collision-avoidance alert."},
+    {"id": "sensor_forward", "positive": false, "text": "UAP observed on ATC radar but not on TCAS."},
+    {"id": "sensor_reverse", "positive": false, "text": "UAP observed on TCAS but not on ATC radar."}
+  ],
+  "sensor_direction_queries": {
+    "forward": "Are there reports where air traffic control radar detected a UAP, but the aircraft’s collision-avoidance system did not?",
+    "reverse": "Are there reports where the aircraft’s collision-avoidance system detected a UAP, but air traffic control radar did not?"
+  }
+}

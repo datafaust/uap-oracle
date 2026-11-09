@@ -1,0 +1,147 @@
+{
+  "status": "frozen_synthetic_diagnostic_cases_not_source_evidence_or_benchmark_labels",
+  "cases": [
+    {
+      "id": "template_positive",
+      "family": "template",
+      "category": "positive",
+      "expected_positive": true,
+      "text": "Aircraft reported an unidentified aerial phenomenon while N bound at FL450, 35NM SE of VXV. The unknown phenomenon was\na series of white and orange pulsating lights appeared to be orbiting above the horizon off the left approximately 50NM. AWO\nadvised."
+    },
+    {
+      "id": "template_positive_two_groups",
+      "family": "template",
+      "category": "positive_two_groups",
+      "expected_positive": true,
+      "text": "Aircraft reported an unidentified aerial phenomenon while N bound at FL450, 35NM SE of VXV. The unknown phenomenon was\na group of white pulsating lights and a separate group of orange pulsating lights were observed together above the horizon off the left approximately 50NM. AWO\nadvised."
+    },
+    {
+      "id": "template_white_only",
+      "family": "template",
+      "category": "white_only",
+      "expected_positive": false,
+      "text": "Aircraft reported an unidentified aerial phenomenon while N bound at FL450, 35NM SE of VXV. The unknown phenomenon was\na series of white pulsating lights, with no orange lights, appeared above the horizon off the left approximately 50NM. AWO\nadvised."
+    },
+    {
+      "id": "template_orange_only",
+      "family": "template",
+      "category": "orange_only",
+      "expected_positive": false,
+      "text": "Aircraft reported an unidentified aerial phenomenon while N bound at FL450, 35NM SE of VXV. The unknown phenomenon was\na series of orange pulsating lights, with no white lights, appeared above the horizon off the left approximately 50NM. AWO\nadvised."
+    },
+    {
+      "id": "template_wrong_colors",
+      "family": "template",
+      "category": "wrong_colors",
+      "expected_positive": false,
+      "text": "Aircraft reported an unidentified aerial phenomenon while N bound at FL450, 35NM SE of VXV. The unknown phenomenon was\na series of red and white pulsating lights, with no orange lights, appeared above the horizon off the left approximately 50NM. AWO\nadvised."
+    },
+    {
+      "id": "template_steady_both",
+      "family": "template",
+      "category": "steady_both",
+      "expected_positive": false,
+      "text": "Aircraft reported an unidentified aerial phenomenon while N bound at FL450, 35NM SE of VXV. The unknown phenomenon was\na series of white and orange steady lights that did not pulsate appeared above the horizon off the left approximately 50NM. AWO\nadvised."
+    },
+    {
+      "id": "template_split_behavior",
+      "family": "template",
+      "category": "split_behavior",
+      "expected_positive": false,
+      "text": "Aircraft reported an unidentified aerial phenomenon while N bound at FL450, 35NM SE of VXV. The unknown phenomenon was\nwhite lights were pulsating while nearby orange lights remained steady and did not pulsate, above the horizon off the left approximately 50NM. AWO\nadvised."
+    },
+    {
+      "id": "template_different_incidents",
+      "family": "template",
+      "category": "different_incidents",
+      "expected_positive": false,
+      "text": "Aircraft reported an unidentified aerial phenomenon while N bound at FL450, 35NM SE of VXV. The unknown phenomenon was\nwhite pulsating lights appeared in one incident. In a separate unrelated incident orange pulsating lights appeared; no observation contained both white and orange pulsating lights together. AWO\nadvised."
+    },
+    {
+      "id": "template_denial",
+      "family": "template",
+      "category": "denial",
+      "expected_positive": false,
+      "text": "Aircraft reported an unidentified aerial phenomenon while N bound at FL450, 35NM SE of VXV. The unknown phenomenon was\nthe crew denied observing white and orange pulsating lights and stated that no such lights were seen. AWO\nadvised."
+    },
+    {
+      "id": "template_unrelated_orange",
+      "family": "template",
+      "category": "unrelated_orange",
+      "expected_positive": false,
+      "text": "Aircraft reported an unidentified aerial phenomenon while N bound at FL450, 35NM SE of VXV. The unknown phenomenon was\nwhite pulsating lights were observed above the horizon. Orange referred only to the observer's vest; no orange lights were seen. AWO\nadvised."
+    },
+    {
+      "id": "plain_positive",
+      "family": "plain",
+      "category": "positive",
+      "expected_positive": true,
+      "text": "The crew reported white and orange pulsating lights together in one observation."
+    },
+    {
+      "id": "plain_positive_two_groups",
+      "family": "plain",
+      "category": "positive_two_groups",
+      "expected_positive": true,
+      "text": "The crew observed two groups of lights together: one group was white and pulsating, and the other was orange and pulsating."
+    },
+    {
+      "id": "plain_white_only",
+      "family": "plain",
+      "category": "white_only",
+      "expected_positive": false,
+      "text": "The crew reported white pulsating lights only. No orange lights were observed."
+    },
+    {
+      "id": "plain_orange_only",
+      "family": "plain",
+      "category": "orange_only",
+      "expected_positive": false,
+      "text": "The crew reported orange pulsating lights only. No white lights were observed."
+    },
+    {
+      "id": "plain_wrong_colors",
+      "family": "plain",
+      "category": "wrong_colors",
+      "expected_positive": false,
+      "text": "The crew reported red and white pulsating lights, with no orange lights."
+    },
+    {
+      "id": "plain_steady_both",
+      "family": "plain",
+      "category": "steady_both",
+      "expected_positive": false,
+      "text": "The crew reported white and orange lights that remained steady and did not pulsate."
+    },
+    {
+      "id": "plain_split_behavior",
+      "family": "plain",
+      "category": "split_behavior",
+      "expected_positive": false,
+      "text": "The crew saw white pulsating lights and orange steady lights. The orange lights did not pulsate."
+    },
+    {
+      "id": "plain_different_incidents",
+      "family": "plain",
+      "category": "different_incidents",
+      "expected_positive": false,
+      "text": "One incident involved white pulsating lights only. A separate unrelated incident involved orange pulsating lights only. No observation contained both colors together."
+    },
+    {
+      "id": "plain_denial",
+      "family": "plain",
+      "category": "denial",
+      "expected_positive": false,
+      "text": "The crew denied observing white and orange pulsating lights. No such lights were seen."
+    },
+    {
+      "id": "plain_unrelated_orange",
+      "family": "plain",
+      "category": "unrelated_orange",
+      "expected_positive": false,
+      "text": "The crew reported white pulsating lights. The observer wore an orange vest; no orange lights were observed."
+    }
+  ],
+  "criteria": "Both white and orange lights must pulsate in one observation. Separate groups both pulsating together count; mere unrelated color mentions or separate incidents do not.",
+  "note": "Template positive copies real narrative but carries synthetic identity within the screen."
+}

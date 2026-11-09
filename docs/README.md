@@ -1,0 +1,71 @@
+# Documentation map
+
+Current as of 2026-11-09. Start with the [operator README](../README.md) and
+[overview](../overview.md). The local retrieval application is implemented;
+Phase 1 remains retrieval with inspectable PDF citations. A complete isolated
+clean-setup handoff is still open.
+
+## Supported application paths
+
+| Area | Application code / instructions |
+| --- | --- |
+| Setup and storage | [README setup](../README.md#setup), `compose.yaml`, `migrations/001_initial.sql` and `002_sentence_embeddings.sql` |
+| Import and provenance | `source.py`, `extract.py`, `ingest.py`, `chunk.py` in `src/uap_oracle/`; [full-corpus evidence](full-corpus-ingestion-20261108.md) |
+| Token-safe representations | `token_budget.py`, `embeddings.py`, `sentences.py`, `token_audit.py`; [upgrade/audit notes](token-safe-indexing-20261108.md) |
+| Default and optional vector search | `api.py`, `retrieval.py`, `rerank.py`, query preparation modules; [operator options](../README.md#optional-narrative--sentence-search) |
+| Fixed opt-in hybrid preset | `hybrid.py` and existing search pipeline; [preset contract and integration verification](hybrid-search-mode-20261109.md) |
+| Cited neighboring context | `context.py`; [adjacent context contract](adjacent-context-api-20261108.md) |
+| Known-source evaluation | `evaluate.py` via `uap evaluate`; [reviewed regression inputs and checks](../benchmarks/REGRESSION.md) |
+
+The flat package is the application boundary. Default search remains `standard`
+with narrative retrieval and the aviation glossary; sentence search, MiniLM,
+query policy/hints, spacing view and adjacent context are opt-in. `hybrid-v1`
+selects a fixed evaluated combination and does not change defaults. Historical
+benchmark helpers are not imported by the runtime.
+
+## Evidence and historical material
+
+- [Decisions](decisions.md) explain implemented choices; dated entries retain the
+  versions and limits in effect when written.
+- [Benchmark index](../benchmarks/README.md) links measurements, frozen review
+  packets and durable evidence bundles. `benchmarks/results/` is ignored local
+  output, so links there may require restoring a saved bundle.
+- [Label reviews](reviews/) preserve source-review qualifications and additive
+  development-label decisions. [Passage judgments](../benchmarks/reviews/) apply
+  to exact query/passage/provenance pairs, not every excerpt from the same PDF.
+- [Work log](work-log/README.md) records dated inspections, implementation and
+  verification. Older pending/next-step statements describe historical state.
+- [2026-11-08 next-actions review](next-actions-20261108.md) is a historical
+  backlog. Token-safe indexing, later label reviews, fresh-v2 passage judgments
+  and optional hybrid integration now have their own completed evidence.
+- `benchmarks/diagnostics/`, `benchmarks/proposals/`, `proposed_questions.json`
+  and earlier question versions retain experimental and selection history.
+  Some scripts require former indexes or ignored run artifacts; their presence
+  does not make them supported operator commands or approved future work.
+
+Keep evidence at its current paths: moving dated scripts/reports or rewriting
+review inputs would break links, hashes and reproducibility. The twenty reviewed
+questions now serve as regressions; independent validation would require new
+questions under a separate scope.
+
+## Remaining handoff gaps
+
+These are recorded limitations, not changes implemented by this consolidation:
+
+- Rehearse setup, migrations, inventory/import, unchanged repeat, token audit and
+  HTTP search/PDF recovery against a separate database from documented inputs.
+  Existing workstation verification does not replace this clean-setup signoff.
+- Resolve partial parent-vector recovery. The current importer can skip a
+  multi-chunk document when any current-model parent vector exists; unchanged
+  ingestion is not proof that every expected parent vector is present.
+- Saved historical runs may need restoration from bundles and original local
+  PDFs/model caches. Bundles intentionally exclude bulk source files and weights.
+  Matching 575 supplied PDFs to the series count is not verification against an
+  authoritative item-level manifest; the original ZIP path remains unspecified.
+- Relationship/negation ranking, incomplete source labels, duplicate narratives
+  and evidence spanning chunks/pages remain evaluation limits. Q7/Q12 rank
+  regressions and the assisted, exposed-question review caveat remain explicit.
+
+Do not change retrieval settings, introduce features or promote hybrid to the
+default as part of documentation consolidation. Generated answers, a public
+frontend, deployment, GraphRAG and MCP remain deferred.

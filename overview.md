@@ -1,8 +1,8 @@
 # UAP Archive Intelligence — Project Overview
 
-**Status:** Pre-implementation / Phase 1 planning\
+**Status:** Local retrieval implemented; consolidation and reproducibility verification (2026-11-09)\
 **Primary audience:** Codex and contributors working in this repository\
-**Architecture decision:** Develop locally, deploy the public application to the cloud later (Architecture #2)\
+**Architecture decision:** Local Python/FastAPI + PostgreSQL/pgvector; public deployment remains deferred\
 **Initial source:** U.S. National Archives and Records Administration (NARA), FAA UAP records, collection NAID `493468575`
 
 > **Instructions to coding agents:** Treat this file as project intent and an architectural starting point, **not** as proof that particular code, directories, tables, services, or data files already exist. Inspect the repository before making changes. Prefer small, testable implementations and document technical choices. Do not silently expand Phase 1 into a chatbot, knowledge graph, or cloud deployment.
@@ -30,14 +30,50 @@ This is an **AI/software engineering learning project and independently develope
 
 **Phase 1 is search, not LLM answer generation.** Keep model-generated answers and the public chat interface out of the critical path until we can measure retrieval quality and validate citations.
 
+### Implemented state and evidence (2026-11-09)
+
+The application lives in `src/uap_oracle/`, with two SQL migrations and application
+regression tests in `tests/`. Commit `2b1a7a3` preserves token-safe indexing and
+adjacent context; `3542846` integrates the evaluated opt-in hybrid search preset
+and reviewed evidence. Remaining local reports, diagnostics, label versions and
+work-log updates are retained; commit presence does not imply a clean working tree.
+
+- The supplied extracted directory contains **575 PDFs**. Recorded ingestion
+  audits report **576 pages, 578 token-safe parent chunks/embeddings and 2,248
+  sentence embeddings**, zero import failures and an unchanged repeat skipping
+  all 575. These are documented run results, not a fresh database audit here.
+- Native extraction is used for the supplied pages; a controlled image-only
+  fixture exercises Tesseract. Raw collection JSON, page text and original PDF
+  bytes are preserved separately from search representations.
+- FastEmbed BGE-small-en-v1.5 supplies **384-dimensional** vectors; model revision
+  and token-budget identities are recorded. MiniLM reranking is optional and
+  pinned. Token-safe chunking is `page-aware-narrative-token-v3`; sentences use
+  `punctuation-token-safe-v2`.
+- `GET /api/search` defaults to `standard`: narrative vectors, `aviation-v1`
+  glossary, reranking/hints/query policy off, original text view, context off.
+  `search_mode=hybrid-v1` is an integrated opt-in preset, not a new default.
+  `context=adjacent` is independently optional. All paths return passages and
+  source/page references, with `/api/assets/{asset_id}` recovering local PDFs.
+- The 50-question v7 development set and twenty reviewed fresh-v2 questions are
+  retained as **exposed regression data**. Known-source hits and human-judged
+  passage support are separate metrics; neither is answer accuracy. The reviewed
+  hybrid comparison found full support for 14/20 questions versus 11/20 under the
+  optional reference. This is assisted review on exposed questions, not evidence
+  of generalization or a reason to change defaults.
+
+Use [README.md](README.md) for current commands, [the documentation map](docs/README.md)
+for supported paths and remaining gaps, and [regression guidance](benchmarks/REGRESSION.md)
+for frozen questions, judgments and saved-output checks. Historical diagnostics
+under `benchmarks/diagnostics/` are not application dependencies.
+
 ### Initial dataset
 
 - NARA bulk downloads listing: https://www.archives.gov/research/catalog/catalog-bulk-downloads/uap-bulk-download
 - FAA collection catalog page: https://catalog.archives.gov/id/493468575
 - FAA collection JSON: https://catalog.archives.gov/medialz/bulk-downloads/uaps/JSON/catalog-export-493468575.json
-- ZIP is user-downloaded; its actual local filesystem path is **not yet specified**. Build an importer that accepts a path through a CLI argument or configuration. Do not assume the data was committed to the repository.
+- Local inputs are available under `data/raw/nara/493468575/`: collection JSON and an extracted `pdfs/` directory. Bulk inputs are ignored by Git. The original ZIP path is still unspecified; CLI `--zip`, `--pdf-dir` and `--metadata` accept operator-supplied paths.
 - The NARA listing describes a ~63.10 MB FAA ZIP and the series as approximately **575 PDFs**; verify actual ZIP entries and totals during inventory instead of trusting a hard-coded count.
-- User inspection suggests short, similarly formatted FAA sighting reports. Validate representative samples and handle exceptions; do not assume all reports are one page or all are machine-readable.
+- Recorded full-corpus inspection found 575 PDFs across 576 pages. Most reports are short, but multi-page and layout exceptions exist; preserve those paths when working with new inputs.
 - The **NARA JSON is collection/series-level metadata**, not necessarily file-by-file metadata. Inspect its shape and preserve the entire source JSON. Derive document-specific information from PDF content, filenames, and authoritative item-level sources only when available.
 
 Example FAA report fields observed: Washington Operations Center, report date/time, title, two coordinate lines both labeled `Latitude`, and a free-text `DESCRIPTION`. **Never silently repair inconsistent source labels:** retain raw values; if a second coordinate is interpreted as longitude, mark that as derived/inferred, not as an original field.
@@ -47,10 +83,15 @@ Example FAA report fields observed: Washington Operations Center, report date/ti
 1. Begin with a small representative batch of PDFs (e.g., 10–20 for parser testing), then scale to 50–100 and ultimately the complete FAA ZIP as quality permits.
 2. Native PDF text extraction first; detect empty/suspicious pages and OCR selected samples or fallback pages. Keep evidence of extraction quality/failure.
 3. For short reports, one **document-level chunk** may be enough. The data model must still allow many chunks per document and page-aware chunking for future long/scanned records.
-4. Use one dedicated embedding model in Phase 1; record its name/version and vector dimensions. Choose only after inspecting dependencies and available local models.
-5. Implement vector similarity search first, with a small human-verified test set. Add PostgreSQL text search/hybrid fusion and reranking in later milestones, without architectural redesign.
+4. Keep the current dedicated BGE-small-en-v1.5 embedding model and 384-dimensional schema. Record the resolved revision and use the same model/version for queries and indexed chunks. Model comparisons require a separate scope.
+5. Preserve vector similarity as the default baseline. Optional sentence retrieval, MiniLM reranking and the evaluated BM25/vector hybrid preset are now implemented. Keep their fixed settings and reviewed regressions; further retrieval experiments are outside the current consolidation scope.
 
 ## 3. Architecture and component boundaries
+
+This diagram shows the default vector path. Optional sentence representations,
+MiniLM reranking, hybrid BM25/vector fusion and post-ranking adjacent context
+share its canonical documents, source spans and local asset routes. See the
+implementation notes linked above for their exact contracts.
 
 ```text
 NARA collection JSON --------> Collection metadata adapter ---------+
@@ -86,11 +127,18 @@ User query --> embed query -----------+--> pgvector similarity search
                            ranked passages + document/page provenance
 ```
 
-**Preferred Phase 1 stack:** Python, FastAPI, PyMuPDF, PostgreSQL + pgvector (one database), Docker Compose, pytest, SQL migrations (e.g., Alembic), a dedicated local text embedding model, and optional OCRmyPDF/Tesseract or another justified OCR implementation. The existing workstation runs Ubuntu 24.04 with an RTX 3090 (24 GB VRAM), 16 GB RAM, Ollama, and Open WebUI. Avoid unnecessary extra services.
+**Implemented Phase 1 stack:** Python, FastAPI, PyMuPDF, PostgreSQL + pgvector (one database), Docker Compose, pytest, ordered SQL migrations, FastEmbed BGE-small-en-v1.5 embeddings and Tesseract OCR fallback. The existing workstation runs Ubuntu 24.04 with an RTX 3090 (24 GB VRAM), 16 GB RAM, Ollama, and Open WebUI. Avoid unnecessary extra services.
 
 **Future deployment:** Same backend/core search logic, public frontend (likely Next.js/TypeScript), hosted PostgreSQL/object storage, and hosted API-based text/vision generation. Use a model-provider interface for Ollama vs cloud inference when generation is introduced. Do not add cloud infrastructure during Phase 1.
 
-## 4. Canonical data model (proposed baseline)
+## 4. Canonical data model (design reference)
+
+The tables below retain the original design rationale, not an exact SQL contract.
+The implemented schema is defined by [001_initial.sql](migrations/001_initial.sql)
+and [002_sentence_embeddings.sql](migrations/002_sentence_embeddings.sql).
+It also includes per-file `processing_events`, document processing versions and
+additive `sentence_embeddings` with source spans. The vector dimension is fixed
+at 384. Consult migrations and application code before changing schema assumptions.
 
 The schema is **source-agnostic**. NARA-specific ingestion adapters populate generic records. FAA event/aviation fields should live in `metadata` or optional later enrichment tables, not as mandatory columns in the core schema.
 
@@ -260,44 +308,57 @@ The endpoint must make it possible to recover the actual original local PDF asse
 
 ## 7. Tests and acceptance criteria
 
-Phase 1 is complete when:
+Evidence status below is based on existing reports and tests, not a new ingestion
+or benchmark run. Checkmarks record demonstrated behavior; remaining operational
+gaps prevent declaring a fully portable Phase 1 handoff.
 
-- [ ] An operator can configure paths and run the importer from a clean local setup.
-- [ ] Collection JSON is preserved and linked to imported documents.
-- [ ] An inventory records original filenames, hashes, file sizes, page counts, and errors.
-- [ ] Re-running ingestion with unchanged data does not duplicate logical records, pages, chunks, or embeddings.
-- [ ] Representative PDFs are visually inspected against extracted text; an OCR fallback is exercised on at least one appropriate page/sample or documented as not applicable and tested using a controlled fixture.
-- [ ] At least one dedicated embedding model indexes eligible chunks in pgvector.
-- [ ] FastAPI search returns ranked, relevant passages with correct document and PDF page references.
-- [ ] Source citation references are checked against actual files, not merely generated by an LLM.
-- [ ] An initial set of approximately 15–20 manually reviewed queries records relevant documents/pages and answerability. Retrieval metrics are reported **only from actual runs**.
-- [ ] README explains local setup, database migration, importer usage, search examples, and known limitations.
+- [ ] Reproduce clean local setup, migrations, ingestion, repeat ingestion and HTTP search/asset recovery against a separate database. Current commands and workstation runs exist; isolated clean-setup signoff remains open.
+- [x] Collection JSON is preserved and linked to imported documents.
+- [x] Inventory/import records filenames, hashes, sizes, page counts and per-file errors.
+- [x] Recorded unchanged-input repeats avoid duplicate documents/pages/chunks/embeddings; duplicate-hash and multi-page fixtures exist. Partial parent-vector recovery is a separate unresolved gap.
+- [x] Representative source/text comparisons are documented; real Tesseract OCR is exercised on a controlled image-only fixture. Supplied native pages did not require fallback.
+- [x] BGE-small-en-v1.5 indexes eligible chunks in pgvector with recorded revision/dimension.
+- [x] FastAPI search returns ranked passages, document/page references and recoverable local PDF routes. Relevance and relationship matching remain imperfect.
+- [x] Returned/candidate citations were verified against actual PDF assets in the recorded integration pass.
+- [x] Twenty user-accepted questions have completed passage judgments (164 original cards plus 55 hybrid additions); retain as regression data with assisted-review and exposure caveats.
+- [x] README documents local setup, ordered migrations, import, search, evaluation and known limitations.
+
+See [the documentation map](docs/README.md) for evidence links and remaining
+reproducibility/index-completeness work. Do not close these gaps by running new
+retrieval experiments during consolidation.
 
 Important tests: empty/malformed PDF; duplicate file hash; repeated ingestion; inconsistent labels (including duplicate `Latitude`); multi-page PDF; extraction failure; invalid ZIP path traversal; missing per-document URL; differing chunk length/strategy; search result page provenance.
 
-## 8. Suggested repository boundaries (adapt to what already exists)
+## 8. Repository boundaries in use
 
 ```text
-src/
-  ingestion/       # NARA adapter, archive inventory, extraction/OCR, chunking
-  core/            # canonical schemas, embedding adapter, retrieval, citations
-  api/             # FastAPI routes, request/response models
-  evaluation/      # labeled queries, retrieval metrics, audit tooling
-  domains/faa/     # optional FAA-specific field extraction, never required by core
-migrations/        # versioned SQL/Alembic migrations
-tests/
-data/              # local untracked originals/cache/outputs
-compose.yaml       # local Postgres + pgvector (+ API when useful)
-README.md
-overview.md
+src/uap_oracle/        # supported CLI, ingestion, extraction, representations, API/search
+migrations/           # ordered, additive SQL migrations
+tests/                # application regression tests
+docs/                 # current map, implementation notes, decisions, dated work logs
+benchmarks/
+  REGRESSION.md       # frozen datasets, judgments, reproduction boundaries
+  faa_questions*.json # versioned development/selection/regression datasets
+  reviews/            # preserved exact-passage judgments and review history
+  artifacts/          # checksummed evidence bundles, no PDFs/model weights
+  diagnostics/        # historical scripts; selected saved-output regression helpers
+  results/            # ignored local generated run outputs
+  proposals/          # historical question-selection proposals
+data/                 # ignored local original inputs, copied assets and model cache
+compose.yaml          # local PostgreSQL/pgvector and optional app container
+README.md             # operator entry point
+overview.md           # mission, current milestone and architecture intent
 ```
 
-Avoid building a generalized plugin system or scattering source-specific `if source == 'FAA'` checks throughout the retrieval engine. Normalize adapter outputs to shared types.
+The flat Python package is intentional at this scale. Source mapping is in
+`source.py`; FAA narrative selection does not require a generalized domain/plugin
+framework. Runtime code must not import benchmark diagnostics. Historical files
+stay at their original paths to preserve links, fingerprints and reproduction.
 
 ## 9. Deferred until after Phase 1
 
 - Ollama-generated grounded answers and citations; public chatbot UI.
-- Full lexical/vector hybrid fusion and reranking benchmarks.
+- Broader hybrid/reranker/depth experiments and independent evaluation before default promotion. The fixed opt-in hybrid preset and MiniLM path already exist.
 - Multimodal vision questions and image embeddings.
 - Larger NARA collections including long/scanned Project Blue Book records.
 - Cross-document entity extraction, relationship mapping, and GraphRAG.
@@ -306,13 +367,16 @@ Avoid building a generalized plugin system or scattering source-specific `if sou
 
 Design extension points lightly, but **do not implement these prematurely**.
 
-## 10. First tasks for Codex
+## 10. Consolidation and remaining handoff
 
-1. Inspect the repository and local environment; report what exists and what assumptions need confirmation.
-2. Inspect a representative sample of user-downloaded FAA ZIP entries plus the actual NARA JSON; summarize structure, page counts, extraction quality, and anomalies before locking parser behavior.
-3. Propose the minimal SQL migrations and Python Pydantic/domain models aligned with Section 4; preserve raw metadata and provenance.
-4. Implement and test a small end-to-end vertical slice: **one PDF → document + page + chunk + embedding → search result with traceable citation**.
-5. Extend it to a reproducible batch importer, then add evaluation queries and retrieval measurements.
-6. Keep a short decision log for any design deviations, including reasons and tests.
+1. Keep supported application paths and current documentation distinct from dated
+   proposals, diagnostic scripts and historical measurements.
+2. Preserve reviewed questions, exact-passage judgments, source hashes and evidence
+   bundles as regressions. Version new labels rather than rewriting prior results.
+3. Track the separate-database clean-setup rehearsal and partial parent-vector
+   recovery gap; fixing application behavior requires a subsequent scoped change.
+4. Keep generated answers, public UI/cloud deployment and new retrieval tuning
+   outside this consolidation. Do not promote hybrid to defaults on exposed data.
+5. Record documentation changes and actual verification in the work log.
 
 **Working principle:** Build a working, measurable, citation-safe retrieval system first. Prefer correctness, inspectability, and repeatability over new features or framework complexity.

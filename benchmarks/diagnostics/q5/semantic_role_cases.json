@@ -1,0 +1,29 @@
+{
+  "status": "frozen_synthetic_diagnostic_cases_not_source_evidence",
+  "families": [
+    {
+      "id": "resembled",
+      "positive": "A pilot reported an unidentified object that resembled an aircraft.",
+      "observer_only": "A pilot in an aircraft reported an unidentified object.",
+      "negated": "A pilot reported an unidentified object that did not resemble an aircraft."
+    },
+    {
+      "id": "looking_like",
+      "positive": "A pilot described an unidentified object as looking like an aircraft.",
+      "observer_only": "A pilot flying an aircraft described an unidentified object.",
+      "negated": "A pilot described an unidentified object as not looking like an aircraft."
+    },
+    {
+      "id": "appeared_to_be",
+      "positive": "An unidentified object appeared to be an aircraft, according to the pilot.",
+      "observer_only": "An unidentified object was reported by the pilot of an aircraft.",
+      "negated": "An unidentified object did not appear to be an aircraft, according to the pilot."
+    },
+    {
+      "id": "shape_similar",
+      "positive": "The pilot reported that the object's shape was similar to an aircraft.",
+      "observer_only": "The pilot of an aircraft reported the shape of an object.",
+      "negated": "The pilot reported that the object's shape was not similar to an aircraft."
+    }
+  ]
+}
