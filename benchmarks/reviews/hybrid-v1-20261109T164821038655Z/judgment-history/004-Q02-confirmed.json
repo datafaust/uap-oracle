@@ -1,0 +1,83 @@
+{
+  "dataset_sha256": "c20e54402c2f8d8795d03cbf152afa482c53e15cd966830bbba036be4c6dbb4a",
+  "packet_sha256": "be2e65911bde83162fd6fc0708363079d48a30d863d6544728e4c62ad7689c70",
+  "review_method": "Assistant-assisted, configuration-masked conversational review. Assistant recommends labels against frozen criteria; user explicitly confirms each recorded judgment. User previously saw aggregate experiment conclusions. Not independent unaided blind adjudication.",
+  "judgment_scale": {
+    "full support": 2,
+    "partial support": 1,
+    "unsupported": 0,
+    "ambiguous/unjudged": null
+  },
+  "judgments": [
+    {
+      "review_id": "H1-Q01-f30a7811cf70",
+      "question_number": 1,
+      "chunk_id": "56c1f6022c90cf798829cf46",
+      "passage_sha256": "7798045b092328d49497c8459326490adfd3da42b8ffbf40d939a5e9d5588fd4",
+      "pair_sha256": "f30a7811cf702d861e16f1172c04b432845b127cf57ec2b85336d11c3bf9c399",
+      "judgment": "unsupported",
+      "grade": 0,
+      "rationale": "Reports sightings and altitude, but provides no explicit evidence of small physical size. Lights and altitude alone do not establish smallness.",
+      "reviewer_identity": "user_in_this_conversation",
+      "reviewer_identity_note": "Conversation user; no separate reviewer name or alias supplied.",
+      "reviewed_at": "2026-11-09T17:11:07.369568+00:00",
+      "judgment_provenance": "assistant_assessment_explicitly_confirmed_by_user",
+      "confirmation_quote": "yes i believe its is unspported as well, add the label and lets move onto the next question",
+      "contradiction_flag": false
+    },
+    {
+      "review_id": "H1-Q02-d5b1dd66ff08",
+      "question_number": 2,
+      "chunk_id": "0651119ee5094be34da20fa4",
+      "passage_sha256": "8b01e21adcf024de176ae6d6abd769a114f2b4a19b023a0f6b7a4885e03df357",
+      "pair_sha256": "d5b1dd66ff0838f82baad17c4a46aa486c941aa3be69e199cefe159345d24556",
+      "judgment": "unsupported",
+      "grade": 0,
+      "rationale": "Explicitly describes fast-moving targets; no slow movement of the phenomenon is reported.",
+      "reviewer_identity": "user_in_this_conversation",
+      "reviewer_identity_note": "Conversation user; no separate reviewer name or alias supplied.",
+      "reviewed_at": "2026-11-09T17:12:29.733356+00:00",
+      "judgment_provenance": "assistant_assessment_explicitly_confirmed_by_user",
+      "confirmation_quote": "yes add labels and lets move onto the next question",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q02-41db245b133e",
+      "question_number": 2,
+      "chunk_id": "0b987bb8b5e72951a77facb1",
+      "passage_sha256": "1f23fc5d507b354b729bd2db3324e2b60ac512a0a3a66101b33b24db17c814ef",
+      "pair_sha256": "41db245b133e52bac2f3dd34e6bb5117872435412b5649ad74bc15a5a73e9a69",
+      "judgment": "full support",
+      "grade": 2,
+      "rationale": "The passage explicitly describes the phenomenon as moving too slowly to be an aircraft, preserving the original wording errors.",
+      "reviewer_identity": "user_in_this_conversation",
+      "reviewer_identity_note": "Conversation user; no separate reviewer name or alias supplied.",
+      "reviewed_at": "2026-11-09T17:12:29.733356+00:00",
+      "judgment_provenance": "assistant_assessment_explicitly_confirmed_by_user",
+      "confirmation_quote": "yes add labels and lets move onto the next question",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q02-dcdc4279949d",
+      "question_number": 2,
+      "chunk_id": "2dac7684d28ffd603df1088a",
+      "passage_sha256": "edcb400281506068fde6c5e13bccd509963bc732227ab81b93115320a84ff74e",
+      "pair_sha256": "dcdc4279949d8659338152e1e9b55c73c83f6a194d1f776dceaa29ceeb3f5d30",
+      "judgment": "unsupported",
+      "grade": 0,
+      "rationale": "Reports orbs moving in various directions, but does not specify slow movement. Aircraft positions and reporting times do not establish the phenomenon speed.",
+      "reviewer_identity": "user_in_this_conversation",
+      "reviewer_identity_note": "Conversation user; no separate reviewer name or alias supplied.",
+      "reviewed_at": "2026-11-09T17:12:29.733356+00:00",
+      "judgment_provenance": "assistant_assessment_explicitly_confirmed_by_user",
+      "confirmation_quote": "yes add labels and lets move onto the next question",
+      "contradiction_flag": null
+    }
+  ],
+  "updated_at": "2026-11-09T17:12:29.733356+00:00",
+  "coverage": {
+    "total_new_cards": 55,
+    "human_confirmed_cards": 4,
+    "remaining_new_cards": 51
+  }
+}

@@ -1,5 +1,56 @@
 # Benchmark questions
 
+**Optional hybrid mode integrated:** `search_mode=hybrid-v1` on the local API and
+`uap evaluate --search-mode hybrid-v1` select the evaluated fixed pipeline.
+[Integration notes](../docs/hybrid-search-mode-20261109.md) document usage and limits.
+The regression pass reproduces all twenty saved outputs for defaults, optional
+reference and hybrid, with matching hybrid model inputs and verified citations.
+This is implementation equivalence, not a new quality study. Existing defaults
+and all historical benchmark/judgment artifacts remain unchanged.
+
+
+**Completed hybrid passage comparison:** the [judged report](hybrid-candidate-judged-results-20261109.md)
+incorporates all **55/55 new user-confirmed cards**, alongside the unchanged original
+judgments. Versus the optional reference, full-support Precision@5 improves **16%→23%**
+and questions with full support **11→14/20**: ordinary **6→8/10**, harder **5→6/10**.
+Common-pool nDCG is **.6997→.8283** (219 reviewed pairs; Q4/Q11 undefined for both).
+Q7/Q12 fall from first to fourth; harder MRR and nDCG decline slightly. Review was
+assistant-assisted and configuration-masked, not independent unaided adjudication.
+Recommendation: keep hybrid as the stronger development candidate; validate the fixed
+method on fresh human-authored questions before promoting it to production/defaults.
+No new retrieval, tuning or production change. [Scorer](diagnostics/hybrid_v1/score_completed.py),
+[confirmed labels](reviews/hybrid-v1-20261109T164821038655Z/human-judgments.json),
+[durable scoring bundle](artifacts/hybrid-v1-scored-20261109T173146628160Z.tar.gz) and
+[checksums](artifacts/hybrid-v1-scored-20261109T173146628160Z.sha256).
+The preliminary experiment and review-completion documents below remain historical snapshots.
+
+
+**Bounded candidate diagnostic complete:** the [frozen BM25/vector design](hybrid-candidate-design-20261109.md)
+and [preliminary report](hybrid-candidate-preliminary-20261109.md) compare the unchanged
+optional reference with BM25/vector RRF, fixed ten-document reranker budget.
+Complete accepted evidence improves **4→7/10 ordinary, 5→6/10 harder, 9→13/20 overall**
+in both candidates and top five, with no lost known-source @5 hits. Q7/Q12 regress
+from rank 1→4; warm in-process median rises 822→891 ms. No search/token/citation
+failures or repetition variability. **55 new pairs need human-confirmed grades**;
+final comparative relevance scoring and adoption conclusions remain pending.
+Use the [masked packet](reviews/hybrid-v1-20261109T164821038655Z/packet.md), keeping the
+[private mapping](reviews/hybrid-v1-20261109T164821038655Z/mapping-private.json) separate.
+The [handoff](reviews/hybrid-v1-20261109T164821038655Z/handoff.json) defines exact judgment
+reuse and the common 219-pair reviewed pool. These twenty questions are exposed
+regression data; production behavior is unchanged. Reproduce only this frozen arm pair:
+
+```sh
+HF_HUB_OFFLINE=1 uv run python benchmarks/diagnostics/hybrid_v1/run.py
+uv run python benchmarks/diagnostics/hybrid_v1/verify_saved.py \
+  --run benchmarks/results/hybrid-v1/20261109T164821038655Z
+```
+
+The [checksummed bundle](artifacts/hybrid-v1-20261109T164821038655Z.tar.gz) preserves
+raw responses, branch/model-input traces, fingerprints, code and review files outside
+ignored results, excluding PDFs/model weights; [checksums](artifacts/hybrid-v1-20261109T164821038655Z.sha256).
+
+
+
 The combined [v3 dataset](faa_questions_v3.json) contains all 50 questions.
 Q1–26 preserve the historical records unchanged; Q27–50 are the user-accepted
 proposals. Both input files remain unchanged. The first

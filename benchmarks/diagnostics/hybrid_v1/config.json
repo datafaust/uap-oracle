@@ -1,0 +1,19 @@
+{
+  "experiment": "fresh-v2-bm25-rrf-v1",
+  "dataset": "benchmarks/faa_questions_fresh_v2.json",
+  "dataset_sha256": "c20e54402c2f8d8795d03cbf152afa482c53e15cd966830bbba036be4c6dbb4a",
+  "reference": {"glossary":"aviation-v1", "retrieval":"narrative-sentences", "reranker":"minilm-v1", "candidate_limit":10, "query_policy":"follow-flights-v1", "text_view":"reviewed-spacing-v1", "query_hint":"aviation-v1"},
+  "shared": {"limit":5, "collection_id":"nara-493468575", "context":"off"},
+  "lexical": {"representation":"existing parent chunks with existing reviewed-spacing-v1 insertion-only view", "normalization":"Python str.lower; ASCII [a-z0-9]+ runs", "stop_words":[], "stemming":false, "abbreviations":"literal tokens; no expansions", "query":"existing question formulation, without embedding glossary/hints", "method":"BM25", "k1":1.2, "b":0.75, "idf":"log(1+(N-df+0.5)/(df+0.5))", "query_term_frequency":"unique query tokens", "depth":50, "document_grouping":"maximum positive chunk score; chunk_id breaks ties"},
+  "vector": {"depth":50, "method":"unchanged retrieve_spacing narrative-sentences maximum score per document"},
+  "fusion": {"method":"equal-weight reciprocal rank fusion", "k":60, "weights":[1,1], "missing_branch_contribution":0, "ties":["original_filename ascending", "document_id ascending"], "deduplication":"document_id", "parent_selection":"vector-selected parent if document occurs anywhere in vector top 50; otherwise lexical-selected parent", "cutoff":10},
+  "query_policy":"unchanged formulations, original-first document union and post-reranking RRF; ten per formulation, possible union up to twenty",
+  "reranker":"unchanged api._score: original formulation plus existing derived_search_text if present, otherwise original full parent; raw original passage returned; batch 16; CPU two threads",
+  "warmups_per_arm":3,
+  "timed_repetitions":5,
+  "timing":"perf_counter around search only; odd control/experimental, even reversed; fixed Q1-Q20 sequence; no instrumentation hooks in timed runs; median p50, nearest-rank ceil(.95*n) p95; 100 samples per arm, 50 per subgroup",
+  "diagnostic_success":"strict improvement in known-source candidate complete-evidence question coverage overall, no subgroup decline, and no lost known-source top-five hit; descriptive diagnostic gate only, never adoption",
+  "regressions":"list every candidate/evidence and returned-source loss, changed chunk, error, token or citation failure, latency and ranking variability",
+  "stop_conditions":"dataset/protected state mismatch, incomplete index, missing cached model, token/citation failure or unexplained control equivalence mismatch: retain artifacts and stop; search exceptions retained per query, finish bounded sequence then mark invalid; no retuning",
+  "review_boundary":"reuse only exact unchanged question/chunk/passage/provenance matches; new top-five pairs require human judgments; no final graded comparative scoring or adoption recommendation"
+}

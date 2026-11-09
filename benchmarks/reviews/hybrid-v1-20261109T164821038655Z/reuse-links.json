@@ -1,0 +1,899 @@
+{
+  "prior_review_method": "Configuration-masked conversational review. User previously saw the comparison report, proposed judgments for all twenty questions, requested assistant assessments, then explicitly confirmed final judgments. User accepted assistant-proposed corrections and partial-support distinctions, including Q20/P05 partial under the initial-stationary-report/later-moving-update criterion. Q16 included FAA clarification of LIT. Not independent unaided human grading.",
+  "input_sha256": {
+    "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json": "8957c71eb470a78c79a7cbad966e48dabf4a4c0a145f7e0e10f19a539fce1117",
+    "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json": "fdc46bd8e180e435cf3633485802862e0a2dbdbddc317821f845a3e253822bb1",
+    "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json": "723b8cf03d07804c788216a4fbac921f780fbf4f77b14f3a0fda3a449c4269d8",
+    "benchmarks/reviews/fresh-v2-20261109T151845030197Z/judged-results.json": "103a541f47d431f73bca83aaddf440263dadf02949d48fd193100fd09a62f379"
+  },
+  "reused": [
+    {
+      "pair_sha256": "e4ad44e87faec6be8ac0a40809244fce2997c70bec64ae8ab84ccabcfd36270f",
+      "review_id": "Q01-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "3222cce2eeb41ac51008b902f856a4cb32519ed4c1e6bb2e0d439c64bf5d1044",
+      "review_id": "Q01-P01",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "2c18baa31d161b05a4abeca341332e609ff1042923a62121c7c5fd7b2cb0fede",
+      "review_id": "Q01-P08",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "341704e212f87e4d05a043906ed40fb3da03176bf4c9415cfeff9a023fcf0f6a",
+      "review_id": "Q01-P02",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "86188dda96e1e319d5efed6a8622c56de425f43065ff8fbfa81f20b1e46f80ff",
+      "review_id": "Q01-P07",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "984bec50bde24ab9fcbf2e18415f7f686425c32ef4871d7466884bd4a24b524a",
+      "review_id": "Q02-P01",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "af99186dbbb42b229b5783bce64fa3bb0fbcc5f771ebf742fea98ee85816c984",
+      "review_id": "Q02-P05",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "7c3b45df85714e22f2d3ad4bc2d7d804ab42789b9aeadcaea5e639c70cbe7c67",
+      "review_id": "Q02-P09",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "ea31d96711220ef4cbf8aca22234921a28b601f48659c4071b730fc49c397f5d",
+      "review_id": "Q02-P07",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "0b0b243965484a627852d9bf5d0a94831b018c7ee9726eb6dcd1b42f167ddd61",
+      "review_id": "Q02-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "b3af46fdf3b3dda837caf1c906c0fc45555235bafaffa81f864719f61ccf1c91",
+      "review_id": "Q03-P06",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "8206dbe3579bdb53f69d2a62e40c33789e169e4d4f30d1847b02350a7b3a36ca",
+      "review_id": "Q03-P05",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "42f9b17de780c7bb4b4e23b62f1fda29546b100ff0777f8c85d8d5d077c42abc",
+      "review_id": "Q03-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "3b1cfc758ad441fbc519dacf0ed158d476a170062f8ab5c4e8fd78680f30c24e",
+      "review_id": "Q03-P07",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "7316a13e8c9de0b77147101a5c05e402633a8a1e31becdb78d13fcfdf15257f2",
+      "review_id": "Q03-P02",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "4df5e569d3d714d5d81f3cc128570aaa4b76796045fd3a8583b4c1f7eb3bf6bc",
+      "review_id": "Q04-P06",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "7ff156ffbb8df3ac6eec5def30a770a67a81097494a8f2d3c53d6fe3f7b20529",
+      "review_id": "Q04-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "7a4dfa224441042c9859161a08df4b7b3864b7a5984c8db40efc8cebba7591c1",
+      "review_id": "Q04-P04",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "5c03e905e1eef492a94885f1cdd6ee9396ed2b064a96aaa4fa73975a88eed60b",
+      "review_id": "Q04-P02",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "d43c86524cb98ab0e5936ae1befe915a2b79e9adf65412830a4da6bfab6ca00f",
+      "review_id": "Q04-P07",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "4f674447801f0cebba95671bfd2bd6e0b97bf81a8ccb3d3521a478e0eb635bbd",
+      "review_id": "Q05-P01",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "9bcec05dcd69ca362dcb9797dd40da7d973f4e8e5a3bae34b45868031e18830c",
+      "review_id": "Q05-P06",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "b6d5de9a98135a43943028467c6a8820ec603dc6654aff116de68b5b0c694140",
+      "review_id": "Q05-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "62fab15f060daf9a7d86a9653480318918bb76e99d3937dd037ce7b92101a820",
+      "review_id": "Q05-P08",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "9a8cb422eb27509fb9fa5f5dda38499442d560fecadbd31f0ec7ecec9301d9a5",
+      "review_id": "Q05-P07",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "3de441cd0139c488293f43d6024772f5ad788fc3d02516f79e4d7f6619539576",
+      "review_id": "Q06-P05",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "5871f25d26ba476d12513f2273036317158a47e3b9cf721b2b11894d96ff2744",
+      "review_id": "Q06-P06",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "b1191b5f6a4619407030c3cfda3f842d6885be967cae220216bae2ea846e413f",
+      "review_id": "Q06-P02",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "4457f8e7e7cc22ebd46efe1f5f4ea9af010d03885bb5d337ac828c86ee382356",
+      "review_id": "Q06-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "02f5061fc16228a3c741db77a9bcce6506e141b8bf0dd1e6d0d36520c50ac941",
+      "review_id": "Q06-P07",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "65a3e3467197c00da781290e5124bb6d117727daa95abf15739f3d53c679d3ac",
+      "review_id": "Q07-P04",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "aedcdf4d2f3acffce987c21a6f497c426a42bbcef7362e8744920afc5dbffa34",
+      "review_id": "Q07-P08",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "431200ecef39f677ce13f6229fe9840e7942308d3ff4a6949820c5df30589128",
+      "review_id": "Q07-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "99b77866093d4e0184fa65410ea42d2fd3cb4bd527d12bbeef4abd9326667af6",
+      "review_id": "Q07-P06",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "877d50eb3cfaeb5028a7b2acda04189964459e488dda93fa8ce58ff85cc4148f",
+      "review_id": "Q07-P02",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "6623a5237133040ce2bc7191dfc3bcd3af8057f7f517dfc0a9963d56a540a3dd",
+      "review_id": "Q08-P04",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "aae8efaa25d4b724e6d87b869ce9423366a42fc64636aa1aa4ca21402c9fd9a6",
+      "review_id": "Q08-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "8d6de3b5dc71fbb5407237365ce7968e692e6ef2586d3270b1955c77400eab75",
+      "review_id": "Q08-P07",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "e5caecce420b95b323e101c04e0bfd807f3e9e76053b570d05c137003e73d111",
+      "review_id": "Q08-P05",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "335d272aee5f000c1ce8cb25fa1c87ec2ef4511f00c095ce71760480bf915094",
+      "review_id": "Q08-P08",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "62602a09d4ef54a3dcb7966e00aa3e2d1be4cee3d829850d66b34cb6dfd6f963",
+      "review_id": "Q09-P04",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "8de684d6b196b2b51d0b72d3b86ef8a9d68463df7744ef4e2f1f12b952c57ada",
+      "review_id": "Q09-P07",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "23d0882260e641e3c8c7b7f4f3d81beb69a18341c675fff927aa442a812cb794",
+      "review_id": "Q09-P06",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "e09b60f72362b4241f78966fbeb0caefc54c2ddbe8be0e13d1e7928e52500e66",
+      "review_id": "Q09-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "85a5f6e08a3796e7a6147bfe7ae7914974560d5049a50535d719ac0151065aa8",
+      "review_id": "Q09-P05",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "17140e1013762c38fc1b56e44e15de53b8feeb13264f2d09595304b2ac8ef50a",
+      "review_id": "Q10-P06",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "35c378d2ea9a4804fd584c3ae14d7d2038c0fd2c582dfada7a6361dd5bb1a5ce",
+      "review_id": "Q10-P01",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "889d2ba02649673357309d2ce308afb320e18293e50b512e7ecf19a3d0bec9ef",
+      "review_id": "Q10-P02",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "55ead88d1ad0919c1a2b4cfc7cb78c3d1950a32d1b7cffba998020385407a144",
+      "review_id": "Q10-P04",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "96f2c3062cc3c40fc988c5637aaa44a240f197554eddac4e4a7b87dd5c8c6784",
+      "review_id": "Q10-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "273751087fb98b2ad3c552a5c77a2dffe8ef03129eb2c36ebce3bf58ab247484",
+      "review_id": "Q11-P06",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "ff87804818f3a8fe04f0ba2dfb072454b6e810524e00e7cd865bacfca55b2ffa",
+      "review_id": "Q11-P04",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "c04231992ae0195bfe4fdda9fd74b4a51b57e2b3a088750ba55f03da7a0b70a4",
+      "review_id": "Q11-P01",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "26945e6b39b9d237e06514078916e560ea83546a8809165be69b704c58897ec9",
+      "review_id": "Q11-P05",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "fdcaffaf99ccc3bf25bad701b0051209059604a3d6a0e5b5df77023a77c01dd1",
+      "review_id": "Q11-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "7f5faddfef2e04873a92aa07f4f0fd1adc986b86c0652530f1c7232a96272126",
+      "review_id": "Q12-P02",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "2908b1d1520923864794a5c433d741d87818f37562a92fbeeea7234b179ae57d",
+      "review_id": "Q12-P06",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "9bad64280c90e2692b1c45c67f4a59f27c3c6ea93b76244d95506c6bfc4f0c37",
+      "review_id": "Q12-P07",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "7e3a79355b5195f2eb538ea78e547b9d0c3918b70bb59514a78d279bc18f9b1b",
+      "review_id": "Q12-P08",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "5cce65de226adb3a5a073395f477dfdb00dfe4bd1b771385b92da00ad601edaf",
+      "review_id": "Q12-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "3e8de791ee47e4830ed8f488d25cc732687183f06e3af339dc701be565e7ae6b",
+      "review_id": "Q13-P08",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "c4c6ea4c98705939191db20e0d7584eec7f6842d8631cbfc527b43cfec27928e",
+      "review_id": "Q13-P02",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "e2a9e14cb3c968b9d855c7be8fbfefcf4800681b586a9791956198953447a316",
+      "review_id": "Q13-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "bade6e73400c12550cbd3d009b4c5c3069eb6e39c0a17ff50b150fbc25d5f796",
+      "review_id": "Q13-P01",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "ab1ce4ed455d39812b4f1dd50464e9b1d27a02f77825c9444d2e07145988b80c",
+      "review_id": "Q13-P07",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "c018b398757ff4fb58b1d5f7e5b25cd84ac2c250bc6ab6f1129afede722b8ca5",
+      "review_id": "Q14-P02",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "a423d150fab21fccb8e19340119f08148e090c9ceedd59b697d1f202cd0ff356",
+      "review_id": "Q14-P05",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "67c7653036d5e97202211ae06e992b7e25e62d810e94f26067900531ea9f2ecb",
+      "review_id": "Q14-P01",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "af10d3cfd9b13a43dd66fb91fd5065a062776c9781d38ce8b16f5cb838c56dfe",
+      "review_id": "Q14-P04",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "d421d8584eaafd87993beb29e10e56e51657fb1c321c317099f2927354932c4f",
+      "review_id": "Q14-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "23f9b62a54860c63495721ad5861316a5121db2c4cef7e0bc30384c38abf0f8b",
+      "review_id": "Q15-P04",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "e97acb3098ce74c194ca7a639e77c41bc75b16dc3f66dd1e0650d723b85e3a79",
+      "review_id": "Q15-P02",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "060eb6b12f449dd24d5b056e6fa3f411f198701521bfc0cc30a02afa2a636909",
+      "review_id": "Q15-P01",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "304b4fdbce3ad68f8a341405c781b29de405abcf27c4c79f6a7321375d29e37a",
+      "review_id": "Q15-P06",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "e55ac61da5501ae64b60ca7ea14b759979b991daeada1f2164edc62ba56e5e9c",
+      "review_id": "Q15-P05",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "a3b661485f7bbbbba7257fe7e37197874dec58ca889a692b4878f6f57cc6acd7",
+      "review_id": "Q16-P05",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "36a01d7cb0755ce8c92499cf450ad3a8483c9bc5eb90ae996dc25927bcf12a88",
+      "review_id": "Q16-P04",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "e53df7b50e8feaeb7c4c92b99621fdba77e04fb346474f5d79574ee7c35e01e9",
+      "review_id": "Q16-P09",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "df59dfbf9650f1f801e32fb1512831de17c822b92d28d63f1eff853cf95a75d1",
+      "review_id": "Q16-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "43f61f2268231d902f2a163f57f76dca414a16ed8ec243d400a444529d6af3cb",
+      "review_id": "Q16-P08",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "3dcde6a82d3e204c53138c0a539f9abf3ea165cc26ae0e163e35bf8d57c30946",
+      "review_id": "Q17-P07",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "2ebff2cc4f07a77905e52a4c0729f12a4087dd640b085e7736525e2ed9cd57b9",
+      "review_id": "Q17-P01",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "6c2300b01973e2d20b268610543e891b747b7520fca712e5d1fed797c6ce7458",
+      "review_id": "Q17-P04",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "37475c465cfec037bbc84cbfbd2009685554e4e29f4a0284fa724e6843997c8c",
+      "review_id": "Q17-P05",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "c606b951402947efdf2327349ae58b55ce9e4b1b18f549e9a12d486ff17cc8a9",
+      "review_id": "Q17-P06",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "36b67b4acb5e0a193c5a32266035a68d4cbdeac6dca7f25e6fac06abae4277de",
+      "review_id": "Q18-P05",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "6659d4c56fd030b450a4fa9018aae88bc2539b268dec0e213068902a0914e78d",
+      "review_id": "Q18-P04",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "cbfa97a154545d8982aa0f3505283627c7074e1c7179444a9f8aaab3e1867893",
+      "review_id": "Q18-P08",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "3563ba277c0fcd1b0857bea63170db3c9c875bc6c37ab524fa3084bf7ed211ed",
+      "review_id": "Q18-P02",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "6ff5765bce025031629d5e75defc3896008efcd6d0e2be96366425f5c66c42bc",
+      "review_id": "Q18-P07",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "2fae58e4f5e225fe2f189e729fe834099a963733b2f850ab1d49a8308b731d92",
+      "review_id": "Q19-P02",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "b19007b0a8f223d9ff28510fa49dbd15b9f4a65035e48468427f4286e3b92a7e",
+      "review_id": "Q19-P08",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "8819870fbf9afede194d40cca8d1677c5c2e507004e8ecd836bdd9327fd7f6ba",
+      "review_id": "Q19-P06",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "8fe1b00942eeff8430b07228d8023dc102da23973e48c990a709c6578d785b73",
+      "review_id": "Q19-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "db7c738a56f6c19dbcc9871f39383cde667e61d6c8d2073ae24a321aa5f6b69b",
+      "review_id": "Q19-P09",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "22583d452b34639f05f841e5adc9215e8df3983b6bd621095402a75a7fc273be",
+      "review_id": "Q20-P05",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "93df038dc347621b594b31bacfa379399d51dc098f88e54202601b9851b94658",
+      "review_id": "Q20-P03",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "8704d292a96c548468207e7b71987f10cab3e561371f178e29e29e004a25bbfc",
+      "review_id": "Q20-P07",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "bbb26022b157a1c2cc62b5d654ad70c4e5c6643e24c2591a322ec4b9f77e5fac",
+      "review_id": "Q20-P04",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "d8c8209aaafb16b46df3b90d592ef6194ed6c9809b731210a7984f48e7b324d5",
+      "review_id": "Q20-P06",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "2cd527657bc4d919fb7025ca1bd5a8794a138c124e34d49a88f0b0aa9f9c2894",
+      "review_id": "Q01-P10",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "488928e7bdcb7461879da26300705fcf2c3cf9c611c08c928a8f5697ed98f573",
+      "review_id": "Q01-P09",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "7adda6a2f27966d535789597685ed590b0f67b3bd77fa073a0a8cf0dcbb827ef",
+      "review_id": "Q01-P05",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "dcd82dff0a102c62b0d63e6456e162f64e31f9ca107e40db98eda95632f320aa",
+      "review_id": "Q02-P10",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "d2ce07aa92163f9bfeb03cb12fcedf7c1ac122a2960cb28470bb41b52d404d84",
+      "review_id": "Q03-P01",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "81da08e7a8ee5807eda860cbd49f6e1ca17729390e66fb05c120b7e2bc3d28ba",
+      "review_id": "Q04-P01",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "bf101467bb79d6eafc72cb399d6f666e20d0e97b0d830a9d63c5c980302d492d",
+      "review_id": "Q04-P09",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "cbc34c509d024c58cefb29fd9b6780564ae11f294381ab1be7fea531f6002959",
+      "review_id": "Q05-P02",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "e4e0415222c16c3f879dde79f7e8b566abdcb1c01ffe0f3b348c647c348c6f5d",
+      "review_id": "Q09-P10",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "c8f8f347289fee46b5a3a9333c3f83368505de65a956c827eda993fcc0fe2bbf",
+      "review_id": "Q09-P08",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    },
+    {
+      "pair_sha256": "f15ce547a8d7e28e8cbe8660ec504ac36048231a447a3d88177d1ef18f81ca26",
+      "review_id": "Q16-P06",
+      "judgment_status": "reused",
+      "prior_packet": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json",
+      "prior_judgments": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json",
+      "prior_mapping": "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json"
+    }
+  ]
+}

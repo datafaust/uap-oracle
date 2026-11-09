@@ -1,0 +1,1222 @@
+{
+  "input_fingerprints": {
+    "benchmarks/reviews/fresh-v2-20261109T151845030197Z/packet.json": "8957c71eb470a78c79a7cbad966e48dabf4a4c0a145f7e0e10f19a539fce1117",
+    "benchmarks/reviews/fresh-v2-20261109T151845030197Z/human-judgments.json": "723b8cf03d07804c788216a4fbac921f780fbf4f77b14f3a0fda3a449c4269d8",
+    "benchmarks/reviews/fresh-v2-20261109T151845030197Z/mapping-private.json": "fdc46bd8e180e435cf3633485802862e0a2dbdbddc317821f845a3e253822bb1",
+    "benchmarks/diagnostics/fresh_v2/score_review.py": "830f4487e39c93d1fc8cfd154f228dda788b2b738525114b128e22a9a07bb325",
+    "benchmarks/results/fresh-v2-defaults-vs-reference/20261109T151845030197Z/rep-1-defaults/results.json": "157fee02c4f776ec69d0987f0c6fdffe7722e12bc09ea284a103918315efac45",
+    "benchmarks/results/fresh-v2-defaults-vs-reference/20261109T151845030197Z/rep-2-defaults/results.json": "7f6a368c0138fa18c8d6609b13036c21e11afc9ef14c5a0dbd780fe098c989d6",
+    "benchmarks/results/fresh-v2-defaults-vs-reference/20261109T151845030197Z/rep-3-defaults/results.json": "7153fede8fa105dc15fb1ce962da92d74c726ee6f03b38e6b18c833e1761cfdd",
+    "benchmarks/results/fresh-v2-defaults-vs-reference/20261109T151845030197Z/rep-4-defaults/results.json": "deb3a3725db299c64a0a863a1edeb3e839e8a293fb1fcce8156c92b34e285c10",
+    "benchmarks/results/fresh-v2-defaults-vs-reference/20261109T151845030197Z/rep-5-defaults/results.json": "801a73a9aa89e69fe56724ce26c51318536bc293d8eddd869dbf662158891ea7",
+    "benchmarks/results/fresh-v2-defaults-vs-reference/20261109T151845030197Z/rep-1-reference/results.json": "990eddc52d4c25cf4c7dd340112f67562a52a39bdb81b1bc6f0b614f50a7552b",
+    "benchmarks/results/fresh-v2-defaults-vs-reference/20261109T151845030197Z/rep-2-reference/results.json": "8be88c4b94129836b8e891d894fb7afe20da75f8ed48d84e7ce91965896e1912",
+    "benchmarks/results/fresh-v2-defaults-vs-reference/20261109T151845030197Z/rep-3-reference/results.json": "e20e6acdccd4730af95d8591e27d03b925e55058028e2191016bd164876a54b8",
+    "benchmarks/results/fresh-v2-defaults-vs-reference/20261109T151845030197Z/rep-4-reference/results.json": "c2ab79186c545b0a488c3293d2d8f4612bcaa08ea3806c41089dae50cdd84736",
+    "benchmarks/results/fresh-v2-defaults-vs-reference/20261109T151845030197Z/rep-5-reference/results.json": "a3abaab4c0e7107104da91efee682a8534f1171e0ba9095ae32cf456145c26e5"
+  },
+  "review_method": "Configuration-masked conversational review. User previously saw the comparison report, proposed judgments for all twenty questions, requested assistant assessments, then explicitly confirmed final judgments. User accepted assistant-proposed corrections and partial-support distinctions, including Q20/P05 partial under the initial-stationary-report/later-moving-update criterion. Q16 included FAA clarification of LIT. Not independent unaided human grading.",
+  "coverage": {
+    "distinct_cards_judged": 164,
+    "total_cards": 164,
+    "paired_top_five_appearances": 200,
+    "all_repetition_appearances": 1000,
+    "completed_questions": 20
+  },
+  "definitions": {
+    "full_support_precision": "grade 2 only / five; partials receive zero full-support credit",
+    "ndcg": "gains 0/1/3; IDCG from the common judged top-five union for each question; separate source assets retained. Not corpus-wide or candidate-pool nDCG. Zero-ideal pools undefined and excluded from both arm means, with common eligible questions reported.",
+    "repeats": "all five repetitions validated identically; score one paired pass, not 100 independent questions"
+  },
+  "groups": {
+    "ordinary": {
+      "defaults": {
+        "question_count": 10,
+        "full_support_passages": 10,
+        "partial_support_passages": 3,
+        "unsupported_passages": 37,
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.06000000000000001,
+        "unsupported_fraction_at_5": 0.74,
+        "full_support_hit_at_5": 0.7,
+        "full_support_mrr_at_5": 0.4916666666666666,
+        "pooled_ndcg_at_5": 0.6668104549587387,
+        "ndcg_eligible_questions": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "zero_ideal_pool_questions": [
+          4
+        ]
+      },
+      "reference": {
+        "question_count": 10,
+        "full_support_passages": 10,
+        "partial_support_passages": 2,
+        "unsupported_passages": 38,
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.04,
+        "unsupported_fraction_at_5": 0.7599999999999999,
+        "full_support_hit_at_5": 0.6,
+        "full_support_mrr_at_5": 0.55,
+        "pooled_ndcg_at_5": 0.6291613268473223,
+        "ndcg_eligible_questions": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "zero_ideal_pool_questions": [
+          4
+        ]
+      }
+    },
+    "harder": {
+      "defaults": {
+        "question_count": 10,
+        "full_support_passages": 5,
+        "partial_support_passages": 14,
+        "unsupported_passages": 31,
+        "full_support_precision_at_5": 0.1,
+        "partial_support_fraction_at_5": 0.28,
+        "unsupported_fraction_at_5": 0.62,
+        "full_support_hit_at_5": 0.5,
+        "full_support_mrr_at_5": 0.45,
+        "pooled_ndcg_at_5": 0.6242350618957637,
+        "ndcg_eligible_questions": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "zero_ideal_pool_questions": [
+          11
+        ]
+      },
+      "reference": {
+        "question_count": 10,
+        "full_support_passages": 6,
+        "partial_support_passages": 17,
+        "unsupported_passages": 27,
+        "full_support_precision_at_5": 0.12,
+        "partial_support_fraction_at_5": 0.34,
+        "unsupported_fraction_at_5": 0.54,
+        "full_support_hit_at_5": 0.5,
+        "full_support_mrr_at_5": 0.5,
+        "pooled_ndcg_at_5": 0.9276366076813424,
+        "ndcg_eligible_questions": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "zero_ideal_pool_questions": [
+          11
+        ]
+      }
+    },
+    "all": {
+      "defaults": {
+        "question_count": 20,
+        "full_support_passages": 15,
+        "partial_support_passages": 17,
+        "unsupported_passages": 68,
+        "full_support_precision_at_5": 0.15000000000000005,
+        "partial_support_fraction_at_5": 0.17000000000000004,
+        "unsupported_fraction_at_5": 0.6799999999999999,
+        "full_support_hit_at_5": 0.6,
+        "full_support_mrr_at_5": 0.4708333333333333,
+        "pooled_ndcg_at_5": 0.6455227584272513,
+        "ndcg_eligible_questions": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "zero_ideal_pool_questions": [
+          4,
+          11
+        ]
+      },
+      "reference": {
+        "question_count": 20,
+        "full_support_passages": 16,
+        "partial_support_passages": 19,
+        "unsupported_passages": 65,
+        "full_support_precision_at_5": 0.16000000000000003,
+        "partial_support_fraction_at_5": 0.19000000000000003,
+        "unsupported_fraction_at_5": 0.65,
+        "full_support_hit_at_5": 0.55,
+        "full_support_mrr_at_5": 0.525,
+        "pooled_ndcg_at_5": 0.7783989672643323,
+        "ndcg_eligible_questions": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "zero_ideal_pool_questions": [
+          4,
+          11
+        ]
+      }
+    }
+  },
+  "questions": {
+    "defaults": [
+      {
+        "number": 1,
+        "question": "Show reports of small UFOs.",
+        "review_ids": [
+          "Q01-P09",
+          "Q01-P05",
+          "Q01-P10",
+          "Q01-P04",
+          "Q01-P06"
+        ],
+        "grades": [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 0.3333333333333333,
+        "first_full_support_rank": 3,
+        "pooled_ndcg_at_5": 0.5
+      },
+      {
+        "number": 2,
+        "question": "Show reports of slow-moving UFOs.",
+        "review_ids": [
+          "Q02-P10",
+          "Q02-P08",
+          "Q02-P04",
+          "Q02-P06",
+          "Q02-P02"
+        ],
+        "grades": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 0.6131471927654584
+      },
+      {
+        "number": 3,
+        "question": "Are there reports of UFOs appearing to fly in formation?",
+        "review_ids": [
+          "Q03-P01",
+          "Q03-P04",
+          "Q03-P08",
+          "Q03-P06",
+          "Q03-P09"
+        ],
+        "grades": [
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 0.25,
+        "first_full_support_rank": 4,
+        "pooled_ndcg_at_5": 0.4306765580733931
+      },
+      {
+        "number": 4,
+        "question": "Are there reports of pilots photographing or filming UFOs?",
+        "review_ids": [
+          "Q04-P01",
+          "Q04-P09",
+          "Q04-P05",
+          "Q04-P08",
+          "Q04-P03"
+        ],
+        "grades": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 1.0,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": null
+      },
+      {
+        "number": 5,
+        "question": "Show reports of diamond-shaped UFOs.",
+        "review_ids": [
+          "Q05-P02",
+          "Q05-P04",
+          "Q05-P09",
+          "Q05-P05",
+          "Q05-P08"
+        ],
+        "grades": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.2,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": 1.0
+      },
+      {
+        "number": 6,
+        "question": "Are there reports of UFO lights changing colors?",
+        "review_ids": [
+          "Q06-P05",
+          "Q06-P01",
+          "Q06-P07",
+          "Q06-P08",
+          "Q06-P04"
+        ],
+        "grades": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 1.0
+      },
+      {
+        "number": 7,
+        "question": "Were any UFO reports later traced to errors in radar data?",
+        "review_ids": [
+          "Q07-P08",
+          "Q07-P05",
+          "Q07-P06",
+          "Q07-P07",
+          "Q07-P01"
+        ],
+        "grades": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 1.0,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": 0.0
+      },
+      {
+        "number": 8,
+        "question": "Show reports of UFOs described as metallic.",
+        "review_ids": [
+          "Q08-P04",
+          "Q08-P03",
+          "Q08-P01",
+          "Q08-P06",
+          "Q08-P02"
+        ],
+        "grades": [
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.4,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.6,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 1.0
+      },
+      {
+        "number": 9,
+        "question": "Show reports of UFOs climbing very rapidly.",
+        "review_ids": [
+          "Q09-P08",
+          "Q09-P10",
+          "Q09-P02",
+          "Q09-P09",
+          "Q09-P01"
+        ],
+        "grades": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 0.8262346571285599
+      },
+      {
+        "number": 10,
+        "question": "Are there reports where pilots saw UFOs that were not observed on air traffic control radar?",
+        "review_ids": [
+          "Q10-P05",
+          "Q10-P06",
+          "Q10-P02",
+          "Q10-P07",
+          "Q10-P03"
+        ],
+        "grades": [
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "full_support_precision_at_5": 0.6,
+        "partial_support_fraction_at_5": 0.4,
+        "unsupported_fraction_at_5": 0.0,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 0.3333333333333333,
+        "first_full_support_rank": 3,
+        "pooled_ndcg_at_5": 0.6312356866612375
+      },
+      {
+        "number": 11,
+        "question": "Are there UAP reports describing more than ten lights in a single sighting?",
+        "review_ids": [
+          "Q11-P06",
+          "Q11-P03",
+          "Q11-P05",
+          "Q11-P04",
+          "Q11-P02"
+        ],
+        "grades": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 1.0,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": null
+      },
+      {
+        "number": 12,
+        "question": "Are there UFO reports from local police describing a possible balloon?",
+        "review_ids": [
+          "Q12-P02",
+          "Q12-P06",
+          "Q12-P04",
+          "Q12-P01",
+          "Q12-P05"
+        ],
+        "grades": [
+          2,
+          1,
+          0,
+          1,
+          1
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.6,
+        "unsupported_fraction_at_5": 0.2,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 0.9751957567060058
+      },
+      {
+        "number": 13,
+        "question": "Did a civilian report a cylindrical UFO that neither air traffic controllers nor their radar observed?",
+        "review_ids": [
+          "Q13-P04",
+          "Q13-P06",
+          "Q13-P05",
+          "Q13-P07",
+          "Q13-P08"
+        ],
+        "grades": [
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.6,
+        "unsupported_fraction_at_5": 0.4,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": 0.4468535299918563
+      },
+      {
+        "number": 14,
+        "question": "Are there reports where a pilot said the lights were not lasers and a nearby military range reported no activity or flares?",
+        "review_ids": [
+          "Q14-P03",
+          "Q14-P02",
+          "Q14-P06",
+          "Q14-P01",
+          "Q14-P04"
+        ],
+        "grades": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 0.5,
+        "first_full_support_rank": 2,
+        "pooled_ndcg_at_5": 0.6309297535714574
+      },
+      {
+        "number": 15,
+        "question": "Are there reports of bright white lights explicitly described as not being a drone?",
+        "review_ids": [
+          "Q15-P04",
+          "Q15-P02",
+          "Q15-P01",
+          "Q15-P07",
+          "Q15-P03"
+        ],
+        "grades": [
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.6,
+        "unsupported_fraction_at_5": 0.2,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 0.9218235822624828
+      },
+      {
+        "number": 16,
+        "question": "Were three flashing lights reported moving above a thunderstorm?",
+        "review_ids": [
+          "Q16-P05",
+          "Q16-P07",
+          "Q16-P02",
+          "Q16-P06",
+          "Q16-P01"
+        ],
+        "grades": [
+          2,
+          1,
+          0,
+          1,
+          1
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.6,
+        "unsupported_fraction_at_5": 0.2,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 0.7163012699927473
+      },
+      {
+        "number": 17,
+        "question": "Were there UFO reports where a later update mentioned nearby F-22s but did not establish that they explained the sightings?",
+        "review_ids": [
+          "Q17-P07",
+          "Q17-P05",
+          "Q17-P03",
+          "Q17-P08",
+          "Q17-P02"
+        ],
+        "grades": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 1.0
+      },
+      {
+        "number": 18,
+        "question": "Did one aircraft report orbiting lights while another aircraft, asked to check the area, reported seeing no anomalies?",
+        "review_ids": [
+          "Q18-P01",
+          "Q18-P04",
+          "Q18-P02",
+          "Q18-P03",
+          "Q18-P06"
+        ],
+        "grades": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.2,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": 0.2960819109658652
+      },
+      {
+        "number": 19,
+        "question": "Are there reports of an unidentified radar target and a police drone alert without any visual confirmation?",
+        "review_ids": [
+          "Q19-P02",
+          "Q19-P04",
+          "Q19-P07",
+          "Q19-P05",
+          "Q19-P01"
+        ],
+        "grades": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 1.0,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": 0.0
+      },
+      {
+        "number": 20,
+        "question": "Are there reports where the same aircraft first described a UFO as stationary and later reported it moving?",
+        "review_ids": [
+          "Q20-P03",
+          "Q20-P05",
+          "Q20-P01",
+          "Q20-P02",
+          "Q20-P07"
+        ],
+        "grades": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.2,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": 0.6309297535714575
+      }
+    ],
+    "reference": [
+      {
+        "number": 1,
+        "question": "Show reports of small UFOs.",
+        "review_ids": [
+          "Q01-P03",
+          "Q01-P01",
+          "Q01-P08",
+          "Q01-P02",
+          "Q01-P07"
+        ],
+        "grades": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 1.0,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": 0.0
+      },
+      {
+        "number": 2,
+        "question": "Show reports of slow-moving UFOs.",
+        "review_ids": [
+          "Q02-P01",
+          "Q02-P05",
+          "Q02-P09",
+          "Q02-P07",
+          "Q02-P03"
+        ],
+        "grades": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 0.6131471927654584
+      },
+      {
+        "number": 3,
+        "question": "Are there reports of UFOs appearing to fly in formation?",
+        "review_ids": [
+          "Q03-P06",
+          "Q03-P05",
+          "Q03-P03",
+          "Q03-P07",
+          "Q03-P02"
+        ],
+        "grades": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 1.0
+      },
+      {
+        "number": 4,
+        "question": "Are there reports of pilots photographing or filming UFOs?",
+        "review_ids": [
+          "Q04-P06",
+          "Q04-P03",
+          "Q04-P04",
+          "Q04-P02",
+          "Q04-P07"
+        ],
+        "grades": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 1.0,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": null
+      },
+      {
+        "number": 5,
+        "question": "Show reports of diamond-shaped UFOs.",
+        "review_ids": [
+          "Q05-P01",
+          "Q05-P06",
+          "Q05-P03",
+          "Q05-P08",
+          "Q05-P07"
+        ],
+        "grades": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 1.0,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": 0.0
+      },
+      {
+        "number": 6,
+        "question": "Are there reports of UFO lights changing colors?",
+        "review_ids": [
+          "Q06-P05",
+          "Q06-P06",
+          "Q06-P02",
+          "Q06-P03",
+          "Q06-P07"
+        ],
+        "grades": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 1.0
+      },
+      {
+        "number": 7,
+        "question": "Were any UFO reports later traced to errors in radar data?",
+        "review_ids": [
+          "Q07-P04",
+          "Q07-P08",
+          "Q07-P03",
+          "Q07-P06",
+          "Q07-P02"
+        ],
+        "grades": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 1.0
+      },
+      {
+        "number": 8,
+        "question": "Show reports of UFOs described as metallic.",
+        "review_ids": [
+          "Q08-P04",
+          "Q08-P03",
+          "Q08-P07",
+          "Q08-P05",
+          "Q08-P08"
+        ],
+        "grades": [
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.4,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.6,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 1.0
+      },
+      {
+        "number": 9,
+        "question": "Show reports of UFOs climbing very rapidly.",
+        "review_ids": [
+          "Q09-P04",
+          "Q09-P07",
+          "Q09-P06",
+          "Q09-P03",
+          "Q09-P05"
+        ],
+        "grades": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.2,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": 0.27541155237618664
+      },
+      {
+        "number": 10,
+        "question": "Are there reports where pilots saw UFOs that were not observed on air traffic control radar?",
+        "review_ids": [
+          "Q10-P06",
+          "Q10-P01",
+          "Q10-P02",
+          "Q10-P04",
+          "Q10-P03"
+        ],
+        "grades": [
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        "full_support_precision_at_5": 0.8,
+        "partial_support_fraction_at_5": 0.2,
+        "unsupported_fraction_at_5": 0.0,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 0.5,
+        "first_full_support_rank": 2,
+        "pooled_ndcg_at_5": 0.7738931964842558
+      },
+      {
+        "number": 11,
+        "question": "Are there UAP reports describing more than ten lights in a single sighting?",
+        "review_ids": [
+          "Q11-P06",
+          "Q11-P04",
+          "Q11-P01",
+          "Q11-P05",
+          "Q11-P03"
+        ],
+        "grades": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 1.0,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": null
+      },
+      {
+        "number": 12,
+        "question": "Are there UFO reports from local police describing a possible balloon?",
+        "review_ids": [
+          "Q12-P02",
+          "Q12-P06",
+          "Q12-P07",
+          "Q12-P08",
+          "Q12-P03"
+        ],
+        "grades": [
+          2,
+          1,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.2,
+        "unsupported_fraction_at_5": 0.6,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 0.7959761332981399
+      },
+      {
+        "number": 13,
+        "question": "Did a civilian report a cylindrical UFO that neither air traffic controllers nor their radar observed?",
+        "review_ids": [
+          "Q13-P08",
+          "Q13-P02",
+          "Q13-P03",
+          "Q13-P01",
+          "Q13-P07"
+        ],
+        "grades": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 1.0,
+        "unsupported_fraction_at_5": 0.0,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": 1.0
+      },
+      {
+        "number": 14,
+        "question": "Are there reports where a pilot said the lights were not lasers and a nearby military range reported no activity or flares?",
+        "review_ids": [
+          "Q14-P02",
+          "Q14-P05",
+          "Q14-P01",
+          "Q14-P04",
+          "Q14-P03"
+        ],
+        "grades": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 1.0
+      },
+      {
+        "number": 15,
+        "question": "Are there reports of bright white lights explicitly described as not being a drone?",
+        "review_ids": [
+          "Q15-P04",
+          "Q15-P02",
+          "Q15-P01",
+          "Q15-P06",
+          "Q15-P05"
+        ],
+        "grades": [
+          2,
+          1,
+          1,
+          1,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.6,
+        "unsupported_fraction_at_5": 0.2,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 0.9218235822624828
+      },
+      {
+        "number": 16,
+        "question": "Were three flashing lights reported moving above a thunderstorm?",
+        "review_ids": [
+          "Q16-P05",
+          "Q16-P04",
+          "Q16-P09",
+          "Q16-P03",
+          "Q16-P08"
+        ],
+        "grades": [
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "full_support_precision_at_5": 0.4,
+        "partial_support_fraction_at_5": 0.6,
+        "unsupported_fraction_at_5": 0.0,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 1.0
+      },
+      {
+        "number": 17,
+        "question": "Were there UFO reports where a later update mentioned nearby F-22s but did not establish that they explained the sightings?",
+        "review_ids": [
+          "Q17-P07",
+          "Q17-P01",
+          "Q17-P04",
+          "Q17-P05",
+          "Q17-P06"
+        ],
+        "grades": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.2,
+        "partial_support_fraction_at_5": 0.0,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": true,
+        "full_support_mrr_at_5": 1.0,
+        "first_full_support_rank": 1,
+        "pooled_ndcg_at_5": 1.0
+      },
+      {
+        "number": 18,
+        "question": "Did one aircraft report orbiting lights while another aircraft, asked to check the area, reported seeing no anomalies?",
+        "review_ids": [
+          "Q18-P05",
+          "Q18-P04",
+          "Q18-P08",
+          "Q18-P02",
+          "Q18-P07"
+        ],
+        "grades": [
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.6,
+        "unsupported_fraction_at_5": 0.4,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": 1.0
+      },
+      {
+        "number": 19,
+        "question": "Are there reports of an unidentified radar target and a police drone alert without any visual confirmation?",
+        "review_ids": [
+          "Q19-P02",
+          "Q19-P08",
+          "Q19-P06",
+          "Q19-P03",
+          "Q19-P09"
+        ],
+        "grades": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.2,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": 0.6309297535714575
+      },
+      {
+        "number": 20,
+        "question": "Are there reports where the same aircraft first described a UFO as stationary and later reported it moving?",
+        "review_ids": [
+          "Q20-P05",
+          "Q20-P03",
+          "Q20-P07",
+          "Q20-P04",
+          "Q20-P06"
+        ],
+        "grades": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "full_support_precision_at_5": 0.0,
+        "partial_support_fraction_at_5": 0.2,
+        "unsupported_fraction_at_5": 0.8,
+        "full_support_hit_at_5": false,
+        "full_support_mrr_at_5": 0,
+        "first_full_support_rank": null,
+        "pooled_ndcg_at_5": 1.0
+      }
+    ]
+  },
+  "all_repetitions_identical": true
+}

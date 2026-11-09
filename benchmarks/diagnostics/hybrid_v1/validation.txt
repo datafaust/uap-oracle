@@ -1,0 +1,6 @@
+Pre-inference focused validation, 2026-11-09:
+uv run pytest -q benchmarks/diagnostics/hybrid_v1/test_candidates.py benchmarks/diagnostics/fresh_v2/test_compare.py tests/test_evaluate.py tests/test_query_policy.py tests/test_token_budget.py tests/test_rerank.py
+34 passed, 1 warning in 0.94s.
+Warning: existing Starlette TestClient/httpx deprecation.
+Coverage: BM25 formula, literal abbreviations/no stemming, repeated query terms, unique-document/parent selection, RRF tie/missing branch/cutoff, exact judgment reuse boundaries, patch restoration on failure; existing evidence/page, packet masking, evaluation, formulation/fusion, token overflow and reranking tests.
+Initial environment inspection attempted `python` and received command not found; all subsequent Python commands use `uv run python`. No inference was performed by that failed inspection.

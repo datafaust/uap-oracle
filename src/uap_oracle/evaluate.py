@@ -19,6 +19,7 @@ from .query_policy import DEFAULT_QUERY_POLICY, QueryPolicy, policy_identity
 from .text_views import DEFAULT_TEXT_VIEW, TextView, text_view_identity
 from .settings import MODEL_DIM, MODEL_NAME
 from .token_budget import budget_identity
+from .hybrid import DEFAULT_SEARCH_MODE, SearchMode, candidate_identity, search_options
 
 
 def digest(data: bytes) -> str:
@@ -122,6 +123,8 @@ def summary(run: dict) -> str:
              "| Measure | Result |", "|---|---:|"]
     for cut, value in m["known_source_hit_rate"].items():
         lines.append(f"| Known-source hit rate @{cut} | {value:.1%} |")
+    if run.get("search_mode") == "hybrid-v1":
+        lines.insert(2, "Search mode: `hybrid-v1` (fixed BM25/vector/RRF + MiniLM preset).\n")
     lines += [f"| Mean reciprocal rank @{k} | {m['mean_reciprocal_rank']:.3f} |",
               f"| Mean known-source coverage @{k} | {m['mean_known_source_coverage']:.1%} |",
               f"| Search errors | {m['search_errors']} |", "",
@@ -152,7 +155,14 @@ def evaluate(questions_path: Path, limit: int, output_dir: Path,
              candidate_limit: int = DEFAULT_CANDIDATE_LIMIT,
              query_policy: QueryPolicy = DEFAULT_QUERY_POLICY,
              text_view: TextView = DEFAULT_TEXT_VIEW,
-             query_hint: QueryHint = DEFAULT_QUERY_HINT) -> tuple[Path, int]:
+             query_hint: QueryHint = DEFAULT_QUERY_HINT,
+             search_mode: SearchMode = DEFAULT_SEARCH_MODE) -> tuple[Path, int]:
+    options = search_options(search_mode, glossary=glossary, retrieval=retrieval, reranker=reranker,
+                             candidate_limit=candidate_limit, query_policy=query_policy,
+                             text_view=text_view, query_hint=query_hint)
+    glossary, retrieval, reranker = (options[k] for k in ("glossary", "retrieval", "reranker"))
+    candidate_limit, query_policy, text_view, query_hint = (
+        options[k] for k in ("candidate_limit", "query_policy", "text_view", "query_hint"))
     if not 1 <= limit <= 50:
         raise ValueError("limit must be between 1 and 50")
     if not 1 <= candidate_limit <= 50 or (reranker != "off" and limit > candidate_limit):
@@ -198,13 +208,21 @@ def evaluate(questions_path: Path, limit: int, output_dir: Path,
            "token_budget": budget_identity(),
            "query_preparation": glossary_identity(glossary),
            "corpus": corpus, "questions": []}
+    if search_mode == "hybrid-v1":
+        run.update(search_mode=search_mode, candidate_generation=candidate_identity())
+        run["distance"] = "cosine vector branch; BM25 lexical branch; RRF candidate fusion"
+        run["retrieval"]["grouping"] = "RRF over unique documents; maximum per-document score within each branch"
+        run["implementation_sha256"]["hybrid.py"] = digest((root / "src/uap_oracle/hybrid.py").read_bytes())
     for q in dataset["questions"]:
         record = {**q, "status": "ok", "results": []}
         query_started = perf_counter()
         try:
             response = search(q=q["question"], limit=limit, collection_id=dataset["collection_id"],
                               glossary=glossary, retrieval=retrieval, reranker=reranker, candidate_limit=candidate_limit,
-                              query_policy=query_policy, text_view=text_view, query_hint=query_hint)
+                              query_policy=query_policy, text_view=text_view, query_hint=query_hint,
+                              **({"search_mode": search_mode} if search_mode != "standard" else {}))
+            if search_mode == "hybrid-v1":
+                record["candidate_generation"] = response["candidate_generation"]
             record["query_preparation"] = response["query_preparation"]
             record["reranking"] = response["reranking"]
             record["query_policy"] = response.get("query_policy", {"profile": "off"})

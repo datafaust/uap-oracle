@@ -77,3 +77,15 @@
   and applied rules. This shares existing query preparation rather than adding
   another independent toggle or changing source metadata. Live benchmark25/26;
   the military rule remains narrow and experimental, not a complete vocabulary.
+
+- **Optional evaluated hybrid preset (2026-11-09):** Add `search_mode=hybrid-v1`
+  to API/CLI, keeping `standard` as the default and preserving its response shape.
+  The preset owns the seven evaluated preprocessing/ranking selectors, overriding
+  their individual values; collection, final limit (1–10) and viewing context remain
+  independent. Port the frozen BM25 (1.2/.75), vector/lexical depth 50 and RRF k=60
+  into an application component with a ten-document per-formulation cutoff and
+  existing union/reranker behavior. Preserve selected branch scores and add explicit
+  fusion provenance to prevent confusing cosine, BM25, RRF and reranker logits.
+  Build lexical statistics once per request in its read-only database snapshot,
+  avoiding stale or cross-collection cache entries at this corpus size. No schema,
+  indexing, ingestion or model change. See [integration notes](hybrid-search-mode-20261109.md).

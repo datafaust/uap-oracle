@@ -69,7 +69,9 @@ def rerank_results(query: str, candidates: list[dict], limit: int) -> tuple[list
     scored = [{**item, "retrieval_rank": i, "rerank_score": float(score)}
               for i, (item, score) in enumerate(zip(candidates, scores, strict=True), 1)]
     ordered = sorted(scored, key=lambda item: (-item["rerank_score"], item["retrieval_rank"]))[:limit]
-    pool = [{key: item[key] for key in ("chunk_id", "document_id", "page_start", "page_end", "source",
-                                       "score", "retrieval_rank", "rerank_score")} for item in scored]
+    pool = [{**{key: item[key] for key in ("chunk_id", "document_id", "page_start", "page_end", "source",
+                                         "score", "retrieval_rank", "rerank_score")},
+             **({"candidate_fusion": item["candidate_fusion"]} if "candidate_fusion" in item else {})}
+            for item in scored]
     return ordered, {**identity, "candidate_count": len(candidates), "candidates": pool,
                      "pair_token_counts": token_counts, "elapsed_ms": (perf_counter() - started) * 1000}

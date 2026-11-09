@@ -13,6 +13,7 @@ from .rerank import DEFAULT_CANDIDATE_LIMIT, DEFAULT_RERANKER
 from .query_hints import DEFAULT_QUERY_HINT
 from .query_policy import DEFAULT_QUERY_POLICY
 from .text_views import DEFAULT_TEXT_VIEW
+from .hybrid import DEFAULT_SEARCH_MODE
 
 
 def file_sha256(path: Path) -> str:
@@ -42,6 +43,8 @@ def main():
     evaluation.add_argument("--query-policy", choices=("off", "follow-flights-v1"), default=DEFAULT_QUERY_POLICY)
     evaluation.add_argument("--text-view", choices=("original", "reviewed-spacing-v1"), default=DEFAULT_TEXT_VIEW)
     evaluation.add_argument("--query-hint", choices=["off", "dogfighting-v1", "aviation-v1"], default=DEFAULT_QUERY_HINT)
+    evaluation.add_argument("--search-mode", choices=("standard", "hybrid-v1"), default=DEFAULT_SEARCH_MODE,
+                            help="hybrid-v1 selects the fixed reviewed pipeline, overriding individual search settings; limit must be <=10")
     for name in ("inventory", "ingest"):
         p = sub.add_parser(name)
         p.add_argument("--config", type=Path, default=Path("config/sources.yaml"))
@@ -62,7 +65,8 @@ def main():
     if args.command == "evaluate":
         from .evaluate import evaluate
         output, errors = evaluate(args.questions, args.limit, args.output_dir, args.glossary, args.retrieval,
-                                  args.reranker, args.candidate_limit, args.query_policy, args.text_view, args.query_hint)
+                                  args.reranker, args.candidate_limit, args.query_policy, args.text_view, args.query_hint,
+                                  search_mode=args.search_mode)
         print(f"Evaluation saved to {output}")
         if errors:
             raise SystemExit(1)

@@ -59,6 +59,36 @@ record the glossary identity and actual derived input. In the
 12 to 1 and hits @5 rose from 17/26 to 18/26 with no lost top-five hits. Only two
 questions triggered expansion; broader vocabulary needs further evaluation.
 
+### Optional hybrid search
+
+Use `search_mode=hybrid-v1` for the evaluated keyword-plus-vector approach:
+
+```sh
+curl --get 'http://127.0.0.1:8000/api/search' \
+  --data-urlencode 'q=Show reports of small UFOs.' \
+  --data 'collection_id=nara-493468575' --data 'search_mode=hybrid-v1'
+```
+
+This preset selects the evaluated preprocessing, BM25/vector rank fusion, ten
+candidates per query formulation and MiniLM reranking. It overrides individual
+search-setting selectors; `limit` defaults to 5 and supports 1–10. Collection
+filtering and optional adjacent context remain available. Omitted mode or
+`search_mode=standard` preserves existing behavior. No migration or reindex is needed.
+
+The evaluator supports the same preset:
+
+```sh
+uv run uap evaluate --questions benchmarks/faa_questions_fresh_v2.json \
+  --search-mode hybrid-v1 --limit 5
+```
+
+Responses expose candidate-generation details and preserve raw passages, source
+hashes, page references and original-PDF routes. The [integration notes](docs/hybrid-search-mode-20261109.md)
+explain the fixed settings, score meanings and request-local lexical index. The
+[reviewed comparison](benchmarks/hybrid-candidate-judged-results-20261109.md) found
+full support for 14/20 questions versus 11/20 under the optional reference;
+complex relationships remain imperfect. This mode is opt-in, with defaults unchanged.
+
 ## OCR and container option
 
 Native PyMuPDF extraction runs first. Pages with fewer than 12 words invoke Tesseract OCR; page records retain method, status, word count, and OCR confidence. Install Tesseract on the host, or use the optional app container (which includes it):

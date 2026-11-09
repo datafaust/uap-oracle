@@ -19,6 +19,8 @@ from .query_policy import DEFAULT_QUERY_POLICY, RRF_K, QueryPolicy, formulations
 from .retrieval import retrieve_original
 from .text_views import DEFAULT_TEXT_VIEW, TextView, retrieve_spacing, text_view_identity
 from .settings import ASSET_DIR, MODEL_NAME
+from .hybrid import (DEFAULT_SEARCH_MODE, SearchMode, candidate_identity, load_lexical_index,
+                     retrieve_hybrid, search_options)
 
 app = FastAPI(title="UAP Oracle local search")
 
@@ -40,7 +42,17 @@ def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, g
            reranker: RerankerProfile = DEFAULT_RERANKER,
            candidate_limit: Annotated[int, Query(ge=1, le=50)] = DEFAULT_CANDIDATE_LIMIT,
            query_policy: QueryPolicy = DEFAULT_QUERY_POLICY, text_view: TextView = DEFAULT_TEXT_VIEW,
-           query_hint: QueryHint = DEFAULT_QUERY_HINT, context: ContextMode = DEFAULT_CONTEXT):
+           query_hint: QueryHint = DEFAULT_QUERY_HINT, context: ContextMode = DEFAULT_CONTEXT,
+           search_mode: SearchMode = DEFAULT_SEARCH_MODE):
+    try:
+        options = search_options(search_mode, glossary=glossary, retrieval=retrieval, reranker=reranker,
+                                 candidate_limit=candidate_limit, query_policy=query_policy,
+                                 text_view=text_view, query_hint=query_hint)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    glossary, retrieval, reranker = (options[k] for k in ("glossary", "retrieval", "reranker"))
+    candidate_limit, query_policy, text_view, query_hint = (
+        options[k] for k in ("candidate_limit", "query_policy", "text_view", "query_hint"))
     if context not in ("off", "adjacent"):
         raise HTTPException(422, "unknown context mode")
     if retrieval not in ("narrative", "narrative-sentences"):
@@ -65,6 +77,7 @@ def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, g
     pool_limit = candidate_limit if reranker != "off" else limit
     version = model_version()
     pools = []
+    candidate_retrievals = []
     with connect() as conn:
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         register_vector(conn)
@@ -82,9 +95,14 @@ def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, g
                 if expected != actual:
                     raise HTTPException(409, "Sentence index incomplete; run uap index-sentences for this collection")
         retrieve = retrieve_spacing if text_view != "original" else retrieve_original
+        lexical = load_lexical_index(conn, collection_id) if search_mode == "hybrid-v1" else None
         for query, vector in zip(queries, vectors, strict=True):
             try:
-                pool = retrieve(conn, vector, version, collection_id, retrieval, pool_limit)
+                if search_mode == "hybrid-v1":
+                    pool, details = retrieve_hybrid(conn, query, vector, version, collection_id, retrieval, retrieve, lexical)
+                    candidate_retrievals.append(details)
+                else:
+                    pool = retrieve(conn, vector, version, collection_id, retrieval, pool_limit)
             except TokenOverflow as exc:
                 raise HTTPException(422, str(exc)) from exc
             if query_policy != "off":
@@ -96,6 +114,9 @@ def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, g
                 "retrieval": {"mode": retrieval, "grouping": "maximum_score_per_document",
                               "sentence_version": SENTENCE_VERSION if retrieval == "narrative-sentences" else None},
                 "results": pools[0]}
+    if search_mode == "hybrid-v1":
+        response.update(search_mode=search_mode, candidate_generation={**candidate_identity(), "retrievals": candidate_retrievals})
+        response["retrieval"]["grouping"] = "RRF over unique documents; maximum per-document score within each branch"
     if reranker != "off":
         try:
             if len(queries) == 1:
@@ -113,7 +134,8 @@ def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, g
                 response["query_policy"].update({"rrf_k": RRF_K, "weights": [1, 1],
                     "candidate_count": len(union), "max_union_candidates": 2 * candidate_limit,
                     "retrievals": [{"query": query, "query_preparation": prep,
-                        "candidates": [{k: item[k] for k in ("chunk_id", "document_id", "page_start", "page_end", "source", "score", "query_retrieval_rank")}
+                        "candidates": [{**{k: item[k] for k in ("chunk_id", "document_id", "page_start", "page_end", "source", "score", "query_retrieval_rank")},
+                                        **({"candidate_fusion": item["candidate_fusion"]} if "candidate_fusion" in item else {})}
                                        for item in pool]}
                         for query, prep, pool in zip(queries, preparations, pools, strict=True)]})
         except ValueError as exc:

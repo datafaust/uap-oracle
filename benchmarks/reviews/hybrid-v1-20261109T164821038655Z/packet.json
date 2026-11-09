@@ -1,0 +1,3381 @@
+{
+  "instructions": "Review exact displayed passages using unchanged criteria; accepted evidence is not exhaustive. Do not consult the separate mapping/report before grading. Prior review was assisted and configuration-masked, not independent unaided adjudication. All new cards are unjudged; source assertions are not established facts.",
+  "dataset_sha256": "c20e54402c2f8d8795d03cbf152afa482c53e15cd966830bbba036be4c6dbb4a",
+  "judgment_choices": [
+    "full support",
+    "partial support",
+    "unsupported",
+    "ambiguous/unjudged"
+  ],
+  "accepted_supporting_evidence": [
+    {
+      "question": 1,
+      "filename": "237UAP00024.pdf",
+      "page": 1,
+      "sha256": "a3001d9da98f0a40c4fced5aeca3021dd7e2c508aec82d12b17c4d4549dfa645",
+      "document_id": "065449e99045d823b1404b24",
+      "asset_url": "/api/assets/ff0b59a86bddd60b425d644b",
+      "evidence": [
+        "were small,low,and stationary."
+      ],
+      "evidence_spans": [],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "c8668877f65c4b8d662ca0a0",
+          "evidence_present": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 2,
+      "filename": "237UAP00037.pdf",
+      "page": 1,
+      "sha256": "0a929cdf2df8ab7d272de16dc6c870d80e0a902840054c818c393f6b87c4d494",
+      "document_id": "21eeae4bd4738924a1bc0165",
+      "asset_url": "/api/assets/3a244ca88017d8855f8e0ddf",
+      "evidence": [
+        "UFO had a white flashing light, slow moving"
+      ],
+      "evidence_spans": [],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "59d60a1dd044bea01668cb86",
+          "evidence_present": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 3,
+      "filename": "237UAP00047.pdf",
+      "page": 1,
+      "sha256": "c51a59fa8c751fed75903aac4d66a61109a9ff55635621eae89729f1f5966fd1",
+      "document_id": "4784a51f23b3e502d53aa10c",
+      "asset_url": "/api/assets/316672ba43d5ca082207d44d",
+      "evidence": [
+        "that appeared like a formation flight flying overhead northeast bound."
+      ],
+      "evidence_spans": [],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "62e90afb7c90e7c206205b65",
+          "evidence_present": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 4,
+      "filename": "237UAP00054.pdf",
+      "page": 1,
+      "sha256": "339350d9a0f7d66cc6472f9a7c2446c75718588c20334f8f41afe25c0ad4eb52",
+      "document_id": "a78dac57c0d0bf9801fad755",
+      "asset_url": "/api/assets/56ee6d76ab455e09d17ed6f9",
+      "evidence": [
+        "PIC stated he was taking pictures and video of the object."
+      ],
+      "evidence_spans": [],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "7719adaca69435709a4f80c1",
+          "evidence_present": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 5,
+      "filename": "237UAP00056.pdf",
+      "page": 1,
+      "sha256": "7dc9e6354fa1a3aba543c4bd371ff00dc644113cf922078a7da1ff2a4b8000fd",
+      "document_id": "9192a38204c8949baab1bbd7",
+      "asset_url": "/api/assets/55c4501f5e36a0e306905461",
+      "evidence": [
+        "described as white and diamond shaped"
+      ],
+      "evidence_spans": [],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "97d14357679fb5f0414519a5",
+          "evidence_present": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 6,
+      "filename": "237UAP00148.pdf",
+      "page": 1,
+      "sha256": "736df4c50f30db2a2982c564096c6a2b1b8a25412738e79364b475fa635ab84f",
+      "document_id": "c58edbb27c22b75fd508046e",
+      "asset_url": "/api/assets/2bc07c174f0e1c14d3eb85a4",
+      "evidence": [
+        "Lights were changing colors and\nbrightness"
+      ],
+      "evidence_spans": [],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "6f165b2261dbf1595577a26c",
+          "evidence_present": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 7,
+      "filename": "237UAP00201.pdf",
+      "page": 1,
+      "sha256": "dd8158d521e5e2987455a7d1f4c91c1366356f3cbdf0eefe7a45fef079f444bf",
+      "document_id": "608eb12eb57ff5b5acc6095c",
+      "asset_url": "/api/assets/12bb3261d9e7b02f3ef127c7",
+      "evidence": [
+        "2239\nCLOSEOUT: Report determined to be erroneous and uncorrelated radar data."
+      ],
+      "evidence_spans": [],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "8edc93a1ec15d59a86bbb1aa",
+          "evidence_present": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 8,
+      "filename": "237UAP00299.pdf",
+      "page": 1,
+      "sha256": "aaac082bbc8816132addb75fbfbd29147cb3269fcb966a7872497211d76c1b44",
+      "document_id": "33ffc5f9f7cf0a48237b912f",
+      "asset_url": "/api/assets/e588eeb908df4dc39f333aa2",
+      "evidence": [
+        "was described as metallic."
+      ],
+      "evidence_spans": [],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "33dd17fea7331a6870d37cb7",
+          "evidence_present": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 9,
+      "filename": "237UAP00338.pdf",
+      "page": 1,
+      "sha256": "94df08bee4b1792ad579ddfe40f0121785d1acd13abe05ac7760346cb1cce76d",
+      "document_id": "7f9250fe33934caf23373e1e",
+      "asset_url": "/api/assets/61f74298ec148c34c4a499b1",
+      "evidence": [
+        "climbing 5,000 to 6,000 feet\n\"faster than anything he has ever experienced.\""
+      ],
+      "evidence_spans": [],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "391ce5b9697b487c7b7eaf8d",
+          "evidence_present": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 10,
+      "filename": "237UAP00384.pdf",
+      "page": 1,
+      "sha256": "7b3295d9dd7147897192b645260e8a6850a8cab281fb6be7dcb7c9dc4a411158",
+      "document_id": "f7ad004c8adf9e476fbb21fb",
+      "asset_url": "/api/assets/57977b4201677d45583025d8",
+      "evidence": [
+        "unknown phenomenon was several orbs traveling multiple directions at approximately FL400 to FL600.",
+        "The UAP was not\nobserved on ATC facility radar system."
+      ],
+      "evidence_spans": [],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "6b3e3124f61694ed900fa907",
+          "evidence_present": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 11,
+      "filename": "237UAP00531.pdf",
+      "page": 1,
+      "sha256": "5bb23084c91bf63571a2a948f483aabe2d5375ebcdd814c4c6a8f49b4d1492d6",
+      "document_id": "d60fc9830a9a73964b136871",
+      "asset_url": "/api/assets/b0250ff2b3a16709bad5f7a2",
+      "evidence": [
+        "15 BRIGHT LIGHTS THAT APPEARED AND\nTHEN QUICKLY DISAPPEARED."
+      ],
+      "evidence_spans": [
+        {
+          "page_number": 1,
+          "char_start": 477,
+          "char_end": 537
+        }
+      ],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "1e6e52f0ae8f172067123c22",
+          "evidence_present": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 12,
+      "filename": "237UAP00053.pdf",
+      "page": 1,
+      "sha256": "5c21c7a4e42b18a7c0f73a885c670d4afbc4af767b6323f5867a6f0c236896a2",
+      "document_id": "f0c4de84e1a069a232a40e6f",
+      "asset_url": "/api/assets/196e12344f1ba35ced5dfb17",
+      "evidence": [
+        "Arlington County Police Department reported an unidentified aerial phenomenon in the Fort Myer area. The unknown\nphenomenon was possibly a large balloon traveling eastbound at approximately 600 to 1000 feet."
+      ],
+      "evidence_spans": [
+        {
+          "page_number": 1,
+          "char_start": 185,
+          "char_end": 392
+        }
+      ],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "12ae1f154f22720e86bc18b8",
+          "evidence_present": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 13,
+      "filename": "237UAP00323.pdf",
+      "page": 1,
+      "sha256": "71b8e0cc4c8d3842b4c18c22bf84b8d305e3d6777f60ada9860972eec3117df7",
+      "document_id": "1c229076df9f55925bec85bc",
+      "asset_url": "/api/assets/c7beb84907ff5190c1c7fec5",
+      "evidence": [
+        "ACECOMM (State Police unit located on AOA) received a call from a civilian on the ground at Rio Grande, NJ.",
+        "Person reported a cylindrical object at the intersection of RTE 9 and RTE 47.",
+        "The UAP was not observed on ATC facility radar system or by ATC personnel."
+      ],
+      "evidence_spans": [
+        {
+          "page_number": 1,
+          "char_start": 184,
+          "char_end": 291
+        },
+        {
+          "page_number": 1,
+          "char_start": 319,
+          "char_end": 396
+        },
+        {
+          "page_number": 1,
+          "char_start": 429,
+          "char_end": 503
+        }
+      ],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "372fc4716b1ca3b7228f1b36",
+          "evidence_present": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 14,
+      "filename": "237UAP00076.pdf",
+      "page": 1,
+      "sha256": "39b9329ee5daf114eccc61caf7a950d5c12c52779bc33d0845f2c12c4f289319",
+      "document_id": "99f5830b2859c0d4313e07cc",
+      "asset_url": "/api/assets/199210ecb15f47f1bc954f7b",
+      "evidence": [
+        "ATC queried pilot for additional information and\nverified pilot did not think it was lasers. Nearby military range was queried and no range activity or flares deployed at the time of\nsighting."
+      ],
+      "evidence_spans": [
+        {
+          "page_number": 1,
+          "char_start": 756,
+          "char_end": 948
+        }
+      ],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "d3ce8d0093dd0323dfb7670b",
+          "evidence_present": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 15,
+      "filename": "237UAP00232.pdf",
+      "page": 1,
+      "sha256": "7732c4164ac22700b6161ed61d55835ab6172c2fdd5a73731924d49ceea40ea8",
+      "document_id": "dcd9e12477c1de58f36d5602",
+      "asset_url": "/api/assets/2aebd9b2e5447da65c2ebae3",
+      "evidence": [
+        "unknown phenomenon was described as bright white lights, not an UAS, and reported between 14,000 feet and FL180."
+      ],
+      "evidence_spans": [
+        {
+          "page_number": 1,
+          "char_start": 760,
+          "char_end": 872
+        }
+      ],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "db869e60882a48dfcf11a2ee",
+          "evidence_present": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 16,
+      "filename": "237UAP00252.pdf",
+      "page": 1,
+      "sha256": "cc04c25d380b7a8bf12415c34a71a381dfe08394ac9b80fcca255ac15c4943c0",
+      "document_id": "d8802f365eb17a7ad71fe1e7",
+      "asset_url": "/api/assets/63ad0f27ee0a59c98c7dec97",
+      "evidence": [
+        "The unknown phenomenon was 3 lights flashing on and off and moving above a thunderstorm, above FL370."
+      ],
+      "evidence_spans": [
+        {
+          "page_number": 1,
+          "char_start": 693,
+          "char_end": 794
+        }
+      ],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "0a94205dd126add397c1c572",
+          "evidence_present": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 17,
+      "filename": "237UAP00034.pdf",
+      "page": 1,
+      "sha256": "1d306c1529cb7b9e2287b97b79304afa040f74c1c9db9afcae85b3227c431cd1",
+      "document_id": "c19141f32459ec396f349aac",
+      "asset_url": "/api/assets/b3472ae7b2d2b3d8a2095bdc",
+      "evidence": [
+        "1545 UPDATE; DoD reported a couple F22s in the area but are unsure whether they are the cause of the issue.",
+        "1456 ZDC reporting 5 UFO reports over the Patuxent (PXT) VOR\nbetween FL320 and FL350, objects are showing up on TCAS displays of other aircraft in the area. Requested DoD organization\non the DEN to check for military activity in the area."
+      ],
+      "evidence_spans": [
+        {
+          "page_number": 1,
+          "char_start": 157,
+          "char_end": 264
+        },
+        {
+          "page_number": 1,
+          "char_start": 344,
+          "char_end": 582
+        }
+      ],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "dd0f05266652599d58e7b172",
+          "evidence_present": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 18,
+      "filename": "237UAP00086.pdf",
+      "page": 1,
+      "sha256": "03669bd156016fbcaa3fd0ff68ca24680cb5fb40590431a888a644a05a06daa9",
+      "document_id": "4856255c5a599114e481c918",
+      "asset_url": "/api/assets/375d494c29a63e329ce6a251",
+      "evidence": [
+        "Aircraft off the OWB228068 at FL370 heading 041 at 504 knots reporting observing 60-80 miles ahead and altitude very high\nabove them several lights doing an orbit.",
+        "ZME will inquire of FDX1 any anomalies in the area to attempt to correlate\nthe sighting. 0809 FDX1 reported no anomalies sighted during their flight in the vicinity described by AMX692."
+      ],
+      "evidence_spans": [
+        {
+          "page_number": 1,
+          "char_start": 561,
+          "char_end": 724
+        },
+        {
+          "page_number": 1,
+          "char_start": 865,
+          "char_end": 1050
+        }
+      ],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "5dce7523a3d99ad11b398891",
+          "evidence_present": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 19,
+      "filename": "237UAP00070.pdf",
+      "page": 1,
+      "sha256": "9f0603d74791fba24f2ff9202ba74c5263edf73153d912cb4bc25a6d9f63fed2",
+      "document_id": "896f59a750f85965b60b703f",
+      "asset_url": "/api/assets/6b18a08207e2f60b22409f85",
+      "evidence": [
+        "PCT reported a primary target near DAA moving north eastbound.",
+        "1551\nPentagon Police advised that they picked up a UAS alert at Arlington Ridge Rd and Lynne St (DCA280001)  All entities still\nlooking. No visual verification."
+      ],
+      "evidence_spans": [
+        {
+          "page_number": 1,
+          "char_start": 187,
+          "char_end": 249
+        },
+        {
+          "page_number": 1,
+          "char_start": 417,
+          "char_end": 577
+        }
+      ],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "2990f03e0d84cb6a2547e134",
+          "evidence_present": [
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "question": 20,
+      "filename": "237UAP00521.pdf",
+      "page": 1,
+      "sha256": "2d0a77a97364902f27f4e0ae6263788ac4aea6460bfaa48bdb89914c7fe66342",
+      "document_id": "372bd852e47a3ce771a00e42",
+      "asset_url": "/api/assets/edbdc326376f3e96eb8d3c1a",
+      "evidence": [
+        "JAZZ 653, DE HAVILLAND DH8D, PDX - VANCOUVER, CANADA (CYVR), REPORTED STATIONARY UAP\nAT FL200-FL220 10 NNW SEA.",
+        "JAZZ 653 LATER REPORTED SAME UAP MOVING NORTH BOUND 13 ENE SEA."
+      ],
+      "evidence_spans": [
+        {
+          "page_number": 1,
+          "char_start": 325,
+          "char_end": 436
+        },
+        {
+          "page_number": 1,
+          "char_start": 437,
+          "char_end": 500
+        }
+      ],
+      "chunk_evidence_coverage": [
+        {
+          "chunk_id": "25a138919921ba33c947ed72",
+          "evidence_present": [
+            true,
+            true
+          ]
+        }
+      ]
+    }
+  ],
+  "passages": [
+    {
+      "review_id": "H1-Q02-d5b1dd66ff08",
+      "chunk_id": "0651119ee5094be34da20fa4",
+      "document_id": "3d8df687fe9203149262cc10",
+      "passage": "Multiple aircraft reporting UFOs in the vicinity of AMG. NORAD investigating.Two aircraft reported the sitings, LN30LJ, N27JH,\ndescribed as two fast moving targets very bright light, too bright to be a satellite. Checked with EADS and NORAD, no reported\nmilitary activity in vicinity. No other reports received. Suggested ZJX interview PICs and provide appropriate UFO forms should\npilots elect to file.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00012.pdf",
+        "sha256": "df39476c562c86d8dd1db44b6af5530c34402c70be5a5eeab5310b384e7dc20c",
+        "asset_url": "/api/assets/528ad9c60e16bf3e8bdde6c4"
+      },
+      "extraction_ok": true,
+      "question_number": 2,
+      "question": "Show reports of slow-moving UFOs.",
+      "relevance_criteria": "Require explicit slow movement of the phenomenon. The speed of a reporting aircraft or an uncorrelated nearby radar target alone is insufficient.",
+      "page_spans": [
+        {
+          "char_end": 560,
+          "selection": "narrative",
+          "char_start": 157,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "8b01e21adcf024de176ae6d6abd769a114f2b4a19b023a0f6b7a4885e03df357",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00037.pdf",
+          "page": 1,
+          "evidence": [
+            "UFO had a white flashing light, slow moving"
+          ],
+          "sha256": "0a929cdf2df8ab7d272de16dc6c870d80e0a902840054c818c393f6b87c4d494",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q13-26b1d243a97c",
+      "chunk_id": "5ef4518fbe353bbe9e546ad0",
+      "document_id": "026dcf0c6d55ade3e315fb52",
+      "passage": "1825 ZDC OM reported that FIV546 and WJA2668 atFL400 reported seeing a UFO ten miles south of Elizabeth City, NC\n(ECG); both ACFT were southbound at the time. No positive radar tracks observed in the area and no other known\nACFT.PXT Approach and Giant Killer were contacted; no reports of spill outs from warning area.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00015.pdf",
+        "sha256": "7ded2565d8c8adacc6035d663b6fae8c2160a810bd6842386f16dae6888286d4",
+        "asset_url": "/api/assets/d1d4e6af2732727a27abcd9e"
+      },
+      "extraction_ok": true,
+      "question_number": 13,
+      "question": "Did a civilian report a cylindrical UFO that neither air traffic controllers nor their radar observed?",
+      "relevance_criteria": "Require a civilian-origin observation of a cylindrical object, explicit ATC personnel non-observation and explicit ATC radar non-observation in the same encounter. The police/ATC relay does not make them eyewitnesses. Silence about either non-observation is insufficient.",
+      "page_spans": [
+        {
+          "char_end": 1006,
+          "selection": "narrative",
+          "char_start": 688,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "d81dd2eb74d0dde2975a956ac29108353d8c72fcad66463af298399b1f27437d",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00323.pdf",
+          "page": 1,
+          "evidence": [
+            "ACECOMM (State Police unit located on AOA) received a call from a civilian on the ground at Rio Grande, NJ.",
+            "Person reported a cylindrical object at the intersection of RTE 9 and RTE 47.",
+            "The UAP was not observed on ATC facility radar system or by ATC personnel."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 184,
+              "char_end": 291
+            },
+            {
+              "page_number": 1,
+              "char_start": 319,
+              "char_end": 396
+            },
+            {
+              "page_number": 1,
+              "char_start": 429,
+              "char_end": 503
+            }
+          ],
+          "sha256": "71b8e0cc4c8d3842b4c18c22bf84b8d305e3d6777f60ada9860972eec3117df7",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q12-0a1704d1b80c",
+      "chunk_id": "0223cbcc9bab07bae1f7b6f7",
+      "document_id": "db9df2839e86489d622aa875",
+      "passage": "PRELIM INFO FROM FAA OPS: SEATTLE, WA/UFO-UAP ACTIVITY/1635P/SEATTLE ARTCC ADVISED ALASKA 688,\nB739, SEA - LAS, REPORTED A DARK OBJECT DESCRIBED AS POSSIBLE UAS/BALLOON AT SAME ALTITUDE FROM\nTHE 2 O'CLOCK POSITION WHILE SSE BOUND AT 10,700 FEET 18 SSE SEA. NO EVASIVE ACTION TAKEN. LEO\nNOTIFICATION NOT REPORTED. WOC 7-3333 JF/TB",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00476.pdf",
+        "sha256": "19bf4f17b6c0a81dd222016c84ef7dd1062858df0cfa9e899307a842d327fa77",
+        "asset_url": "/api/assets/d4779918cc90f9a8114bba8d"
+      },
+      "extraction_ok": true,
+      "question_number": 12,
+      "question": "Are there UFO reports from local police describing a possible balloon?",
+      "relevance_criteria": "Require local police as the reporting party and a tentative balloon description in the same report. Police merely notified or asked to investigate do not qualify. Do not infer that officers personally witnessed the phenomenon or confirmed its identity.",
+      "page_spans": [
+        {
+          "char_end": 551,
+          "selection": "narrative",
+          "char_start": 222,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "b02dc4b80c06b580b1608cbf25766d9f7413c22f1affb80c6969e4cd86362275",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00053.pdf",
+          "page": 1,
+          "evidence": [
+            "Arlington County Police Department reported an unidentified aerial phenomenon in the Fort Myer area. The unknown\nphenomenon was possibly a large balloon traveling eastbound at approximately 600 to 1000 feet."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 185,
+              "char_end": 392
+            }
+          ],
+          "sha256": "5c21c7a4e42b18a7c0f73a885c670d4afbc4af767b6323f5867a6f0c236896a2",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q07-ddc4b4b464ac",
+      "chunk_id": "56c1f6022c90cf798829cf46",
+      "document_id": "a72e283b0235bfc3bd13f856",
+      "passage": "Several reports of UFO (unidentifiedlightsabove FL400) sightings between STL, St. Louis, MO and SGF, Springfield, MO.\nNORAD and CONR advisedthere are no reports of any space debrisreentry.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00009.pdf",
+        "sha256": "6aecc9ceb251312e2e8f8124d5be10e5abb8603e2c29d5917d8f4a8689fe9acd",
+        "asset_url": "/api/assets/0cf31a16ca421a291fd08235"
+      },
+      "extraction_ok": true,
+      "question_number": 7,
+      "question": "Were any UFO reports later traced to errors in radar data?",
+      "relevance_criteria": "Require a later assessment attributing the report to erroneous radar data. Non-observation, lack of correlation alone, or an unspecified false alarm is insufficient. Do not infer equipment malfunction.",
+      "page_spans": [
+        {
+          "char_end": 345,
+          "selection": "narrative",
+          "char_start": 157,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "7798045b092328d49497c8459326490adfd3da42b8ffbf40d939a5e9d5588fd4",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00201.pdf",
+          "page": 1,
+          "evidence": [
+            "2239\nCLOSEOUT: Report determined to be erroneous and uncorrelated radar data."
+          ],
+          "sha256": "dd8158d521e5e2987455a7d1f4c91c1366356f3cbdf0eefe7a45fef079f444bf",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q18-6afee2d48648",
+      "chunk_id": "259f882d86a8a565acd7bfd1",
+      "document_id": "3de26cccb175a5575682bcf9",
+      "passage": "Aircraft reported an unidentified aerial phenomenon above them while WNW bound at FL380, 60NM E of BIL. The unknown\nphenomenon had lights and was reported as orbiting. No evasive action reported. AWO advised.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00198.pdf",
+        "sha256": "3e3a9486840e5df8287978ac21174497112c70174ed31b4ae934ee934fc13643",
+        "asset_url": "/api/assets/2447c5d545cca0b7474a6ea7"
+      },
+      "extraction_ok": true,
+      "question_number": 18,
+      "question": "Did one aircraft report orbiting lights while another aircraft, asked to check the area, reported seeing no anomalies?",
+      "relevance_criteria": "Require a positive account of orbiting lights, a request for another aircraft to check the area and a later negative response from that other aircraft. Do not transfer the positive sighting to the checking aircraft, treat noncorroboration as a retraction or infer both occupied identical positions.",
+      "page_spans": [
+        {
+          "char_end": 771,
+          "selection": "narrative",
+          "char_start": 563,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "afe29a310151bb4411a240b10caecd3dd106eb777eae4a1c895ea38a9c8b72df",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00086.pdf",
+          "page": 1,
+          "evidence": [
+            "Aircraft off the OWB228068 at FL370 heading 041 at 504 knots reporting observing 60-80 miles ahead and altitude very high\nabove them several lights doing an orbit.",
+            "ZME will inquire of FDX1 any anomalies in the area to attempt to correlate\nthe sighting. 0809 FDX1 reported no anomalies sighted during their flight in the vicinity described by AMX692."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 561,
+              "char_end": 724
+            },
+            {
+              "page_number": 1,
+              "char_start": 865,
+              "char_end": 1050
+            }
+          ],
+          "sha256": "03669bd156016fbcaa3fd0ff68ca24680cb5fb40590431a888a644a05a06daa9",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q18-a3bdcc11705b",
+      "chunk_id": "e1f2175ff1edc453b53a5abd",
+      "document_id": "42f4d6e657f75debe4288cdd",
+      "passage": "Aircraft reported an unidentified aerial phenomenon off the left side while E bound at FL350, over FSD. The unknown\nphenomenon was five white twinkling lights traveling above and in the distance. Two other aircraft reported seeing twinkling lights\nprior to this report but OS did not have callsigns, HQ DEN requested OS review audio tapes and identify aircraft. 0944 UPDATE:\nZMP reports UAL2059 and AAL276 were the aircraft that observed the phenomenon in the area around the same time. AWO/TY\nnotified.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00125.pdf",
+        "sha256": "58fa35d84d9db14c5e1a598b1a72794eb004edcf827b705f7998df0084e7c8c8",
+        "asset_url": "/api/assets/d4e38b3f8a32e4d4b1cf6a7c"
+      },
+      "extraction_ok": true,
+      "question_number": 18,
+      "question": "Did one aircraft report orbiting lights while another aircraft, asked to check the area, reported seeing no anomalies?",
+      "relevance_criteria": "Require a positive account of orbiting lights, a request for another aircraft to check the area and a later negative response from that other aircraft. Do not transfer the positive sighting to the checking aircraft, treat noncorroboration as a retraction or infer both occupied identical positions.",
+      "page_spans": [
+        {
+          "char_end": 1065,
+          "selection": "narrative",
+          "char_start": 562,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "c729e0ff3fa19f096a3fa339a899633de91dc147ad431cfd45c7f8c3045b94c8",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00086.pdf",
+          "page": 1,
+          "evidence": [
+            "Aircraft off the OWB228068 at FL370 heading 041 at 504 knots reporting observing 60-80 miles ahead and altitude very high\nabove them several lights doing an orbit.",
+            "ZME will inquire of FDX1 any anomalies in the area to attempt to correlate\nthe sighting. 0809 FDX1 reported no anomalies sighted during their flight in the vicinity described by AMX692."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 561,
+              "char_end": 724
+            },
+            {
+              "page_number": 1,
+              "char_start": 865,
+              "char_end": 1050
+            }
+          ],
+          "sha256": "03669bd156016fbcaa3fd0ff68ca24680cb5fb40590431a888a644a05a06daa9",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q07-17c459fb0d99",
+      "chunk_id": "5ef4518fbe353bbe9e546ad0",
+      "document_id": "026dcf0c6d55ade3e315fb52",
+      "passage": "1825 ZDC OM reported that FIV546 and WJA2668 atFL400 reported seeing a UFO ten miles south of Elizabeth City, NC\n(ECG); both ACFT were southbound at the time. No positive radar tracks observed in the area and no other known\nACFT.PXT Approach and Giant Killer were contacted; no reports of spill outs from warning area.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00015.pdf",
+        "sha256": "7ded2565d8c8adacc6035d663b6fae8c2160a810bd6842386f16dae6888286d4",
+        "asset_url": "/api/assets/d1d4e6af2732727a27abcd9e"
+      },
+      "extraction_ok": true,
+      "question_number": 7,
+      "question": "Were any UFO reports later traced to errors in radar data?",
+      "relevance_criteria": "Require a later assessment attributing the report to erroneous radar data. Non-observation, lack of correlation alone, or an unspecified false alarm is insufficient. Do not infer equipment malfunction.",
+      "page_spans": [
+        {
+          "char_end": 1006,
+          "selection": "narrative",
+          "char_start": 688,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "d81dd2eb74d0dde2975a956ac29108353d8c72fcad66463af298399b1f27437d",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00201.pdf",
+          "page": 1,
+          "evidence": [
+            "2239\nCLOSEOUT: Report determined to be erroneous and uncorrelated radar data."
+          ],
+          "sha256": "dd8158d521e5e2987455a7d1f4c91c1366356f3cbdf0eefe7a45fef079f444bf",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q20-d8869c9ecdc6",
+      "chunk_id": "f6b063363f2f03caa43afe19",
+      "document_id": "4e4e077afe5af9021caa0de8",
+      "passage": "PRELIM INFO FROM FAA OPS: WILMINGTON, NC/MISCELLANEOUS/0322E/REPORTED POSSIBLE UFO LOCATED AT\n11 O'CLOCK POSITION AT FL450 WHILE WESTBOUND 95 SE ILM. THE PILOT DESCRIBED IT AS 3 LIGHTS IN A ROW\nABOVE THEM THEY SAID THE LIGHTS WERE IN A GEOSYNCHRONOUS ORBIT. SEVERAL OTHER AIRCRAFT\nREPORTED THE SAME SIGHTING. WOC 7-3333 EC/TB",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00410.pdf",
+        "sha256": "b044cb35955b2a7613d7e5b14886ca3ddf801369b31fefa89a893ef2be9a57f0",
+        "asset_url": "/api/assets/08e63d38e9b16b8d14278e3c"
+      },
+      "extraction_ok": true,
+      "question_number": 20,
+      "question": "Are there reports where the same aircraft first described a UFO as stationary and later reported it moving?",
+      "relevance_criteria": "Require the same reporting aircraft to describe a phenomenon as stationary initially and later report that same phenomenon moving. Both stages and their order must be explicit in the same incident account. A stationary object and a separate moving object, different aircraft supplying unrelated observations, movement before stationary behavior only, or mentioning both states without a temporal link is insufficient. Reported descriptions do not establish independently verified physical motion.",
+      "page_spans": [
+        {
+          "char_end": 544,
+          "selection": "narrative",
+          "char_start": 219,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "c074516f6124423f4d9e9ede68b97292dc84e8d582f3cd681ab4fe4bdd0b31dc",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00521.pdf",
+          "page": 1,
+          "evidence": [
+            "JAZZ 653, DE HAVILLAND DH8D, PDX - VANCOUVER, CANADA (CYVR), REPORTED STATIONARY UAP\nAT FL200-FL220 10 NNW SEA.",
+            "JAZZ 653 LATER REPORTED SAME UAP MOVING NORTH BOUND 13 ENE SEA."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 325,
+              "char_end": 436
+            },
+            {
+              "page_number": 1,
+              "char_start": 437,
+              "char_end": 500
+            }
+          ],
+          "sha256": "2d0a77a97364902f27f4e0ae6263788ac4aea6460bfaa48bdb89914c7fe66342",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q09-9e2c063ead56",
+      "chunk_id": "0651119ee5094be34da20fa4",
+      "document_id": "3d8df687fe9203149262cc10",
+      "passage": "Multiple aircraft reporting UFOs in the vicinity of AMG. NORAD investigating.Two aircraft reported the sitings, LN30LJ, N27JH,\ndescribed as two fast moving targets very bright light, too bright to be a satellite. Checked with EADS and NORAD, no reported\nmilitary activity in vicinity. No other reports received. Suggested ZJX interview PICs and provide appropriate UFO forms should\npilots elect to file.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00012.pdf",
+        "sha256": "df39476c562c86d8dd1db44b6af5530c34402c70be5a5eeab5310b384e7dc20c",
+        "asset_url": "/api/assets/528ad9c60e16bf3e8bdde6c4"
+      },
+      "extraction_ok": true,
+      "question_number": 9,
+      "question": "Show reports of UFOs climbing very rapidly.",
+      "relevance_criteria": "Require explicit rapid upward movement of the phenomenon. Fast horizontal motion, unspecified maneuvering, high altitude or the reporting aircraft climbing is insufficient. Qualitative speed descriptions qualify.",
+      "page_spans": [
+        {
+          "char_end": 560,
+          "selection": "narrative",
+          "char_start": 157,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "8b01e21adcf024de176ae6d6abd769a114f2b4a19b023a0f6b7a4885e03df357",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00338.pdf",
+          "page": 1,
+          "evidence": [
+            "climbing 5,000 to 6,000 feet\n\"faster than anything he has ever experienced.\""
+          ],
+          "sha256": "94df08bee4b1792ad579ddfe40f0121785d1acd13abe05ac7760346cb1cce76d",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q18-91948198fe2d",
+      "chunk_id": "97853effaba1eb6f4b4a64cf",
+      "document_id": "f865de862b70c585bb6ce0af",
+      "passage": "Aircraft reported an unidentified aerial phenomenon off the left side while E bound at FL 370, 50 NM N of ATL. The unknown\nphenomenon was multiple dim and bright lights orbiting with erratic movement above FL370. NKS1828, A320, KLAX to KATL\nand AMX692, B39M, MMMX to CYYZ reported similar activity in same general area. No evasive maneuvers and no operational\nimpact reported.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00297.pdf",
+        "sha256": "f8caa1d64ecdef37bb81b36118a410037133f8aa96a013a1b6a155d699c53b15",
+        "asset_url": "/api/assets/95d377f1b9d11eebb4c8b1f6"
+      },
+      "extraction_ok": true,
+      "question_number": 18,
+      "question": "Did one aircraft report orbiting lights while another aircraft, asked to check the area, reported seeing no anomalies?",
+      "relevance_criteria": "Require a positive account of orbiting lights, a request for another aircraft to check the area and a later negative response from that other aircraft. Do not transfer the positive sighting to the checking aircraft, treat noncorroboration as a retraction or infer both occupied identical positions.",
+      "page_spans": [
+        {
+          "char_end": 1013,
+          "selection": "narrative",
+          "char_start": 637,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "d45b5022c82b30fe42a9c072c8c16d26ae74a68e7f002025689cd300e34622b1",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00086.pdf",
+          "page": 1,
+          "evidence": [
+            "Aircraft off the OWB228068 at FL370 heading 041 at 504 knots reporting observing 60-80 miles ahead and altitude very high\nabove them several lights doing an orbit.",
+            "ZME will inquire of FDX1 any anomalies in the area to attempt to correlate\nthe sighting. 0809 FDX1 reported no anomalies sighted during their flight in the vicinity described by AMX692."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 561,
+              "char_end": 724
+            },
+            {
+              "page_number": 1,
+              "char_start": 865,
+              "char_end": 1050
+            }
+          ],
+          "sha256": "03669bd156016fbcaa3fd0ff68ca24680cb5fb40590431a888a644a05a06daa9",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q06-9240e777fee9",
+      "chunk_id": "6f165b2261dbf1595577a26c",
+      "document_id": "c58edbb27c22b75fd508046e",
+      "passage": "Aircraft reported an unidentified aerial phenomenon off the left side while E bound at FL350, 10 NM W of BNA. The unknown\nphenomenon was red, green, and white lights above their altitude traveling in formation. Lights were changing colors and\nbrightness and appeared over Bowling Green. UPS3721, A306, LIT-SDF, 15 NM miles ahead, at FL290. TY notified.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00148.pdf",
+        "sha256": "736df4c50f30db2a2982c564096c6a2b1b8a25412738e79364b475fa635ab84f",
+        "asset_url": "/api/assets/2bc07c174f0e1c14d3eb85a4"
+      },
+      "extraction_ok": true,
+      "question_number": 6,
+      "question": "Are there reports of UFO lights changing colors?",
+      "relevance_criteria": "Require explicit changes in light color over time. Multiple differently colored lights, brightness changes, flashing or pulsation alone are insufficient.",
+      "page_spans": [
+        {
+          "char_end": 988,
+          "selection": "narrative",
+          "char_start": 636,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "ec96cc8b3d979c0950c4c38d6cdd9b338df67ea9543c67370089b4d47176df32",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00148.pdf",
+          "page": 1,
+          "evidence": [
+            "Lights were changing colors and\nbrightness"
+          ],
+          "sha256": "736df4c50f30db2a2982c564096c6a2b1b8a25412738e79364b475fa635ab84f",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q13-7848e6d891d8",
+      "chunk_id": "f13bbc30d997d9cdfc0f639a",
+      "document_id": "874e4eb53b6eeba0ed53087f",
+      "passage": "UFO-ZDV relayed a report from the pilot of BKA626. Pilot stated that while observing Ursa Major an unidentified object white in\ncolor passedabovein opposite direction. Pilot stated that object did not have navigational lights. ZDV reports no IFR or VFR\ntraffic was in the area RADAR or NON-RADAR. No WX returns on theTSD ina400 NM radius. FAA NCRCC asked ATCSCC for\nassistance in getting a TSD picture from 0700 saved to a file and emailed to FAA NCRCC.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00004.pdf",
+        "sha256": "02d0e997cd5a1a28af6198da61d6f17b4b43936e31e8cf2683b5eec8bb2daede",
+        "asset_url": "/api/assets/85fc8afd1d9658d686247cf9"
+      },
+      "extraction_ok": true,
+      "question_number": 13,
+      "question": "Did a civilian report a cylindrical UFO that neither air traffic controllers nor their radar observed?",
+      "relevance_criteria": "Require a civilian-origin observation of a cylindrical object, explicit ATC personnel non-observation and explicit ATC radar non-observation in the same encounter. The police/ATC relay does not make them eyewitnesses. Silence about either non-observation is insufficient.",
+      "page_spans": [
+        {
+          "char_end": 975,
+          "selection": "narrative",
+          "char_start": 522,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "c71933291060ec9394c3f4575dc46d1a8aa2ec58e3264edabb922606b1c1f080",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00323.pdf",
+          "page": 1,
+          "evidence": [
+            "ACECOMM (State Police unit located on AOA) received a call from a civilian on the ground at Rio Grande, NJ.",
+            "Person reported a cylindrical object at the intersection of RTE 9 and RTE 47.",
+            "The UAP was not observed on ATC facility radar system or by ATC personnel."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 184,
+              "char_end": 291
+            },
+            {
+              "page_number": 1,
+              "char_start": 319,
+              "char_end": 396
+            },
+            {
+              "page_number": 1,
+              "char_start": 429,
+              "char_end": 503
+            }
+          ],
+          "sha256": "71b8e0cc4c8d3842b4c18c22bf84b8d305e3d6777f60ada9860972eec3117df7",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q04-676dfe472ce7",
+      "chunk_id": "e0d51021027e81f423878e21",
+      "document_id": "d90d0d3375df8ab912f73b07",
+      "passage": "Aircraft reported an unidentified aerial phenomenon off the left side while N bound at FL 370, over ILM. The unknown\nphenomenon was 5 to 6 lights making 360's at a very high altitude over RDU. 0503 ZDC reports another pilot (FFT1242)\nobserved the lights and believes they are Starlink satellites. 0606 HQ DEN notified UFO Reporting Center. AWO/TY notified.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00100.pdf",
+        "sha256": "d07e3de991d3179d80cd684ab49aca7d44c176175226ded879eb385740a36c91",
+        "asset_url": "/api/assets/b673d87b5781b078a40cbf4c"
+      },
+      "extraction_ok": true,
+      "question_number": 4,
+      "question": "Are there reports of pilots photographing or filming UFOs?",
+      "relevance_criteria": "Require a pilot reporting taking photos or video of the phenomenon. Media availability is not required. A request for footage, attached media without pilot attribution, or recording only by nonpilots is insufficient.",
+      "page_spans": [
+        {
+          "char_end": 919,
+          "selection": "narrative",
+          "char_start": 563,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "68d2731528e8ec10a6bd67225a6fb95a8e29ea1ca1d05fa6f735387a5343ce90",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00054.pdf",
+          "page": 1,
+          "evidence": [
+            "PIC stated he was taking pictures and video of the object."
+          ],
+          "sha256": "339350d9a0f7d66cc6472f9a7c2446c75718588c20334f8f41afe25c0ad4eb52",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q07-85450ecb9f31",
+      "chunk_id": "93b0f1fb0f84802a85fcbdc4",
+      "document_id": "e1029462310aee3a64364059",
+      "passage": "ZDV reports at least 12 aircraft are reporting a UFO between FL340 and 400 in the Hayden CO area. No radar return is being\nobserved. The UFO is apparently tracking the aircraft.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00001.pdf",
+        "sha256": "da6f785791e1870a973f5a6a4b7288e5bebc6a8158ef75befd5503f50bf46e36",
+        "asset_url": "/api/assets/011f447f66b24687bfde6afb"
+      },
+      "extraction_ok": true,
+      "question_number": 7,
+      "question": "Were any UFO reports later traced to errors in radar data?",
+      "relevance_criteria": "Require a later assessment attributing the report to erroneous radar data. Non-observation, lack of correlation alone, or an unspecified false alarm is insufficient. Do not infer equipment malfunction.",
+      "page_spans": [
+        {
+          "char_end": 334,
+          "selection": "narrative",
+          "char_start": 157,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "163c97e07d276407fd6f5091a0ae262b71dbdbb0abe501860548611270af9194",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00201.pdf",
+          "page": 1,
+          "evidence": [
+            "2239\nCLOSEOUT: Report determined to be erroneous and uncorrelated radar data."
+          ],
+          "sha256": "dd8158d521e5e2987455a7d1f4c91c1366356f3cbdf0eefe7a45fef079f444bf",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q14-2b16d6efb8cf",
+      "chunk_id": "aa565ce2a45a805219821ac7",
+      "document_id": "359536e28f391a9955d57243",
+      "passage": "ZFW reported thatthepilot of SKW4525,DFW to SLC, said he observed a UFO that had been matching his speed direction and\naltitude (FL360) for the past 15 to 20 minutes. The object had alternating red, white and green lights and was reported to be\napproximately 40 miles west of the WINK VOR. Subsequently, near the same geographic position N449TM, BE40 observed the\nsame thing but stated it was at his altitude (FL410) and additionally had a flashing yellow light. Neither ZFW or HQ DEN\nobserved a target in the area. At 1256, both pilots reported to ZFW that the object had faded and was no longer observed. HQ\nDEN contacted CONR, NORAD and AMOC. All stated they observed nothing in the area. All DEN participants will report any\nadditional sitings.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00013.pdf",
+        "sha256": "ac803801942efb1d79c7b92362ce518fe0aa1e3a0f3e647ede82591ffaab3494",
+        "asset_url": "/api/assets/bf128b8968de01208916dd84"
+      },
+      "extraction_ok": true,
+      "question_number": 14,
+      "question": "Are there reports where a pilot said the lights were not lasers and a nearby military range reported no activity or flares?",
+      "relevance_criteria": "Require both the pilot rejecting lasers as the explanation and a queried nearby military range reporting no activity or deployed flares at the sighting time. A generic military mention, pilot uncertainty alone or only one exclusion is insufficient. These statements do not conclusively establish the phenomenon's cause.",
+      "page_spans": [
+        {
+          "char_end": 1429,
+          "selection": "narrative",
+          "char_start": 681,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "30f009110a50dfed7e25a9a70a71ad147efbc5c93ce76a77f736c06a2e1487c4",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00076.pdf",
+          "page": 1,
+          "evidence": [
+            "ATC queried pilot for additional information and\nverified pilot did not think it was lasers. Nearby military range was queried and no range activity or flares deployed at the time of\nsighting."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 756,
+              "char_end": 948
+            }
+          ],
+          "sha256": "39b9329ee5daf114eccc61caf7a950d5c12c52779bc33d0845f2c12c4f289319",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q14-3df7e378947f",
+      "chunk_id": "bf8561d44b635ae340448bd8",
+      "document_id": "5b94598b3ea5ee56fa4ff45f",
+      "passage": "Aircraft reported a UAP sighting while at FL450. Aircraft reported 4-5 lights from 11-12 oclock ranging in altitude from 5 to 10\nthousand feet above and also one light that appeared to be 1000 feet below the aircraft. The pilot reported that the lights were\nbright but also would blink. The lights would also seem to change directions and speed. No evasive action taken.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00304.pdf",
+        "sha256": "1aa9c262aeba7dbb88fe1abb66feeae3ac3b0e72549368dac877b53cdc4911c2",
+        "asset_url": "/api/assets/5d34b8ca2bbd15fe32255b57"
+      },
+      "extraction_ok": true,
+      "question_number": 14,
+      "question": "Are there reports where a pilot said the lights were not lasers and a nearby military range reported no activity or flares?",
+      "relevance_criteria": "Require both the pilot rejecting lasers as the explanation and a queried nearby military range reporting no activity or deployed flares at the sighting time. A generic military mention, pilot uncertainty alone or only one exclusion is insufficient. These statements do not conclusively establish the phenomenon's cause.",
+      "page_spans": [
+        {
+          "char_end": 1005,
+          "selection": "narrative",
+          "char_start": 635,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "0f3437d091318f93e0577f453c395528af1632dcc097e984f30c5951e56b2e54",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00076.pdf",
+          "page": 1,
+          "evidence": [
+            "ATC queried pilot for additional information and\nverified pilot did not think it was lasers. Nearby military range was queried and no range activity or flares deployed at the time of\nsighting."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 756,
+              "char_end": 948
+            }
+          ],
+          "sha256": "39b9329ee5daf114eccc61caf7a950d5c12c52779bc33d0845f2c12c4f289319",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q05-8b3bb6abc2b0",
+      "chunk_id": "56c1f6022c90cf798829cf46",
+      "document_id": "a72e283b0235bfc3bd13f856",
+      "passage": "Several reports of UFO (unidentifiedlightsabove FL400) sightings between STL, St. Louis, MO and SGF, Springfield, MO.\nNORAD and CONR advisedthere are no reports of any space debrisreentry.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00009.pdf",
+        "sha256": "6aecc9ceb251312e2e8f8124d5be10e5abb8603e2c29d5917d8f4a8689fe9acd",
+        "asset_url": "/api/assets/0cf31a16ca421a291fd08235"
+      },
+      "extraction_ok": true,
+      "question_number": 5,
+      "question": "Show reports of diamond-shaped UFOs.",
+      "relevance_criteria": "Require an object explicitly described as diamond shaped or equivalent wording. A diamond arrangement of lights without an object-shape description does not fully support this question.",
+      "page_spans": [
+        {
+          "char_end": 345,
+          "selection": "narrative",
+          "char_start": 157,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "7798045b092328d49497c8459326490adfd3da42b8ffbf40d939a5e9d5588fd4",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00056.pdf",
+          "page": 1,
+          "evidence": [
+            "described as white and diamond shaped"
+          ],
+          "sha256": "7dc9e6354fa1a3aba543c4bd371ff00dc644113cf922078a7da1ff2a4b8000fd",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q03-7ddd6776d2b6",
+      "chunk_id": "56c1f6022c90cf798829cf46",
+      "document_id": "a72e283b0235bfc3bd13f856",
+      "passage": "Several reports of UFO (unidentifiedlightsabove FL400) sightings between STL, St. Louis, MO and SGF, Springfield, MO.\nNORAD and CONR advisedthere are no reports of any space debrisreentry.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00009.pdf",
+        "sha256": "6aecc9ceb251312e2e8f8124d5be10e5abb8603e2c29d5917d8f4a8689fe9acd",
+        "asset_url": "/api/assets/0cf31a16ca421a291fd08235"
+      },
+      "extraction_ok": true,
+      "question_number": 3,
+      "question": "Are there reports of UFOs appearing to fly in formation?",
+      "relevance_criteria": "Require apparent formation flight or coordinated formation movement. Multiple lights or multiple reporting aircraft alone are insufficient.",
+      "page_spans": [
+        {
+          "char_end": 345,
+          "selection": "narrative",
+          "char_start": 157,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "7798045b092328d49497c8459326490adfd3da42b8ffbf40d939a5e9d5588fd4",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00047.pdf",
+          "page": 1,
+          "evidence": [
+            "that appeared like a formation flight flying overhead northeast bound."
+          ],
+          "sha256": "c51a59fa8c751fed75903aac4d66a61109a9ff55635621eae89729f1f5966fd1",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q06-c84631ea006a",
+      "chunk_id": "b6312ed9fa8df923f7d4b905",
+      "document_id": "904baf7ee7119d2506de2659",
+      "passage": "Aircraft reported sighting a UFO, 30 SE ELY, and described it as a bright light that moves rapidly then is stationary then moves\nrapidly again. At 0533Z ZLC reports that an AAL197, B752, BOS-SFO, 60 SW ELY now in the same position as N933CL reports\na bright lights but states it is probably a planet that sits low on the horizon.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00005.pdf",
+        "sha256": "a5e4accf4c9d65fead2935b969cd2b01cc502077be55c0f1985f792647a7860a",
+        "asset_url": "/api/assets/c7858454b839c0651f71f6ce"
+      },
+      "extraction_ok": true,
+      "question_number": 6,
+      "question": "Are there reports of UFO lights changing colors?",
+      "relevance_criteria": "Require explicit changes in light color over time. Multiple differently colored lights, brightness changes, flashing or pulsation alone are insufficient.",
+      "page_spans": [
+        {
+          "char_end": 1009,
+          "selection": "narrative",
+          "char_start": 680,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "5924a60c5205ac7d5c08bf654a249c82d5dfef9ef2b6af6f0dd1ef54182bdde4",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00148.pdf",
+          "page": 1,
+          "evidence": [
+            "Lights were changing colors and\nbrightness"
+          ],
+          "sha256": "736df4c50f30db2a2982c564096c6a2b1b8a25412738e79364b475fa635ab84f",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q12-d39a4d821e5e",
+      "chunk_id": "f6b063363f2f03caa43afe19",
+      "document_id": "4e4e077afe5af9021caa0de8",
+      "passage": "PRELIM INFO FROM FAA OPS: WILMINGTON, NC/MISCELLANEOUS/0322E/REPORTED POSSIBLE UFO LOCATED AT\n11 O'CLOCK POSITION AT FL450 WHILE WESTBOUND 95 SE ILM. THE PILOT DESCRIBED IT AS 3 LIGHTS IN A ROW\nABOVE THEM THEY SAID THE LIGHTS WERE IN A GEOSYNCHRONOUS ORBIT. SEVERAL OTHER AIRCRAFT\nREPORTED THE SAME SIGHTING. WOC 7-3333 EC/TB",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00410.pdf",
+        "sha256": "b044cb35955b2a7613d7e5b14886ca3ddf801369b31fefa89a893ef2be9a57f0",
+        "asset_url": "/api/assets/08e63d38e9b16b8d14278e3c"
+      },
+      "extraction_ok": true,
+      "question_number": 12,
+      "question": "Are there UFO reports from local police describing a possible balloon?",
+      "relevance_criteria": "Require local police as the reporting party and a tentative balloon description in the same report. Police merely notified or asked to investigate do not qualify. Do not infer that officers personally witnessed the phenomenon or confirmed its identity.",
+      "page_spans": [
+        {
+          "char_end": 544,
+          "selection": "narrative",
+          "char_start": 219,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "c074516f6124423f4d9e9ede68b97292dc84e8d582f3cd681ab4fe4bdd0b31dc",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00053.pdf",
+          "page": 1,
+          "evidence": [
+            "Arlington County Police Department reported an unidentified aerial phenomenon in the Fort Myer area. The unknown\nphenomenon was possibly a large balloon traveling eastbound at approximately 600 to 1000 feet."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 185,
+              "char_end": 392
+            }
+          ],
+          "sha256": "5c21c7a4e42b18a7c0f73a885c670d4afbc4af767b6323f5867a6f0c236896a2",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q11-dde092569a0e",
+      "chunk_id": "f0540a734a44ec389fe92b0e",
+      "document_id": "0e586929ceac167a934bea27",
+      "passage": "Aircraft reported an unidentified aerial phenomenon 12 to 1 O' Clock while NE bound at FL350, 49NM W of BFF. The unknown\nphenomenon was 2-3 bright white lights, possibly more, moving in several directions; up and down, left and right. The UAP was\nnot observed on ATC facility radar system.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00362.pdf",
+        "sha256": "86973ff2f282f92acb7c10570319a6747533bf815dead4d7635037c19555135a",
+        "asset_url": "/api/assets/0fd4478b342427eef3e1a0d5"
+      },
+      "extraction_ok": true,
+      "question_number": 11,
+      "question": "Are there UAP reports describing more than ten lights in a single sighting?",
+      "relevance_criteria": "Require an explicitly reported count greater than ten lights in one observation. Ten exactly, an unspecified many, sums across sightings, aircraft counts, altitudes and distances do not qualify. A count of lights does not establish that many separate objects.",
+      "page_spans": [
+        {
+          "char_end": 927,
+          "selection": "narrative",
+          "char_start": 638,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "0036751b933a22c36e7582134c12b81caeca2925d9b70833ee69cb76371ffd89",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00531.pdf",
+          "page": 1,
+          "evidence": [
+            "15 BRIGHT LIGHTS THAT APPEARED AND\nTHEN QUICKLY DISAPPEARED."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 477,
+              "char_end": 537
+            }
+          ],
+          "sha256": "5bb23084c91bf63571a2a948f483aabe2d5375ebcdd814c4c6a8f49b4d1492d6",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q19-da4c966c4c61",
+      "chunk_id": "2990f03e0d84cb6a2547e134",
+      "document_id": "896f59a750f85965b60b703f",
+      "passage": "PCT reported a primary target near DAA moving north eastbound. Nothing observed on AADS or AMOSS. DOD also showed\ntarget but observed data fade. 1550 Target appeared at DCA220003. Helos in the area and DCA are looking for target. 1551\nPentagon Police advised that they picked up a UAS alert at Arlington Ridge Rd and Lynne St (DCA280001)  All entities still\nlooking. No visual verification.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00070.pdf",
+        "sha256": "9f0603d74791fba24f2ff9202ba74c5263edf73153d912cb4bc25a6d9f63fed2",
+        "asset_url": "/api/assets/6b18a08207e2f60b22409f85"
+      },
+      "extraction_ok": true,
+      "question_number": 19,
+      "question": "Are there reports of an unidentified radar target and a police drone alert without any visual confirmation?",
+      "relevance_criteria": "Require a radar target, a police UAS/drone alert and explicit absence of visual verification within the same incident report. An alert is not a police visual sighting. The report does not prove the radar target and police alert came from the same physical object.",
+      "page_spans": [
+        {
+          "char_end": 577,
+          "selection": "narrative",
+          "char_start": 187,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "71fe97ea66deae6ba6a94d42545a42e2d594a16c720f5757664f8e7bfcfcde07",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00070.pdf",
+          "page": 1,
+          "evidence": [
+            "PCT reported a primary target near DAA moving north eastbound.",
+            "1551\nPentagon Police advised that they picked up a UAS alert at Arlington Ridge Rd and Lynne St (DCA280001)  All entities still\nlooking. No visual verification."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 187,
+              "char_end": 249
+            },
+            {
+              "page_number": 1,
+              "char_start": 417,
+              "char_end": 577
+            }
+          ],
+          "sha256": "9f0603d74791fba24f2ff9202ba74c5263edf73153d912cb4bc25a6d9f63fed2",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q03-08d1d3ac51a1",
+      "chunk_id": "f5b14324d42ab81c7733a3f2",
+      "document_id": "002d2a61ee4fc69d7ecbe28e",
+      "passage": "ACFT reported 5 or 6 UFOs at 28,500 15 E of 38N. Other ACFT have reported strobing lights in the vicinity. NORAD advised no\nactivity in the area. EADS advised.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00021.pdf",
+        "sha256": "4214a1372880b7c6e9314b68182848dc88ff4fb40dc1aa7c1ee27ba6b749d0ef",
+        "asset_url": "/api/assets/8194bf3442382bee4aa2af79"
+      },
+      "extraction_ok": true,
+      "question_number": 3,
+      "question": "Are there reports of UFOs appearing to fly in formation?",
+      "relevance_criteria": "Require apparent formation flight or coordinated formation movement. Multiple lights or multiple reporting aircraft alone are insufficient.",
+      "page_spans": [
+        {
+          "char_end": 681,
+          "selection": "narrative",
+          "char_start": 522,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "45531f260233e111cf7df176e628a11befc20a8a8c8f2a6af228e17b27afe4fb",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00047.pdf",
+          "page": 1,
+          "evidence": [
+            "that appeared like a formation flight flying overhead northeast bound."
+          ],
+          "sha256": "c51a59fa8c751fed75903aac4d66a61109a9ff55635621eae89729f1f5966fd1",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q17-9dc94d8a9181",
+      "chunk_id": "56c1f6022c90cf798829cf46",
+      "document_id": "a72e283b0235bfc3bd13f856",
+      "passage": "Several reports of UFO (unidentifiedlightsabove FL400) sightings between STL, St. Louis, MO and SGF, Springfield, MO.\nNORAD and CONR advisedthere are no reports of any space debrisreentry.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00009.pdf",
+        "sha256": "6aecc9ceb251312e2e8f8124d5be10e5abb8603e2c29d5917d8f4a8689fe9acd",
+        "asset_url": "/api/assets/0cf31a16ca421a291fd08235"
+      },
+      "extraction_ok": true,
+      "question_number": 17,
+      "question": "Were there UFO reports where a later update mentioned nearby F-22s but did not establish that they explained the sightings?",
+      "relevance_criteria": "Require an earlier UFO report and a later update mentioning nearby F-22 aircraft while explicitly leaving their connection uncertain. A confirmed fighter identification or an unrelated military mention does not qualify. Follow event timestamps, not paragraph order.",
+      "page_spans": [
+        {
+          "char_end": 345,
+          "selection": "narrative",
+          "char_start": 157,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "7798045b092328d49497c8459326490adfd3da42b8ffbf40d939a5e9d5588fd4",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00034.pdf",
+          "page": 1,
+          "evidence": [
+            "1545 UPDATE; DoD reported a couple F22s in the area but are unsure whether they are the cause of the issue.",
+            "1456 ZDC reporting 5 UFO reports over the Patuxent (PXT) VOR\nbetween FL320 and FL350, objects are showing up on TCAS displays of other aircraft in the area. Requested DoD organization\non the DEN to check for military activity in the area."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 157,
+              "char_end": 264
+            },
+            {
+              "page_number": 1,
+              "char_start": 344,
+              "char_end": 582
+            }
+          ],
+          "sha256": "1d306c1529cb7b9e2287b97b79304afa040f74c1c9db9afcae85b3227c431cd1",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q02-41db245b133e",
+      "chunk_id": "0b987bb8b5e72951a77facb1",
+      "document_id": "15dda15c540fa23271054e8b",
+      "passage": "While at FL350 PIC advised they observes a UFO at DSD107054, at FL400. UAP was identified as a dingle white light moving to\nslow to be an aircraft. No evasive action, no injuries reported.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00354.pdf",
+        "sha256": "2c7aaad14556d4f9449baec10becf6d9c567df964fdfdba1ac4aa4813d534be0",
+        "asset_url": "/api/assets/2bfd942462a39437e2a538f2"
+      },
+      "extraction_ok": true,
+      "question_number": 2,
+      "question": "Show reports of slow-moving UFOs.",
+      "relevance_criteria": "Require explicit slow movement of the phenomenon. The speed of a reporting aircraft or an uncorrelated nearby radar target alone is insufficient.",
+      "page_spans": [
+        {
+          "char_end": 784,
+          "selection": "narrative",
+          "char_start": 596,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "1f23fc5d507b354b729bd2db3324e2b60ac512a0a3a66101b33b24db17c814ef",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00037.pdf",
+          "page": 1,
+          "evidence": [
+            "UFO had a white flashing light, slow moving"
+          ],
+          "sha256": "0a929cdf2df8ab7d272de16dc6c870d80e0a902840054c818c393f6b87c4d494",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q10-19bf42b1b58f",
+      "chunk_id": "9ea60f8665831f1f8d76fc0a",
+      "document_id": "ff9a0a64c53c89eab34b0d0c",
+      "passage": "Aircraft reported an unidentified aerial phenomenon off the left side while SE bound at 16,000 feet, 3436N 8648W. The unknown\nphenomenon were red and orange lights traveling in no specific direction 16,000 feet. The UAP was not observed on ATC facility\nradar system. No evasive maneuvers were taken.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00335.pdf",
+        "sha256": "b7d1af00d1de228cd0d49c6669663ada7190afdf97efb2ecf222ffaabd7f7d5d",
+        "asset_url": "/api/assets/e462f487d31dd90e9034d826"
+      },
+      "extraction_ok": true,
+      "question_number": 10,
+      "question": "Are there reports where pilots saw UFOs that were not observed on air traffic control radar?",
+      "relevance_criteria": "Require an aircraft visual account and explicit ATC radar non-observation for the same encounter. Silence about radar, TCAS non-observation alone or ground-only observation is insufficient.",
+      "page_spans": [
+        {
+          "char_end": 867,
+          "selection": "narrative",
+          "char_start": 568,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "3bf84d6ee00d2ba484b4d60002694f2ad332ca276d606fa2eeea1313b3a45198",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00384.pdf",
+          "page": 1,
+          "evidence": [
+            "unknown phenomenon was several orbs traveling multiple directions at approximately FL400 to FL600.",
+            "The UAP was not\nobserved on ATC facility radar system."
+          ],
+          "sha256": "7b3295d9dd7147897192b645260e8a6850a8cab281fb6be7dcb7c9dc4a411158",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q10-7e25aa6aeec3",
+      "chunk_id": "f13bbc30d997d9cdfc0f639a",
+      "document_id": "874e4eb53b6eeba0ed53087f",
+      "passage": "UFO-ZDV relayed a report from the pilot of BKA626. Pilot stated that while observing Ursa Major an unidentified object white in\ncolor passedabovein opposite direction. Pilot stated that object did not have navigational lights. ZDV reports no IFR or VFR\ntraffic was in the area RADAR or NON-RADAR. No WX returns on theTSD ina400 NM radius. FAA NCRCC asked ATCSCC for\nassistance in getting a TSD picture from 0700 saved to a file and emailed to FAA NCRCC.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00004.pdf",
+        "sha256": "02d0e997cd5a1a28af6198da61d6f17b4b43936e31e8cf2683b5eec8bb2daede",
+        "asset_url": "/api/assets/85fc8afd1d9658d686247cf9"
+      },
+      "extraction_ok": true,
+      "question_number": 10,
+      "question": "Are there reports where pilots saw UFOs that were not observed on air traffic control radar?",
+      "relevance_criteria": "Require an aircraft visual account and explicit ATC radar non-observation for the same encounter. Silence about radar, TCAS non-observation alone or ground-only observation is insufficient.",
+      "page_spans": [
+        {
+          "char_end": 975,
+          "selection": "narrative",
+          "char_start": 522,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "c71933291060ec9394c3f4575dc46d1a8aa2ec58e3264edabb922606b1c1f080",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00384.pdf",
+          "page": 1,
+          "evidence": [
+            "unknown phenomenon was several orbs traveling multiple directions at approximately FL400 to FL600.",
+            "The UAP was not\nobserved on ATC facility radar system."
+          ],
+          "sha256": "7b3295d9dd7147897192b645260e8a6850a8cab281fb6be7dcb7c9dc4a411158",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q13-62f2bd5b1e65",
+      "chunk_id": "aa565ce2a45a805219821ac7",
+      "document_id": "359536e28f391a9955d57243",
+      "passage": "ZFW reported thatthepilot of SKW4525,DFW to SLC, said he observed a UFO that had been matching his speed direction and\naltitude (FL360) for the past 15 to 20 minutes. The object had alternating red, white and green lights and was reported to be\napproximately 40 miles west of the WINK VOR. Subsequently, near the same geographic position N449TM, BE40 observed the\nsame thing but stated it was at his altitude (FL410) and additionally had a flashing yellow light. Neither ZFW or HQ DEN\nobserved a target in the area. At 1256, both pilots reported to ZFW that the object had faded and was no longer observed. HQ\nDEN contacted CONR, NORAD and AMOC. All stated they observed nothing in the area. All DEN participants will report any\nadditional sitings.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00013.pdf",
+        "sha256": "ac803801942efb1d79c7b92362ce518fe0aa1e3a0f3e647ede82591ffaab3494",
+        "asset_url": "/api/assets/bf128b8968de01208916dd84"
+      },
+      "extraction_ok": true,
+      "question_number": 13,
+      "question": "Did a civilian report a cylindrical UFO that neither air traffic controllers nor their radar observed?",
+      "relevance_criteria": "Require a civilian-origin observation of a cylindrical object, explicit ATC personnel non-observation and explicit ATC radar non-observation in the same encounter. The police/ATC relay does not make them eyewitnesses. Silence about either non-observation is insufficient.",
+      "page_spans": [
+        {
+          "char_end": 1429,
+          "selection": "narrative",
+          "char_start": 681,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "30f009110a50dfed7e25a9a70a71ad147efbc5c93ce76a77f736c06a2e1487c4",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00323.pdf",
+          "page": 1,
+          "evidence": [
+            "ACECOMM (State Police unit located on AOA) received a call from a civilian on the ground at Rio Grande, NJ.",
+            "Person reported a cylindrical object at the intersection of RTE 9 and RTE 47.",
+            "The UAP was not observed on ATC facility radar system or by ATC personnel."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 184,
+              "char_end": 291
+            },
+            {
+              "page_number": 1,
+              "char_start": 319,
+              "char_end": 396
+            },
+            {
+              "page_number": 1,
+              "char_start": 429,
+              "char_end": 503
+            }
+          ],
+          "sha256": "71b8e0cc4c8d3842b4c18c22bf84b8d305e3d6777f60ada9860972eec3117df7",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q16-34e67192c9ea",
+      "chunk_id": "eaf77ff44c409d921635dc26",
+      "document_id": "4ee5368905e199a3d78a0748",
+      "passage": "Aircraft reported an unidentified aerial phenomenon 100NM off the left side while N bound at FL410, 10NM E of LVL. The\nunknown phenomenon was described as flashing lights above them. No evasive action taken. TY, AWO advised.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00244.pdf",
+        "sha256": "0242521db0541eef99a3c7bee4acce615eadf858fe1466c6259c4146b627a2e6",
+        "asset_url": "/api/assets/928f91ff3e20a50f77c75f6d"
+      },
+      "extraction_ok": true,
+      "question_number": 16,
+      "question": "Were three flashing lights reported moving above a thunderstorm?",
+      "relevance_criteria": "Require three lights, flashing on and off, and movement above a thunderstorm in the same observation. Three lights near weather, three reporting aircraft, lightning alone or flashing without the spatial relationship do not fully qualify.",
+      "page_spans": [
+        {
+          "char_end": 784,
+          "selection": "narrative",
+          "char_start": 560,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "c1ae630f5646bef09a1ced8b406c500c28e1f3d82fffba3633bc89749007f04d",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00252.pdf",
+          "page": 1,
+          "evidence": [
+            "The unknown phenomenon was 3 lights flashing on and off and moving above a thunderstorm, above FL370."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 693,
+              "char_end": 794
+            }
+          ],
+          "sha256": "cc04c25d380b7a8bf12415c34a71a381dfe08394ac9b80fcca255ac15c4943c0",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q14-352b285e5fac",
+      "chunk_id": "27c616cab83208d2c42ab738",
+      "document_id": "7381290ca06370d9820e0f2b",
+      "passage": "Aircraft reported an unidentified aerial phenomenon off the left side while SE bound at FL350, 50NM WNW of LBL. The unknown\nphenomenon was described as a sea of flashing white lights below their altitude. The lights were not very bright and observed for\nover 100NM. No evasive action reported. AWO advised.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00116.pdf",
+        "sha256": "5feb06a8550dfd778ba1aa05d20077f169943a2c3d097c5fc8eca0e4fe6c0f23",
+        "asset_url": "/api/assets/0a2dea15e2c16d7b24d551da"
+      },
+      "extraction_ok": true,
+      "question_number": 14,
+      "question": "Are there reports where a pilot said the lights were not lasers and a nearby military range reported no activity or flares?",
+      "relevance_criteria": "Require both the pilot rejecting lasers as the explanation and a queried nearby military range reporting no activity or deployed flares at the sighting time. A generic military mention, pilot uncertainty alone or only one exclusion is insufficient. These statements do not conclusively establish the phenomenon's cause.",
+      "page_spans": [
+        {
+          "char_end": 949,
+          "selection": "narrative",
+          "char_start": 643,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "d253099ebed8984f56e494258bb809e63ca002869ae9efc1b3c89876d90cf904",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00076.pdf",
+          "page": 1,
+          "evidence": [
+            "ATC queried pilot for additional information and\nverified pilot did not think it was lasers. Nearby military range was queried and no range activity or flares deployed at the time of\nsighting."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 756,
+              "char_end": 948
+            }
+          ],
+          "sha256": "39b9329ee5daf114eccc61caf7a950d5c12c52779bc33d0845f2c12c4f289319",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q19-79dd775b9daa",
+      "chunk_id": "909945b9d1518bbefe0cf388",
+      "document_id": "fb1b175ba06083d042527fee",
+      "passage": "Aircraft reported an unidentified aerial phenomenon while SW bound at FL 190, 3 NM NW of ARD. The unknown phenomenon\nwas approximately 1,200 feet above the reporting aircraft. PIC reported lights indicating the target was an aircraft. Target was\nobserved by facility as primary only, not in communication.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00312.pdf",
+        "sha256": "a521a8d030f2db35c46478b9c6946109b0e87f4243785f12a5a1b30b443f4103",
+        "asset_url": "/api/assets/6f0b3adca41e149617ed39f0"
+      },
+      "extraction_ok": true,
+      "question_number": 19,
+      "question": "Are there reports of an unidentified radar target and a police drone alert without any visual confirmation?",
+      "relevance_criteria": "Require a radar target, a police UAS/drone alert and explicit absence of visual verification within the same incident report. An alert is not a police visual sighting. The report does not prove the radar target and police alert came from the same physical object.",
+      "page_spans": [
+        {
+          "char_end": 872,
+          "selection": "narrative",
+          "char_start": 567,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "c970a0da642eb1be96a71e56c3a2f7d1827daaf80e92002a3e97d15a56f2da68",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00070.pdf",
+          "page": 1,
+          "evidence": [
+            "PCT reported a primary target near DAA moving north eastbound.",
+            "1551\nPentagon Police advised that they picked up a UAS alert at Arlington Ridge Rd and Lynne St (DCA280001)  All entities still\nlooking. No visual verification."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 187,
+              "char_end": 249
+            },
+            {
+              "page_number": 1,
+              "char_start": 417,
+              "char_end": 577
+            }
+          ],
+          "sha256": "9f0603d74791fba24f2ff9202ba74c5263edf73153d912cb4bc25a6d9f63fed2",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q16-fa17ca2b1d5c",
+      "chunk_id": "93a3d28fa8471685313ebcee",
+      "document_id": "42e272f090aadb5bda9c8b46",
+      "passage": "Multiple aircraft reported multiple unidentified aerial phenomenon 50 NM north of DSM moving to the ESE \"well above them\",\n60,000+. The unknown phenomenon was bright flashing lights similar to landing lights. ATC advised them to file a UAP MOR.\nATSC and OMIC correlated the report to a STARLINK satellite train consisting of 3-4 groups of 4 units (approximately 20\nsatellites). FAA NORAD conferenced and concurs.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00203.pdf",
+        "sha256": "f6613d14176c52ac6a4d9cbb36fc8290943884063815a0787e9d78f6fd5eade9",
+        "asset_url": "/api/assets/bd51d1a8a497e4e5a2f0ba40"
+      },
+      "extraction_ok": true,
+      "question_number": 16,
+      "question": "Were three flashing lights reported moving above a thunderstorm?",
+      "relevance_criteria": "Require three lights, flashing on and off, and movement above a thunderstorm in the same observation. Three lights near weather, three reporting aircraft, lightning alone or flashing without the spatial relationship do not fully qualify.",
+      "page_spans": [
+        {
+          "char_end": 1050,
+          "selection": "narrative",
+          "char_start": 638,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "d40460510e4808e29c2fcd1798be0e62226452f70b7111c7ca35b540524b1cbd",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00252.pdf",
+          "page": 1,
+          "evidence": [
+            "The unknown phenomenon was 3 lights flashing on and off and moving above a thunderstorm, above FL370."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 693,
+              "char_end": 794
+            }
+          ],
+          "sha256": "cc04c25d380b7a8bf12415c34a71a381dfe08394ac9b80fcca255ac15c4943c0",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q10-b45f59e02406",
+      "chunk_id": "efe16df1f2ed2585806596c5",
+      "document_id": "d6fd122044534e6e014d20f0",
+      "passage": "Aircraft reported an unidentified aerial phenomenon off the front side while NW bound at FL340, 41 NM SSW of PIH. The\nunknown phenomenon was two lights above the horizon that looked like a star, except they were dimming and reappearing. The\nUAP was not observed on ATC facility radar system. DAL2665 and SWA111 reported the same phenomenon. AWO notified.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00331.pdf",
+        "sha256": "1fee2f7cb2267fb51afe196e63cc7cc52dfddf6f4150b566eb338ca5d7276568",
+        "asset_url": "/api/assets/1036161e130f1c6b5d968ad1"
+      },
+      "extraction_ok": true,
+      "question_number": 10,
+      "question": "Are there reports where pilots saw UFOs that were not observed on air traffic control radar?",
+      "relevance_criteria": "Require an aircraft visual account and explicit ATC radar non-observation for the same encounter. Silence about radar, TCAS non-observation alone or ground-only observation is insufficient.",
+      "page_spans": [
+        {
+          "char_end": 915,
+          "selection": "narrative",
+          "char_start": 561,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "e931e56819c1afa6c4c309fa61cf63043ba08c070f11ef59347ab70262b6dbb0",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00384.pdf",
+          "page": 1,
+          "evidence": [
+            "unknown phenomenon was several orbs traveling multiple directions at approximately FL400 to FL600.",
+            "The UAP was not\nobserved on ATC facility radar system."
+          ],
+          "sha256": "7b3295d9dd7147897192b645260e8a6850a8cab281fb6be7dcb7c9dc4a411158",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q19-2ce26f407c87",
+      "chunk_id": "73e9578a88aff366cf905bfa",
+      "document_id": "f810114df6b355ea7e5c3916",
+      "passage": "LSE ATCT reported an unidentified aerial phenomenon 5 NM S of LSE at 1,500 feet. The unknown phenomenon was visually\nobserved by LSE ATCT and described as having flashing green/red/blue lights and looking like a jelly fish, traveling W bound.\nZMP observes a primary target on RADAR in the area. No aircraft observations. 0205 ZMP reports no additional observations on\nRADAR. AWO/TY notified.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00117.pdf",
+        "sha256": "822a2ccd98ddc0b8fd35b15fb313f3a618cff8d798a08952e68874d3e0361db9",
+        "asset_url": "/api/assets/a4bf05cbdca5a7018c440c4a"
+      },
+      "extraction_ok": true,
+      "question_number": 19,
+      "question": "Are there reports of an unidentified radar target and a police drone alert without any visual confirmation?",
+      "relevance_criteria": "Require a radar target, a police UAS/drone alert and explicit absence of visual verification within the same incident report. An alert is not a police visual sighting. The report does not prove the radar target and police alert came from the same physical object.",
+      "page_spans": [
+        {
+          "char_end": 940,
+          "selection": "narrative",
+          "char_start": 549,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "5816965e2633b1039f3eb1527a88251391cb32eecc2d83c9da034a2d95622970",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00070.pdf",
+          "page": 1,
+          "evidence": [
+            "PCT reported a primary target near DAA moving north eastbound.",
+            "1551\nPentagon Police advised that they picked up a UAS alert at Arlington Ridge Rd and Lynne St (DCA280001)  All entities still\nlooking. No visual verification."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 187,
+              "char_end": 249
+            },
+            {
+              "page_number": 1,
+              "char_start": 417,
+              "char_end": 577
+            }
+          ],
+          "sha256": "9f0603d74791fba24f2ff9202ba74c5263edf73153d912cb4bc25a6d9f63fed2",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q19-9c099b5d3873",
+      "chunk_id": "28f420c2ec8da76b82da237e",
+      "document_id": "1d5930bb159da6351d958a0e",
+      "passage": "Aircraft reported an unidentified aerial phenomenon off the front side while W bound at FL 260, 40 NM N of FOE. PIC reports\nreceiving a TCAS RA and saw a flight of 2 followed by a single aircraft, all slow moving, opposite direction at FL 300, light grey in\ncolor. PIC could not discern type of aircraft or provide more description. UAL1687 also reports receiving a TCAS RA in that area\nbut did not acquire traffic visually. There were no primary or secondary radar returns depicted on ATC facility radar. Western Air\nDefense reports no aircraft in vicinity. 2119 UPDATE: 5 more aircraft reported seeing traffic in close proximity on TCAS in the\nvicinity of Fort Riley, KS. Negative visual contact. No know GPS testing in that area. No corresponding traffic depicted on radar.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00374.pdf",
+        "sha256": "27cc9523e5d944aa8ae9ce77d10b985b19016d00e6ba4ad54da7ff80fdd5c800",
+        "asset_url": "/api/assets/a7f8f5b914938a7ad79c3442"
+      },
+      "extraction_ok": true,
+      "question_number": 19,
+      "question": "Are there reports of an unidentified radar target and a police drone alert without any visual confirmation?",
+      "relevance_criteria": "Require a radar target, a police UAS/drone alert and explicit absence of visual verification within the same incident report. An alert is not a police visual sighting. The report does not prove the radar target and police alert came from the same physical object.",
+      "page_spans": [
+        {
+          "char_end": 1338,
+          "selection": "narrative",
+          "char_start": 562,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "df0de44c8f0b2c7b32768ee9e51a0e98169ec5a4747501fa482562edc0e19b84",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00070.pdf",
+          "page": 1,
+          "evidence": [
+            "PCT reported a primary target near DAA moving north eastbound.",
+            "1551\nPentagon Police advised that they picked up a UAS alert at Arlington Ridge Rd and Lynne St (DCA280001)  All entities still\nlooking. No visual verification."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 187,
+              "char_end": 249
+            },
+            {
+              "page_number": 1,
+              "char_start": 417,
+              "char_end": 577
+            }
+          ],
+          "sha256": "9f0603d74791fba24f2ff9202ba74c5263edf73153d912cb4bc25a6d9f63fed2",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q15-dab8b1e239a5",
+      "chunk_id": "27c616cab83208d2c42ab738",
+      "document_id": "7381290ca06370d9820e0f2b",
+      "passage": "Aircraft reported an unidentified aerial phenomenon off the left side while SE bound at FL350, 50NM WNW of LBL. The unknown\nphenomenon was described as a sea of flashing white lights below their altitude. The lights were not very bright and observed for\nover 100NM. No evasive action reported. AWO advised.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00116.pdf",
+        "sha256": "5feb06a8550dfd778ba1aa05d20077f169943a2c3d097c5fc8eca0e4fe6c0f23",
+        "asset_url": "/api/assets/0a2dea15e2c16d7b24d551da"
+      },
+      "extraction_ok": true,
+      "question_number": 15,
+      "question": "Are there reports of bright white lights explicitly described as not being a drone?",
+      "relevance_criteria": "Require bright white lights and an explicit statement excluding a UAS/drone description. An unidentified object without a drone exclusion is insufficient. The exclusion is a report assertion, not a verified finding. UAS is source terminology; drone is ordinary query wording.",
+      "page_spans": [
+        {
+          "char_end": 949,
+          "selection": "narrative",
+          "char_start": 643,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "d253099ebed8984f56e494258bb809e63ca002869ae9efc1b3c89876d90cf904",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00232.pdf",
+          "page": 1,
+          "evidence": [
+            "unknown phenomenon was described as bright white lights, not an UAS, and reported between 14,000 feet and FL180."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 760,
+              "char_end": 872
+            }
+          ],
+          "sha256": "7732c4164ac22700b6161ed61d55835ab6172c2fdd5a73731924d49ceea40ea8",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q09-ad599e932696",
+      "chunk_id": "b6312ed9fa8df923f7d4b905",
+      "document_id": "904baf7ee7119d2506de2659",
+      "passage": "Aircraft reported sighting a UFO, 30 SE ELY, and described it as a bright light that moves rapidly then is stationary then moves\nrapidly again. At 0533Z ZLC reports that an AAL197, B752, BOS-SFO, 60 SW ELY now in the same position as N933CL reports\na bright lights but states it is probably a planet that sits low on the horizon.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00005.pdf",
+        "sha256": "a5e4accf4c9d65fead2935b969cd2b01cc502077be55c0f1985f792647a7860a",
+        "asset_url": "/api/assets/c7858454b839c0651f71f6ce"
+      },
+      "extraction_ok": true,
+      "question_number": 9,
+      "question": "Show reports of UFOs climbing very rapidly.",
+      "relevance_criteria": "Require explicit rapid upward movement of the phenomenon. Fast horizontal motion, unspecified maneuvering, high altitude or the reporting aircraft climbing is insufficient. Qualitative speed descriptions qualify.",
+      "page_spans": [
+        {
+          "char_end": 1009,
+          "selection": "narrative",
+          "char_start": 680,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "5924a60c5205ac7d5c08bf654a249c82d5dfef9ef2b6af6f0dd1ef54182bdde4",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00338.pdf",
+          "page": 1,
+          "evidence": [
+            "climbing 5,000 to 6,000 feet\n\"faster than anything he has ever experienced.\""
+          ],
+          "sha256": "94df08bee4b1792ad579ddfe40f0121785d1acd13abe05ac7760346cb1cce76d",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q09-fa1e287e2aaa",
+      "chunk_id": "391ce5b9697b487c7b7eaf8d",
+      "document_id": "7f9250fe33934caf23373e1e",
+      "passage": "Aircraft reported an unidentified aerial phenomenon while W bound at FL400, 45NM ESE of ZUN. The unknown phenomenon\nwas 2 white lights approximately 30NM in front of them rapidly maneuvering towards them then climbing 5,000 to 6,000 feet\n\"faster than anything he has ever experienced.\" The UAP was not observed on ATC facility radar systems. DAL543 (ATL..LAS)\nand SKW3290 (GJT.. PHX) reported seeing the same lights. No evasive action taken by any aircraft. AWO advised.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00338.pdf",
+        "sha256": "94df08bee4b1792ad579ddfe40f0121785d1acd13abe05ac7760346cb1cce76d",
+        "asset_url": "/api/assets/61f74298ec148c34c4a499b1"
+      },
+      "extraction_ok": true,
+      "question_number": 9,
+      "question": "Show reports of UFOs climbing very rapidly.",
+      "relevance_criteria": "Require explicit rapid upward movement of the phenomenon. Fast horizontal motion, unspecified maneuvering, high altitude or the reporting aircraft climbing is insufficient. Qualitative speed descriptions qualify.",
+      "page_spans": [
+        {
+          "char_end": 1107,
+          "selection": "narrative",
+          "char_start": 637,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "275ed2fcf903b54724bdd8c235b3b80798500867b54b7802641812d367e08142",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00338.pdf",
+          "page": 1,
+          "evidence": [
+            "climbing 5,000 to 6,000 feet\n\"faster than anything he has ever experienced.\""
+          ],
+          "sha256": "94df08bee4b1792ad579ddfe40f0121785d1acd13abe05ac7760346cb1cce76d",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q05-9f366b8338a6",
+      "chunk_id": "f5b14324d42ab81c7733a3f2",
+      "document_id": "002d2a61ee4fc69d7ecbe28e",
+      "passage": "ACFT reported 5 or 6 UFOs at 28,500 15 E of 38N. Other ACFT have reported strobing lights in the vicinity. NORAD advised no\nactivity in the area. EADS advised.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00021.pdf",
+        "sha256": "4214a1372880b7c6e9314b68182848dc88ff4fb40dc1aa7c1ee27ba6b749d0ef",
+        "asset_url": "/api/assets/8194bf3442382bee4aa2af79"
+      },
+      "extraction_ok": true,
+      "question_number": 5,
+      "question": "Show reports of diamond-shaped UFOs.",
+      "relevance_criteria": "Require an object explicitly described as diamond shaped or equivalent wording. A diamond arrangement of lights without an object-shape description does not fully support this question.",
+      "page_spans": [
+        {
+          "char_end": 681,
+          "selection": "narrative",
+          "char_start": 522,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "45531f260233e111cf7df176e628a11befc20a8a8c8f2a6af228e17b27afe4fb",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00056.pdf",
+          "page": 1,
+          "evidence": [
+            "described as white and diamond shaped"
+          ],
+          "sha256": "7dc9e6354fa1a3aba543c4bd371ff00dc644113cf922078a7da1ff2a4b8000fd",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q18-b70a42a8d049",
+      "chunk_id": "5ad1584b428c1a6e7783d3a3",
+      "document_id": "6d09cc92b492371741c0c841",
+      "passage": "Aircraft reported an unidentified aerial phenomenon while E bound at 14,000 feet, 16NM WSW of CMA. The unknown\nphenomenon was described as multiple lights appearing to separate. No evasive action taken. HQ DEN requested NORAD to\ncheck their systems, negative results. AWO advised.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00276.pdf",
+        "sha256": "712d18aeccb76dd59b6713884f9152c25f9ebd6875c087587b48b995c5cb6806",
+        "asset_url": "/api/assets/1bd04f94c0e0ee113b6dc7c3"
+      },
+      "extraction_ok": true,
+      "question_number": 18,
+      "question": "Did one aircraft report orbiting lights while another aircraft, asked to check the area, reported seeing no anomalies?",
+      "relevance_criteria": "Require a positive account of orbiting lights, a request for another aircraft to check the area and a later negative response from that other aircraft. Do not transfer the positive sighting to the checking aircraft, treat noncorroboration as a retraction or infer both occupied identical positions.",
+      "page_spans": [
+        {
+          "char_end": 842,
+          "selection": "narrative",
+          "char_start": 562,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "ab0f38bea746885cc83c88d661eef4ff6a3997f30707f8484ff0504b98cb5b3b",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00086.pdf",
+          "page": 1,
+          "evidence": [
+            "Aircraft off the OWB228068 at FL370 heading 041 at 504 knots reporting observing 60-80 miles ahead and altitude very high\nabove them several lights doing an orbit.",
+            "ZME will inquire of FDX1 any anomalies in the area to attempt to correlate\nthe sighting. 0809 FDX1 reported no anomalies sighted during their flight in the vicinity described by AMX692."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 561,
+              "char_end": 724
+            },
+            {
+              "page_number": 1,
+              "char_start": 865,
+              "char_end": 1050
+            }
+          ],
+          "sha256": "03669bd156016fbcaa3fd0ff68ca24680cb5fb40590431a888a644a05a06daa9",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q17-3a2aa17c050c",
+      "chunk_id": "fb47ee1b68e836e016a50c2d",
+      "document_id": "e3c13cc41d84c49c8440aaf4",
+      "passage": "UFO Report: PIC observed a \"UFO\" described as a red orb with black markings off the right side, 30 feet above and 200 feet\nlaterally. ACFT was at FL250, south bound at the CVG360015. PIC later suggested it was a possible weather balloon, but was\nunsure. 0013 UPDATE/CLOSEOUT: ZID OM reviewed tapes and determined PIC did not state that object was a \"UFO\", but did\nstate that it passed within very close proximity to the ACFT. JH notified.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00048.pdf",
+        "sha256": "f797a4d7ed85a1a289fc37008c7b7e7b9dcc6ea64864586630036eae66105f6e",
+        "asset_url": "/api/assets/1397cc09ba3bebb8e161db64"
+      },
+      "extraction_ok": true,
+      "question_number": 17,
+      "question": "Were there UFO reports where a later update mentioned nearby F-22s but did not establish that they explained the sightings?",
+      "relevance_criteria": "Require an earlier UFO report and a later update mentioning nearby F-22 aircraft while explicitly leaving their connection uncertain. A confirmed fighter identification or an unrelated military mention does not qualify. Follow event timestamps, not paragraph order.",
+      "page_spans": [
+        {
+          "char_end": 975,
+          "selection": "narrative",
+          "char_start": 537,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "296ba8530e5910989c6db6c719d99a70352dfb42bd6244f31b595aeba3b74acc",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00034.pdf",
+          "page": 1,
+          "evidence": [
+            "1545 UPDATE; DoD reported a couple F22s in the area but are unsure whether they are the cause of the issue.",
+            "1456 ZDC reporting 5 UFO reports over the Patuxent (PXT) VOR\nbetween FL320 and FL350, objects are showing up on TCAS displays of other aircraft in the area. Requested DoD organization\non the DEN to check for military activity in the area."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 157,
+              "char_end": 264
+            },
+            {
+              "page_number": 1,
+              "char_start": 344,
+              "char_end": 582
+            }
+          ],
+          "sha256": "1d306c1529cb7b9e2287b97b79304afa040f74c1c9db9afcae85b3227c431cd1",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q20-a91403bb4ee7",
+      "chunk_id": "09a2d61e38055835c7683ad9",
+      "document_id": "5ba2ccbdf2d17b7bb5393f6a",
+      "passage": "PIC of N39RC and JBU1380 reported a UFO described as a white, rapidly circling light at approximately FL450 in the vicinity of\nIAD231240 out of the right side of the ACFTs. Both pilots reported it was short in duration and disappeared at the same time.\nAWO/JH notified.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00049.pdf",
+        "sha256": "3d2d8fa1716213e9e55da3f731c479f471be9f5d5f6946f2e360d6870dea6cc8",
+        "asset_url": "/api/assets/f58c586436b9d1a79dece498"
+      },
+      "extraction_ok": true,
+      "question_number": 20,
+      "question": "Are there reports where the same aircraft first described a UFO as stationary and later reported it moving?",
+      "relevance_criteria": "Require the same reporting aircraft to describe a phenomenon as stationary initially and later report that same phenomenon moving. Both stages and their order must be explicit in the same incident account. A stationary object and a separate moving object, different aircraft supplying unrelated observations, movement before stationary behavior only, or mentioning both states without a temporal link is insufficient. Reported descriptions do not establish independently verified physical motion.",
+      "page_spans": [
+        {
+          "char_end": 887,
+          "selection": "narrative",
+          "char_start": 618,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "cd03dc1d2e466838d0ade00d984227593a141212553bd0c9eae908a6c827570e",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00521.pdf",
+          "page": 1,
+          "evidence": [
+            "JAZZ 653, DE HAVILLAND DH8D, PDX - VANCOUVER, CANADA (CYVR), REPORTED STATIONARY UAP\nAT FL200-FL220 10 NNW SEA.",
+            "JAZZ 653 LATER REPORTED SAME UAP MOVING NORTH BOUND 13 ENE SEA."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 325,
+              "char_end": 436
+            },
+            {
+              "page_number": 1,
+              "char_start": 437,
+              "char_end": 500
+            }
+          ],
+          "sha256": "2d0a77a97364902f27f4e0ae6263788ac4aea6460bfaa48bdb89914c7fe66342",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q06-4eb9a3e0b8ca",
+      "chunk_id": "0dec9b05e8bd6d286f2b70e9",
+      "document_id": "a3dd678ddff1bf56fb4b7881",
+      "passage": "PRELIM INFO FROM FAA OPS: BIRMINGHAM, AL/UFO-UAP ACTIVITY/0121C/BIRMINGHAM TRACON ADVISED\nMEDEVAC LN10UH, CESSNA C550, PNS - BHM, REPORTED AN UNIDENTIFIED AERIAL PHENOMENON OFF THE\nFRONT SIDE VCNTY BHM. THE UNKNOWN PHENOMENON WAS BRIGHT LIGHTS CHANGING IN INTENSITY AND\nCIRCLING COUNTER CLOCKWISE AT HIGH ALTITUDE. TWO ADDITIONAL AIRCRAFT ALSO REPORTED SAME LIGHTS\nIN SAME LOCATION. WOC 7-3333 MO/JG",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00512.pdf",
+        "sha256": "547d692935d774dc94358f2fefe92447c93d5d3a918099b11c988e62c7bb3bd9",
+        "asset_url": "/api/assets/34f5e9cfc15b29ccfacd1f2b"
+      },
+      "extraction_ok": true,
+      "question_number": 6,
+      "question": "Are there reports of UFO lights changing colors?",
+      "relevance_criteria": "Require explicit changes in light color over time. Multiple differently colored lights, brightness changes, flashing or pulsation alone are insufficient.",
+      "page_spans": [
+        {
+          "char_end": 635,
+          "selection": "narrative",
+          "char_start": 236,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "6859fd1a448283b4a5ab2093e9bcdca198d439cf87018ba3f84e75b6a81294e9",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00148.pdf",
+          "page": 1,
+          "evidence": [
+            "Lights were changing colors and\nbrightness"
+          ],
+          "sha256": "736df4c50f30db2a2982c564096c6a2b1b8a25412738e79364b475fa635ab84f",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q04-f5546a849ca1",
+      "chunk_id": "f13bbc30d997d9cdfc0f639a",
+      "document_id": "874e4eb53b6eeba0ed53087f",
+      "passage": "UFO-ZDV relayed a report from the pilot of BKA626. Pilot stated that while observing Ursa Major an unidentified object white in\ncolor passedabovein opposite direction. Pilot stated that object did not have navigational lights. ZDV reports no IFR or VFR\ntraffic was in the area RADAR or NON-RADAR. No WX returns on theTSD ina400 NM radius. FAA NCRCC asked ATCSCC for\nassistance in getting a TSD picture from 0700 saved to a file and emailed to FAA NCRCC.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00004.pdf",
+        "sha256": "02d0e997cd5a1a28af6198da61d6f17b4b43936e31e8cf2683b5eec8bb2daede",
+        "asset_url": "/api/assets/85fc8afd1d9658d686247cf9"
+      },
+      "extraction_ok": true,
+      "question_number": 4,
+      "question": "Are there reports of pilots photographing or filming UFOs?",
+      "relevance_criteria": "Require a pilot reporting taking photos or video of the phenomenon. Media availability is not required. A request for footage, attached media without pilot attribution, or recording only by nonpilots is insufficient.",
+      "page_spans": [
+        {
+          "char_end": 975,
+          "selection": "narrative",
+          "char_start": 522,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "c71933291060ec9394c3f4575dc46d1a8aa2ec58e3264edabb922606b1c1f080",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00054.pdf",
+          "page": 1,
+          "evidence": [
+            "PIC stated he was taking pictures and video of the object."
+          ],
+          "sha256": "339350d9a0f7d66cc6472f9a7c2446c75718588c20334f8f41afe25c0ad4eb52",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q12-662bcfe24062",
+      "chunk_id": "6732231bdab104dd65e57e1a",
+      "document_id": "4e96b70b323bbe219068f60a",
+      "passage": "PRELIM INFO FROM FAA OPS: ATLANTA, GA/UFO-UAP ACTIVITY/1039E/E-ROC ADVISED N189LW, PIAGGIO P180, ATL\n- DTS, REPORTED A POSSIBLE PARACHUTE 2 E ATL. NO EVASIVE ACTION TAKEN. LOCAL LAW ENFORCEMENT\nNOTIFIED. WOC 7-3333 MO/JG",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00473.pdf",
+        "sha256": "eb7553b94cc2d41b0a99249d0e907dfd20beb0daba7cdcef8f59931bc67326e2",
+        "asset_url": "/api/assets/855c6030b1009f92e18aadec"
+      },
+      "extraction_ok": true,
+      "question_number": 12,
+      "question": "Are there UFO reports from local police describing a possible balloon?",
+      "relevance_criteria": "Require local police as the reporting party and a tentative balloon description in the same report. Police merely notified or asked to investigate do not qualify. Do not infer that officers personally witnessed the phenomenon or confirmed its identity.",
+      "page_spans": [
+        {
+          "char_end": 450,
+          "selection": "narrative",
+          "char_start": 230,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "01e6d382260c75649fb9811431f3ebdcd7ea8ec8070000cc669069cd48ac6895",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00053.pdf",
+          "page": 1,
+          "evidence": [
+            "Arlington County Police Department reported an unidentified aerial phenomenon in the Fort Myer area. The unknown\nphenomenon was possibly a large balloon traveling eastbound at approximately 600 to 1000 feet."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 185,
+              "char_end": 392
+            }
+          ],
+          "sha256": "5c21c7a4e42b18a7c0f73a885c670d4afbc4af767b6323f5867a6f0c236896a2",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q01-f30a7811cf70",
+      "chunk_id": "56c1f6022c90cf798829cf46",
+      "document_id": "a72e283b0235bfc3bd13f856",
+      "passage": "Several reports of UFO (unidentifiedlightsabove FL400) sightings between STL, St. Louis, MO and SGF, Springfield, MO.\nNORAD and CONR advisedthere are no reports of any space debrisreentry.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00009.pdf",
+        "sha256": "6aecc9ceb251312e2e8f8124d5be10e5abb8603e2c29d5917d8f4a8689fe9acd",
+        "asset_url": "/api/assets/0cf31a16ca421a291fd08235"
+      },
+      "extraction_ok": true,
+      "question_number": 1,
+      "question": "Show reports of small UFOs.",
+      "relevance_criteria": "Require explicit small physical size, either qualitative or measured. Do not infer physical size solely from apparent angular size or distance.",
+      "page_spans": [
+        {
+          "char_end": 345,
+          "selection": "narrative",
+          "char_start": 157,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "7798045b092328d49497c8459326490adfd3da42b8ffbf40d939a5e9d5588fd4",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00024.pdf",
+          "page": 1,
+          "evidence": [
+            "were small,low,and stationary."
+          ],
+          "sha256": "a3001d9da98f0a40c4fced5aeca3021dd7e2c508aec82d12b17c4d4549dfa645",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q20-1f6dac70c0bf",
+      "chunk_id": "c964caf6d531008195696d38",
+      "document_id": "4400425ff4ca32592922539f",
+      "passage": "1918 PIC reported UFO at FL360 while WB TAD180030. It was described as a long cylindrical object that was EB and went over\nthe top of the aircraft. UFO reporting center notified.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00046.pdf",
+        "sha256": "c6ae6f10d77958ed5d30c1c8e2e0edab2f4fbf04adc8ed74e8337095252e8948",
+        "asset_url": "/api/assets/e0fe1247ada2895e98d93845"
+      },
+      "extraction_ok": true,
+      "question_number": 20,
+      "question": "Are there reports where the same aircraft first described a UFO as stationary and later reported it moving?",
+      "relevance_criteria": "Require the same reporting aircraft to describe a phenomenon as stationary initially and later report that same phenomenon moving. Both stages and their order must be explicit in the same incident account. A stationary object and a separate moving object, different aircraft supplying unrelated observations, movement before stationary behavior only, or mentioning both states without a temporal link is insufficient. Reported descriptions do not establish independently verified physical motion.",
+      "page_spans": [
+        {
+          "char_end": 714,
+          "selection": "narrative",
+          "char_start": 536,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "4582d4be509db31e6a465fad09f92b0b9f28931a13ac00bc0965f8d7bb5fe3d0",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00521.pdf",
+          "page": 1,
+          "evidence": [
+            "JAZZ 653, DE HAVILLAND DH8D, PDX - VANCOUVER, CANADA (CYVR), REPORTED STATIONARY UAP\nAT FL200-FL220 10 NNW SEA.",
+            "JAZZ 653 LATER REPORTED SAME UAP MOVING NORTH BOUND 13 ENE SEA."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 325,
+              "char_end": 436
+            },
+            {
+              "page_number": 1,
+              "char_start": 437,
+              "char_end": 500
+            }
+          ],
+          "sha256": "2d0a77a97364902f27f4e0ae6263788ac4aea6460bfaa48bdb89914c7fe66342",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q10-65f9bea9e28d",
+      "chunk_id": "0fb74fadfe9ce6674896d16e",
+      "document_id": "6443ce801338c60f7032ed9b",
+      "passage": "Aircraft reported an unidentified aerial phenomenon below them while N bound at FL370 (Also reported by N157PH, CL35,\nFL450). The unknown phenomenon was two red streaking lights described as bright for about 15-20 seconds then disappeared.\nThe UAP was not observed on ATC facility radar system. 2002 HQ DEN contacted the Eastern ROC. ROC reports pilot stated\nobserving UAP continuously from TPA to SAV.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00342.pdf",
+        "sha256": "d719c2f390ef8635bfe713be4ba81c6ed19693edb1c6ea087e2bd8840240623c",
+        "asset_url": "/api/assets/b340960b7a8a83e05cc63d1b"
+      },
+      "extraction_ok": true,
+      "question_number": 10,
+      "question": "Are there reports where pilots saw UFOs that were not observed on air traffic control radar?",
+      "relevance_criteria": "Require an aircraft visual account and explicit ATC radar non-observation for the same encounter. Silence about radar, TCAS non-observation alone or ground-only observation is insufficient.",
+      "page_spans": [
+        {
+          "char_end": 1037,
+          "selection": "narrative",
+          "char_start": 635,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "81d86851566d4e8210d7d1a2fe7e42c0e1ab1fd4495947a1c60baac64ce6783d",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00384.pdf",
+          "page": 1,
+          "evidence": [
+            "unknown phenomenon was several orbs traveling multiple directions at approximately FL400 to FL600.",
+            "The UAP was not\nobserved on ATC facility radar system."
+          ],
+          "sha256": "7b3295d9dd7147897192b645260e8a6850a8cab281fb6be7dcb7c9dc4a411158",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q12-9ea053c52bbd",
+      "chunk_id": "fb47ee1b68e836e016a50c2d",
+      "document_id": "e3c13cc41d84c49c8440aaf4",
+      "passage": "UFO Report: PIC observed a \"UFO\" described as a red orb with black markings off the right side, 30 feet above and 200 feet\nlaterally. ACFT was at FL250, south bound at the CVG360015. PIC later suggested it was a possible weather balloon, but was\nunsure. 0013 UPDATE/CLOSEOUT: ZID OM reviewed tapes and determined PIC did not state that object was a \"UFO\", but did\nstate that it passed within very close proximity to the ACFT. JH notified.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00048.pdf",
+        "sha256": "f797a4d7ed85a1a289fc37008c7b7e7b9dcc6ea64864586630036eae66105f6e",
+        "asset_url": "/api/assets/1397cc09ba3bebb8e161db64"
+      },
+      "extraction_ok": true,
+      "question_number": 12,
+      "question": "Are there UFO reports from local police describing a possible balloon?",
+      "relevance_criteria": "Require local police as the reporting party and a tentative balloon description in the same report. Police merely notified or asked to investigate do not qualify. Do not infer that officers personally witnessed the phenomenon or confirmed its identity.",
+      "page_spans": [
+        {
+          "char_end": 975,
+          "selection": "narrative",
+          "char_start": 537,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "296ba8530e5910989c6db6c719d99a70352dfb42bd6244f31b595aeba3b74acc",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00053.pdf",
+          "page": 1,
+          "evidence": [
+            "Arlington County Police Department reported an unidentified aerial phenomenon in the Fort Myer area. The unknown\nphenomenon was possibly a large balloon traveling eastbound at approximately 600 to 1000 feet."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 185,
+              "char_end": 392
+            }
+          ],
+          "sha256": "5c21c7a4e42b18a7c0f73a885c670d4afbc4af767b6323f5867a6f0c236896a2",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q05-295be5a5fc76",
+      "chunk_id": "dd0f05266652599d58e7b172",
+      "document_id": "c19141f32459ec396f349aac",
+      "passage": "1545 UPDATE; DoD reported a couple F22s in the area but are unsure whether they are the cause of the issue. Spoke with ZDC\nand they have had no further reports. Will continue to monitor. 1456 ZDC reporting 5 UFO reports over the Patuxent (PXT) VOR\nbetween FL320 and FL350, objects are showing up on TCAS displays of other aircraft in the area. Requested DoD organization\non the DEN to check for military activity in the area.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00034.pdf",
+        "sha256": "1d306c1529cb7b9e2287b97b79304afa040f74c1c9db9afcae85b3227c431cd1",
+        "asset_url": "/api/assets/b3472ae7b2d2b3d8a2095bdc"
+      },
+      "extraction_ok": true,
+      "question_number": 5,
+      "question": "Show reports of diamond-shaped UFOs.",
+      "relevance_criteria": "Require an object explicitly described as diamond shaped or equivalent wording. A diamond arrangement of lights without an object-shape description does not fully support this question.",
+      "page_spans": [
+        {
+          "char_end": 582,
+          "selection": "narrative",
+          "char_start": 157,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "776314c28094dcd7e1df99454df7242d461436f0441b5bcb82a6068cbb297973",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00056.pdf",
+          "page": 1,
+          "evidence": [
+            "described as white and diamond shaped"
+          ],
+          "sha256": "7dc9e6354fa1a3aba543c4bd371ff00dc644113cf922078a7da1ff2a4b8000fd",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q15-07ff790d3db6",
+      "chunk_id": "dd74c79fb0be219596866010",
+      "document_id": "b249f433690a0a7d5e4f01ba",
+      "passage": "Multiple aircraft reported multiple bright white unidentified aerial phenomenon performing rapid maneuvers (circles and altitude\nchanges) in an area extending around Jacksonville, FL 40nm and to the east of Jacksonville 100-150NM E over the ocean. The\nobjects are reported as \"difficult to identify\" and operating from approximately 33,000 to 41,000 feet. The unknown phenomenon\nwas bright white flashing lights traveling in circles at various altitudes. EJA631 and AJT523 also reported these UAPs.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00283.pdf",
+        "sha256": "22f5919c87c851330e38b92a698456f201c2da6c4ffabcf3468d019dda9ea39f",
+        "asset_url": "/api/assets/206a443a737876709d10458a"
+      },
+      "extraction_ok": true,
+      "question_number": 15,
+      "question": "Are there reports of bright white lights explicitly described as not being a drone?",
+      "relevance_criteria": "Require bright white lights and an explicit statement excluding a UAS/drone description. An unidentified object without a drone exclusion is insufficient. The exclusion is a report assertion, not a verified finding. UAS is source terminology; drone is ordinary query wording.",
+      "page_spans": [
+        {
+          "char_end": 1060,
+          "selection": "narrative",
+          "char_start": 562,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "f24b8ce0c4efecfe7822b59720a6ebb91f4d9dbed1a4e4095353040b14482955",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00232.pdf",
+          "page": 1,
+          "evidence": [
+            "unknown phenomenon was described as bright white lights, not an UAS, and reported between 14,000 feet and FL180."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 760,
+              "char_end": 872
+            }
+          ],
+          "sha256": "7732c4164ac22700b6161ed61d55835ab6172c2fdd5a73731924d49ceea40ea8",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q08-81369bbd4219",
+      "chunk_id": "09a2d61e38055835c7683ad9",
+      "document_id": "5ba2ccbdf2d17b7bb5393f6a",
+      "passage": "PIC of N39RC and JBU1380 reported a UFO described as a white, rapidly circling light at approximately FL450 in the vicinity of\nIAD231240 out of the right side of the ACFTs. Both pilots reported it was short in duration and disappeared at the same time.\nAWO/JH notified.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00049.pdf",
+        "sha256": "3d2d8fa1716213e9e55da3f731c479f471be9f5d5f6946f2e360d6870dea6cc8",
+        "asset_url": "/api/assets/f58c586436b9d1a79dece498"
+      },
+      "extraction_ok": true,
+      "question_number": 8,
+      "question": "Show reports of UFOs described as metallic.",
+      "relevance_criteria": "Require an explicit metallic or metal-like appearance. Silver color alone is insufficient. Reported appearance does not establish composition.",
+      "page_spans": [
+        {
+          "char_end": 887,
+          "selection": "narrative",
+          "char_start": 618,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "cd03dc1d2e466838d0ade00d984227593a141212553bd0c9eae908a6c827570e",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00299.pdf",
+          "page": 1,
+          "evidence": [
+            "was described as metallic."
+          ],
+          "sha256": "aaac082bbc8816132addb75fbfbd29147cb3269fcb966a7872497211d76c1b44",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q13-4e9bf82510d8",
+      "chunk_id": "146a0c6c6397c626b7d9d0ef",
+      "document_id": "4898e09c1f85942baa825460",
+      "passage": "PRELIM INFO FROM FAA OPS: RIO GRANDE, NJ/UFO-UAP ACTIVITY/1242E/ATLANTIC CITY ATCT ADVISED A CIVILIAN\nREPORTED CYLINDRICAL SHAPED UFO AT A LOW LEVEL FROM A CIVILIAN ON THE GROUND AT THE\nINTERSECTION OF RTE 9 AND RTE 47. NO IMPACTS TO AVIATION. NO ADDITIONAL INFO PROVIDED. WOC 7-3333\nMK/JG",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00581.pdf",
+        "sha256": "531132bfbb4f03f842cfebdc0f77dc32395a0e2b4bcbd2a757e5b0d4913f9175",
+        "asset_url": "/api/assets/43c6f2e3efe92ad9f1f8ee79"
+      },
+      "extraction_ok": true,
+      "question_number": 13,
+      "question": "Did a civilian report a cylindrical UFO that neither air traffic controllers nor their radar observed?",
+      "relevance_criteria": "Require a civilian-origin observation of a cylindrical object, explicit ATC personnel non-observation and explicit ATC radar non-observation in the same encounter. The police/ATC relay does not make them eyewitnesses. Silence about either non-observation is insufficient.",
+      "page_spans": [
+        {
+          "char_end": 528,
+          "selection": "narrative",
+          "char_start": 239,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "c96ea0c1ec9eec00f0bd952c5aba1ce54660ba58194d749f2fd4269e545b2866",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00323.pdf",
+          "page": 1,
+          "evidence": [
+            "ACECOMM (State Police unit located on AOA) received a call from a civilian on the ground at Rio Grande, NJ.",
+            "Person reported a cylindrical object at the intersection of RTE 9 and RTE 47.",
+            "The UAP was not observed on ATC facility radar system or by ATC personnel."
+          ],
+          "evidence_spans": [
+            {
+              "page_number": 1,
+              "char_start": 184,
+              "char_end": 291
+            },
+            {
+              "page_number": 1,
+              "char_start": 319,
+              "char_end": 396
+            },
+            {
+              "page_number": 1,
+              "char_start": 429,
+              "char_end": 503
+            }
+          ],
+          "sha256": "71b8e0cc4c8d3842b4c18c22bf84b8d305e3d6777f60ada9860972eec3117df7",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q02-dcdc4279949d",
+      "chunk_id": "2dac7684d28ffd603df1088a",
+      "document_id": "99737a387e3f5c8c367bce3b",
+      "passage": "MOR was filed for a multitude of reports, but info was very vague. HQ DEN contacted ZMP and requested info be collected to\ncomplete entry. ZMP has updated MOR to reflect. All flights reported an unidentified aerial phenomenon off the 12 o'clock while\nE bound at varying altitudes and distances from DSM. They reported Orbs of light moving in various directions. ZMP provided\nUFO reporting Center numbers to all flights. Below is a list of flights that reported the phenomenon. AWO notified.\n\nUAL1204 0922Z DSM246035 FL350\nUAL1786 0929Z DSM244050 FL350\nUAL362 0930Z DSM263100 FL350\nAAL2453 0931Z DSM199050 FL350\nASA392 0932Z DSM227155 FL350\nUPS957 0933Z DSM234155 FL390\nAAL756 0936Z DSM255180 FL330\nDAL2683 0936Z DSM239117 FL350\nFFT2034 0942Z DSM240118 FL350\nUAL2247 0948Z DSM240166 FL370\nUAL1391 0950Z DSM258238 FL350",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00133.pdf",
+        "sha256": "4281cb820f13a963d2c5d70daaf9e139087cf8f99629d3a6759471f19082fcae",
+        "asset_url": "/api/assets/813cb64adbbdf09a7c4eb295"
+      },
+      "extraction_ok": true,
+      "question_number": 2,
+      "question": "Show reports of slow-moving UFOs.",
+      "relevance_criteria": "Require explicit slow movement of the phenomenon. The speed of a reporting aircraft or an uncorrelated nearby radar target alone is insufficient.",
+      "page_spans": [
+        {
+          "char_end": 1476,
+          "selection": "narrative",
+          "char_start": 659,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "edcb400281506068fde6c5e13bccd509963bc732227ab81b93115320a84ff74e",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00037.pdf",
+          "page": 1,
+          "evidence": [
+            "UFO had a white flashing light, slow moving"
+          ],
+          "sha256": "0a929cdf2df8ab7d272de16dc6c870d80e0a902840054c818c393f6b87c4d494",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    },
+    {
+      "review_id": "H1-Q05-0dd70576a8e3",
+      "chunk_id": "0651119ee5094be34da20fa4",
+      "document_id": "3d8df687fe9203149262cc10",
+      "passage": "Multiple aircraft reporting UFOs in the vicinity of AMG. NORAD investigating.Two aircraft reported the sitings, LN30LJ, N27JH,\ndescribed as two fast moving targets very bright light, too bright to be a satellite. Checked with EADS and NORAD, no reported\nmilitary activity in vicinity. No other reports received. Suggested ZJX interview PICs and provide appropriate UFO forms should\npilots elect to file.",
+      "page_start": 1,
+      "page_end": 1,
+      "source": {
+        "system": "NARA",
+        "collection_id": "nara-493468575",
+        "collection_url": "https://catalog.archives.gov/id/493468575",
+        "document_url": null,
+        "original_filename": "237UAP00012.pdf",
+        "sha256": "df39476c562c86d8dd1db44b6af5530c34402c70be5a5eeab5310b384e7dc20c",
+        "asset_url": "/api/assets/528ad9c60e16bf3e8bdde6c4"
+      },
+      "extraction_ok": true,
+      "question_number": 5,
+      "question": "Show reports of diamond-shaped UFOs.",
+      "relevance_criteria": "Require an object explicitly described as diamond shaped or equivalent wording. A diamond arrangement of lights without an object-shape description does not fully support this question.",
+      "page_spans": [
+        {
+          "char_end": 560,
+          "selection": "narrative",
+          "char_start": 157,
+          "page_number": 1
+        }
+      ],
+      "passage_sha256": "8b01e21adcf024de176ae6d6abd769a114f2b4a19b023a0f6b7a4885e03df357",
+      "accepted_supporting_evidence": [
+        {
+          "filename": "237UAP00056.pdf",
+          "page": 1,
+          "evidence": [
+            "described as white and diamond shaped"
+          ],
+          "sha256": "7dc9e6354fa1a3aba543c4bd371ff00dc644113cf922078a7da1ff2a4b8000fd",
+          "review_status": "primary_source_accepted_by_user_exact_quotes_verified_by_assistant"
+        }
+      ],
+      "judgment": "ambiguous/unjudged",
+      "rationale": "",
+      "reviewer_identity": "",
+      "reviewed_at": "",
+      "contradiction_flag": null
+    }
+  ]
+}

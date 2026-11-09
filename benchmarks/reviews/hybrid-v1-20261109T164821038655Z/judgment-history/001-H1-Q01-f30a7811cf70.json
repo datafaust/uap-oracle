@@ -1,0 +1,35 @@
+{
+  "dataset_sha256": "c20e54402c2f8d8795d03cbf152afa482c53e15cd966830bbba036be4c6dbb4a",
+  "packet_sha256": "be2e65911bde83162fd6fc0708363079d48a30d863d6544728e4c62ad7689c70",
+  "review_method": "Assistant-assisted, configuration-masked conversational review. Assistant recommends labels against frozen criteria; user explicitly confirms each recorded judgment. User previously saw aggregate experiment conclusions. Not independent unaided blind adjudication.",
+  "judgment_scale": {
+    "full support": 2,
+    "partial support": 1,
+    "unsupported": 0,
+    "ambiguous/unjudged": null
+  },
+  "judgments": [
+    {
+      "review_id": "H1-Q01-f30a7811cf70",
+      "question_number": 1,
+      "chunk_id": "56c1f6022c90cf798829cf46",
+      "passage_sha256": "7798045b092328d49497c8459326490adfd3da42b8ffbf40d939a5e9d5588fd4",
+      "pair_sha256": "f30a7811cf702d861e16f1172c04b432845b127cf57ec2b85336d11c3bf9c399",
+      "judgment": "unsupported",
+      "grade": 0,
+      "rationale": "Reports sightings and altitude, but provides no explicit evidence of small physical size. Lights and altitude alone do not establish smallness.",
+      "reviewer_identity": "user_in_this_conversation",
+      "reviewer_identity_note": "Conversation user; no separate reviewer name or alias supplied.",
+      "reviewed_at": "2026-11-09T17:11:07.369568+00:00",
+      "judgment_provenance": "assistant_assessment_explicitly_confirmed_by_user",
+      "confirmation_quote": "yes i believe its is unspported as well, add the label and lets move onto the next question",
+      "contradiction_flag": false
+    }
+  ],
+  "updated_at": "2026-11-09T17:11:07.369568+00:00",
+  "coverage": {
+    "total_new_cards": 55,
+    "human_confirmed_cards": 1,
+    "remaining_new_cards": 54
+  }
+}

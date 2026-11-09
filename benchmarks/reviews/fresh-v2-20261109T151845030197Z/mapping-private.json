@@ -1,0 +1,7822 @@
+[
+  {
+    "review_id": "Q01-P01",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.7790977954864502
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.7790977954864502
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.7790977954864502
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.7790977954864502
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.7790977954864502
+      }
+    ]
+  },
+  {
+    "review_id": "Q01-P02",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.038405179977417
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.038405179977417
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.038405179977417
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.038405179977417
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.038405179977417
+      }
+    ]
+  },
+  {
+    "review_id": "Q01-P03",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8158925065930206,
+        "rerank_score": 2.918081283569336
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8158925065930206,
+        "rerank_score": 2.918081283569336
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8158925065930206,
+        "rerank_score": 2.918081283569336
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8158925065930206,
+        "rerank_score": 2.918081283569336
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8158925065930206,
+        "rerank_score": 2.918081283569336
+      }
+    ]
+  },
+  {
+    "review_id": "Q01-P04",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.760984094260227,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.760984094260227,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.760984094260227,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.760984094260227,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.760984094260227,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q01-P05",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.76664280891419,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.76664280891419,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.76664280891419,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.76664280891419,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.76664280891419,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q01-P06",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7608957886695916,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7608957886695916,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7608957886695916,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7608957886695916,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7608957886695916,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q01-P07",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.8235394744324057,
+        "rerank_score": 0.6041161417961121
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.8235394744324057,
+        "rerank_score": 0.6041161417961121
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.8235394744324057,
+        "rerank_score": 0.6041161417961121
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.8235394744324057,
+        "rerank_score": 0.6041161417961121
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.8235394744324057,
+        "rerank_score": 0.6041161417961121
+      }
+    ]
+  },
+  {
+    "review_id": "Q01-P08",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.6699321269989014
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.6699321269989014
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.6699321269989014
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.6699321269989014
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.8235394744324057,
+        "rerank_score": 1.6699321269989014
+      }
+    ]
+  },
+  {
+    "review_id": "Q01-P09",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.768950297299022,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.768950297299022,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.768950297299022,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.768950297299022,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.768950297299022,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q01-P10",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7618351124623473,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7618351124623473,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7618351124623473,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7618351124623473,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7618351124623473,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q02-P01",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7948988676071167,
+        "rerank_score": 5.73914909362793
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7948988676071167,
+        "rerank_score": 5.73914909362793
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7948988676071167,
+        "rerank_score": 5.73914909362793
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7948988676071167,
+        "rerank_score": 5.73914909362793
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7948988676071167,
+        "rerank_score": 5.73914909362793
+      }
+    ]
+  },
+  {
+    "review_id": "Q02-P02",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7578013990999115,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7578013990999115,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7578013990999115,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7578013990999115,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7578013990999115,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q02-P03",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7962248203888442,
+        "rerank_score": -1.0526905059814453
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7962248203888442,
+        "rerank_score": -1.0526905059814453
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7962248203888442,
+        "rerank_score": -1.0526905059814453
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7962248203888442,
+        "rerank_score": -1.0526905059814453
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7962248203888442,
+        "rerank_score": -1.0526905059814453
+      }
+    ]
+  },
+  {
+    "review_id": "Q02-P04",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7586915040796112,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7586915040796112,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7586915040796112,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7586915040796112,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7586915040796112,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q02-P05",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.1571653187274933
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.1571653187274933
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.1571653187274933
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.1571653187274933
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.1571653187274933
+      }
+    ]
+  },
+  {
+    "review_id": "Q02-P06",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7578675150871277,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7578675150871277,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7578675150871277,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7578675150871277,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7578675150871277,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q02-P07",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.979303240776062
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.979303240776062
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.979303240776062
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.979303240776062
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.979303240776062
+      }
+    ]
+  },
+  {
+    "review_id": "Q02-P08",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7675409178460205,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7675409178460205,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7675409178460205,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7675409178460205,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7675409178460205,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q02-P09",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.6833664178848267
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.6833664178848267
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.6833664178848267
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.6833664178848267
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7962248203888442,
+        "rerank_score": -0.6833664178848267
+      }
+    ]
+  },
+  {
+    "review_id": "Q02-P10",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7729965448379517,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7729965448379517,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7729965448379517,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7729965448379517,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7729965448379517,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q03-P01",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7775905629166544,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7775905629166544,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7775905629166544,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7775905629166544,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7775905629166544,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q03-P02",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7925554030438131,
+        "rerank_score": -0.5354133248329163
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7925554030438131,
+        "rerank_score": -0.5354133248329163
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7925554030438131,
+        "rerank_score": -0.5354133248329163
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7925554030438131,
+        "rerank_score": -0.5354133248329163
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7925554030438131,
+        "rerank_score": -0.5354133248329163
+      }
+    ]
+  },
+  {
+    "review_id": "Q03-P03",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7925554030438131,
+        "rerank_score": 0.04823377728462219
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7925554030438131,
+        "rerank_score": 0.04823377728462219
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7925554030438131,
+        "rerank_score": 0.04823377728462219
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7925554030438131,
+        "rerank_score": 0.04823377728462219
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7925554030438131,
+        "rerank_score": 0.04823377728462219
+      }
+    ]
+  },
+  {
+    "review_id": "Q03-P04",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.773767255954959,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.773767255954959,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.773767255954959,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.773767255954959,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.773767255954959,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q03-P05",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.8110776189290771,
+        "rerank_score": 2.2422053813934326
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.8110776189290771,
+        "rerank_score": 2.2422053813934326
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.8110776189290771,
+        "rerank_score": 2.2422053813934326
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.8110776189290771,
+        "rerank_score": 2.2422053813934326
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.8110776189290771,
+        "rerank_score": 2.2422053813934326
+      }
+    ]
+  },
+  {
+    "review_id": "Q03-P06",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7698341837475954,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7698341837475954,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7698341837475954,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7698341837475954,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7698341837475954,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7925554030438131,
+        "rerank_score": 7.4124627113342285
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7925554030438131,
+        "rerank_score": 7.4124627113342285
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7925554030438131,
+        "rerank_score": 7.4124627113342285
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7925554030438131,
+        "rerank_score": 7.4124627113342285
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7925554030438131,
+        "rerank_score": 7.4124627113342285
+      }
+    ]
+  },
+  {
+    "review_id": "Q03-P07",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7925554030438131,
+        "rerank_score": -0.49965620040893555
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7925554030438131,
+        "rerank_score": -0.49965620040893555
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7925554030438131,
+        "rerank_score": -0.49965620040893555
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7925554030438131,
+        "rerank_score": -0.49965620040893555
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7925554030438131,
+        "rerank_score": -0.49965620040893555
+      }
+    ]
+  },
+  {
+    "review_id": "Q03-P08",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7700306636113324,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7700306636113324,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7700306636113324,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7700306636113324,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7700306636113324,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q03-P09",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7685060730131293,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7685060730131293,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7685060730131293,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7685060730131293,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7685060730131293,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q04-P01",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7507857977407273,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7507857977407273,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7507857977407273,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7507857977407273,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7507857977407273,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q04-P02",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7689966421721378,
+        "rerank_score": -0.13335846364498138
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7689966421721378,
+        "rerank_score": -0.13335846364498138
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7689966421721378,
+        "rerank_score": -0.13335846364498138
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7689966421721378,
+        "rerank_score": -0.13335846364498138
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7689966421721378,
+        "rerank_score": -0.13335846364498138
+      }
+    ]
+  },
+  {
+    "review_id": "Q04-P03",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.73598313331604,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.73598313331604,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.73598313331604,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.73598313331604,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.73598313331604,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7689966421721378,
+        "rerank_score": 0.22452686727046967
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7689966421721378,
+        "rerank_score": 0.22452686727046967
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7689966421721378,
+        "rerank_score": 0.22452686727046967
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7689966421721378,
+        "rerank_score": 0.22452686727046967
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7689966421721378,
+        "rerank_score": 0.22452686727046967
+      }
+    ]
+  },
+  {
+    "review_id": "Q04-P04",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7689966421721378,
+        "rerank_score": 0.07175227999687195
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7689966421721378,
+        "rerank_score": 0.07175227999687195
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7689966421721378,
+        "rerank_score": 0.07175227999687195
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7689966421721378,
+        "rerank_score": 0.07175227999687195
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7689966421721378,
+        "rerank_score": 0.07175227999687195
+      }
+    ]
+  },
+  {
+    "review_id": "Q04-P05",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7399195432662964,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7399195432662964,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7399195432662964,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7399195432662964,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7399195432662964,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q04-P06",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7935680150985718,
+        "rerank_score": 5.088328838348389
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7935680150985718,
+        "rerank_score": 5.088328838348389
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7935680150985718,
+        "rerank_score": 5.088328838348389
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7935680150985718,
+        "rerank_score": 5.088328838348389
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7935680150985718,
+        "rerank_score": 5.088328838348389
+      }
+    ]
+  },
+  {
+    "review_id": "Q04-P07",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7689966421721378,
+        "rerank_score": -0.551378071308136
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7689966421721378,
+        "rerank_score": -0.551378071308136
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7689966421721378,
+        "rerank_score": -0.551378071308136
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7689966421721378,
+        "rerank_score": -0.551378071308136
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7689966421721378,
+        "rerank_score": -0.551378071308136
+      }
+    ]
+  },
+  {
+    "review_id": "Q04-P08",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7388186610449171,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7388186610449171,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7388186610449171,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7388186610449171,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7388186610449171,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q04-P09",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7464761360429569,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7464761360429569,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7464761360429569,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7464761360429569,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7464761360429569,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q05-P01",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8036316154222846,
+        "rerank_score": 0.06912574172019958
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8036316154222846,
+        "rerank_score": 0.06912574172019958
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8036316154222846,
+        "rerank_score": 0.06912574172019958
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8036316154222846,
+        "rerank_score": 0.06912574172019958
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8036316154222846,
+        "rerank_score": 0.06912574172019958
+      }
+    ]
+  },
+  {
+    "review_id": "Q05-P02",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.778120663390086,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.778120663390086,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.778120663390086,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.778120663390086,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.778120663390086,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q05-P03",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.8036316154222846,
+        "rerank_score": -1.3034541606903076
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.8036316154222846,
+        "rerank_score": -1.3034541606903076
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.8036316154222846,
+        "rerank_score": -1.3034541606903076
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.8036316154222846,
+        "rerank_score": -1.3034541606903076
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.8036316154222846,
+        "rerank_score": -1.3034541606903076
+      }
+    ]
+  },
+  {
+    "review_id": "Q05-P04",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7497063130665471,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7497063130665471,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7497063130665471,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7497063130665471,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7497063130665471,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q05-P05",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7423701814678232,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7423701814678232,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7423701814678232,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7423701814678232,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7423701814678232,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q05-P06",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.8036316154222846,
+        "rerank_score": -0.4784555435180664
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.8036316154222846,
+        "rerank_score": -0.4784555435180664
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.8036316154222846,
+        "rerank_score": -0.4784555435180664
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.8036316154222846,
+        "rerank_score": -0.4784555435180664
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.8036316154222846,
+        "rerank_score": -0.4784555435180664
+      }
+    ]
+  },
+  {
+    "review_id": "Q05-P07",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.8036316154222846,
+        "rerank_score": -3.1947460174560547
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.8036316154222846,
+        "rerank_score": -3.1947460174560547
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.8036316154222846,
+        "rerank_score": -3.1947460174560547
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.8036316154222846,
+        "rerank_score": -3.1947460174560547
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.8036316154222846,
+        "rerank_score": -3.1947460174560547
+      }
+    ]
+  },
+  {
+    "review_id": "Q05-P08",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7419352839070272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7419352839070272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7419352839070272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7419352839070272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7419352839070272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.8036316154222846,
+        "rerank_score": -1.927506446838379
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.8036316154222846,
+        "rerank_score": -1.927506446838379
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.8036316154222846,
+        "rerank_score": -1.927506446838379
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.8036316154222846,
+        "rerank_score": -1.927506446838379
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.8036316154222846,
+        "rerank_score": -1.927506446838379
+      }
+    ]
+  },
+  {
+    "review_id": "Q05-P09",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7459411772524728,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7459411772524728,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7459411772524728,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7459411772524728,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7459411772524728,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q06-P01",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7946827411651611,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7946827411651611,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7946827411651611,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7946827411651611,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7946827411651611,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q06-P02",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.8046162368242815,
+        "rerank_score": 1.459010362625122
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.8046162368242815,
+        "rerank_score": 1.459010362625122
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.8046162368242815,
+        "rerank_score": 1.459010362625122
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.8046162368242815,
+        "rerank_score": 1.459010362625122
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.8046162368242815,
+        "rerank_score": 1.459010362625122
+      }
+    ]
+  },
+  {
+    "review_id": "Q06-P03",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7830335964580548,
+        "rerank_score": -0.03804692625999451
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7830335964580548,
+        "rerank_score": -0.03804692625999451
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7830335964580548,
+        "rerank_score": -0.03804692625999451
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7830335964580548,
+        "rerank_score": -0.03804692625999451
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7830335964580548,
+        "rerank_score": -0.03804692625999451
+      }
+    ]
+  },
+  {
+    "review_id": "Q06-P04",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7906877994537354,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7906877994537354,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7906877994537354,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7906877994537354,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7906877994537354,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q06-P05",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7981186033416641,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7981186033416641,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7981186033416641,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7981186033416641,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7981186033416641,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8192648995360806,
+        "rerank_score": 6.217433929443359
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8192648995360806,
+        "rerank_score": 6.217433929443359
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8192648995360806,
+        "rerank_score": 6.217433929443359
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8192648995360806,
+        "rerank_score": 6.217433929443359
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8192648995360806,
+        "rerank_score": 6.217433929443359
+      }
+    ]
+  },
+  {
+    "review_id": "Q06-P06",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7947543859481812,
+        "rerank_score": 3.68673038482666
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7947543859481812,
+        "rerank_score": 3.68673038482666
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7947543859481812,
+        "rerank_score": 3.68673038482666
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7947543859481812,
+        "rerank_score": 3.68673038482666
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7947543859481812,
+        "rerank_score": 3.68673038482666
+      }
+    ]
+  },
+  {
+    "review_id": "Q06-P07",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7934261560440063,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7934261560440063,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7934261560440063,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7934261560440063,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7934261560440063,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7934261560440063,
+        "rerank_score": -0.4039646089076996
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7934261560440063,
+        "rerank_score": -0.4039646089076996
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7934261560440063,
+        "rerank_score": -0.4039646089076996
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7934261560440063,
+        "rerank_score": -0.4039646089076996
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7934261560440063,
+        "rerank_score": -0.4039646089076996
+      }
+    ]
+  },
+  {
+    "review_id": "Q06-P08",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7921524047851562,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7921524047851562,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7921524047851562,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7921524047851562,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7921524047851562,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q07-P01",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7498430982278884,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7498430982278884,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7498430982278884,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7498430982278884,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7498430982278884,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q07-P02",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7538995224743658,
+        "rerank_score": -4.3921027183532715
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7538995224743658,
+        "rerank_score": -4.3921027183532715
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7538995224743658,
+        "rerank_score": -4.3921027183532715
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7538995224743658,
+        "rerank_score": -4.3921027183532715
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7538995224743658,
+        "rerank_score": -4.3921027183532715
+      }
+    ]
+  },
+  {
+    "review_id": "Q07-P03",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7637584437059896,
+        "rerank_score": -3.8019843101501465
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7637584437059896,
+        "rerank_score": -3.8019843101501465
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7637584437059896,
+        "rerank_score": -3.8019843101501465
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7637584437059896,
+        "rerank_score": -3.8019843101501465
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7637584437059896,
+        "rerank_score": -3.8019843101501465
+      }
+    ]
+  },
+  {
+    "review_id": "Q07-P04",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7999689459782211,
+        "rerank_score": -2.882108688354492
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7999689459782211,
+        "rerank_score": -2.882108688354492
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7999689459782211,
+        "rerank_score": -2.882108688354492
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7999689459782211,
+        "rerank_score": -2.882108688354492
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7999689459782211,
+        "rerank_score": -2.882108688354492
+      }
+    ]
+  },
+  {
+    "review_id": "Q07-P05",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7579349053521512,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7579349053521512,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7579349053521512,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7579349053521512,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7579349053521512,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q07-P06",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7561857925708831,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7561857925708831,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7561857925708831,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7561857925708831,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7561857925708831,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7561857925708831,
+        "rerank_score": -4.123239040374756
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7561857925708831,
+        "rerank_score": -4.123239040374756
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7561857925708831,
+        "rerank_score": -4.123239040374756
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7561857925708831,
+        "rerank_score": -4.123239040374756
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7561857925708831,
+        "rerank_score": -4.123239040374756
+      }
+    ]
+  },
+  {
+    "review_id": "Q07-P07",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.755869470711633,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.755869470711633,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.755869470711633,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.755869470711633,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.755869470711633,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q07-P08",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7774587637943429,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7774587637943429,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7774587637943429,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7774587637943429,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7774587637943429,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7774587637943429,
+        "rerank_score": -2.9852330684661865
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7774587637943429,
+        "rerank_score": -2.9852330684661865
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7774587637943429,
+        "rerank_score": -2.9852330684661865
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7774587637943429,
+        "rerank_score": -2.9852330684661865
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7774587637943429,
+        "rerank_score": -2.9852330684661865
+      }
+    ]
+  },
+  {
+    "review_id": "Q08-P01",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.748558759689331,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.748558759689331,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.748558759689331,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.748558759689331,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.748558759689331,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q08-P02",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.746869936771994,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.746869936771994,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.746869936771994,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.746869936771994,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.746869936771994,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q08-P03",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7793590557957272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7793590557957272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7793590557957272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7793590557957272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7793590557957272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.8057306889135071,
+        "rerank_score": 3.687098503112793
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.8057306889135071,
+        "rerank_score": 3.687098503112793
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.8057306889135071,
+        "rerank_score": 3.687098503112793
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.8057306889135071,
+        "rerank_score": 3.687098503112793
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.8057306889135071,
+        "rerank_score": 3.687098503112793
+      }
+    ]
+  },
+  {
+    "review_id": "Q08-P04",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7793590557957272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7793590557957272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7793590557957272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7793590557957272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7793590557957272,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8057306889135071,
+        "rerank_score": 3.687098503112793
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8057306889135071,
+        "rerank_score": 3.687098503112793
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8057306889135071,
+        "rerank_score": 3.687098503112793
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8057306889135071,
+        "rerank_score": 3.687098503112793
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8057306889135071,
+        "rerank_score": 3.687098503112793
+      }
+    ]
+  },
+  {
+    "review_id": "Q08-P05",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7722176773677886,
+        "rerank_score": 2.050450325012207
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7722176773677886,
+        "rerank_score": 2.050450325012207
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7722176773677886,
+        "rerank_score": 2.050450325012207
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7722176773677886,
+        "rerank_score": 2.050450325012207
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7722176773677886,
+        "rerank_score": 2.050450325012207
+      }
+    ]
+  },
+  {
+    "review_id": "Q08-P06",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.747016623794043,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.747016623794043,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.747016623794043,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.747016623794043,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.747016623794043,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q08-P07",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7722176773677886,
+        "rerank_score": 2.082458257675171
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7722176773677886,
+        "rerank_score": 2.082458257675171
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7722176773677886,
+        "rerank_score": 2.082458257675171
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7722176773677886,
+        "rerank_score": 2.082458257675171
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7722176773677886,
+        "rerank_score": 2.082458257675171
+      }
+    ]
+  },
+  {
+    "review_id": "Q08-P08",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.775362491607666,
+        "rerank_score": 0.8328791856765747
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.775362491607666,
+        "rerank_score": 0.8328791856765747
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.775362491607666,
+        "rerank_score": 0.8328791856765747
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.775362491607666,
+        "rerank_score": 0.8328791856765747
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.775362491607666,
+        "rerank_score": 0.8328791856765747
+      }
+    ]
+  },
+  {
+    "review_id": "Q09-P01",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.742813050746923,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.742813050746923,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.742813050746923,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.742813050746923,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.742813050746923,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q09-P02",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7483100891113335,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7483100891113335,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7483100891113335,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7483100891113335,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7483100891113335,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q09-P03",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.5056216716766357
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.5056216716766357
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.5056216716766357
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.5056216716766357
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.5056216716766357
+      }
+    ]
+  },
+  {
+    "review_id": "Q09-P04",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8012545108795223,
+        "rerank_score": -0.35181310772895813
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8012545108795223,
+        "rerank_score": -0.35181310772895813
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8012545108795223,
+        "rerank_score": -0.35181310772895813
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8012545108795223,
+        "rerank_score": -0.35181310772895813
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8012545108795223,
+        "rerank_score": -0.35181310772895813
+      }
+    ]
+  },
+  {
+    "review_id": "Q09-P05",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.6497652530670166
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.6497652530670166
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.6497652530670166
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.6497652530670166
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.6497652530670166
+      }
+    ]
+  },
+  {
+    "review_id": "Q09-P06",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.2630358934402466
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.2630358934402466
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.2630358934402466
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.2630358934402466
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.8012545108795223,
+        "rerank_score": -1.2630358934402466
+      }
+    ]
+  },
+  {
+    "review_id": "Q09-P07",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.8012545108795223,
+        "rerank_score": -0.5254996418952942
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.8012545108795223,
+        "rerank_score": -0.5254996418952942
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.8012545108795223,
+        "rerank_score": -0.5254996418952942
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.8012545108795223,
+        "rerank_score": -0.5254996418952942
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.8012545108795223,
+        "rerank_score": -0.5254996418952942
+      }
+    ]
+  },
+  {
+    "review_id": "Q09-P08",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7824229727731378,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7824229727731378,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7824229727731378,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7824229727731378,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7824229727731378,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q09-P09",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7465782467629616,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7465782467629616,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7465782467629616,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7465782467629616,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7465782467629616,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q09-P10",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7622264169319634,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7622264169319634,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7622264169319634,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7622264169319634,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7622264169319634,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q10-P01",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.8085286858239382,
+        "rerank_score": 4.814450263977051
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.8085286858239382,
+        "rerank_score": 4.814450263977051
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.8085286858239382,
+        "rerank_score": 4.814450263977051
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.8085286858239382,
+        "rerank_score": 4.814450263977051
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.8085286858239382,
+        "rerank_score": 4.814450263977051
+      }
+    ]
+  },
+  {
+    "review_id": "Q10-P02",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.8309360293390811,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.8309360293390811,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.8309360293390811,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.8309360293390811,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.8309360293390811,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.8309360293390811,
+        "rerank_score": 4.813760757446289
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.8309360293390811,
+        "rerank_score": 4.813760757446289
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.8309360293390811,
+        "rerank_score": 4.813760757446289
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.8309360293390811,
+        "rerank_score": 4.813760757446289
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.8309360293390811,
+        "rerank_score": 4.813760757446289
+      }
+    ]
+  },
+  {
+    "review_id": "Q10-P03",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.8189342617988586,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.8189342617988586,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.8189342617988586,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.8189342617988586,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.8189342617988586,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.8189342617988586,
+        "rerank_score": 4.126070022583008
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.8189342617988586,
+        "rerank_score": 4.126070022583008
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.8189342617988586,
+        "rerank_score": 4.126070022583008
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.8189342617988586,
+        "rerank_score": 4.126070022583008
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.8189342617988586,
+        "rerank_score": 4.126070022583008
+      }
+    ]
+  },
+  {
+    "review_id": "Q10-P04",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.8072235584259033,
+        "rerank_score": 4.197280406951904
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.8072235584259033,
+        "rerank_score": 4.197280406951904
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.8072235584259033,
+        "rerank_score": 4.197280406951904
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.8072235584259033,
+        "rerank_score": 4.197280406951904
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.8072235584259033,
+        "rerank_score": 4.197280406951904
+      }
+    ]
+  },
+  {
+    "review_id": "Q10-P05",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8348106145858765,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8348106145858765,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8348106145858765,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8348106145858765,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8348106145858765,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q10-P06",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.833213160442523,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.833213160442523,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.833213160442523,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.833213160442523,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.833213160442523,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.833213160442523,
+        "rerank_score": 5.569767951965332
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.833213160442523,
+        "rerank_score": 5.569767951965332
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.833213160442523,
+        "rerank_score": 5.569767951965332
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.833213160442523,
+        "rerank_score": 5.569767951965332
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.833213160442523,
+        "rerank_score": 5.569767951965332
+      }
+    ]
+  },
+  {
+    "review_id": "Q10-P07",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.8211385011672974,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.8211385011672974,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.8211385011672974,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.8211385011672974,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.8211385011672974,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q11-P01",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7926168318162474,
+        "rerank_score": 2.373222827911377
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7926168318162474,
+        "rerank_score": 2.373222827911377
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7926168318162474,
+        "rerank_score": 2.373222827911377
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7926168318162474,
+        "rerank_score": 2.373222827911377
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7926168318162474,
+        "rerank_score": 2.373222827911377
+      }
+    ]
+  },
+  {
+    "review_id": "Q11-P02",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7961774821493008,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7961774821493008,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7961774821493008,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7961774821493008,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7961774821493008,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q11-P03",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7978481767637892,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7978481767637892,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7978481767637892,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7978481767637892,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7978481767637892,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7978481767637892,
+        "rerank_score": 1.9147285223007202
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7978481767637892,
+        "rerank_score": 1.9147285223007202
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7978481767637892,
+        "rerank_score": 1.9147285223007202
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7978481767637892,
+        "rerank_score": 1.9147285223007202
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7978481767637892,
+        "rerank_score": 1.9147285223007202
+      }
+    ]
+  },
+  {
+    "review_id": "Q11-P04",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.797017931938177,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.797017931938177,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.797017931938177,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.797017931938177,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.797017931938177,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7976933001097037,
+        "rerank_score": 3.218472957611084
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7976933001097037,
+        "rerank_score": 3.218472957611084
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7976933001097037,
+        "rerank_score": 3.218472957611084
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7976933001097037,
+        "rerank_score": 3.218472957611084
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7976933001097037,
+        "rerank_score": 3.218472957611084
+      }
+    ]
+  },
+  {
+    "review_id": "Q11-P05",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7972980737686214,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7972980737686214,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7972980737686214,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7972980737686214,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7972980737686214,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7972980737686214,
+        "rerank_score": 2.1349477767944336
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7972980737686214,
+        "rerank_score": 2.1349477767944336
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7972980737686214,
+        "rerank_score": 2.1349477767944336
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7972980737686214,
+        "rerank_score": 2.1349477767944336
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7972980737686214,
+        "rerank_score": 2.1349477767944336
+      }
+    ]
+  },
+  {
+    "review_id": "Q11-P06",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8063783770541889,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8063783770541889,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8063783770541889,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8063783770541889,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8063783770541889,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8063783770541889,
+        "rerank_score": 4.625287055969238
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8063783770541889,
+        "rerank_score": 4.625287055969238
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8063783770541889,
+        "rerank_score": 4.625287055969238
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8063783770541889,
+        "rerank_score": 4.625287055969238
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8063783770541889,
+        "rerank_score": 4.625287055969238
+      }
+    ]
+  },
+  {
+    "review_id": "Q12-P01",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7848389276958165,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7848389276958165,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7848389276958165,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7848389276958165,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7848389276958165,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q12-P02",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8060382008552551,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8060382008552551,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8060382008552551,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8060382008552551,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8060382008552551,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8060382008552551,
+        "rerank_score": 1.77784264087677
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8060382008552551,
+        "rerank_score": 1.77784264087677
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8060382008552551,
+        "rerank_score": 1.77784264087677
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8060382008552551,
+        "rerank_score": 1.77784264087677
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8060382008552551,
+        "rerank_score": 1.77784264087677
+      }
+    ]
+  },
+  {
+    "review_id": "Q12-P03",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7885959022400335,
+        "rerank_score": -4.181175708770752
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7885959022400335,
+        "rerank_score": -4.181175708770752
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7885959022400335,
+        "rerank_score": -4.181175708770752
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7885959022400335,
+        "rerank_score": -4.181175708770752
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7885959022400335,
+        "rerank_score": -4.181175708770752
+      }
+    ]
+  },
+  {
+    "review_id": "Q12-P04",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7888882286019203,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7888882286019203,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7888882286019203,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7888882286019203,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7888882286019203,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q12-P05",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7816342115402222,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7816342115402222,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7816342115402222,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7816342115402222,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7816342115402222,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q12-P06",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7951897856706267,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7951897856706267,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7951897856706267,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7951897856706267,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7951897856706267,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7951897856706267,
+        "rerank_score": -1.7058981657028198
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7951897856706267,
+        "rerank_score": -1.7058981657028198
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7951897856706267,
+        "rerank_score": -1.7058981657028198
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7951897856706267,
+        "rerank_score": -1.7058981657028198
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7951897856706267,
+        "rerank_score": -1.7058981657028198
+      }
+    ]
+  },
+  {
+    "review_id": "Q12-P07",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7885959022400335,
+        "rerank_score": -2.2334365844726562
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7885959022400335,
+        "rerank_score": -2.2334365844726562
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7885959022400335,
+        "rerank_score": -2.2334365844726562
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7885959022400335,
+        "rerank_score": -2.2334365844726562
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7885959022400335,
+        "rerank_score": -2.2334365844726562
+      }
+    ]
+  },
+  {
+    "review_id": "Q12-P08",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7885959022400335,
+        "rerank_score": -3.4373245239257812
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7885959022400335,
+        "rerank_score": -3.4373245239257812
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7885959022400335,
+        "rerank_score": -3.4373245239257812
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7885959022400335,
+        "rerank_score": -3.4373245239257812
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7885959022400335,
+        "rerank_score": -3.4373245239257812
+      }
+    ]
+  },
+  {
+    "review_id": "Q13-P01",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7623106837272698,
+        "rerank_score": 0.2426268458366394
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7623106837272698,
+        "rerank_score": 0.2426268458366394
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7623106837272698,
+        "rerank_score": 0.2426268458366394
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7623106837272698,
+        "rerank_score": 0.2426268458366394
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7623106837272698,
+        "rerank_score": 0.2426268458366394
+      }
+    ]
+  },
+  {
+    "review_id": "Q13-P02",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7602156114835276,
+        "rerank_score": 1.0165276527404785
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7602156114835276,
+        "rerank_score": 1.0165276527404785
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7602156114835276,
+        "rerank_score": 1.0165276527404785
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7602156114835276,
+        "rerank_score": 1.0165276527404785
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7602156114835276,
+        "rerank_score": 1.0165276527404785
+      }
+    ]
+  },
+  {
+    "review_id": "Q13-P03",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7602156114835276,
+        "rerank_score": 0.38138172030448914
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7602156114835276,
+        "rerank_score": 0.38138172030448914
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7602156114835276,
+        "rerank_score": 0.38138172030448914
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7602156114835276,
+        "rerank_score": 0.38138172030448914
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7602156114835276,
+        "rerank_score": 0.38138172030448914
+      }
+    ]
+  },
+  {
+    "review_id": "Q13-P04",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7947516319007668,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7947516319007668,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7947516319007668,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7947516319007668,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7947516319007668,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q13-P05",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7744943365153288,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7744943365153288,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7744943365153288,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7744943365153288,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7744943365153288,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q13-P06",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7849838243410434,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7849838243410434,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7849838243410434,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7849838243410434,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7849838243410434,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q13-P07",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7666354864807865,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7666354864807865,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7666354864807865,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7666354864807865,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7666354864807865,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7666354864807865,
+        "rerank_score": -0.676735520362854
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7666354864807865,
+        "rerank_score": -0.676735520362854
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7666354864807865,
+        "rerank_score": -0.676735520362854
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7666354864807865,
+        "rerank_score": -0.676735520362854
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7666354864807865,
+        "rerank_score": -0.676735520362854
+      }
+    ]
+  },
+  {
+    "review_id": "Q13-P08",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7642091512680108,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7642091512680108,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7642091512680108,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7642091512680108,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7642091512680108,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7642091512680108,
+        "rerank_score": 1.7358481884002686
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7642091512680108,
+        "rerank_score": 1.7358481884002686
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7642091512680108,
+        "rerank_score": 1.7358481884002686
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7642091512680108,
+        "rerank_score": 1.7358481884002686
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7642091512680108,
+        "rerank_score": 1.7358481884002686
+      }
+    ]
+  },
+  {
+    "review_id": "Q14-P01",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7740921243484108,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7740921243484108,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7740921243484108,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7740921243484108,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7740921243484108,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7740921243484108,
+        "rerank_score": -1.2203967571258545
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7740921243484108,
+        "rerank_score": -1.2203967571258545
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7740921243484108,
+        "rerank_score": -1.2203967571258545
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7740921243484108,
+        "rerank_score": -1.2203967571258545
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7740921243484108,
+        "rerank_score": -1.2203967571258545
+      }
+    ]
+  },
+  {
+    "review_id": "Q14-P02",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7829015254974421,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7829015254974421,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7829015254974421,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7829015254974421,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7829015254974421,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7829015254974421,
+        "rerank_score": 7.655424118041992
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7829015254974421,
+        "rerank_score": 7.655424118041992
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7829015254974421,
+        "rerank_score": 7.655424118041992
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7829015254974421,
+        "rerank_score": 7.655424118041992
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7829015254974421,
+        "rerank_score": 7.655424118041992
+      }
+    ]
+  },
+  {
+    "review_id": "Q14-P03",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8078063726425229,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8078063726425229,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8078063726425229,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8078063726425229,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8078063726425229,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.8078063726425229,
+        "rerank_score": -2.0305211544036865
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.8078063726425229,
+        "rerank_score": -2.0305211544036865
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.8078063726425229,
+        "rerank_score": -2.0305211544036865
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.8078063726425229,
+        "rerank_score": -2.0305211544036865
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.8078063726425229,
+        "rerank_score": -2.0305211544036865
+      }
+    ]
+  },
+  {
+    "review_id": "Q14-P04",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7691942774288985,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7691942774288985,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7691942774288985,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7691942774288985,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7691942774288985,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7691942774288985,
+        "rerank_score": -1.238732933998108
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7691942774288985,
+        "rerank_score": -1.238732933998108
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7691942774288985,
+        "rerank_score": -1.238732933998108
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7691942774288985,
+        "rerank_score": -1.238732933998108
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7691942774288985,
+        "rerank_score": -1.238732933998108
+      }
+    ]
+  },
+  {
+    "review_id": "Q14-P05",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7883971207378593,
+        "rerank_score": -0.5919718742370605
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7883971207378593,
+        "rerank_score": -0.5919718742370605
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7883971207378593,
+        "rerank_score": -0.5919718742370605
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7883971207378593,
+        "rerank_score": -0.5919718742370605
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7883971207378593,
+        "rerank_score": -0.5919718742370605
+      }
+    ]
+  },
+  {
+    "review_id": "Q14-P06",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7754735946655329,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7754735946655329,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7754735946655329,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7754735946655329,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7754735946655329,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q15-P01",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7729431716135958,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7729431716135958,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7729431716135958,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7729431716135958,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7729431716135958,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7729431716135958,
+        "rerank_score": 0.7490032911300659
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7729431716135958,
+        "rerank_score": 0.7490032911300659
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7729431716135958,
+        "rerank_score": 0.7490032911300659
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7729431716135958,
+        "rerank_score": 0.7490032911300659
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7729431716135958,
+        "rerank_score": 0.7490032911300659
+      }
+    ]
+  },
+  {
+    "review_id": "Q15-P02",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.776257981992553,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.776257981992553,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.776257981992553,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.776257981992553,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.776257981992553,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.776257981992553,
+        "rerank_score": 1.67220139503479
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.776257981992553,
+        "rerank_score": 1.67220139503479
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.776257981992553,
+        "rerank_score": 1.67220139503479
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.776257981992553,
+        "rerank_score": 1.67220139503479
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.776257981992553,
+        "rerank_score": 1.67220139503479
+      }
+    ]
+  },
+  {
+    "review_id": "Q15-P03",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7702383628558628,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7702383628558628,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7702383628558628,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7702383628558628,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7702383628558628,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q15-P04",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.78761799224776,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.78761799224776,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.78761799224776,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.78761799224776,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.78761799224776,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.78761799224776,
+        "rerank_score": 4.147315502166748
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.78761799224776,
+        "rerank_score": 4.147315502166748
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.78761799224776,
+        "rerank_score": 4.147315502166748
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.78761799224776,
+        "rerank_score": 4.147315502166748
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.78761799224776,
+        "rerank_score": 4.147315502166748
+      }
+    ]
+  },
+  {
+    "review_id": "Q15-P05",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7687155833457587,
+        "rerank_score": -1.0162255764007568
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7687155833457587,
+        "rerank_score": -1.0162255764007568
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7687155833457587,
+        "rerank_score": -1.0162255764007568
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7687155833457587,
+        "rerank_score": -1.0162255764007568
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7687155833457587,
+        "rerank_score": -1.0162255764007568
+      }
+    ]
+  },
+  {
+    "review_id": "Q15-P06",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.769046508343414,
+        "rerank_score": -0.18056648969650269
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.769046508343414,
+        "rerank_score": -0.18056648969650269
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.769046508343414,
+        "rerank_score": -0.18056648969650269
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.769046508343414,
+        "rerank_score": -0.18056648969650269
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.769046508343414,
+        "rerank_score": -0.18056648969650269
+      }
+    ]
+  },
+  {
+    "review_id": "Q15-P07",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7722265354462429,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7722265354462429,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7722265354462429,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7722265354462429,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7722265354462429,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q16-P01",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7373188890624721,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7373188890624721,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7373188890624721,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7373188890624721,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7373188890624721,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q16-P02",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7376563988719237,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7376563988719237,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7376563988719237,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7376563988719237,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7376563988719237,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q16-P03",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      }
+    ]
+  },
+  {
+    "review_id": "Q16-P04",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.9450054450334745,
+        "rerank_score": 6.669072151184082
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.9450054450334745,
+        "rerank_score": 6.669072151184082
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.9450054450334745,
+        "rerank_score": 6.669072151184082
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.9450054450334745,
+        "rerank_score": 6.669072151184082
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.9450054450334745,
+        "rerank_score": 6.669072151184082
+      }
+    ]
+  },
+  {
+    "review_id": "Q16-P05",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.7624599933624268,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.7624599933624268,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.7624599933624268,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.7624599933624268,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.7624599933624268,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8871753811836243,
+        "rerank_score": 8.438980102539062
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8871753811836243,
+        "rerank_score": 8.438980102539062
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8871753811836243,
+        "rerank_score": 8.438980102539062
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8871753811836243,
+        "rerank_score": 8.438980102539062
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8871753811836243,
+        "rerank_score": 8.438980102539062
+      }
+    ]
+  },
+  {
+    "review_id": "Q16-P06",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.737557455155699,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.737557455155699,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.737557455155699,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.737557455155699,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.737557455155699,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q16-P07",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7444783449172974,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7444783449172974,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7444783449172974,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7444783449172974,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7444783449172974,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q16-P08",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      }
+    ]
+  },
+  {
+    "review_id": "Q16-P09",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7942622426591981,
+        "rerank_score": 1.0321409702301025
+      }
+    ]
+  },
+  {
+    "review_id": "Q17-P01",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7586489175944888,
+        "rerank_score": 0.04706335812807083
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7586489175944888,
+        "rerank_score": 0.04706335812807083
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7586489175944888,
+        "rerank_score": 0.04706335812807083
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7586489175944888,
+        "rerank_score": 0.04706335812807083
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7586489175944888,
+        "rerank_score": 0.04706335812807083
+      }
+    ]
+  },
+  {
+    "review_id": "Q17-P02",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7528175262917576,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7528175262917576,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7528175262917576,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7528175262917576,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7528175262917576,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q17-P03",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7549110201054217,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7549110201054217,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7549110201054217,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7549110201054217,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7549110201054217,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q17-P04",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7654297947883606,
+        "rerank_score": -1.0943182706832886
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7654297947883606,
+        "rerank_score": -1.0943182706832886
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7654297947883606,
+        "rerank_score": -1.0943182706832886
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7654297947883606,
+        "rerank_score": -1.0943182706832886
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7654297947883606,
+        "rerank_score": -1.0943182706832886
+      }
+    ]
+  },
+  {
+    "review_id": "Q17-P05",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7637560367584229,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7637560367584229,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7637560367584229,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7637560367584229,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7637560367584229,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7637560367584229,
+        "rerank_score": -1.0992398262023926
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7637560367584229,
+        "rerank_score": -1.0992398262023926
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7637560367584229,
+        "rerank_score": -1.0992398262023926
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7637560367584229,
+        "rerank_score": -1.0992398262023926
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7637560367584229,
+        "rerank_score": -1.0992398262023926
+      }
+    ]
+  },
+  {
+    "review_id": "Q17-P06",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7586489175944888,
+        "rerank_score": -1.400277853012085
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7586489175944888,
+        "rerank_score": -1.400277853012085
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7586489175944888,
+        "rerank_score": -1.400277853012085
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7586489175944888,
+        "rerank_score": -1.400277853012085
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7586489175944888,
+        "rerank_score": -1.400277853012085
+      }
+    ]
+  },
+  {
+    "review_id": "Q17-P07",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8043082356452942,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8043082356452942,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8043082356452942,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8043082356452942,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8043082356452942,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8043082356452942,
+        "rerank_score": 4.015525817871094
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8043082356452942,
+        "rerank_score": 4.015525817871094
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8043082356452942,
+        "rerank_score": 4.015525817871094
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8043082356452942,
+        "rerank_score": 4.015525817871094
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8043082356452942,
+        "rerank_score": 4.015525817871094
+      }
+    ]
+  },
+  {
+    "review_id": "Q17-P08",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7532481775655803,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7532481775655803,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7532481775655803,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7532481775655803,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7532481775655803,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q18-P01",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8144210202192101,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8144210202192101,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8144210202192101,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8144210202192101,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8144210202192101,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q18-P02",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7927212838696682,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7927212838696682,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7927212838696682,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7927212838696682,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7927212838696682,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7927212838696682,
+        "rerank_score": 3.4259743690490723
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7927212838696682,
+        "rerank_score": 3.4259743690490723
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7927212838696682,
+        "rerank_score": 3.4259743690490723
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7927212838696682,
+        "rerank_score": 3.4259743690490723
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7927212838696682,
+        "rerank_score": 3.4259743690490723
+      }
+    ]
+  },
+  {
+    "review_id": "Q18-P03",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7883426547050476,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7883426547050476,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7883426547050476,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7883426547050476,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7883426547050476,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q18-P04",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7985301493722303,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7985301493722303,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7985301493722303,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7985301493722303,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7985301493722303,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7985301493722303,
+        "rerank_score": 4.363031387329102
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7985301493722303,
+        "rerank_score": 4.363031387329102
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7985301493722303,
+        "rerank_score": 4.363031387329102
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7985301493722303,
+        "rerank_score": 4.363031387329102
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7985301493722303,
+        "rerank_score": 4.363031387329102
+      }
+    ]
+  },
+  {
+    "review_id": "Q18-P05",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8077432513237,
+        "rerank_score": 4.423852920532227
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8077432513237,
+        "rerank_score": 4.423852920532227
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8077432513237,
+        "rerank_score": 4.423852920532227
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8077432513237,
+        "rerank_score": 4.423852920532227
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8077432513237,
+        "rerank_score": 4.423852920532227
+      }
+    ]
+  },
+  {
+    "review_id": "Q18-P06",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7870691545564454,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7870691545564454,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7870691545564454,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7870691545564454,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7870691545564454,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q18-P07",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7907026410102844,
+        "rerank_score": 3.0755200386047363
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7907026410102844,
+        "rerank_score": 3.0755200386047363
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7907026410102844,
+        "rerank_score": 3.0755200386047363
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7907026410102844,
+        "rerank_score": 3.0755200386047363
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7907026410102844,
+        "rerank_score": 3.0755200386047363
+      }
+    ]
+  },
+  {
+    "review_id": "Q18-P08",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.8209862815745915,
+        "rerank_score": 3.7437386512756348
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.8209862815745915,
+        "rerank_score": 3.7437386512756348
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.8209862815745915,
+        "rerank_score": 3.7437386512756348
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.8209862815745915,
+        "rerank_score": 3.7437386512756348
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.8209862815745915,
+        "rerank_score": 3.7437386512756348
+      }
+    ]
+  },
+  {
+    "review_id": "Q19-P01",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7539734840393066,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7539734840393066,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7539734840393066,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7539734840393066,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7539734840393066,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q19-P02",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.808483898639679,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.808483898639679,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.808483898639679,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.808483898639679,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.808483898639679,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.808483898639679,
+        "rerank_score": -0.48405787348747253
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.808483898639679,
+        "rerank_score": -0.48405787348747253
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.808483898639679,
+        "rerank_score": -0.48405787348747253
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.808483898639679,
+        "rerank_score": -0.48405787348747253
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.808483898639679,
+        "rerank_score": -0.48405787348747253
+      }
+    ]
+  },
+  {
+    "review_id": "Q19-P03",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7593554114911218,
+        "rerank_score": -5.128220081329346
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7593554114911218,
+        "rerank_score": -5.128220081329346
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7593554114911218,
+        "rerank_score": -5.128220081329346
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7593554114911218,
+        "rerank_score": -5.128220081329346
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7593554114911218,
+        "rerank_score": -5.128220081329346
+      }
+    ]
+  },
+  {
+    "review_id": "Q19-P04",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.7574883843965314,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.7574883843965314,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.7574883843965314,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.7574883843965314,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.7574883843965314,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q19-P05",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7541294391000993,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7541294391000993,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7541294391000993,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7541294391000993,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7541294391000993,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q19-P06",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7804624670881771,
+        "rerank_score": -4.273107051849365
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7804624670881771,
+        "rerank_score": -4.273107051849365
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7804624670881771,
+        "rerank_score": -4.273107051849365
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7804624670881771,
+        "rerank_score": -4.273107051849365
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7804624670881771,
+        "rerank_score": -4.273107051849365
+      }
+    ]
+  },
+  {
+    "review_id": "Q19-P07",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.7564816024016392,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.7564816024016392,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.7564816024016392,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.7564816024016392,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.7564816024016392,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q19-P08",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.767326139429991,
+        "rerank_score": -3.8556840419769287
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.767326139429991,
+        "rerank_score": -3.8556840419769287
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.767326139429991,
+        "rerank_score": -3.8556840419769287
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.767326139429991,
+        "rerank_score": -3.8556840419769287
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.767326139429991,
+        "rerank_score": -3.8556840419769287
+      }
+    ]
+  },
+  {
+    "review_id": "Q19-P09",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7593554114911218,
+        "rerank_score": -9.52818489074707
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7593554114911218,
+        "rerank_score": -9.52818489074707
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7593554114911218,
+        "rerank_score": -9.52818489074707
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7593554114911218,
+        "rerank_score": -9.52818489074707
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7593554114911218,
+        "rerank_score": -9.52818489074707
+      }
+    ]
+  },
+  {
+    "review_id": "Q20-P01",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.79145765304566,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.79145765304566,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.79145765304566,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.79145765304566,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.79145765304566,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q20-P02",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7895795106887874,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7895795106887874,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7895795106887874,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7895795106887874,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7895795106887874,
+        "rerank_score": null
+      }
+    ]
+  },
+  {
+    "review_id": "Q20-P03",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.808771718071207,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.808771718071207,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.808771718071207,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.808771718071207,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.808771718071207,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.808771718071207,
+        "rerank_score": 4.682647228240967
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.808771718071207,
+        "rerank_score": 4.682647228240967
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.808771718071207,
+        "rerank_score": 4.682647228240967
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.808771718071207,
+        "rerank_score": 4.682647228240967
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.808771718071207,
+        "rerank_score": 4.682647228240967
+      }
+    ]
+  },
+  {
+    "review_id": "Q20-P04",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 4,
+        "score": 0.7840479483633025,
+        "rerank_score": 1.8757133483886719
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 4,
+        "score": 0.7840479483633025,
+        "rerank_score": 1.8757133483886719
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 4,
+        "score": 0.7840479483633025,
+        "rerank_score": 1.8757133483886719
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 4,
+        "score": 0.7840479483633025,
+        "rerank_score": 1.8757133483886719
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 4,
+        "score": 0.7840479483633025,
+        "rerank_score": 1.8757133483886719
+      }
+    ]
+  },
+  {
+    "review_id": "Q20-P05",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 2,
+        "score": 0.8044391391015695,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 2,
+        "score": 0.8044391391015695,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 2,
+        "score": 0.8044391391015695,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 2,
+        "score": 0.8044391391015695,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 2,
+        "score": 0.8044391391015695,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 1,
+        "score": 0.8133907802933934,
+        "rerank_score": 7.50684928894043
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 1,
+        "score": 0.8133907802933934,
+        "rerank_score": 7.50684928894043
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 1,
+        "score": 0.8133907802933934,
+        "rerank_score": 7.50684928894043
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 1,
+        "score": 0.8133907802933934,
+        "rerank_score": 7.50684928894043
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 1,
+        "score": 0.8133907802933934,
+        "rerank_score": 7.50684928894043
+      }
+    ]
+  },
+  {
+    "review_id": "Q20-P06",
+    "appearances": [
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.7850628601070819,
+        "rerank_score": 1.702378749847412
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.7850628601070819,
+        "rerank_score": 1.702378749847412
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.7850628601070819,
+        "rerank_score": 1.702378749847412
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.7850628601070819,
+        "rerank_score": 1.702378749847412
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.7850628601070819,
+        "rerank_score": 1.702378749847412
+      }
+    ]
+  },
+  {
+    "review_id": "Q20-P07",
+    "appearances": [
+      {
+        "configuration": "defaults",
+        "repetition": 1,
+        "rank": 5,
+        "score": 0.787603197634697,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 2,
+        "rank": 5,
+        "score": 0.787603197634697,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 3,
+        "rank": 5,
+        "score": 0.787603197634697,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 4,
+        "rank": 5,
+        "score": 0.787603197634697,
+        "rerank_score": null
+      },
+      {
+        "configuration": "defaults",
+        "repetition": 5,
+        "rank": 5,
+        "score": 0.787603197634697,
+        "rerank_score": null
+      },
+      {
+        "configuration": "reference",
+        "repetition": 1,
+        "rank": 3,
+        "score": 0.787603197634697,
+        "rerank_score": 2.67783260345459
+      },
+      {
+        "configuration": "reference",
+        "repetition": 2,
+        "rank": 3,
+        "score": 0.787603197634697,
+        "rerank_score": 2.67783260345459
+      },
+      {
+        "configuration": "reference",
+        "repetition": 3,
+        "rank": 3,
+        "score": 0.787603197634697,
+        "rerank_score": 2.67783260345459
+      },
+      {
+        "configuration": "reference",
+        "repetition": 4,
+        "rank": 3,
+        "score": 0.787603197634697,
+        "rerank_score": 2.67783260345459
+      },
+      {
+        "configuration": "reference",
+        "repetition": 5,
+        "rank": 3,
+        "score": 0.787603197634697,
+        "rerank_score": 2.67783260345459
+      }
+    ]
+  }
+]
