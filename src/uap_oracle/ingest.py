@@ -49,13 +49,21 @@ def import_one(conn, collection_id: str, item: PdfInput) -> str:
         (doc_id,),
     ).fetchone()
     if current == (sha, EXTRACTION_VERSION, CHUNKING_VERSION):
-        indexed = conn.execute(
-            "SELECT EXISTS (SELECT 1 FROM chunks c JOIN chunk_embeddings e USING (chunk_id) "
-            "WHERE c.document_id = %s AND e.embedding_model = %s AND e.embedding_version = %s)",
-            (doc_id, MODEL_NAME, model_version()),
-        ).fetchone()[0]
-        if indexed:
-            return "processed" if ensure_sentences(conn, doc_id) else "skipped"
+        version = model_version()
+        missing = conn.execute(
+            "SELECT c.chunk_id, c.text FROM chunks c WHERE c.document_id = %s AND NOT EXISTS "
+            "(SELECT 1 FROM chunk_embeddings e WHERE e.chunk_id = c.chunk_id "
+            "AND e.embedding_model = %s AND e.embedding_version = %s) ORDER BY c.chunk_index",
+            (doc_id, MODEL_NAME, version),
+        ).fetchall()
+        vectors = embed([text for _, text in missing]) if missing else []
+        for (chunk_id, _), vector in zip(missing, vectors, strict=True):
+            conn.execute(
+                "INSERT INTO chunk_embeddings VALUES (%s,%s,%s,%s)",
+                (chunk_id, MODEL_NAME, version, Vector(vector)),
+            )
+        sentences_added = ensure_sentences(conn, doc_id)
+        return "processed" if missing or sentences_added else "skipped"
 
     pages = extract_pages(data)
     chunks = make_chunks(pages, select_span=(faa_narrative_span

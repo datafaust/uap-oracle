@@ -2,8 +2,9 @@
 
 Current as of 2026-11-09. Start with the [operator README](../README.md) and
 [overview](../overview.md). The local retrieval application is implemented;
-Phase 1 remains retrieval with inspectable PDF citations. A complete isolated
-clean-setup handoff is still open.
+Phase 1 remains retrieval with inspectable PDF citations. The
+[isolated setup rehearsal](clean-setup-verification-20261109.md) passed on a
+representative ten-PDF sample after fixing a cold-cache download type mismatch.
 
 ## Supported application paths
 
@@ -52,12 +53,11 @@ questions under a separate scope.
 
 These are recorded limitations, not changes implemented by this consolidation:
 
-- Rehearse setup, migrations, inventory/import, unchanged repeat, token audit and
-  HTTP search/PDF recovery against a separate database from documented inputs.
-  Existing workstation verification does not replace this clean-setup signoff.
-- Resolve partial parent-vector recovery. The current importer can skip a
-  multi-chunk document when any current-model parent vector exists; unchanged
-  ingestion is not proof that every expected parent vector is present.
+- Separate database setup, repeat ingestion, token audit and HTTP PDF recovery
+  now pass on ten representative PDFs; see the linked rehearsal for versions,
+  evidence and platform/full-corpus limits. Pre-existing working-tree parent-vector
+  recovery edits also passed their database regression test; their commit status
+  remains separate from this verification.
 - Saved historical runs may need restoration from bundles and original local
   PDFs/model caches. Bundles intentionally exclude bulk source files and weights.
   Matching 575 supplied PDFs to the series count is not verification against an

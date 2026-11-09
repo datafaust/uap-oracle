@@ -2,6 +2,7 @@
 import math
 from functools import lru_cache
 from importlib.metadata import version
+from pathlib import Path
 from time import perf_counter
 from typing import Literal
 
@@ -23,7 +24,7 @@ def _snapshot(files):
     # Use a pinned snapshot. A warm cached model needs no network request.
     path = cache / "models--Xenova--ms-marco-MiniLM-L-6-v2" / "snapshots" / RERANK_REVISION
     if not all((path / name).is_file() for name in files):
-        path = snapshot_download(RERANK_MODEL, revision=RERANK_REVISION, cache_dir=str(cache), allow_patterns=files)
+        path = Path(snapshot_download(RERANK_MODEL, revision=RERANK_REVISION, cache_dir=str(cache), allow_patterns=files))
     return path
 
 

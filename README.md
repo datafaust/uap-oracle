@@ -27,6 +27,11 @@ consolidation.
 
 ## Setup
 
+The [isolated setup rehearsal](docs/clean-setup-verification-20261109.md) passed
+with ten representative PDFs, fresh database/assets/model caches, repeat import,
+token audit and HTTP PDF recovery. It records isolation commands and the
+cold-cache download fix required for a fresh install.
+
 Install [uv](https://docs.astral.sh/uv/) and Docker Compose. From the repository root:
 
 ```sh

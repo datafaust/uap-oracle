@@ -11,6 +11,28 @@ import uap_oracle.rerank as module
 from uap_oracle.api import app
 
 
+def test_tokenizer_download_with_empty_cache(tmp_path, monkeypatch):
+    monkeypatch.setattr(module, "MODEL_CACHE", tmp_path)
+    downloaded = tmp_path / "downloaded"
+    calls = []
+
+    def download(model, **kwargs):
+        calls.append((model, kwargs))
+        return str(downloaded)
+
+    monkeypatch.setattr(module, "snapshot_download", download)
+    assert module.rerank_tokenizer_path() == downloaded / "tokenizer.json"
+    assert calls == [(module.RERANK_MODEL, {
+        "revision": module.RERANK_REVISION,
+        "cache_dir": str(tmp_path / "rerank"), "allow_patterns": ["tokenizer.json"],
+    })]
+    cached = tmp_path / "rerank" / "models--Xenova--ms-marco-MiniLM-L-6-v2" / "snapshots" / module.RERANK_REVISION
+    cached.mkdir(parents=True)
+    (cached / "tokenizer.json").write_text("{}")
+    assert module.rerank_tokenizer_path() == cached / "tokenizer.json"
+    assert len(calls) == 1
+
+
 def candidate(index):
     return {"document_id": f"doc-{index}", "chunk_id": f"chunk-{index}", "passage": f"Evidence {index}.",
             "page_start": 1, "page_end": 1, "score": .9 - .1 * index,

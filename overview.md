@@ -1,11 +1,11 @@
 # UAP Archive Intelligence — Project Overview
 
-**Status:** Local retrieval implemented; consolidation and reproducibility verification (2026-11-09)\
+**Status:** Phase 1 local retrieval foundation complete (2026-11-09); Phase 2 local grounded Q&A planned\
 **Primary audience:** Codex and contributors working in this repository\
 **Architecture decision:** Local Python/FastAPI + PostgreSQL/pgvector; public deployment remains deferred\
 **Initial source:** U.S. National Archives and Records Administration (NARA), FAA UAP records, collection NAID `493468575`
 
-> **Instructions to coding agents:** Treat this file as project intent and an architectural starting point, **not** as proof that particular code, directories, tables, services, or data files already exist. Inspect the repository before making changes. Prefer small, testable implementations and document technical choices. Do not silently expand Phase 1 into a chatbot, knowledge graph, or cloud deployment.
+> **Instructions to coding agents:** Treat this file as project intent and an architectural starting point, **not** as proof that particular code, directories, tables, services, or data files already exist. Inspect the repository before making changes. Prefer small, testable implementations and document technical choices. Preserve verified Phase 1 behavior. Phase 2 is limited to local, grounded answer generation; do not silently expand it into a public frontend, knowledge graph, or cloud deployment.
 
 ## 1. Mission
 
@@ -24,11 +24,11 @@ This is an **AI/software engineering learning project and independently develope
 - Local installation with open models (Ollama), alongside a public deployment using hosted text/vision inference when practical.
 - Optional MCP client/server integrations **after** the core retrieval functionality works.
 
-## 2. Current milestone: Phase 1 — local RAG foundation
+## 2. Completed milestone: Phase 1 — local RAG foundation
 
 **Goal:** Build a reproducible importer for the FAA collection, establish canonical collection/document/page/chunk/asset schemas, extract PDF text with an OCR fallback path, generate embeddings, and expose a **local FastAPI semantic search endpoint returning source-backed passages**.
 
-**Phase 1 is search, not LLM answer generation.** Keep model-generated answers and the public chat interface out of the critical path until we can measure retrieval quality and validate citations.
+**Status: COMPLETE (2026-11-09)** for the agreed local search foundation. Phase 1 deliberately stops at evidence retrieval; model-generated answers begin in Phase 2. Completion is based on the recorded tests and isolated clean-setup rehearsal, not a claim of production readiness or optimized retrieval.
 
 ### Implemented state and evidence (2026-11-09)
 
@@ -54,6 +54,18 @@ work-log updates are retained; commit presence does not imply a clean working tr
   `search_mode=hybrid-v1` is an integrated opt-in preset, not a new default.
   `context=adjacent` is independently optional. All paths return passages and
   source/page references, with `/api/assets/{asset_id}` recovering local PDFs.
+- Partial parent-embedding recovery was fixed: an incomplete set of current-version
+  vectors is repaired without rewriting intact embeddings. The regression failed
+  against the prior code and passed with the fix; three isolated database tests
+  passed, along with 23 targeted tests (one skipped). Normal ingestion-run audit
+  writes remain, even when an unchanged per-document import makes no writes.
+- An isolated clean-setup rehearsal passed using a separate database, asset
+  directory, environment and model cache: **10 PDFs, 11 pages, 12 parent
+  embeddings and 41 sentence embeddings**. Unchanged reingestion skipped all
+  10; token audits, provenance, hashes, HTTP search and original-PDF recovery
+  passed. A cold-cache download type mismatch was fixed with regression coverage.
+  See [clean-setup verification](docs/clean-setup-verification-20261109.md)
+  for exact commands, versions, evidence and environmental limitations.
 - The 50-question v7 development set and twenty reviewed fresh-v2 questions are
   retained as **exposed regression data**. Known-source hits and human-judged
   passage support are separate metrics; neither is answer accuracy. The reviewed
@@ -78,7 +90,7 @@ under `benchmarks/diagnostics/` are not application dependencies.
 
 Example FAA report fields observed: Washington Operations Center, report date/time, title, two coordinate lines both labeled `Latitude`, and a free-text `DESCRIPTION`. **Never silently repair inconsistent source labels:** retain raw values; if a second coordinate is interpreted as longitude, mark that as derived/inferred, not as an original field.
 
-### Scope control
+### Phase 1 design decisions (historical; retained for reference)
 
 1. Begin with a small representative batch of PDFs (e.g., 10–20 for parser testing), then scale to 50–100 and ultimately the complete FAA ZIP as quality permits.
 2. Native PDF text extraction first; detect empty/suspicious pages and OCR selected samples or fallback pages. Keep evidence of extraction quality/failure.
@@ -309,13 +321,14 @@ The endpoint must make it possible to recover the actual original local PDF asse
 ## 7. Tests and acceptance criteria
 
 Evidence status below is based on existing reports and tests, not a new ingestion
-or benchmark run. Checkmarks record demonstrated behavior; remaining operational
-gaps prevent declaring a fully portable Phase 1 handoff.
+or benchmark run. Checkmarks record demonstrated behavior. The Phase 1 milestone is complete
+within the verified local scope; cross-platform deployment, full-corpus clean-room
+reproduction and real-world historical-scan OCR remain unverified.
 
-- [ ] Reproduce clean local setup, migrations, ingestion, repeat ingestion and HTTP search/asset recovery against a separate database. Current commands and workstation runs exist; isolated clean-setup signoff remains open.
+- [x] Reproduce clean local setup, migrations, ingestion, repeat ingestion and HTTP search/asset recovery against a separate database. The [isolated ten-PDF rehearsal](docs/clean-setup-verification-20261109.md) passed after a cold-cache download fix; this is a local sample verification, not a full-corpus or cross-platform signoff.
 - [x] Collection JSON is preserved and linked to imported documents.
 - [x] Inventory/import records filenames, hashes, sizes, page counts and per-file errors.
-- [x] Recorded unchanged-input repeats avoid duplicate documents/pages/chunks/embeddings; duplicate-hash and multi-page fixtures exist. Partial parent-vector recovery is a separate unresolved gap.
+- [x] Recorded unchanged-input repeats avoid duplicate documents/pages/chunks/embeddings; duplicate-hash and multi-page fixtures exist. Partial parent-vector recovery was fixed and regression-tested; unchanged per-document imports make no writes, while run-level audit records remain intentional.
 - [x] Representative source/text comparisons are documented; real Tesseract OCR is exercised on a controlled image-only fixture. Supplied native pages did not require fallback.
 - [x] BGE-small-en-v1.5 indexes eligible chunks in pgvector with recorded revision/dimension.
 - [x] FastAPI search returns ranked passages, document/page references and recoverable local PDF routes. Relevance and relationship matching remain imperfect.
@@ -323,9 +336,9 @@ gaps prevent declaring a fully portable Phase 1 handoff.
 - [x] Twenty user-accepted questions have completed passage judgments (164 original cards plus 55 hybrid additions); retain as regression data with assisted-review and exposure caveats.
 - [x] README documents local setup, ordered migrations, import, search, evaluation and known limitations.
 
-See [the documentation map](docs/README.md) for evidence links and remaining
-reproducibility/index-completeness work. Do not close these gaps by running new
-retrieval experiments during consolidation.
+See [the documentation map](docs/README.md) and the dated clean-setup report for
+verification evidence and known limitations. Further retrieval tuning is deferred
+unless a demonstrated correctness issue blocks Phase 2.
 
 Important tests: empty/malformed PDF; duplicate file hash; repeated ingestion; inconsistent labels (including duplicate `Latitude`); multi-page PDF; extraction failure; invalid ZIP path traversal; missing per-document URL; differing chunk length/strategy; search result page provenance.
 
@@ -355,28 +368,111 @@ The flat Python package is intentional at this scale. Source mapping is in
 framework. Runtime code must not import benchmark diagnostics. Historical files
 stay at their original paths to preserve links, fingerprints and reproduction.
 
-## 9. Deferred until after Phase 1
+## 9. Current milestone: Phase 2 — local grounded question answering
 
-- Ollama-generated grounded answers and citations; public chatbot UI.
-- Broader hybrid/reranker/depth experiments and independent evaluation before default promotion. The fixed opt-in hybrid preset and MiniLM path already exist.
-- Multimodal vision questions and image embeddings.
-- Larger NARA collections including long/scanned Project Blue Book records.
-- Cross-document entity extraction, relationship mapping, and GraphRAG.
-- MCP integrations, agent workflows, user accounts, billing.
-- Cloud deployment, traffic management, provider-side quotas and spending controls.
+**Status: PLANNED; not yet implemented.** This section defines the next bounded
+milestone, not a claim that generation endpoints or integrations exist.
 
-Design extension points lightly, but **do not implement these prematurely**.
+**Goal:** Add local Ollama-backed natural-language Q&A over the existing retrieved
+FAA evidence. A user asks a question and receives an answer grounded in cited
+original passages and PDF pages, or an explicit statement that the available
+evidence is insufficient. Keep `GET /api/search` independently usable.
 
-## 10. Consolidation and remaining handoff
+### Required scope
 
-1. Keep supported application paths and current documentation distinct from dated
-   proposals, diagnostic scripts and historical measurements.
-2. Preserve reviewed questions, exact-passage judgments, source hashes and evidence
-   bundles as regressions. Version new labels rather than rewriting prior results.
-3. Track the separate-database clean-setup rehearsal and partial parent-vector
-   recovery gap; fixing application behavior requires a subsequent scoped change.
-4. Keep generated answers, public UI/cloud deployment and new retrieval tuning
-   outside this consolidation. Do not promote hybrid to defaults on exposed data.
-5. Record documentation changes and actual verification in the work log.
+1. Implement `POST /api/ask` with a typed request/response contract. Accept a
+   question and optional collection filter; return answer text, evidence/citation
+   objects, evidence sufficiency indication, and useful error information.
+2. Reuse supported retrieval code and existing ranked source passages. Choose
+   and document one initial retrieval configuration for `/api/ask`; **do not
+   change `/api/search` defaults** or restart retrieval tuning.
+3. Assemble a bounded evidence context with stable application-assigned evidence
+   IDs, actual passage text, document/page ranges and original PDF asset routes.
+   Never let the LLM invent document IDs, page numbers, or source links.
+4. Integrate **one configurable local Ollama text model** to generate answers
+   from the retrieved evidence. Start with an installed Qwen model if suitable;
+   verify exact model name, version, context and runtime settings locally rather
+   than assuming a benchmarked model is still installed.
+5. Validate every cited evidence ID against the retrieval context and return
+   source-backed citation objects from application data. Citation existence
+   checks do **not** prove that the generated claim is supported; evaluate this
+   separately. Treat source reports as claims, not verified findings.
+6. Handle absent, weak, conflicting or incomplete evidence without unsupported
+   assertions. Make Ollama unavailability, timeouts and malformed outputs
+   explicit; retain inspectable generation/retrieval metadata without exposing
+   sensitive or unnecessarily large logs.
+7. Add focused tests and a small manually reviewed Q&A set covering direct
+   questions, multiple documents, ambiguous or conflicting source text, and
+   unanswerable questions. Check answer support and citation correctness
+   separately from retrieval metrics. Do not treat exposed retrieval benchmarks
+   as independent validation of generated answers.
 
-**Working principle:** Build a working, measurable, citation-safe retrieval system first. Prefer correctness, inspectability, and repeatability over new features or framework complexity.
+### Design boundaries
+
+- **Keep it local and non-streaming initially.** The Phase 2 deliverable is an
+  API, not a frontend. Streaming may be added later if the UI needs it.
+- Keep retrieval, evidence assembly, and generation separable. Use a minimal
+  model-client seam so a hosted inference provider can be added during cloud
+  deployment without rewriting retrieval; **do not** build a broad provider
+  framework now.
+- Preserve current canonical schemas, source/page/asset integrity, ingestion,
+  and independent `/api/search` behavior. Add migrations only for demonstrated
+  requirements, not speculative chat history or analytics.
+- Avoid new search strategies, model bake-offs, agent frameworks, MCP tools,
+  image indexing or multi-collection ingestion in this milestone.
+
+### Phase 2 acceptance criteria
+
+- [ ] A local `POST /api/ask` question produces an Ollama-generated answer
+      grounded in retrieved FAA passages, with page-backed source citations.
+- [ ] Every returned citation resolves to an evidence item supplied to the
+      model and a recoverable original PDF; invalid citations are not emitted.
+- [ ] Insufficient/ambiguous evidence is clearly reported and tested; the
+      answer does not present sightings in reports as established facts.
+- [ ] Ollama errors are handled predictably and do not break `/api/search`.
+- [ ] Focused tests and a small manually reviewed answer/citation evaluation
+      pass are documented, including observed limitations and model settings.
+- [ ] README/API usage documents how to run local Q&A and its prerequisites.
+
+**Phase 2 done when:** the local API can answer a question about the indexed
+FAA documents, show exactly which original PDF passages support it, and abstain
+or qualify when the indexed evidence does not support an answer.
+
+## 10. Later milestones and deferred work
+
+- **Phase 3 — Research frontend:** Next.js/TypeScript chat, collection selection,
+  clickable PDF/page citations and source viewer; no need to perfect retrieval
+  before building a usable interface.
+- **Phase 4 — Heterogeneous ingestion:** add a bounded set of longer/scanned NARA
+  records, verify real-source OCR and extend extraction without FAA assumptions.
+- **Phase 5 — Multimodal understanding:** first support questions about a
+  selected PDF page/image using a vision model; image discovery/embeddings later.
+- **Phase 6 — Public deployment:** cloud-hosted frontend/API, object storage,
+  hosted inference as appropriate, abuse controls and enforceable cost safeguards
+  targeting approximately $50–$200/month.
+- **Future:** stronger independent retrieval validation, cross-document entity
+  relationships, GraphRAG and MCP integrations when justified by user needs.
+
+Dates and scope for later milestones are provisional; do not implement them as
+part of Phase 2.
+
+## 11. Handoff and change discipline
+
+1. Keep `overview.md` as the living project map and use `PLANS.md` for the active
+   execution sequence. Keep dated experiment/reproducibility reports unchanged.
+2. Treat the November 9 isolated clean-setup rehearsal as the completion evidence
+   for Phase 1 **within its documented sample and platform limits**. Do not
+   imply that all historical PDFs or cloud environments were validated.
+3. Preserve saved retrieval questions, exact-passage judgments, source hashes,
+   and benchmark evidence. Existing exposed datasets are regressions, not a
+   substitute for independent evaluation of Phase 2 answers.
+4. Preserve `/api/search` defaults and the opt-in `hybrid-v1` contract; do not
+   promote retrieval configurations based solely on exposed assisted review.
+5. Before implementing Phase 2, inspect actual current code and `AGENTS.md` /
+   `PLANS.md`. Document new decisions and verification results without claiming
+   tests were run unless they were actually executed.
+
+**Working principle:** Move from a validated local retrieval foundation to a
+small, testable, citation-grounded answer pipeline. Favor demonstrable product
+capability, provenance and honest uncertainty over additional tuning or
+framework complexity.
