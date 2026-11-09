@@ -76,7 +76,7 @@ def test_off_does_not_load_model_and_api_validates_options(monkeypatch):
         assert client.get('/api/search', params={"q": "question", **params}).status_code == 422
 
 
-def test_evaluator_records_candidate_metrics_timing_and_search_errors(tmp_path, monkeypatch):
+def test_evaluator_records_candidate_metrics_timing_and_search_errors(tmp_path, monkeypatch, offline_tokenizers):
     import json
     import uap_oracle.evaluate as evaluation
     dataset = {"dataset_id": "fixture", "collection_id": "fixture", "questions": [

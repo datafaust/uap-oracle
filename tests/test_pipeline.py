@@ -7,6 +7,8 @@ from uap_oracle.chunk import make_chunks
 from uap_oracle.extract import extract_pages
 from uap_oracle.source import document_fields, faa_narrative_span, inventory, safe_member
 
+pytestmark = pytest.mark.usefixtures("offline_tokenizers")
+
 
 def pdf_with_texts(*texts):
     doc = pymupdf.open()

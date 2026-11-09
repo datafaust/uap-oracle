@@ -18,6 +18,7 @@ from .query_hints import DEFAULT_QUERY_HINT, QueryHint, hint_identity
 from .query_policy import DEFAULT_QUERY_POLICY, QueryPolicy, policy_identity
 from .text_views import DEFAULT_TEXT_VIEW, TextView, text_view_identity
 from .settings import MODEL_DIM, MODEL_NAME
+from .token_budget import budget_identity
 
 
 def digest(data: bytes) -> str:
@@ -185,7 +186,7 @@ def evaluate(questions_path: Path, limit: int, output_dir: Path,
     run = {"started_at": started.isoformat(), "dataset_sha256": digest(raw), "dataset": dataset,
            "git_revision": git("rev-parse", "HEAD"), "git_status": git("status", "--short"),
            "implementation_sha256": {name: digest((root / "src/uap_oracle" / name).read_bytes())
-                                     for name in ("api.py", "evaluate.py", "embeddings.py", "glossary.py", "sentences.py", "rerank.py", "query_policy.py", "text_views.py", "retrieval.py", "query_hints.py")},
+                                     for name in ("api.py", "evaluate.py", "embeddings.py", "glossary.py", "sentences.py", "rerank.py", "query_policy.py", "text_views.py", "retrieval.py", "query_hints.py", "token_budget.py", "chunk.py", "settings.py")},
            "collection_id": dataset["collection_id"], "limit": limit, "minimum_score": None,
            "query_policy": policy, "text_view": view, "query_hint": hint,
            "reranking": {**reranking, "candidate_limit": candidate_limit if reranker != "off" else None,
@@ -194,6 +195,7 @@ def evaluate(questions_path: Path, limit: int, output_dir: Path,
                          "sentence_version": SENTENCE_VERSION if retrieval == "narrative-sentences" else None},
            "distance": "cosine", "execution": "same API search function, called in process",
            "embedding": {"model": MODEL_NAME, "version": version, "dimension": MODEL_DIM},
+           "token_budget": budget_identity(),
            "query_preparation": glossary_identity(glossary),
            "corpus": corpus, "questions": []}
     for q in dataset["questions"]:

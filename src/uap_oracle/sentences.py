@@ -11,8 +11,9 @@ from .db import connect
 from .embeddings import embed, model_version
 from .settings import MODEL_NAME
 from .source import stable_id
+from .token_budget import budget_identity, split_spans
 
-SENTENCE_VERSION = "punctuation-sentences-v1"
+SENTENCE_VERSION = "punctuation-token-safe-v2"
 RetrievalMode = Literal["narrative", "narrative-sentences"]
 DEFAULT_RETRIEVAL: RetrievalMode = "narrative"
 
@@ -30,7 +31,14 @@ def sentence_spans(text: str):
         while hi > lo and text[hi - 1].isspace():
             hi -= 1
         if lo < hi:
-            yield lo, hi
+            for a, b in split_spans(text[lo:hi]):
+                # Match historical whitespace trimming without losing source offsets.
+                while a < b and text[lo + a].isspace():
+                    a += 1
+                while b > a and text[lo + b - 1].isspace():
+                    b -= 1
+                if a < b:
+                    yield lo + a, lo + b
         start = end
 
 
@@ -99,7 +107,7 @@ def index_sentences(collection_id: str) -> dict:
         conn.execute("INSERT INTO processing_runs (run_id,collection_id,status,pipeline_version,config,file_count) "
                      "VALUES (%s,%s,'running',%s,%s,%s)",
                      (run_id, collection_id, f"{SENTENCE_VERSION}/{model_version()}",
-                      Jsonb({"operation": "index_sentences"}), len(docs)))
+                      Jsonb({"operation": "index_sentences", "token_budget": budget_identity()}), len(docs)))
         conn.commit()
         for doc_id, filename in docs:
             try:

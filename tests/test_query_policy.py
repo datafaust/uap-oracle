@@ -7,6 +7,8 @@ from uap_oracle.api import app
 from uap_oracle.query_policy import formulations, fuse_reranked, union_candidates
 from uap_oracle.text_views import spacing_view, source_spans, derived_representations
 
+pytestmark = pytest.mark.usefixtures("offline_tokenizers")
+
 
 def test_narrow_policy_preserves_original_and_excludes_tracking():
     q = 'Return aircraft NOT being followed.'

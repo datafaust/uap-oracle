@@ -14,6 +14,8 @@ from uap_oracle.settings import ASSET_DIR
 from uap_oracle.source import PdfInput
 from test_pipeline import pdf_with_texts
 
+pytestmark = pytest.mark.usefixtures("offline_tokenizers")
+
 
 def test_sentence_spans_preserve_decimals_whitespace_and_unpunctuated_tail():
     text = "  Light at 3.1 miles.\nIt turned on and off!  No final punctuation  "

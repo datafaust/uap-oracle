@@ -9,14 +9,16 @@ from pgvector.psycopg import register_vector
 
 from .query_hints import DEFAULT_QUERY_HINT, QueryHint, apply_hint
 from .db import connect
-from .embeddings import model, model_version
+from .context import DEFAULT_CONTEXT, ContextMode, ContextSourceChanged, add_adjacent_context
+from .embeddings import embed_queries, model_version
+from .token_budget import TokenOverflow, validate_query
 from .glossary import DEFAULT_GLOSSARY, GlossaryProfile, prepare_query
 from .sentences import DEFAULT_RETRIEVAL, SENTENCE_VERSION, RetrievalMode, representations
 from .rerank import DEFAULT_CANDIDATE_LIMIT, DEFAULT_RERANKER, RerankerProfile, rerank_results
 from .query_policy import DEFAULT_QUERY_POLICY, RRF_K, QueryPolicy, formulations, fuse_reranked, policy_identity, union_candidates
 from .retrieval import retrieve_original
 from .text_views import DEFAULT_TEXT_VIEW, TextView, retrieve_spacing, text_view_identity
-from .settings import ASSET_DIR, MODEL_DIM, MODEL_NAME
+from .settings import ASSET_DIR, MODEL_NAME
 
 app = FastAPI(title="UAP Oracle local search")
 
@@ -38,7 +40,9 @@ def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, g
            reranker: RerankerProfile = DEFAULT_RERANKER,
            candidate_limit: Annotated[int, Query(ge=1, le=50)] = DEFAULT_CANDIDATE_LIMIT,
            query_policy: QueryPolicy = DEFAULT_QUERY_POLICY, text_view: TextView = DEFAULT_TEXT_VIEW,
-           query_hint: QueryHint = DEFAULT_QUERY_HINT):
+           query_hint: QueryHint = DEFAULT_QUERY_HINT, context: ContextMode = DEFAULT_CONTEXT):
+    if context not in ("off", "adjacent"):
+        raise HTTPException(422, "unknown context mode")
     if retrieval not in ("narrative", "narrative-sentences"):
         raise ValueError(f"unknown retrieval mode: {retrieval}")
     if reranker not in ("off", "minilm-v1"):
@@ -51,9 +55,13 @@ def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, g
     view = text_view_identity(text_view)
     queries = formulations(q, query_policy)
     preparations = [apply_hint(query, prepare_query(query, glossary), query_hint) for query in queries]
-    vectors = [next(model().query_embed(p["embedding_text"])) for p in preparations]
-    if any(len(v) != MODEL_DIM for v in vectors):
-        raise RuntimeError("query embedding dimension differs from indexed dimension")
+    try:
+        if reranker != "off":
+            for query in queries:
+                validate_query(query)
+        vectors = embed_queries([p["embedding_text"] for p in preparations])
+    except TokenOverflow as exc:
+        raise HTTPException(422, str(exc)) from exc
     pool_limit = candidate_limit if reranker != "off" else limit
     version = model_version()
     pools = []
@@ -75,7 +83,10 @@ def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, g
                     raise HTTPException(409, "Sentence index incomplete; run uap index-sentences for this collection")
         retrieve = retrieve_spacing if text_view != "original" else retrieve_original
         for query, vector in zip(queries, vectors, strict=True):
-            pool = retrieve(conn, vector, version, collection_id, retrieval, pool_limit)
+            try:
+                pool = retrieve(conn, vector, version, collection_id, retrieval, pool_limit)
+            except TokenOverflow as exc:
+                raise HTTPException(422, str(exc)) from exc
             if query_policy != "off":
                 pool = [{**item, "retrieval_query": query, "query_retrieval_rank": i}
                         for i, item in enumerate(pool, 1)]
@@ -112,6 +123,11 @@ def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, g
         response["reranking"]["candidate_limit"] = candidate_limit
     else:
         response["reranking"] = {"profile": "off"}
+    if context == "adjacent":
+        try:
+            response["results"] = add_adjacent_context(response["results"])
+        except ContextSourceChanged as exc:
+            raise HTTPException(409, str(exc)) from exc
     return response
 
 

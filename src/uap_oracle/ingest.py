@@ -14,6 +14,7 @@ from .extract import extract_pages
 from .settings import ASSET_DIR, CHUNKING_VERSION, EXTRACTION_VERSION, MODEL_NAME
 from .sentences import SENTENCE_VERSION, ensure_sentences
 from .source import PdfInput, document_fields, faa_narrative_span, stable_id
+from .token_budget import budget_identity
 
 
 def save_asset(collection_id: str, sha: str, data: bytes) -> Path:
@@ -115,7 +116,8 @@ def ingest(collection: dict, files: list[PdfInput], *, source_description: str,
             "INSERT INTO processing_runs (run_id, collection_id, status, pipeline_version, config, file_count) "
             "VALUES (%s,%s,'running',%s,%s,%s)",
             (run_id, collection["collection_id"], f"{EXTRACTION_VERSION}/{CHUNKING_VERSION}/{SENTENCE_VERSION}/{model_version()}",
-             Jsonb({"source": source_description, **(input_hashes or {})}), len(files)),
+             Jsonb({"source": source_description, **(input_hashes or {}),
+                    "token_budget": budget_identity()}), len(files)),
         )
         conn.commit()
         for item in files:

@@ -7,9 +7,9 @@ from typing import Literal
 
 from fastembed.rerank.cross_encoder import TextCrossEncoder
 from huggingface_hub import snapshot_download
-from tokenizers import Tokenizer
 
 from .settings import MODEL_CACHE
+from .token_budget import PAIR_LIMIT, QUERY_CONTENT_LIMIT, untruncated, validate_query
 
 RerankerProfile = Literal["off", "minilm-v1"]
 DEFAULT_RERANKER: RerankerProfile = "off"
@@ -18,14 +18,24 @@ RERANK_REVISION = "a09144355adeed5f58c8ed011d209bf8ee5a1fec"
 DEFAULT_CANDIDATE_LIMIT = 10
 
 
-@lru_cache(maxsize=1)
-def rerank_model():
+def _snapshot(files):
     cache = MODEL_CACHE / "rerank"
     # Use a pinned snapshot. A warm cached model needs no network request.
     path = cache / "models--Xenova--ms-marco-MiniLM-L-6-v2" / "snapshots" / RERANK_REVISION
-    files = ["config.json", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json", "onnx/model.onnx"]
     if not all((path / name).is_file() for name in files):
         path = snapshot_download(RERANK_MODEL, revision=RERANK_REVISION, cache_dir=str(cache), allow_patterns=files)
+    return path
+
+
+def rerank_tokenizer_path():
+    # Index sizing needs the pinned tokenizer, not a reranking inference session.
+    return _snapshot(["tokenizer.json"]) / "tokenizer.json"
+
+
+@lru_cache(maxsize=1)
+def rerank_model():
+    path = _snapshot(["config.json", "tokenizer.json", "tokenizer_config.json", "special_tokens_map.json", "onnx/model.onnx"])
+    cache = MODEL_CACHE / "rerank"
     return TextCrossEncoder(RERANK_MODEL, cache_dir=str(cache), specific_model_path=str(path),
                             providers=["CPUExecutionProvider"], threads=2)
 
@@ -39,7 +49,8 @@ def reranker_identity(profile: RerankerProfile) -> dict:
     return {"profile": profile, "model": RERANK_MODEL, "revision": RERANK_REVISION,
             "runtime": f"fastembed-{version('fastembed')}", "provider": "CPUExecutionProvider", "threads": 2,
             "query_input": "original_question", "document_input": "full_parent_chunk",
-            "score_type": "raw_logit", "max_pair_tokens": 512}
+            "score_type": "raw_logit", "max_pair_tokens": PAIR_LIMIT,
+            "max_query_content_tokens": QUERY_CONTENT_LIMIT}
 
 
 def rerank_results(query: str, candidates: list[dict], limit: int) -> tuple[list[dict], dict]:
@@ -47,8 +58,8 @@ def rerank_results(query: str, candidates: list[dict], limit: int) -> tuple[list
     identity = reranker_identity("minilm-v1")
     encoder = rerank_model()
     # Fail explicitly instead of silently clipping evidence from long future chunks.
-    tokenizer = Tokenizer.from_str(encoder.model.tokenizer.to_str())
-    tokenizer.no_truncation()
+    tokenizer = untruncated(encoder.model.tokenizer)
+    validate_query(query, tokenizer)
     token_counts = [len(tokenizer.encode(query, item["passage"]).ids) for item in candidates]
     if any(n > identity["max_pair_tokens"] for n in token_counts):
         raise ValueError("Reranker query/passage exceeds 512 tokens; use reranker=off or shorter source chunks")

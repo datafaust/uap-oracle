@@ -29,6 +29,8 @@ def main():
     sub.add_parser("migrate")
     sentences = sub.add_parser("index-sentences")
     sentences.add_argument("--collection", default="nara-493468575")
+    token_audit = sub.add_parser("audit-tokens")
+    token_audit.add_argument("--collection", default="nara-493468575")
     evaluation = sub.add_parser("evaluate")
     evaluation.add_argument("--questions", type=Path, default=Path("benchmarks/faa_questions.json"))
     evaluation.add_argument("--limit", type=int, default=5, choices=range(1, 51), metavar="1-50")
@@ -50,6 +52,13 @@ def main():
         group.add_argument("--pdf-dir", type=Path)
         p.add_argument("--limit", type=int)
     args = parser.parse_args()
+    if args.command == "audit-tokens":
+        from .token_audit import audit_tokens
+        result = audit_tokens(args.collection)
+        print(json.dumps(result, indent=2))
+        if not result["ok"]:
+            raise SystemExit(1)
+        return
     if args.command == "evaluate":
         from .evaluate import evaluate
         output, errors = evaluate(args.questions, args.limit, args.output_dir, args.glossary, args.retrieval,
