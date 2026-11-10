@@ -230,3 +230,13 @@ is per displayed answer, without persistence or server-side idempotency.
 ## Codex handoff format
 
 Report briefly: **files changed; targeted checks run and their results; decisions; remaining blocker (if any); next smallest step.** Keep large logs out of the handoff. Check off only completed, verified work.
+
+### Bounded manual-text experiment (2026-11-10)
+
+A manual page-text adapter now validates operator-confirmed viewer/object mappings,
+explicit text origins and hash-bound image review. Only independently authored
+local reference text is eligible for isolated ingestion; NARA community/OCR text
+remains validation-only pending reuse clarification. The real 45-page pilot is
+not indexed by this task. See [operator instructions](docs/manual-transcriptions.md)
+and [executed checks](docs/manual-transcriptions-verification-20261110.md).
+This does not close the real-source ingestion or joint-search gates above.

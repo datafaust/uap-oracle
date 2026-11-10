@@ -27,6 +27,8 @@ def file_sha256(path: Path) -> str:
 def main():
     parser = argparse.ArgumentParser(prog="uap")
     sub = parser.add_subparsers(dest="command", required=True)
+    from .manual_transcriptions import add_cli, run_cli
+    add_cli(sub)
     sub.add_parser("migrate")
     sentences = sub.add_parser("index-sentences")
     sentences.add_argument("--collection", default="nara-493468575")
@@ -55,6 +57,9 @@ def main():
         group.add_argument("--pdf-dir", type=Path)
         p.add_argument("--limit", type=int)
     args = parser.parse_args()
+    if args.command == "manual-transcriptions":
+        run_cli(args)
+        return
     if args.command == "audit-tokens":
         from .token_audit import audit_tokens
         result = audit_tokens(args.collection)

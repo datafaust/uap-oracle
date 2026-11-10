@@ -52,7 +52,7 @@ def test_index_does_not_mutate_sources_or_fuse_inputs():
 def test_loader_filters_before_statistics_and_preserves_source_view():
     raw = "A).PICobserved lights."
     row = ("c", "d", "title", raw, 2, 2, {"page_spans": [{"page_number":2,"char_start":7,"char_end":7+len(raw)}]},
-           "asset", "source.pdf", "pdf-hash", "collection", "TEST", "collection-url", None, False)
+           "asset", "source.pdf", "pdf-hash", "collection", "TEST", "collection-url", None, False, {})
     class Connection:
         def __init__(self): self.rows = [row]; self.calls = []
         def execute(self, sql, params):

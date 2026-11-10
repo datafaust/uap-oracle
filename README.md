@@ -663,3 +663,15 @@ in a browser. It includes 23 current flagged pages and 10 additional historical
 visual-review pages, source images beside saved OCR text, confidence/flags, and
 the six reviewer classifications. Export review JSON to save judgments. See
 [report scope and verification](docs/bluebook-offline-quality-review-20261110.md).
+
+## Manual Blue Book page text experiment
+
+`uv run uap manual-transcriptions pages --case 28929106` lists pilot object
+candidates. `manual-transcriptions validate`, `review`, and explicit `ingest`
+use `<case-NAID>/page-NNN.txt` plus a command-generated review record. Viewer page
+identity requires an original object-ID confirmation; PDF order is insufficient.
+NARA-supplied community/OCR text is validation-only pending reuse clarification.
+Only independently image-verified local reference text is eligible for isolated
+development ingestion. See the [operator guide](docs/manual-transcriptions.md)
+for source declarations, exact-preamble handling, review, safe reruns, test setup
+and source-backed search. Existing FAA commands and search defaults are unchanged.

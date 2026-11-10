@@ -95,9 +95,9 @@ def load_lexical_index(conn, collection_id):
         "SELECT c.chunk_id,c.document_id,d.title,c.text,c.page_start,c.page_end,c.metadata,"
         "a.asset_id,a.original_filename,a.sha256,co.collection_id,co.source_system,co.catalog_url,d.source_url,"
         "(SELECT bool_and(p.extraction_status='ok') FROM pages p WHERE p.document_id=c.document_id "
-        "AND p.page_number BETWEEN c.page_start AND c.page_end) "
+        "AND p.page_number BETWEEN c.page_start AND c.page_end), a.metadata "
         "FROM chunks c JOIN documents d USING(document_id) JOIN collections co USING(collection_id) "
-        "JOIN assets a ON a.document_id=d.document_id AND a.asset_type='original_pdf' "
+        "JOIN assets a ON a.document_id=d.document_id AND (a.asset_type='original_pdf' OR a.asset_type='derived_pdf') "
         "WHERE (%s::text IS NULL OR d.collection_id=%s) ORDER BY c.chunk_id",
         (collection_id, collection_id)).fetchall()
     items = []
@@ -107,6 +107,8 @@ def load_lexical_index(conn, collection_id):
                 page_spans=r[6]["page_spans"], chunk_char_start=0, chunk_char_end=len(r[3]), retrieval_method="bm25"),
             source=dict(system=r[11], collection_id=r[10], collection_url=r[12], document_url=r[13],
                 original_filename=r[8], sha256=r[9], asset_url=f"/api/assets/{r[7]}"))
+        from .retrieval import pdf_provenance
+        item.update(pdf_provenance(r[15], r[4], r[5]))
         derived, _, edits = spacing_view(r[3])
         if edits:
             item["derived_search_text"] = derived
