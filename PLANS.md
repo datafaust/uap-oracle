@@ -230,3 +230,12 @@ is per displayed answer, without persistence or server-side idempotency.
 ## Codex handoff format
 
 Report briefly: **files changed; targeted checks run and their results; decisions; remaining blocker (if any); next smallest step.** Keep large logs out of the handoff. Check off only completed, verified work.
+
+### Phase 4B — bounded local LLM OCR correction experiment (2026-11-10)
+
+Implemented a standalone temporary-output, text-only Ollama trial for exactly
+three explicitly mapped pages. Two live passes on the same three pages found
+one uncertainty-contract rejection, one unchanged page and one newline-only
+change; no transcription improvement or CER/WER is claimed. Independent human
+review remains pending. No ingestion or Phase 4 completion gate changes.
+See [commands, findings and limitations](docs/ocr-correction-experiment.md).
