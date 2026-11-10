@@ -239,3 +239,14 @@ one uncertainty-contract rejection, one unchanged page and one newline-only
 change; no transcription improvement or CER/WER is claimed. Independent human
 review remains pending. No ingestion or Phase 4 completion gate changes.
 See [commands, findings and limitations](docs/ocr-correction-experiment.md).
+
+
+### Phase 4B — human-reference evaluation follow-up (2026-11-10)
+
+Added bounded six-page support, a non-attesting hash/registry helper, permissive
+prompt variant, strict/case-insensitive CER/WER, frequency-preserving
+order-independent counts and per-edit human-review fields. Discovered six
+references but no reference registry, three with unresolved annotations and two
+without NARA OCR inputs. Zero eligible pairs; no new live model run or recognition
+accuracy claim. Evaluation remains pending complete human attestations, confirmed
+viewer mappings and missing inputs. See [report and exclusions](docs/ocr-correction-experiment.md#human-reference-evaluation-follow-up--2026-11-10).

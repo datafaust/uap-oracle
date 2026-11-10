@@ -666,9 +666,12 @@ the six reviewer classifications. Export review JSON to save judgments. See
 
 ### Phase 4B: temporary local OCR correction experiment
 
-Run exactly three selected NARA OCR pages through the existing Ollama/Qwen
+Run one to six explicitly selected NARA OCR pages through the existing Ollama/Qwen
 provider with `uv run python -m uap_oracle.ocr_correction_experiment`; see the
 [command, temporary review workflow and observed limitations](docs/ocr-correction-experiment.md).
 The trial saves original/proposed text, diffs and source-JPG references only until
 you finish reviewing them. Proposals remain unverified and ineligible for
-indexing. The initial trial did not demonstrate transcription improvement.
+indexing. The initial trial did not demonstrate transcription improvement. The six-reference
+follow-up adds strict and order-independent scoring and two prompt variants, but
+actual evaluation awaits complete human attestations and missing OCR inputs; see
+the linked report. Use `--evaluate` to require complete references before inference.

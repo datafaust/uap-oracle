@@ -1,6 +1,6 @@
 # Phase 4B: local text-only OCR correction trial
 
-This is an evaluation tool, separate from ingestion. It reads exactly three
+This is an evaluation tool, separate from ingestion. It reads one to six
 explicitly selected OCR pages, calls the installed local Ollama model, and makes
 unverified proposals available for comparison with original JPGs. It does not
 write to PostgreSQL, create embeddings, run OCR, or change source files.
@@ -32,7 +32,7 @@ JPG paths and verified original image URLs appear in each page's review file.
 
 Defaults: `--input data/manual-transcriptions`, `--raw data/raw/nara/597821`,
 `--pilot data/derived/bluebook-pilot`. Alternate local paths are supported.
-Only exactly three distinct pages/objects are accepted; no directory-wide mode
+Only one to six distinct pages/objects are accepted; no directory-wide mode
 exists. Input text is limited to 16,000 UTF-8 bytes per page. Raw bytes, preambles,
 and CRLF are preserved; no normalization or OCR repair precedes inference.
 
@@ -163,3 +163,155 @@ snapshot during the repeat trial matched after final replay/cleanup for all
 309 original JPGs, five derived PDFs and eight supplied OCR text files (322 files).
 The experiment directory was empty after cleanup, and `git check-ignore` confirmed
 both experimental and original text paths are excluded from Git.
+
+## Human-reference evaluation follow-up — 2026-11-10
+
+**Status: evaluation blocked by missing reference attestations and inputs.** Six
+reference files were discovered, across three cases. There is no reference
+registry or saved reviewer/completeness attestation in the supplied directories.
+The user's statement that these were prepared independently from JPGs establishes
+intended origin; it does not supply the existing registry's reviewer, hash-bound
+image review or confirmed viewer/object identity. No attestations were invented.
+No references or source text were modified. No live Qwen call was made in this
+follow-up: there were zero eligible reference/input pairs. This is **not** a new
+negative result about Qwen's recognition ability.
+
+| Page (case / viewer) | Document type | NARA accuracy | Conservative Qwen | Permissive Qwen | Improvement |
+| --- | --- | --- | --- | --- | --- |
+| 28929106 / 1 | Summary form / table | Not scored | Not run | Not run | Unknown |
+| 28929106 / 2 | Narrative assessment | Not scored | Not run | Not run | Unknown |
+| 28930727 / 2 | Narrative assessment | Not scored | Not run | Not run | Unknown |
+| 28930727 / 3 | Incoming message | Not scored | Not run | Not run | Unknown |
+| 28930727 / 5 | Narrative | Not scored | Not run | Not run | Unknown |
+| 28938318 / 1 | Summary form / table | Not scored | Not run | Not run | Unknown |
+
+Both **strict CER/WER and order-independent counts are unavailable** for every
+row; case-insensitive supplemental metrics are likewise unavailable. All six
+lack required reference attestations. Additionally:
+
+- 28929106 / 1 and / 2 contain unresolved transcription markers.
+- 28930727 / 3 contains an illegibility annotation; complete-page reference
+  scoring must not silently count that editorial annotation as recognized text.
+- 28930727 / 5 and 28938318 / 1 have no corresponding NARA OCR input under
+  `data/manual-transcriptions/`. No pilot Tesseract output was substituted.
+- New viewer mappings for 28930727 / 2 and / 5 and 28938318 / 1 still need
+  operator confirmation. The previous trial documented confirmations for
+  28929106 / 1 and / 2 and 28930727 / 3.
+
+For all six candidate original objects, local JPG SHA-256, existing cached
+catalog URL/byte proofs, manifest membership and pilot CSV agreed. Candidate
+objects in the order above: `28929107`, `28929108`, `28930729`, `28930730`,
+`28930732`, `28938319`. These checks establish original-image identity, **not**
+viewer order or transcription correctness. Hashing a reference cannot establish
+its completeness. No new Catalog access or source acquisition was performed.
+
+The two table pages must be assessed with reading-order-sensitive and
+order-independent results reported separately. A table's different traversal
+order is not evidence of failed character recognition. The order-independent
+metric ignores token position, so it cannot measure row/column relationships,
+association of values with labels, or full transcription quality.
+
+Counts of genuine corrections, introduced errors, unchanged pages and
+formatting-only changes are **not measured**, rather than zero: no proposals were
+generated. There are no new model failure examples to report. Reference
+completeness and missing baseline inputs are the important evaluation failures.
+Source passages and derivatives are deliberately absent from this report.
+**Whether Qwen measurably improves OCR accuracy remains unanswered.** Do not
+start vision OCR or promote correction into ingestion from this follow-up.
+
+### Minimal evaluation support
+
+The same standalone module now accepts **one to six** explicit selections so
+unverifiable pages can be excluded without padding a three-page batch. There is
+still no directory-wide model execution. The conservative prompt is unchanged;
+`--prompt permissive` appends permission for unambiguous character repairs while
+prohibiting guesses, table interpretation, reordering and restructuring. Both
+variants use the existing local provider and settings. References are used only
+for scoring and never enter model messages.
+
+Generate a hash-bound **unverified draft** for explicitly confirmed selections:
+
+```sh
+uv run python -m uap_oracle.ocr_correction_experiment \
+  --page 28929106:1:28929107 \
+  --page 28929106:2:28929108 \
+  --page 28930727:3:28930730 \
+  --references data/reference-transcriptions \
+  --draft-registry data/reference-transcriptions/registry-draft.json
+```
+
+This helper checks existing OCR/JPG provenance, hashes the reference and OCR,
+and creates registry structure under ignored `data/`. It never overwrites an
+existing file. It leaves `source`, `reviewer` and `note` empty and both
+`image_verified` and `complete` false. It makes no independence claim. Registry
+metadata contains no source passages and is separate from temporary model
+artifacts. Do not create hashes manually or copy another page's attestation.
+
+A human must verify the complete reference against its original JPG, confirm
+case/viewer/object mapping, and set `source=independent_image_transcription`,
+`image_verified=true`, `complete=true`, `reviewer` and `note` truthfully. Exclude
+incomplete pages; do not mark them complete merely to run the command. Keep
+original supplied references unchanged. Evaluation refuses unresolved bracketed
+`unclear`/`illegible` annotations, incomplete attestations, mismatched identity or
+stale hashes. Drafting for the two missing-input pages must wait for their actual
+NARA OCR inputs and confirmed mappings.
+
+For an eligible selection, run twice with identical page/reference arguments,
+once per prompt (the following is a pattern, not a claim this page is eligible):
+
+```sh
+uv run python -m uap_oracle.ocr_correction_experiment \
+  --page CASE:VIEWER_PAGE:CONFIRMED_OBJECT_ID \
+  --references data/reference-transcriptions/registry-draft.json \
+  --evaluate --prompt conservative
+# Repeat with --prompt permissive after inspecting and deleting the first trial.
+```
+
+`--evaluate` requires complete verified references for every selected page before
+contacting Ollama. Each temporary page folder saves `baseline.json` even if
+inference subsequently fails. Accepted proposals include the following in
+`result.json` and `review.txt`:
+
+- Strict CER: character Levenshtein distance / reference characters, including
+  whitespace. Strict WER: token Levenshtein distance / reference token count,
+  using whitespace tokenization and preserving case/punctuation.
+- Supplemental case-insensitive CER/WER using Unicode `casefold()` on both sides.
+- Order-independent missing/extra token counts using multisets (`Counter`),
+  preserving frequencies and punctuation. Error count is `max(missing, extra)`,
+  pairing missing/extra tokens as substitutions once; rate is that count divided
+  by reference tokens. Also calculated case-insensitively. This is not standard
+  sequence WER or full transcription accuracy.
+- Signed baseline-minus-proposal deltas; positive means fewer measured errors.
+  Error rates can exceed 100%; do not clamp them or equate them with factual safety.
+- Character edit spans and a review field for every modification: genuine OCR
+  correction, introduced error, formatting-only, names, dates, numbers, negations
+  and conclusions. All semantic judgments remain `human_review_required`, even
+  when similarity improves. Whitespace-only candidates are mechanically marked
+  but still need review. Compare each edit with the reference and JPG, recording
+  ambiguous cases explicitly before counting corrections or errors.
+
+Rejected proposals remain unverified diagnostic outputs with existing diffs and
+cleanup; their metrics are not presented as accepted correction results. The
+final inspection prompt, EOF/Ctrl-C cleanup, retention restrictions and lack of
+any ingestion/promotion path are preserved. No dependencies, database schema,
+production retrieval, or provider defaults changed.
+
+### Verification and branch scope
+
+PR #1 (manual ingestion) and PR #2 (initial OCR experiment) were both open and
+unmerged at inspection. This follow-up branches from PR #2's fetched head
+`b7fcaf7` and targets its branch, avoiding duplication of either unmerged change.
+The existing PR #1 provenance and permission documentation/code were inspected
+read-only; none of its ingestion code was imported or invoked.
+
+`uv run pytest -q`: **278 passed, 4 skipped** (opt-in database tests), with the
+existing Starlette/httpx warning. The experiment suite has **42 synthetic tests**,
+covering six-page execution, frequency preservation, table reordering, prompt
+selection, reference isolation, signed deltas, unresolved references, completeness
+and identity/hash gates. Tests do not claim real-source recognition accuracy.
+
+`uvx ruff check` on the experiment and tests and `git diff --check` passed.
+A before/after SHA-256 snapshot matched all **498 existing files** across raw
+inputs, OCR, references and pilot artifacts. Zero temporary trial directories
+remained. `git check-ignore` confirmed source, registry and proposal paths stay
+ignored. Only code, synthetic tests and documentation are included in this PR.
