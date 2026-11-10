@@ -204,3 +204,15 @@ FAA or write database records as part of this correction. See the
   Neither valid JSON nor model uncertainty establishes accuracy or index eligibility.
 - The initial three-page trial did not demonstrate improved transcription. Keep
   this a diagnostic experiment; no importer, FAA, API or frontend integration.
+
+
+### 2026-11-10 — Phase 4C vision remains a reference-gated experiment
+
+Reuse Phase 4B eligibility/provenance, reference validation and evaluation helpers.
+Use a small image REST adapter with existing Ollama connection settings: its
+production provider requires structured JSON, while GLM-OCR's documented text
+recognition mode returns plain text. Keep this adapter out of ingestion and do
+not change provider defaults. Run only installed models sequentially, with GPU
+residency checks and temporary ignored outputs. Treat table order-independent
+metrics as primary recognition proxies, with field associations left to human
+review. See [measured results and limits](vision-ocr-experiment.md).

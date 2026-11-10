@@ -679,3 +679,19 @@ Use `--discover --references data/reference-transcriptions` for inventory and
 `--benchmark --references data/reference-transcriptions/registry-draft.json` after
 human registration to run both prompts; see the linked report for exact commands.
 Use `--evaluate` for explicit-page reference-gated trials.
+
+
+### Phase 4C: temporary local vision OCR benchmark
+
+Run the following on the installed local vision models:
+
+```sh
+uv run python -m uap_oracle.vision_ocr_experiment --references data/reference-transcriptions/registry-draft.json
+```
+
+Add `--preflight` for validation without
+inference. See [results, table interpretation and cleanup](docs/vision-ocr-experiment.md).
+The current registry admits five pages and excludes Fairbanks page 3. Qwen vision
+had the lowest order-independent word error count in this sample; neither vision
+model demonstrated an advantage on both tables. Outputs remain temporary and
+unverified; no ingestion or reference changes are made.
