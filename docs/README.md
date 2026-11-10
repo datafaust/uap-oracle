@@ -11,6 +11,8 @@ representative ten-PDF sample after fixing a cold-cache download type mismatch.
 | Area | Application code / instructions |
 | --- | --- |
 | Setup and storage | [README setup](../README.md#setup), `compose.yaml`, `migrations/001_initial.sql` and `002_sentence_embeddings.sql` |
+| Blue Book file-only OCR pilot | `python -m uap_oracle.bluebook_pilot`; [five-case findings](bluebook-ocr-pilot-20261110.md) and [TSV parser correction](bluebook-tsv-parser-fix-20261110.md). Original JPGs stay distinct from derived PDFs/OCR; no database ingestion |
+| Blue Book offline quality review | [33-page report scope and verification](bluebook-offline-quality-review-20261110.md); local standalone HTML, saved OCR/source images and exportable reviewer classifications |
 | Import and provenance | `source.py`, `extract.py`, `ingest.py`, `chunk.py` in `src/uap_oracle/`; [full-corpus evidence](full-corpus-ingestion-20261108.md) |
 | Token-safe representations | `token_budget.py`, `embeddings.py`, `sentences.py`, `token_audit.py`; [upgrade/audit notes](token-safe-indexing-20261108.md) |
 | Default and optional vector search | `api.py`, `retrieval.py`, `rerank.py`, query preparation modules; [operator options](../README.md#optional-narrative--sentence-search) |

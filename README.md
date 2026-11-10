@@ -11,6 +11,7 @@ local evidence and work-log updates; it does not imply all files are committed.
 
 | Path | Supported behavior |
 | --- | --- |
+| `python -m uap_oracle.bluebook_pilot` | [Five-case file-only OCR pilot](#blue-book-file-only-ocr-pilot); derived PDFs and original JPG page maps, without ingestion |
 | `uap inventory`, `uap ingest`, `uap migrate` | Configurable local inputs, repeatable import, ordered SQL migrations |
 | `POST /api/ask` | Local Ollama answers or abstention, with evidence and validated citation IDs |
 | `POST /api/feedback` | Append a local evidence-support rating to JSONL |
@@ -613,3 +614,52 @@ configuration are retained; the experimental sensor-evidence checker is not
 integrated. Subsequent full-corpus validation and twenty-question review are
 documented above; this disposition preserves the earlier decision. The 25/26 result is a development known-source hit rate,
 not answer accuracy or proof of generalization.
+
+## Blue Book file-only OCR pilot
+
+The bounded Phase 4 pilot assembles **derived PDFs** from original NARA JPGs;
+these PDFs are not NARA originals and are not registered with `/api/assets`.
+No database, embeddings, or Encounter Atlas integration is involved.
+
+```sh
+# Tesseract must be installed; use the existing Python environment.
+# Inventory all local cases without OCR or network access:
+uv run python -m uap_oracle.bluebook_pilot --inventory-only
+# First run verifies the 45 selected JPGs against exact catalog URL bytes:
+OMP_THREAD_LIMIT=1 uv run python -m uap_oracle.bluebook_pilot --verify-source
+# Repeat offline using matching verification proofs and output hashes:
+OMP_THREAD_LIMIT=1 uv run python -m uap_oracle.bluebook_pilot
+```
+
+Defaults: `--input data/raw/nara/597821`,
+`--selection config/bluebook-pilot.json`,
+`--output data/derived/bluebook-pilot`. Run from the repository root; outputs
+must remain under Git-ignored `data/`, separate from originals. Initial URL
+verification requires NARA access and fails on a byte mismatch; the command
+never infers provenance solely from a local ordinal filename. Cached verification
+proofs bind the case, object ID, original filename, URL and JPG SHA-256.
+
+Each case produces `<NAID>.derived.pdf`, `manifest.json`, `pages.json` and
+`page-NNN.txt`. The manifest distinguishes original JPG assets, derived PDFs
+(with no original PDF URL), and derived OCR text. Page records preserve the
+original `digitalObjects` array order and full raw object metadata. A missing
+`metadata.json` falls back to the repaired catalog; conflicting metadata or
+missing/extra pages blocks processing and is recorded in `inventory.json`.
+The raw/repaired catalog is never rewritten. Unchanged outputs are hash-checked
+and skipped; altered outputs are regenerated. Environment/model hashes and
+explicit derived page sizing are recorded. Do not run concurrent commands into
+the same output directory.
+
+See the [pilot findings and review limits](docs/bluebook-ocr-pilot-20261110.md)
+before using the OCR text: extraction statuses alone do not establish
+text quality. The [TSV parser correction](docs/bluebook-tsv-parser-fix-20261110.md)
+records the regression fixtures and offline rerun; faint scans, handwriting and
+reading-order limitations remain. Original JPGs remain under `data/raw/`; PDFs, OCR, verification
+proofs and local review artifacts remain under `data/derived/`.
+
+For offline page-by-page review, open
+[`data/derived/bluebook-quality-review-20261110/index.html`](data/derived/bluebook-quality-review-20261110/index.html)
+in a browser. It includes 23 current flagged pages and 10 additional historical
+visual-review pages, source images beside saved OCR text, confidence/flags, and
+the six reviewer classifications. Export review JSON to save judgments. See
+[report scope and verification](docs/bluebook-offline-quality-review-20261110.md).

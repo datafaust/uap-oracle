@@ -1,8 +1,8 @@
 # UAP Oracle — Development Plan
 
 **Current milestone:** Phase 4 — Scanned Documents and OCR  
-**Updated:** 2026-11-09  
-**Status:** Phases 1–3 complete for the local prototype within documented limits; Phase 4 planned, not yet implemented
+**Updated:** 2026-11-10\
+**Status:** Phases 1–3 complete within documented limits; Phase 4 bounded five-case file-only OCR pilot complete; database ingestion remains deferred
 **Project context:** [`overview.md`](overview.md)  
 **Operator instructions:** [`README.md`](README.md)
 
@@ -183,19 +183,23 @@ is per displayed answer, without persistence or server-side idempotency.
 
 **Goal:** Ingest and research a **small second collection of genuinely scanned, longer government PDFs**, while preserving the working FAA collection, citation/page provenance, and local Q&A/frontend behavior. Start with real-source OCR; visual interpretation of photographs/diagrams belongs to Phase 5.
 
-### Step 1 — Select and inspect scanned sources (NEXT)
+### Step 1 — Select and inspect scanned sources (five-case pilot)
 
-- [ ] Identify a manageable **5–10 PDF** subset from a verified government/NARA source (Project Blue Book is a candidate, not yet selected); record collection identifiers, source URLs, restrictions, file hashes and original filenames.
-- [ ] Inspect actual samples for page counts, native text coverage, rotated/skewed scans, typed text, handwriting, photos/diagrams, and OCR needs. Record representative difficult pages.
-- [ ] Check how the current collection registry, ingestion CLI and metadata adapter handle a second collection. Propose only necessary changes, **without coding a generalized source framework**.
+- [x] Inventory the acquired NARA `597821` sample: 51 cases / 309 original JPGs. Record five selected cases in `config/bluebook-pilot.json`; preserve repaired-catalog fallback and original digital-object order. Assembled PDFs are explicitly **derived**, with original JPG identity kept separately.
+- [x] Inspect the five selected cases for page counts, native text coverage, skew, typescript, handwriting and diagrams; record difficult pages and review limits in the pilot report.
+- [x] Inspect the FAA-only registry/series adapter and original-PDF importer/asset/retrieval assumptions. Keep the derived-PDF pilot separate and document the required provenance/size decisions before ingestion.
+
+**Pilot scope:** Five derived case PDFs and page-level OCR under Git-ignored `data/`, focused provenance/repeatability tests and a findings report. No database, embedding, frontend or Encounter Atlas changes. See [pilot findings](docs/bluebook-ocr-pilot-20261110.md).
 
 **Gate:** A traceable, locally available sample and short source/extraction-quality inventory are documented; no unverified source assumptions.
 
 ### Step 2 — Exercise real-scanned-page OCR
 
-- [ ] Run existing PyMuPDF/Tesseract extraction on selected real pages without changing production defaults first.
-- [ ] Compare extracted text against original page images, recording failed/partial extraction, reading-order problems, page numbering and any handwritten/image-only gaps.
-- [ ] Implement only the smallest reproducible fixes needed for the sample; add focused regressions and preserve raw originals and extraction provenance.
+- [x] Run unchanged PyMuPDF/Tesseract extraction on five derived PDFs / 45 real scanned pages. Original JPG mappings verified against catalog URL bytes; offline repeat skips all five cases.
+- [x] Compare representative text/images; record the pre-fix baseline of 22 low-confidence pages and TSV leakage on 22 pages (including 11 marked ok), reading-order issues, handwriting gaps and probable repeated memo scans. No extraction failures/empty outputs. See the [executed report](docs/bluebook-ocr-pilot-20261110.md).
+- [x] Fix literal-quote TSV parsing with a minimal reproducer and a previously `ok` full-page fixture. Full backend suite: 236 passed, 4 opt-in database skips. Offline rerun: zero TSV leakage on 45 pages, unchanged originals/PDF bytes/page mappings/source proofs. See [parser correction](docs/bluebook-tsv-parser-fix-20261110.md).
+
+**Pilot result:** Five derived PDFs and corrected page-level outputs delivered; 22 pages `ok`, 23 `low_confidence`, no failed/empty pages, zero TSV leakage. Confidence thresholds and review-flag logic are unchanged; scan/handwriting/layout quality still needs review. Stop at this pilot; database ingestion remains deferred.
 
 **Gate:** Real scanned pages yield auditable text and honest extraction-quality statuses; no claim that OCR understands image content.
 

@@ -155,3 +155,37 @@
   tokens. URL, model, socket timeout, output tokens and response byte limit are
   configurable. Tests mock HTTP/model output. No live generation, semantic
   claim-support evaluation or full benchmark was run.
+
+## 2026-11-10 — Bounded Blue Book file-only OCR pilot
+
+Use a separate `python -m uap_oracle.bluebook_pilot` command and the existing
+`extract_pages` implementation. The current database importer/asset route labels
+PDFs as `original_pdf`; feeding locally assembled PDFs through that path would
+misrepresent provenance. Keep this pilot outside ingestion until that distinction
+is deliberately addressed. Preserve case NAIDs for a future Atlas join, without
+loading enrichment into evidence.
+
+Preserve catalog `digitalObjects` order, falling back to the repaired catalog
+when per-case metadata is absent. Local `page-NNN.jpg` names provide candidate
+positions only: require matching bytes from exact catalog URLs before accepting
+page provenance. Record and block conflicting metadata or page sets.
+
+Embed original JPEG bytes unchanged into derived PDF pages at an explicit
+**144 pixels per inch placement**. This is a derived sizing convention, not a
+source DPI claim; the existing extractor's 2x rendering consequently uses the
+source pixel dimensions. Preserve aspect ratio, orientation, margins and all
+pages; no deskewing, cleanup, deduplication or OCR corrections in this baseline.
+Record environment, trained-data/code hashes and output hashes for repeatability.
+See [the executed pilot report](bluebook-ocr-pilot-20261110.md).
+
+## 2026-11-10 — Treat Tesseract TSV quotes as literal OCR tokens
+
+Use `csv.QUOTE_NONE` for Tesseract TSV. The engine emits literal recognized quote
+characters rather than CSV-escaped fields; default quote handling can swallow
+later rows into text and omit word confidences. A minimal excerpt and unchanged
+full TSV capture from Blue Book case 28929106 page 3 reproduce this, including the
+misleading previous `ok` classification. Version the parser correction as
+`pymupdf-native-ocr-v3`; keep rendering, engine execution, reconstruction order,
+confidence arithmetic/thresholds and review-flag logic unchanged. Do not process
+FAA or write database records as part of this correction. See the
+[regression and offline rerun report](bluebook-tsv-parser-fix-20261110.md).

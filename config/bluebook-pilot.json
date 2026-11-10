@@ -1,0 +1,10 @@
+{
+  "series_naid": "597821",
+  "cases": [
+    {"case_naid": "28929106", "reason": "5 pages; faint record card and typed supporting material; missing metadata exercises repaired-catalog fallback"},
+    {"case_naid": "28930727", "reason": "14 pages; long early case with faint typescript and mixed administrative layouts"},
+    {"case_naid": "28938318", "reason": "2 pages; shortest case, clear record card contrasted with faint message"},
+    {"case_naid": "28974949", "reason": "14 pages; typed summary and multi-page forms with handwritten responses"},
+    {"case_naid": "29000814", "reason": "10 pages; skewed summary and handwritten information sheets"}
+  ]
+}

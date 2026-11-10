@@ -13,7 +13,10 @@ def ocr_page(page) -> tuple[str, dict]:
     png = page.get_pixmap(matrix=pymupdf.Matrix(2, 2)).tobytes("png")
     result = subprocess.run(["tesseract", "stdin", "stdout", "tsv"], input=png,
                             capture_output=True, timeout=90, check=True)
-    rows = list(csv.DictReader(io.StringIO(result.stdout.decode("utf-8")), delimiter="\t"))
+    # Tesseract writes literal OCR tokens, not CSV-escaped fields. A recognized
+    # quote must not consume later rows or become reconstructed source text.
+    rows = list(csv.DictReader(io.StringIO(result.stdout.decode("utf-8")),
+                               delimiter="\t", quoting=csv.QUOTE_NONE))
     words = [r for r in rows if r.get("text", "").strip()]
     lines = {}
     for r in words:
