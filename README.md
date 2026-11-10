@@ -673,5 +673,9 @@ The trial saves original/proposed text, diffs and source-JPG references only unt
 you finish reviewing them. Proposals remain unverified and ineligible for
 indexing. The initial trial did not demonstrate transcription improvement. The six-reference
 follow-up adds strict and order-independent scoring and two prompt variants, but
-actual evaluation awaits complete human attestations and missing OCR inputs; see
-the linked report. Use `--evaluate` to require complete references before inference.
+six matched pairs and four unmatched OCR files are now discovered automatically.
+Human verification and viewer/object attestations still block accuracy measurement.
+Use `--discover --references data/reference-transcriptions` for inventory and
+`--benchmark --references data/reference-transcriptions/registry-draft.json` after
+human registration to run both prompts; see the linked report for exact commands.
+Use `--evaluate` for explicit-page reference-gated trials.

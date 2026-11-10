@@ -1,7 +1,7 @@
 # Phase 4B: local text-only OCR correction trial
 
 This is an evaluation tool, separate from ingestion. It reads one to six
-explicitly selected OCR pages, calls the installed local Ollama model, and makes
+explicitly selected or eligible matched OCR pages, calls the installed local Ollama model, and makes
 unverified proposals available for comparison with original JPGs. It does not
 write to PostgreSQL, create embeddings, run OCR, or change source files.
 
@@ -32,8 +32,8 @@ JPG paths and verified original image URLs appear in each page's review file.
 
 Defaults: `--input data/manual-transcriptions`, `--raw data/raw/nara/597821`,
 `--pilot data/derived/bluebook-pilot`. Alternate local paths are supported.
-Only one to six distinct pages/objects are accepted; no directory-wide mode
-exists. Input text is limited to 16,000 UTF-8 bytes per page. Raw bytes, preambles,
+Only one to six distinct pages/objects are accepted. The matched-pair benchmark
+mode and registration workflow are documented at the end of this report. Input text is limited to 16,000 UTF-8 bytes per page. Raw bytes, preambles,
 and CRLF are preserved; no normalization or OCR repair precedes inference.
 
 `UAP_OLLAMA_MODEL` defaults to `qwen3.8-27b-16k:latest` and must already be
@@ -315,3 +315,121 @@ A before/after SHA-256 snapshot matched all **498 existing files** across raw
 inputs, OCR, references and pilot artifacts. Zero temporary trial directories
 remained. `git check-ignore` confirmed source, registry and proposal paths stay
 ignored. Only code, synthetic tests and documentation are included in this PR.
+
+## Recovered-input matched-pair benchmark — 2026-11-10
+
+This inventory supersedes the missing-input and annotation counts in the earlier
+follow-up. Inspected the existing PR #3 implementation, registry helper, tests,
+pilot manifests/CSV/cached source proofs, ten NARA OCR files and six references.
+The branch remains stacked on PR #2; no ingestion code was changed.
+
+**Actual result: six matched pairs, four unmatched OCR files skipped, zero
+unmatched references, six pairs excluded, zero evaluated.** No local registry
+existed. A hash-bound, unverified `data/reference-transcriptions/registry-draft.json`
+was prepared for all six pairs. All six candidate original objects passed the
+existing local JPG hash, manifest, cached Catalog URL/bytes and pilot CSV checks.
+Those checks do not establish Catalog viewer order or human transcription accuracy.
+No human image-verification/completeness attestation was available at execution;
+none was invented. The benchmark stopped before any model call. This is a
+verification blocker, not a measured failure or improvement of Qwen.
+
+| Case | Viewer page | Candidate object | NARA CER/WER | Conservative | Permissive | Best result / exclusion |
+| --- | ---: | --- | --- | --- | --- | --- |
+| 28929106 | 1 (table) | 28929107 | Not scored | Not run | Not run | Unknown; human verification/mapping pending |
+| 28929106 | 2 | 28929108 | Not scored | Not run | Not run | Unknown; human verification/mapping pending |
+| 28930727 | 2 | 28930729 | Not scored | Not run | Not run | Unknown; human verification/mapping pending |
+| 28930727 | 3 | 28930730 | Not scored | Not run | Not run | Unknown; also unresolved illegibility annotation |
+| 28930727 | 5 | 28930732 | Not scored | Not run | Not run | Unknown; human verification/mapping pending |
+| 28938318 | 1 (table) | 28938319 | Not scored | Not run | Not run | Unknown; human verification/mapping pending |
+
+Skipped OCR files are 28929106 pages 3–4 and 28930727 pages 1 and 4. References
+are matched by both case NAID and page number; missing references are expected.
+The earlier unresolved markers in 28929106 pages 1–2 are no longer present. The
+remaining annotation in 28930727 page 3 prevents complete-page scoring even if
+its registry is attested. Original reference files were left unchanged.
+
+Strict and case-insensitive CER/WER, order-independent missing/extra/error counts,
+aggregate rates, correction/regression counts and both table-page results remain
+**unmeasured**, not zero. Names, dates, numbers, negations, conclusions and
+formatting changes cannot be assessed without eligible references and proposals.
+Whether Qwen improves recognition accuracy remains unanswered.
+
+### Registration and execution
+
+Inventory without inference (a directory needs no registry):
+
+```sh
+uv run python -m uap_oracle.ocr_correction_experiment \
+  --discover --references data/reference-transcriptions
+```
+
+The following exact command prepared the local draft. Candidate object IDs come
+from the inspected provenance mappings; preparing this draft does **not** confirm
+viewer order. The helper never overwrites an existing draft; use the existing
+file if already prepared, or choose a fresh draft filename.
+
+```sh
+uv run python -m uap_oracle.ocr_correction_experiment \
+  --page 28929106:1:28929107 --page 28929106:2:28929108 \
+  --page 28930727:2:28930729 --page 28930727:3:28930730 \
+  --page 28930727:5:28930732 --page 28938318:1:28938319 \
+  --references data/reference-transcriptions \
+  --draft-registry data/reference-transcriptions/registry-draft.json
+```
+
+A human must check each complete reference against the original JPG and confirm
+the Catalog viewer page/object mapping, independently of derived PDF order.
+Then edit only the registry metadata, truthfully setting
+`source=independent_image_transcription`, `image_verified=true`, `complete=true`,
+`viewer_mapping_confirmed=true`, and their `reviewer` name and `note`. Do not alter
+the helper's hashes or attest incomplete/ambiguous references. Leave excluded
+entries unverified. This edit requires actual human verification, not model review.
+
+```sh
+"${EDITOR:-nano}" data/reference-transcriptions/registry-draft.json
+uv run python -m uap_oracle.ocr_correction_experiment \
+  --discover --references data/reference-transcriptions/registry-draft.json
+uv run python -m uap_oracle.ocr_correction_experiment \
+  --benchmark --references data/reference-transcriptions/registry-draft.json
+```
+
+`--benchmark` evaluates only eligible matched pairs (one to six), runs the existing
+conservative and permissive prompts, and keeps all outputs temporary under ignored
+`data/experiments/ocr-correction/trial-*`. References never enter model messages.
+An all-excluded benchmark exits nonzero before contacting Ollama. Partially
+eligible inventories proceed and retain the exclusions in `summary.json`.
+A stale hash or invalid mapping excludes that pair. Neither registry editing nor
+benchmark execution approves retention/indexing or changes the NARA reuse gate.
+
+While the final review prompt is open, inspect `summary.json` and the
+`conservative/` and `permissive/` page folders. The summary contains per-page
+baseline/proposal scores and signed deltas, page improvement/regression counts,
+and aggregate strict/case-insensitive CER/WER and frequency-preserving
+order-independent counts/rates. Aggregates sum per-page distances and reference
+lengths, rather than averaging percentages or concatenating pages. Each prompt's
+aggregate baseline uses the same pages as its accepted proposals; failed/rejected
+outputs are counted separately, never silently scored as successful corrections.
+The baseline over all eligible pages is also retained.
+
+For the two tables, interpret order-independent recognition counts separately
+from reading-order-sensitive CER/WER. Duplicate words retain their frequencies;
+bag errors are summed per page so mistakes cannot cancel between cases. These
+counts cannot assess table associations or complete transcription quality. Review
+every edit against the reference and JPG in the existing audit before reporting
+semantic corrections, introduced errors or sensitive changes; ambiguous edits
+remain pending human review. Press Enter to delete trial artifacts; EOF and
+Ctrl-C preserve the existing cleanup behavior. Do not commit source or model text.
+
+Verification for this update: `uv run pytest -q` — **283 passed, 4 skipped**
+(opt-in database tests), with the existing Starlette/httpx warning; **47** tests in
+the experiment suite. Synthetic checks cover cross-case matching, unmatched files,
+human mapping/hash gates, annotation exclusions, weighted aggregates, Unicode
+case-fold denominators, both prompts, reference isolation and partial model
+failures. Ruff and `git diff --check` passed. Live execution verified discovery,
+six-page draft preparation and the all-excluded pre-inference gate; there was no
+live inference or recognition-accuracy measurement.
+A post-draft SHA-256 snapshot of **501 files** across raw inputs, OCR, references
+and pilot artifacts matched after validation. No temporary trial directories
+remained. `git check-ignore` confirmed the registry, source OCR and experimental
+proposal paths remain excluded. Only code, synthetic tests and documentation are
+included in this update.

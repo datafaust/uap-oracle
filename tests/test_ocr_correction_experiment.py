@@ -330,3 +330,95 @@ def test_unresolved_reference_rejected_even_if_attested_complete(page, tmp_path)
     registry.write_text(json.dumps({page["id"]: record}))
     with pytest.raises(ValueError, match="unresolved"):
         exp.load_reference(registry, page, require_complete=True)
+
+
+def test_discovery_matches_case_and_page_and_skips_unmatched(tmp_path):
+    inputs, refs = tmp_path / "ocr", tmp_path / "refs"
+    for root, files in ((inputs, ["123/page-001.txt", "123/page-002.txt", "456/page-003.txt"]),
+                        (refs, ["123/page-001.txt", "456/page-002.txt", "456/page-003.txt"])):
+        for name in files:
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("Synthetic")
+    keys, report = exp.discover_pairs(inputs, refs)
+    assert keys == [("123", 1), ("456", 3)]
+    assert report["matched_pairs"] == 2
+    assert report["unmatched_ocr_skipped"] == ["123-p002"]
+    assert report["unmatched_references_skipped"] == ["456-p002"]
+
+
+def test_discovery_requires_human_mapping_and_hashes_and_preserves_sources(mapping):
+    inputs, raw, pilot = mapping
+    refs = inputs.parent / "references"
+    (refs / "123").mkdir(parents=True)
+    path = refs / "123/page-001.txt"
+    path.write_text("Synthetic human reference")
+    page = exp.load_page("123:1:999", inputs, raw, pilot)
+    record = exp.reference_template(page, path, refs)
+    registry = refs / "registry.json"
+    registry.write_text(json.dumps({page["id"]: record}))
+    pages, report = exp.eligible_pairs(inputs, refs, registry, raw, pilot)
+    assert not pages and report["matched_pairs"] == 1
+    assert "viewer_object_mapping_not_human_confirmed" in report["excluded_pairs"][0]["reasons"]
+    record.update(source="independent_image_transcription", image_verified=True, complete=True,
+                  viewer_mapping_confirmed=True, reviewer="Synthetic reviewer", note="Synthetic fixture")
+    registry.write_text(json.dumps({page["id"]: record}))
+    pages, report = exp.eligible_pairs(inputs, refs, registry, raw, pilot)
+    assert len(pages) == report["eligible_pairs"] == 1
+    assert pages[0]["viewer_page"] == 1 and pages[0]["pdf_page"] == 2
+    assert not report["excluded_pairs"]
+    path.write_text("Changed reference")
+    pages, report = exp.eligible_pairs(inputs, refs, registry, raw, pilot)
+    assert not pages
+    assert report["excluded_pairs"][0]["reasons"] == ["provenance_or_reference_validation_failed"]
+
+
+def test_discovery_reports_all_missing_entries_and_annotations(tmp_path):
+    inputs, refs = tmp_path / "ocr", tmp_path / "refs"
+    for root in (inputs, refs):
+        (root / "123").mkdir(parents=True)
+        (root / "123/page-001.txt").write_text("Synthetic [illegible] fixture")
+    pages, report = exp.eligible_pairs(inputs, refs, None, tmp_path / "raw", tmp_path / "pilot")
+    assert pages == [] and report["eligible_pairs"] == 0
+    assert report["excluded_pairs"][0]["reasons"] == [
+        "missing_reference_registry_entry", "viewer_object_mapping_not_human_confirmed",
+        "unresolved_reference_annotation"]
+
+
+def test_aggregate_weights_distances_and_does_not_cancel_page_errors():
+    metrics = [exp.recognition_metrics("x a", "a a"), exp.recognition_metrics("b b b", "b b b")]
+    aggregate = exp.aggregate_metrics(metrics)
+    assert aggregate["strict"]["wer"] == 1 / 5
+    assert aggregate["strict"]["cer"] == 1 / 8
+    assert aggregate["order_independent"]["errors"] == 1
+    assert aggregate["order_independent"]["reference_words"] == 5
+    assert exp.aggregate_metrics([]) is None
+    # Unicode case folding changes character denominators.
+    folded = exp.aggregate_metrics([exp.recognition_metrics("STRASSE", "Straße")])
+    assert folded["case_insensitive"]["reference_characters"] == 7
+    assert folded["case_insensitive"]["cer"] == 0
+
+
+def test_benchmark_runs_both_prompts_and_reports_only_paired_successes(page, tmp_path, monkeypatch):
+    pages = [{**page, "id": str(i), "object_id": str(i)} for i in range(2)]
+    monkeypatch.setattr(exp, "load_reference", lambda *a, **k: ("Synthetic reference", {}))
+    monkeypatch.setattr(exp, "urlopen", lambda *a, **k: io.BytesIO(json.dumps({"models": [
+        {"name": OllamaProvider().model, "digest": "synthetic-digest"}]}).encode()))
+    prompts = []
+    def generate(self, messages, schema):
+        prompts.append(messages[0]["content"])
+        assert "Synthetic reference" not in json.dumps(messages)
+        if len(prompts) == 4:
+            raise GenerationFailure("provider_timeout")
+        return json.dumps({"corrected_text": page["text"], "uncertain_passages": []})
+    monkeypatch.setattr(OllamaProvider, "generate", generate)
+    assert exp.benchmark(pages, OllamaProvider(), tmp_path, tmp_path / "registry.json", {}) == 1
+    assert prompts == [exp.PROMPT, exp.PROMPT, exp.PERMISSIVE_PROMPT, exp.PERMISSIVE_PROMPT]
+    summary_text = (tmp_path / "summary.json").read_text()
+    assert page["text"] not in summary_text
+    summary = json.loads(summary_text)
+    assert summary["aggregate"]["conservative"]["accepted_pages"] == 2
+    assert summary["aggregate"]["permissive"]["accepted_pages"] == 1
+    assert summary["aggregate"]["permissive"]["failed_pages"] == 1
+    assert summary["pages"][1]["permissive"] is None
+    assert summary["aggregate"]["conservative"]["page_outcomes"]["order_independent"]["unchanged"] == 2

@@ -250,3 +250,17 @@ references but no reference registry, three with unresolved annotations and two
 without NARA OCR inputs. Zero eligible pairs; no new live model run or recognition
 accuracy claim. Evaluation remains pending complete human attestations, confirmed
 viewer mappings and missing inputs. See [report and exclusions](docs/ocr-correction-experiment.md#human-reference-evaluation-follow-up--2026-11-10).
+
+
+### Phase 4B — recovered-input benchmark inventory (2026-11-10)
+
+Recovered inputs now yield six matched pairs and four expected unmatched OCR
+files. Added case/page discovery, per-pair exclusions and a two-prompt runner with
+per-page scores and weighted aggregates, reusing the existing experiment/provider.
+Prepared an unverified six-entry hash-bound registry draft. All six candidate
+objects pass existing local provenance checks, but no reference has a saved human
+verification/completeness or viewer-mapping attestation; one reference still has an
+unresolved illegibility annotation. Six excluded, zero evaluated; no live model
+call or accuracy claim. Completion remains blocked on explicit human verification.
+Full tests: 283 passed, 4 skipped; experiment tests: 47 passed. See the
+[updated report and registration commands](docs/ocr-correction-experiment.md#recovered-input-matched-pair-benchmark--2026-11-10).
