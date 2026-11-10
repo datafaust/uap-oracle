@@ -136,3 +136,22 @@
   gaps. Reviewed questions remain exposed regression data; hybrid stays opt-in.
   No retrieval experiments, feature changes, index changes or label edits are
   part of this consolidation.
+
+- **Local Q&A Step 2 (2026-11-09):** Reuse existing search with standard defaults
+  and limit 5; preserve the GET route and retrieval implementation. Include whole
+  passages within 10,000 serialized JSON UTF-8 bytes, skipping oversized items,
+  with SHA-256 chunk-derived IDs stable across rank changes. Keep source metadata
+  application-owned and reject the whole answer on invalid citations or malformed
+  output. Empty evidence abstains locally; weak/conflicting evidence abstention
+  is prompted and requires manual evaluation. No unmeasured cosine threshold.
+  A synchronous single-method provider protocol and stdlib HTTP client avoid a
+  provider framework or new dependency. HTTP 503/504/502 carry safe schema error
+  codes; generation errors retain evidence. Verified local connectivity using
+  `ollama list`, `/api/tags`, and
+  `ollama show qwen3.8-27b-16k:latest --parameters`: installed digest
+  `3f17b7a79bba71c75ea0404e9160304103e7cef8bfd503fc86d8c4d3af47c843`,
+  Q4_K_M, 27.3B, stored num_ctx 16384 (advertised maximum 262144).
+  Requests fix num_ctx 16384, temperature 0, thinking off, default output 1536
+  tokens. URL, model, socket timeout, output tokens and response byte limit are
+  configurable. Tests mock HTTP/model output. No live generation, semantic
+  claim-support evaluation or full benchmark was run.

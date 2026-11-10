@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Annotated
 from time import perf_counter
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Response
 from fastapi.responses import FileResponse
 from pgvector.psycopg import register_vector
 
@@ -21,8 +21,21 @@ from .text_views import DEFAULT_TEXT_VIEW, TextView, retrieve_spacing, text_view
 from .settings import ASSET_DIR, MODEL_NAME
 from .hybrid import (DEFAULT_SEARCH_MODE, SearchMode, candidate_identity, load_lexical_index,
                      retrieve_hybrid, search_options)
+from .ask_schemas import AskRequest, AskResponse
+from .answering import answer_question, assemble_evidence, error_response
+from .generation import AnswerProvider, get_answer_provider
+from .feedback import FeedbackRequest, append_feedback
 
 app = FastAPI(title="UAP Oracle local search")
+
+
+@app.post("/api/feedback", status_code=201)
+def feedback(request: FeedbackRequest):
+    try:
+        append_feedback(request)
+    except OSError as exc:
+        raise HTTPException(503, "Could not save feedback. Please try again.") from exc
+    return {"status": "saved"}
 
 
 def _score(query, candidates, limit):
@@ -153,6 +166,28 @@ def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, g
     return response
 
 
+@app.post("/api/ask", response_model=AskResponse)
+def ask(request: AskRequest, response: Response,
+        provider: Annotated[AnswerProvider, Depends(get_answer_provider)]):
+    try:
+        retrieved = search(q=request.question, limit=5, collection_id=request.collection_id)
+        evidence = assemble_evidence(retrieved["results"])
+    except HTTPException as exc:
+        if exc.status_code == 422:
+            raise
+        result = error_response(request, "retrieval_unavailable")
+    except Exception:
+        result = error_response(request, "retrieval_unavailable")
+    else:
+        result = answer_question(request, evidence, provider)
+    if result.error:
+        response.status_code = {
+            "retrieval_unavailable": 503, "provider_unavailable": 503,
+            "provider_timeout": 504, "invalid_model_output": 502,
+        }[result.error.code]
+    return result
+
+
 @app.get("/api/assets/{asset_id}")
 def asset(asset_id: str):
     with connect() as conn:
@@ -167,4 +202,5 @@ def asset(asset_id: str):
         raise HTTPException(404, "asset file not found")
     if hashlib.sha256(path.read_bytes()).hexdigest() != row[2]:
         raise HTTPException(409, "asset hash mismatch")
-    return FileResponse(path, media_type="application/pdf", filename=Path(row[1]).name)
+    return FileResponse(path, media_type="application/pdf", filename=Path(row[1]).name,
+                        content_disposition_type="inline")

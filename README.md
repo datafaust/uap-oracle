@@ -1,6 +1,6 @@
 # UAP Oracle: local retrieval foundation
 
-Local document retrieval over original NARA FAA PDFs. The API returns source-backed passages, not generated answers. Report text describes claims in records; it is not an official finding.
+Local document retrieval over original NARA FAA PDFs. Search returns source-backed passages; local Q&A adds generated answers with validated evidence references. Report text describes claims in records; it is not an official finding.
 
 ## Current state and navigation
 
@@ -12,6 +12,8 @@ local evidence and work-log updates; it does not imply all files are committed.
 | Path | Supported behavior |
 | --- | --- |
 | `uap inventory`, `uap ingest`, `uap migrate` | Configurable local inputs, repeatable import, ordered SQL migrations |
+| `POST /api/ask` | Local Ollama answers or abstention, with evidence and validated citation IDs |
+| `POST /api/feedback` | Append a local evidence-support rating to JSONL |
 | `/api/search` (omitted mode or `standard`) | Narrative vectors and aviation glossary by default; other selectors remain optional |
 | `/api/search?search_mode=hybrid-v1` | Fixed evaluated BM25/vector fusion + MiniLM preset; opt-in |
 | `context=adjacent`, `/api/assets/{asset_id}` | Optional cited neighbors and original local PDF recovery |
@@ -60,6 +62,111 @@ curl 'http://127.0.0.1:8000/api/search?q=hovering%20lights&limit=5'
 ```
 
 Each result includes a PDF page range, collection URL, nullable direct document URL, original filename, hash, extraction status summary, and `/api/assets/{asset_id}` link to the local original PDF. The collection page is never presented as a direct document citation. Use `collection_id=nara-493468575` to restrict a search.
+
+### Local grounded Q&A
+
+Requires the existing database/index and local Ollama service. Verify the model
+with `ollama list`; the installed default is `qwen3.8-27b-16k:latest`.
+
+```sh
+uv run uvicorn uap_oracle.api:app --reload
+curl -X POST http://127.0.0.1:8000/api/ask -H 'Content-Type: application/json' \
+  -d '{"question":"What did pilots report about hovering lights?","collection_id":"nara-493468575"}'
+```
+
+The optional `collection_id` filters standard retrieval (`limit=5`, context off).
+Search defaults are unchanged. Whole passages are selected within 10,000 UTF-8
+bytes of serialized evidence; oversized passages are omitted. Chunk-derived
+stable evidence IDs resolve citations through the response `evidence` list to
+document/chunk IDs, inclusive PDF pages and original `/api/assets/...` routes.
+Direct document URLs remain nullable, distinct from collection URLs.
+
+The existing `AskResponse` contract returns `answered` with `answer.text` and
+`answer.citations`, or `insufficient_evidence` with a reason and no answer.
+Empty context skips generation. Errors include safe `error.code` values:
+`retrieval_unavailable` / `provider_unavailable` (HTTP 503), `provider_timeout`
+(504), or `invalid_model_output` (502, including unknown citation IDs).
+Request validation uses HTTP 422. Generation errors retain retrieved evidence
+without returning raw provider output.
+
+Configure before starting the API:
+
+| Environment variable | Default |
+| --- | --- |
+| `UAP_OLLAMA_BASE_URL` | `http://localhost:11434` |
+| `UAP_OLLAMA_MODEL` | `qwen3.8-27b-16k:latest` |
+| `UAP_OLLAMA_TIMEOUT` | `120` seconds (HTTP socket timeout) |
+| `UAP_OLLAMA_MAX_OUTPUT_TOKENS` | `1536` |
+| `UAP_OLLAMA_MAX_RESPONSE_BYTES` | `65536` |
+
+Requests use non-streaming `/api/chat`, JSON schema output, thinking off,
+16,384 context tokens and temperature 0. Keep limits positive and output tokens
+within the context budget. No automatic model download occurs. See
+[decisions](docs/decisions.md) for installed model verification.
+
+Focused tests require no running model:
+
+```sh
+uv run pytest -q tests/test_ask.py tests/test_ask_schemas.py tests/test_hybrid.py
+```
+
+The prompt treats records as untrusted data, requires evidence-only answers,
+distinguishes reports from established findings, and requests abstention on
+weak/ambiguous evidence. Citation membership validation cannot prove claim
+support or prevent every unsupported statement/prompt injection. Live answer
+quality and human-reviewed Q&A evaluation remain unverified; Phase 2 acceptance
+is still pending.
+
+### Local frontend
+
+With FastAPI running on `http://127.0.0.1:8000` as above (and the indexed
+database/Ollama available), open a second terminal. Install Node.js 22 or newer
+(Node 24 LTS recommended), then:
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open `http://127.0.0.1:3000`. The single-question page shows loading, answers,
+insufficient-evidence reasons, API errors, and cited filenames/PDF page numbers.
+Select a cited source to expand or collapse its original retrieved passage.
+Unresolved citations produce an error; uncited passages are omitted. Each expanded
+source with an available asset has an **Open original PDF** link targeting a new
+tab and its starting PDF page (`#page=N`). Missing assets show an unavailable
+message; invalid page numbers omit the page jump. FastAPI serves original PDFs
+inline for the browser's native viewer, which also supports saving the PDF.
+Browser settings may force downloads; page jumps depend on the viewer.
+
+Next.js forwards `/api/ask`, `/api/feedback`, and `/api/assets/{asset_id}` to FastAPI, so no backend
+CORS setup is needed.
+To change the backend origin, copy `frontend/.env.example` to
+`frontend/.env.local` and set `API_BASE_URL`. Restart the dev server after changes;
+production builds capture this setting, so rebuild when changing it.
+Run `npm run typecheck` and `npm run build` from `frontend/` to verify;
+`npm start` serves the built app locally.
+
+Each generated answer offers **Yes / Partially / No** for “Does the cited evidence
+support this answer?” Acknowledgment disables further ratings for that displayed
+answer; failures allow retry. There is no comment field.
+`POST /api/feedback` accepts `question` (1–500 characters), `answer` (1–65,536),
+`feedback` (`yes`, `partial`, `no`), and `cited_evidence_ids` (1–50 nonblank IDs,
+up to 256 characters each). Extra fields, including log paths, are rejected.
+The backend creates/appends `data/evaluations/answer_feedback.jsonl` relative to
+its working directory (start it from the repository root). Each line includes
+these fields plus a UTC `timestamp`, `model`, and `comment: null`. Existing
+`data/` ignore rules keep this local log out of Git.
+
+Ratings, questions, answers, and evidence IDs are client-submitted, without server verification
+or persistent deduplication. Duplicate prevention applies to the displayed answer;
+refreshing or retrying after a lost acknowledgment can create another entry.
+Because `/api/ask` exposes no model identifier, `model` records the configured
+Ollama model **at feedback receipt**, not a verified generation-time identity.
+Keep model configuration stable between answering and rating. Feedback does not
+change retrieval or generation. Focused backend checks: `uv run pytest -q
+tests/test_feedback.py`; browser checks: `frontend/checks/feedback.cjs`, using the
+same external Playwright Core setup as `frontend/checks/citations.cjs`.
 
 ### Optional hybrid search
 

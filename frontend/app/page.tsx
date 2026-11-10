@@ -1,0 +1,111 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import type { AskResponse } from "./ask";
+import Feedback from "./feedback";
+
+export default function Home() {
+  const [question, setQuestion] = useState("");
+  const [result, setResult] = useState<AskResponse | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!question.trim() || loading) return;
+    setLoading(true);
+    setResult(null);
+    setError(null);
+
+    try {
+      const response = await fetch("/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: question.trim() }),
+      });
+      // FastAPI validation failures have `detail`, rather than AskResponse.
+      const data = await response.json() as AskResponse & { detail?: unknown };
+      if (data.status === "error") {
+        setError(data.error.message);
+      } else if (!response.ok) {
+        setError(typeof data.detail === "string" ? data.detail : `Request failed (HTTP ${response.status}). Please try again.`);
+      } else if (data.status === "answered") {
+        if (!data.answer.citations.length || data.answer.citations.some(
+          citation => !data.evidence?.some(item => item.evidence_id === citation.evidence_id),
+        )) {
+          setError("The API returned an answer with unresolved citations. Please try again.");
+        } else {
+          setResult(data);
+        }
+      } else if (data.status === "insufficient_evidence") {
+        setResult(data);
+      } else {
+        setError("The API returned an unexpected response. Please try again.");
+      }
+    } catch {
+      setError("Could not read a response from the API. Check that FastAPI is running and try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <main>
+      <h1>UAP Oracle</h1>
+      <p>Ask about publicly released government UAP records. Answers summarize reports; reported observations are not established facts.</p>
+      <form onSubmit={submit}>
+        <label htmlFor="question">Question</label>
+        <textarea id="question" required maxLength={500} rows={4}
+          value={question} onChange={event => setQuestion(event.target.value)} disabled={loading} />
+        <button type="submit" disabled={loading || !question.trim()}>
+          {loading ? "Asking…" : "Ask"}
+        </button>
+      </form>
+      <section aria-label="Response" aria-live="polite" aria-busy={loading}>
+        {loading && <p>Searching records and preparing an answer…</p>}
+        {error && <p role="alert">{error}</p>}
+        {result?.status === "insufficient_evidence" && <>
+          <h2>Insufficient evidence</h2>
+          <p>{result.insufficient_evidence_reason}</p>
+        </>}
+        {result?.status === "answered" && <>
+          <h2>Answer</h2>
+          <p className="answer">{result.answer.text}</p>
+          <Feedback question={result.question} answer={result.answer.text}
+            evidenceIds={result.answer.citations.map(citation => citation.evidence_id)} />
+          <h2>Cited sources</h2>
+          <p>Select a source to read its retrieved passage.</p>
+          <ul className="citations">
+            {result.answer.citations.map((citation, index) => {
+              const evidence = result.evidence.find(item => item.evidence_id === citation.evidence_id)!;
+              const validStart = Number.isSafeInteger(evidence.page_start) && evidence.page_start > 0;
+              const validRange = validStart && Number.isSafeInteger(evidence.page_end) && evidence.page_end >= evidence.page_start;
+              // Only link to the local asset proxy; never accept an external or executable URL.
+              const assetUrl = evidence.source.asset_url;
+              const pdfUrl = typeof assetUrl === "string" && /^\/api\/assets\/[A-Za-z0-9_-]+$/.test(assetUrl)
+                ? assetUrl + (validStart ? `#page=${evidence.page_start}` : "")
+                : null;
+              return <li key={`${citation.evidence_id}-${index}`}>
+                <details>
+                  <summary>
+                    {evidence.source.original_filename} — {!validRange ? "PDF page unavailable" : evidence.page_start === evidence.page_end
+                      ? `PDF page ${evidence.page_start}`
+                      : `PDF pages ${evidence.page_start}–${evidence.page_end}`}
+                  </summary>
+                  {evidence.title && <p className="source-title">{evidence.title}</p>}
+                  {evidence.extraction_ok === false && <p>Extraction quality warning: verify this passage against the original PDF.</p>}
+                  <p className="passage">{evidence.passage}</p>
+                  {pdfUrl ? <p>
+                    <a href={pdfUrl} target="_blank" rel="noopener noreferrer">Open original PDF</a>
+                    {validStart ? ` — PDF page ${evidence.page_start}.` : " — Page jump unavailable."}
+                    {" Your browser may download the PDF or ignore the page jump."}
+                  </p> : <p>Original PDF unavailable.</p>}
+                </details>
+              </li>;
+            })}
+          </ul>
+        </>}
+      </section>
+    </main>
+  );
+}

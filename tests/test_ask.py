@@ -1,0 +1,205 @@
+import io
+import json
+from http.client import IncompleteRead
+from urllib.error import HTTPError, URLError
+
+import pytest
+from fastapi.testclient import TestClient
+
+from uap_oracle import api, generation
+from uap_oracle.answering import assemble_evidence
+from uap_oracle.generation import GenerationFailure, OllamaProvider, get_answer_provider
+
+
+@pytest.fixture
+def passage():
+    return dict(document_id="doc", chunk_id="chunk", title=None,
+                passage="The pilot reported lights.", page_start=1, page_end=2,
+                score=.82, extraction_ok=False,
+                source=dict(system="NARA", collection_id="nara-493468575",
+                            collection_url="https://catalog.archives.gov/id/493468575",
+                            document_url=None, original_filename="report.pdf", sha256="a" * 64,
+                            asset_url="/api/assets/asset"))
+
+
+@pytest.fixture
+def setup(monkeypatch, passage):
+    class Provider:
+        calls = []
+        output = None
+        failure = None
+
+        def generate(self, messages, schema):
+            self.calls.append((messages, schema))
+            if self.failure:
+                raise self.failure
+            return self.output
+
+    provider = Provider()
+    calls = []
+    rows = [passage]
+
+    def search(**kwargs):
+        calls.append(kwargs)
+        return {"results": rows}
+
+    monkeypatch.setattr(api, "search", search)
+    api.app.dependency_overrides[get_answer_provider] = lambda: provider
+    with TestClient(api.app) as client:
+        yield client, provider, calls, rows
+    api.app.dependency_overrides.clear()
+
+
+def answer(ids):
+    return json.dumps(dict(status="answered", answer=dict(text="The pilot reported lights.",
+                      citations=[dict(evidence_id=eid) for eid in ids]), insufficient_evidence_reason=None))
+
+
+def test_answer_resolves_trusted_provenance_and_defaults(setup):
+    client, provider, calls, rows = setup
+    rows.append({**rows[0], "chunk_id": "second", "document_id": "second-doc"})
+    evidence = assemble_evidence(rows)
+    provider.output = answer([e.evidence_id for e in evidence])
+    response = client.post("/api/ask", json={"question": "What was reported?", "collection_id": "nara-493468575"})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "answered"
+    assert body["evidence"] == [e.model_dump() for e in evidence]
+    assert calls == [dict(q="What was reported?", limit=5, collection_id="nara-493468575")]
+    supplied = json.loads(provider.calls[0][0][1]["content"])
+    assert supplied["evidence"] == body["evidence"]
+    assert body["evidence"][0]["source"]["document_url"] is None
+    assert body["evidence"][0]["page_end"] == 2
+    assert "untrusted" in provider.calls[0][0][0]["content"]
+
+
+@pytest.mark.parametrize("kind", ["unknown", "mixed", "empty", "bad-json", "metadata", "inconsistent", "wrong-type"])
+def test_invalid_model_outputs(setup, kind):
+    client, provider, _, rows = setup
+    eid = assemble_evidence(rows)[0].evidence_id
+    provider.output = {
+        "unknown": answer(["invented"]), "mixed": answer([eid, "invented"]),
+        "empty": answer([]), "bad-json": "not JSON",
+        "metadata": json.dumps({**json.loads(answer([eid])), "evidence": rows}),
+        "inconsistent": json.dumps({**json.loads(answer([eid])), "status": "insufficient_evidence"}),
+        "wrong-type": "[]",
+    }[kind]
+    result = client.post("/api/ask", json={"question": "Question?"})
+    assert result.status_code == 502
+    assert result.json()["error"]["code"] == "invalid_model_output"
+    assert result.json()["answer"] is None
+    assert "invented" not in result.text
+
+
+def test_abstention(setup):
+    client, provider, _, _ = setup
+    provider.output = json.dumps(dict(status="insufficient_evidence", answer=None,
+                                     insufficient_evidence_reason="The reports do not establish a cause."))
+    result = client.post("/api/ask", json={"question": "What caused the lights?"})
+    assert result.status_code == 200
+    assert result.json()["status"] == "insufficient_evidence"
+    assert result.json()["answer"] is None
+    assert result.json()["insufficient_evidence_reason"]
+
+
+def test_empty_retrieval_skips_generation(setup):
+    client, provider, _, rows = setup
+    rows.clear()
+    result = client.post("/api/ask", json={"question": "Question?"})
+    assert result.json()["status"] == "insufficient_evidence"
+    assert not provider.calls
+
+
+@pytest.mark.parametrize("code,status", [("provider_unavailable", 503), ("provider_timeout", 504),
+                                         ("invalid_model_output", 502)])
+def test_provider_errors(setup, monkeypatch, code, status):
+    client, provider, _, _ = setup
+    provider.failure = GenerationFailure(code)
+    response = client.post("/api/ask", json={"question": "Question?"})
+    assert response.status_code == status
+    assert response.json()["error"]["code"] == code
+    assert response.json()["evidence"]
+    # The independently registered GET route never invokes the answer provider.
+    monkeypatch.setattr(api, "embed_queries", lambda *_: (_ for _ in ()).throw(api.HTTPException(422, "search reached")))
+    assert client.get("/api/search", params={"q": "lights"}).status_code == 422
+
+
+def test_retrieval_failure_is_safe(setup, monkeypatch):
+    client, provider, _, _ = setup
+    monkeypatch.setattr(api, "search", lambda **_: (_ for _ in ()).throw(RuntimeError("secret database path")))
+    result = client.post("/api/ask", json={"question": "Question?"})
+    assert result.status_code == 503
+    assert result.json()["error"]["code"] == "retrieval_unavailable"
+    assert "secret" not in result.text
+    assert not provider.calls
+
+
+@pytest.mark.parametrize("question", ["", "  ", "x" * 501])
+def test_request_validation(setup, question):
+    client, provider, calls, _ = setup
+    assert client.post("/api/ask", json={"question": question}).status_code == 422
+    assert not calls and not provider.calls
+
+
+def test_context_is_bounded_whole_stable_and_deduplicated(passage):
+    rows = [passage, {**passage, "chunk_id": "other"}]
+    evidence = assemble_evidence(rows)
+    reverse = assemble_evidence(rows[::-1])
+    assert {e.chunk_id: e.evidence_id for e in evidence} == {e.chunk_id: e.evidence_id for e in reverse}
+    assert len(assemble_evidence([passage, passage])) == 1
+    size = len(json.dumps([evidence[0].model_dump()], ensure_ascii=False).encode())
+    assert assemble_evidence(rows, max_bytes=size) == evidence[:1]
+    assert assemble_evidence(rows, max_bytes=size - 1) == []
+    assert assemble_evidence([{**passage, "passage": "界" * 10000}]) == []
+    assert len(assemble_evidence([{**passage, "chunk_id": str(i)} for i in range(8)])) == 5
+
+
+def test_ollama_request_and_config(monkeypatch):
+    monkeypatch.setenv("UAP_OLLAMA_MODEL", "custom:model")
+    monkeypatch.setenv("UAP_OLLAMA_BASE_URL", "http://localhost:1234/")
+    monkeypatch.setenv("UAP_OLLAMA_TIMEOUT", "7")
+    monkeypatch.setenv("UAP_OLLAMA_MAX_OUTPUT_TOKENS", "300")
+    monkeypatch.setenv("UAP_OLLAMA_MAX_RESPONSE_BYTES", "1024")
+
+    def open_mock(request, timeout):
+        assert request.full_url == "http://localhost:1234/api/chat"
+        assert timeout == 7
+        payload = json.loads(request.data)
+        assert payload["model"] == "custom:model"
+        assert payload["stream"] is False and payload["think"] is False
+        assert payload["format"] == {"type": "object"}
+        assert payload["options"] == dict(temperature=0, num_ctx=16384, num_predict=300)
+        return io.BytesIO(json.dumps(dict(done=True, message=dict(content='{"status":"test"}'))).encode())
+
+    monkeypatch.setattr(generation, "urlopen", open_mock)
+    provider = get_answer_provider()
+    assert provider.max_response_bytes == 1024
+    assert provider.generate([], {"type": "object"}) == '{"status":"test"}'
+
+
+@pytest.mark.parametrize("failure,code", [
+    (URLError("connection refused"), "provider_unavailable"),
+    (TimeoutError(), "provider_timeout"),
+    (URLError(TimeoutError()), "provider_timeout"),
+    (HTTPError("url", 500, "internal", {}, None), "provider_unavailable"),
+    (IncompleteRead(b"partial"), "provider_unavailable"),
+])
+def test_ollama_transport_errors(monkeypatch, failure, code):
+    def fail(*args, **kwargs):
+        raise failure
+    monkeypatch.setattr(generation, "urlopen", fail)
+    with pytest.raises(GenerationFailure) as exc:
+        OllamaProvider().generate([], {})
+    assert exc.value.code == code
+
+
+@pytest.mark.parametrize("raw", [b"not json", b"[]", b"{}", b'\xff',
+    b'{"done":true,"message":{"content":null}}',
+    b'{"done":false,"message":{"content":"{}"}}',
+    b'{"done":true,"done_reason":"length","message":{"content":"{}"}}',
+    b"x" * 101])
+def test_ollama_malformed_and_bounded_responses(monkeypatch, raw):
+    monkeypatch.setattr(generation, "urlopen", lambda *a, **kw: io.BytesIO(raw))
+    with pytest.raises(GenerationFailure) as exc:
+        OllamaProvider(max_response_bytes=100).generate([], {})
+    assert exc.value.code == "invalid_model_output"
