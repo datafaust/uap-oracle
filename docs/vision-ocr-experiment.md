@@ -19,6 +19,58 @@ Six pairs were found; five passed the existing independent-human-reference, comp
 
 There were no surviving Phase 4B model outputs or human-reference scored results available locally. The published Phase 4B narrative reports an earlier unscored conservative trial and blocked reference evaluations. Conservative/permissive text-only Qwen values are **unavailable for all five pages and aggregates**; no text-only inference was repeated and no missing score was inferred.
 
+## Optional temporary transcription export
+
+Add `--export-transcriptions` to compare the actual text side by side:
+
+```sh
+uv run python -m uap_oracle.vision_ocr_experiment \
+  --references data/reference-transcriptions/registry-draft.json \
+  --export-transcriptions
+```
+
+The flag is disabled by default. After the normal benchmark finishes, it prints
+the temporary export directory clearly. Each eligible case/viewer page has:
+
+```text
+data/experiments/vision-ocr/trial-XXXX/exports/28929106-p001/
+├── nara-ocr.txt
+├── qwen-vision.txt
+└── glm-ocr.txt
+```
+
+Leave the final review prompt open. In another terminal, open the files in your
+text editor or run (replace `trial-XXXX` with the printed directory):
+
+```sh
+cd data/experiments/vision-ocr/trial-XXXX/exports/28929106-p001
+diff -u nara-ocr.txt qwen-vision.txt
+diff -u nara-ocr.txt glm-ocr.txt
+```
+
+Exports preserve the original NARA OCR bytes and raw model text encoded as UTF-8,
+including whitespace, line endings, Markdown, duplicate words and trailing-newline
+differences. No scoring normalization or correction is applied to these copies.
+Original OCR, references, JPGs and provenance metadata remain unchanged. A failed,
+blocked or unevaluated model has **no export file** for that page; the console
+reports the reason, and `summary.json` retains the benchmark outcome. No empty
+placeholder or baseline substitution is created. Model requests and scoring are
+unchanged. `--preflight` performs no inference or export.
+
+The export folder shares the existing trial cleanup: Enter, EOF, Ctrl-C or an
+ordinary exception deletes it. It remains Git-ignored; do not commit or copy NARA
+derivatives into persistent storage while reuse permissions remain unresolved.
+There is no permanent export or retention-bypass option.
+
+Export verification: **21** synthetic experiment tests pass; full suite
+**304 passed, 4 skipped** (optional database tests), with the existing
+Starlette/httpx warning. Tests cover disabled-by-default exports, exact UTF-8
+bytes (Unicode, CRLF, whitespace, Markdown and duplicate values), unchanged
+source files and summary metadata, failed/blocked model handling, and export
+cleanup on EOF/Ctrl-C. Ruff and `git diff --check` pass. All three export paths
+are Git-ignored, and `git ls-files data/` is empty. No live inference was needed
+for this output-only change; the historical results below are unchanged.
+
 ## Method
 
 The same Phase 4B `eligible_pairs`, `load_reference`, recognition metrics, weighted aggregates and change audit are reused. The existing immutable `OllamaProvider` supplies connection/model settings; a small experiment-only REST helper permits image bytes and plain text output without changing its production JSON generation method. No new dependencies or OCR framework.
@@ -103,7 +155,7 @@ Some reference readings are themselves debatable in the faint images (especially
 
 ## Retention and verification
 
-Outputs stay only in Git-ignored `data/experiments/vision-ocr/trial-*`. During the final prompt, inspect `summary.json`, each `transcription.txt` and `review.json` against original JPG paths. Enter, EOF, Ctrl-C and ordinary exceptions remove the temporary directory; SIGKILL cannot guarantee cleanup. There is no retention, approval, indexing or export option. Existing unresolved NARA content-use restrictions remain in force. Reports retain numerical metrics and review categories only, with no source passages or generated transcriptions.
+Outputs stay only in Git-ignored `data/experiments/vision-ocr/trial-*`. During the final prompt, inspect `summary.json`, each `transcription.txt` and `review.json` against original JPG paths, or use the optional temporary exports above. Enter, EOF, Ctrl-C and ordinary exceptions remove the temporary directory; SIGKILL cannot guarantee cleanup. There is no permanent retention, approval or indexing option. Existing unresolved NARA content-use restrictions remain in force. Reports retain numerical metrics and review categories only, with no source passages or generated transcriptions.
 
 The executed inference used the initial module before import cleanup and additive timing/provenance metadata changes; prompts, image transport, GPU settings and scoring did not change. Its recorded code hash was `1bb5597fbc3168a252a16edc43d00864c7760440d5b77662e20d90ee48627515`. Final metadata also records load durations, UTC start and evaluation-helper hash. The inference was not repeated for those metadata changes.
 

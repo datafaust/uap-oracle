@@ -161,7 +161,7 @@ def benchmark(pages, registry, inventory, output, base_url):
                         text, observations = transcribe(provider, page)
                         folder = output / model.replace(":", "_") / page["id"]
                         folder.mkdir(parents=True)
-                        (folder / "transcription.txt").write_text(text)
+                        (folder / "transcription.txt").write_bytes(text.encode("utf-8"))
                         normalized, ref = normalize_tables(text), normalize_tables(refs[page["id"]][0])
                         (folder / "review.json").write_text(json.dumps({
                             "baseline_to_vision": change_audit(page["text"], text, ref),
@@ -191,6 +191,27 @@ def benchmark(pages, registry, inventory, output, base_url):
     return any(summary["aggregate"][m]["successful_pages"] != len(pages) for m in MODELS)
 
 
+def export_transcriptions(pages, output):
+    """Copy raw text for temporary comparison only; never export failed outputs."""
+    summary = json.loads((output / "summary.json").read_bytes())
+    exports = output / "exports"
+    exports.mkdir()
+    print(f"Temporary transcription exports: {exports.resolve()}; deleted on exit.", flush=True)
+    for page in pages:
+        folder = exports / page["id"]
+        folder.mkdir()
+        (folder / "nara-ocr.txt").write_bytes(page["text"].encode("utf-8"))
+        row = next(r for r in summary["pages"] if r["id"] == page["id"])
+        for model, filename in zip(MODELS, ("qwen-vision.txt", "glm-ocr.txt"), strict=True):
+            outcome = row.get(model, {})
+            if "metrics" not in outcome:
+                reason = outcome.get("failure") or summary["models"][model].get("blocker", "not_evaluated")
+                print(f"Export unavailable: {page['id']} / {model}: {reason}; no file written.", flush=True)
+                continue
+            source = output / model.replace(":", "_") / page["id"] / "transcription.txt"
+            (folder / filename).write_bytes(source.read_bytes())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=Path("data/manual-transcriptions"))
@@ -198,6 +219,8 @@ def main():
     parser.add_argument("--pilot", type=Path, default=Path("data/derived/bluebook-pilot"))
     parser.add_argument("--references", type=Path, required=True)
     parser.add_argument("--preflight", action="store_true", help="validate inputs/models without loading or inference")
+    parser.add_argument("--export-transcriptions", action="store_true",
+                        help="copy raw OCR/model text into temporary exports/ for review; deleted on exit")
     args = parser.parse_args()
     try:
         pages, inventory = eligible_pairs(args.input, args.references.parent, args.references, args.raw, args.pilot)
@@ -222,6 +245,8 @@ def main():
         with tempfile.TemporaryDirectory(prefix="trial-", dir=root) as folder:
             print(f"Temporary results: {folder}; deleted on exit. NARA reuse gate remains unresolved.", flush=True)
             failed = benchmark(pages, args.references, inventory, Path(folder), base)
+            if args.export_transcriptions:
+                export_transcriptions(pages, Path(folder))
             try:
                 input("Inspect summary.json, transcriptions and review.json; Enter deletes outputs: ")
             except EOFError:

@@ -117,17 +117,27 @@ def test_model_order_smoke_blocker_and_no_download(monkeypatch, tmp_path):
 
 
 @pytest.mark.parametrize('interrupt', [False, True])
-def test_cli_removes_temporary_artifacts_on_eof_and_interrupt(monkeypatch, tmp_path, interrupt):
+@pytest.mark.parametrize('export_enabled', [False, True])
+def test_cli_removes_temporary_artifacts_on_eof_and_interrupt(monkeypatch, tmp_path, interrupt, export_enabled):
     import sys
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(sys, 'argv', ['vision-ocr', '--references', 'data/references/registry.json'])
-    monkeypatch.setattr(exp, 'eligible_pairs', lambda *a: ([{'id': 'synthetic'}], {}))
+    monkeypatch.setattr(sys, 'argv', ['vision-ocr', '--references', 'data/references/registry.json']
+                        + (['--export-transcriptions'] if export_enabled else []))
+    monkeypatch.setattr(exp, 'eligible_pairs', lambda *a: ([{'id': '123-p001', 'text': 'Synthetic text'}], {}))
+    outputs = []
     def benchmark(pages, registry, inventory, output, base):
-        (output / 'transcription.txt').write_text('Synthetic text')
-        if interrupt:
-            raise KeyboardInterrupt
+        outputs.append(output)
+        (output / 'summary.json').write_text(json.dumps({
+            'pages': [{'id': '123-p001'}],
+            'models': {m: {'blocker': 'synthetic_failure'} for m in exp.MODELS}}))
         return False
     def eof(*args):
+        exports = outputs[0] / 'exports'
+        assert exports.exists() == export_enabled
+        if export_enabled:
+            assert (exports / '123-p001/nara-ocr.txt').read_bytes() == b'Synthetic text'
+        if interrupt:
+            raise KeyboardInterrupt
         raise EOFError
     monkeypatch.setattr(exp, 'benchmark', benchmark)
     monkeypatch.setattr('builtins.input', eof)
@@ -165,3 +175,41 @@ def test_missing_or_nonvision_models_reported_without_load_or_download(monkeypat
     summary = json.loads((tmp_path / 'summary.json').read_text())
     expected = 'vision_not_supported' if installed else 'model_not_installed'
     assert all(m['blocker'] == expected for m in summary['models'].values())
+
+
+@pytest.mark.parametrize('failed_model', [None, *exp.MODELS])
+def test_exports_preserve_exact_bytes_and_skip_failed_outputs(tmp_path, capsys, failed_model):
+    baseline = '  SYNTHETIC café\r\n\r\nValue 12 12\t'
+    model_text = '| Synthetic | Café |\r\n| --- | --- |\r\n  12 12\t\n'
+    inputs = tmp_path / 'inputs'
+    inputs.mkdir()
+    for filename, content in [('ocr.txt', baseline.encode('utf-8')), ('original.jpg', b'synthetic image'),
+                              ('reference.txt', b'Synthetic reference'), ('registry.json', b'{}')]:
+        (inputs / filename).write_bytes(content)
+    before = {p: p.read_bytes() for p in inputs.iterdir()}
+    output = tmp_path / 'trial-synthetic'
+    output.mkdir()
+    page = {'id': '123-p001', 'text': baseline}
+    row = {'id': page['id']}
+    for model in exp.MODELS:
+        folder = output / model.replace(':', '_') / page['id']
+        folder.mkdir(parents=True)
+        # Even an existing rejected diagnostic must not become an export.
+        (folder / 'transcription.txt').write_bytes(model_text.encode('utf-8'))
+        row[model] = {'failure': 'synthetic_failure'} if model == failed_model else {'metrics': {}}
+    summary = output / 'summary.json'
+    summary.write_text(json.dumps({'pages': [row], 'models': {m: {} for m in exp.MODELS}}))
+    unchanged = {p: p.read_bytes() for p in output.rglob('*') if p.is_file()}
+    exp.export_transcriptions([page], output)
+    exported = output / 'exports' / page['id']
+    assert (exported / 'nara-ocr.txt').read_bytes() == before[inputs / 'ocr.txt']
+    for model, name in zip(exp.MODELS, ['qwen-vision.txt', 'glm-ocr.txt']):
+        if model == failed_model:
+            assert not (exported / name).exists()
+        else:
+            assert (exported / name).read_bytes() == model_text.encode('utf-8')
+    assert all(p.read_bytes() == content for p, content in {**before, **unchanged}.items())
+    printed = capsys.readouterr().out
+    assert str((output / 'exports').resolve()) in printed
+    if failed_model:
+        assert f'{failed_model}: synthetic_failure; no file written.' in printed
