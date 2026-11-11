@@ -230,3 +230,37 @@ is per displayed answer, without persistence or server-side idempotency.
 ## Codex handoff format
 
 Report briefly: **files changed; targeted checks run and their results; decisions; remaining blocker (if any); next smallest step.** Keep large logs out of the handoff. Check off only completed, verified work.
+
+### Phase 4B — bounded local LLM OCR correction experiment (2026-11-10)
+
+Implemented a standalone temporary-output, text-only Ollama trial for exactly
+three explicitly mapped pages. Two live passes on the same three pages found
+one uncertainty-contract rejection, one unchanged page and one newline-only
+change; no transcription improvement or CER/WER is claimed. Independent human
+review remains pending. No ingestion or Phase 4 completion gate changes.
+See [commands, findings and limitations](docs/ocr-correction-experiment.md).
+
+
+### Phase 4B — human-reference evaluation follow-up (2026-11-10)
+
+Added bounded six-page support, a non-attesting hash/registry helper, permissive
+prompt variant, strict/case-insensitive CER/WER, frequency-preserving
+order-independent counts and per-edit human-review fields. Discovered six
+references but no reference registry, three with unresolved annotations and two
+without NARA OCR inputs. Zero eligible pairs; no new live model run or recognition
+accuracy claim. Evaluation remains pending complete human attestations, confirmed
+viewer mappings and missing inputs. See [report and exclusions](docs/ocr-correction-experiment.md#human-reference-evaluation-follow-up--2026-11-10).
+
+
+### Phase 4B — recovered-input benchmark inventory (2026-11-10)
+
+Recovered inputs now yield six matched pairs and four expected unmatched OCR
+files. Added case/page discovery, per-pair exclusions and a two-prompt runner with
+per-page scores and weighted aggregates, reusing the existing experiment/provider.
+Prepared an unverified six-entry hash-bound registry draft. All six candidate
+objects pass existing local provenance checks, but no reference has a saved human
+verification/completeness or viewer-mapping attestation; one reference still has an
+unresolved illegibility annotation. Six excluded, zero evaluated; no live model
+call or accuracy claim. Completion remains blocked on explicit human verification.
+Full tests: 283 passed, 4 skipped; experiment tests: 47 passed. See the
+[updated report and registration commands](docs/ocr-correction-experiment.md#recovered-input-matched-pair-benchmark--2026-11-10).
