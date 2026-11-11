@@ -208,3 +208,18 @@ Explicit `derived_pdf` assets require additive retrieval/asset-route support;
 never register a pilot PDF as `original_pdf`. FAA response fields/defaults remain
 unchanged. Derived search evidence adds original object/page references. Frontend
 and `/api/ask` behavior are outside this experiment; inspect it through `/api/search`.
+
+### 2026-11-10 — Phase 4B OCR correction stays temporary and outside ingestion
+
+- Reuse `OllamaProvider` and the pilot's cached original-JPG proofs; run exactly
+  three explicit viewer/object selections. Branch from `main` without pulling
+  in the separately open manual importer PR, which was inspected for provenance
+  and permission conventions.
+- NARA text retention permission remains unresolved. Use an automatically cleaned
+  directory under ignored `data/experiments/ocr-correction/`; commit only code,
+  synthetic tests and content-free findings. No persistent-retention option.
+- Require uncertain spans to remain verbatim, flag every changed line for review,
+  and calculate CER/WER only with independent image-reviewed reference evidence.
+  Neither valid JSON nor model uncertainty establishes accuracy or index eligibility.
+- The initial three-page trial did not demonstrate improved transcription. Keep
+  this a diagnostic experiment; no importer, FAA, API or frontend integration.
