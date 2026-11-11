@@ -27,10 +27,10 @@ def retrieve_original(conn, vector, version, collection_id, retrieval, pool_limi
         "co.collection_id, co.source_system, co.catalog_url, d.source_url, "
         "(SELECT bool_and(p.extraction_status = 'ok') FROM pages p WHERE p.document_id=d.document_id "
         "AND p.page_number BETWEEN c.page_start AND c.page_end) AS extraction_ok, "
-        "ranked.kind, ranked.matched_text, ranked.spans, ranked.char_start, ranked.char_end, ranked.sentence_id "
+        "ranked.kind, ranked.matched_text, ranked.spans, ranked.char_start, ranked.char_end, ranked.sentence_id, a.metadata "
         "FROM ranked JOIN chunks c USING(chunk_id) JOIN documents d ON d.document_id=c.document_id "
         "JOIN collections co ON co.collection_id=d.collection_id "
-        "JOIN assets a ON a.document_id=d.document_id AND a.asset_type='original_pdf' "
+        "JOIN assets a ON a.document_id=d.document_id AND (a.asset_type='original_pdf' OR a.asset_type='derived_pdf') "
         "WHERE ranked.doc_rank=1 ORDER BY ranked.score DESC, d.original_filename, d.document_id LIMIT %(limit)s",
         {"vector": Vector(vector), "model": MODEL_NAME, "version": version, "collection": collection_id,
          "limit": pool_limit, "sentences": retrieval == "narrative-sentences", "representation": SENTENCE_VERSION, "exclude": list(exclude)},
@@ -43,5 +43,14 @@ def retrieve_original(conn, vector, version, collection_id, retrieval, pool_limi
                    "chunk_char_start": r[18], "chunk_char_end": r[19]},
          "source": {"system": r[11], "collection_id": r[10], "collection_url": r[12],
                     "document_url": r[13], "original_filename": r[8], "sha256": r[9],
-                    "asset_url": f"/api/assets/{r[7]}"}}
+                    "asset_url": f"/api/assets/{r[7]}"},
+         **pdf_provenance(r[21], r[4], r[5])}
         for r in rows]
+
+
+def pdf_provenance(metadata, start, end):
+    """Add derived-source identity to search evidence; FAA response shape stays intact."""
+    if "source_pages" not in metadata:
+        return {}
+    return {"asset_type": "derived_pdf", "source_pages": [p for p in metadata["source_pages"]
+            if start <= p["pdf_page_number"] <= end]}

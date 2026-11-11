@@ -193,7 +193,7 @@ def asset(asset_id: str):
     with connect() as conn:
         row = conn.execute(
             "SELECT storage_uri, original_filename, sha256 FROM assets "
-            "WHERE asset_id=%s AND asset_type='original_pdf'", (asset_id,),
+            "WHERE asset_id=%s AND (asset_type='original_pdf' OR asset_type='derived_pdf')", (asset_id,),
         ).fetchone()
     if not row:
         raise HTTPException(404, "asset not found")

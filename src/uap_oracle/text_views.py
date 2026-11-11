@@ -98,10 +98,10 @@ def retrieve_spacing(conn, vector, version, collection_id, retrieval, limit):
         "SELECT c.chunk_id,d.document_id,d.title,c.text,c.metadata,c.page_start,c.page_end, "
         "a.asset_id,a.original_filename,a.sha256,co.collection_id,co.source_system,co.catalog_url,d.source_url, "
         "(SELECT bool_and(p.extraction_status='ok') FROM pages p WHERE p.document_id=d.document_id "
-        "AND p.page_number BETWEEN c.page_start AND c.page_end) "
+        "AND p.page_number BETWEEN c.page_start AND c.page_end), a.metadata "
         "FROM chunks c JOIN documents d USING(document_id) JOIN collections co USING(collection_id) "
         "JOIN chunk_embeddings e USING(chunk_id) "
-        "JOIN assets a ON a.document_id=d.document_id AND a.asset_type='original_pdf' "
+        "JOIN assets a ON a.document_id=d.document_id AND (a.asset_type='original_pdf' OR a.asset_type='derived_pdf') "
         "WHERE e.embedding_model=%s AND e.embedding_version=%s "
         "AND (%s::text IS NULL OR d.collection_id=%s) "
         "AND (position(%s in c.text)>0 OR position(%s in c.text)>0) ORDER BY c.chunk_id",
@@ -123,6 +123,8 @@ def retrieve_spacing(conn, vector, version, collection_id, retrieval, limit):
                            "source": {"system": r[11], "collection_id": r[10], "collection_url": r[12],
                                       "document_url": r[13], "original_filename": r[8], "sha256": r[9],
                                       "asset_url": f"/api/assets/{r[7]}"}})
+        from .retrieval import pdf_provenance
+        candidates[-1].update(pdf_provenance(r[15], r[5], r[6]))
     # Deduplicate after adding overlays, so multiple parent chunks cannot occupy result slots.
     candidates.sort(key=lambda x: (-x["score"], x["match"]["representation"], x["chunk_id"]))
     docs = {}

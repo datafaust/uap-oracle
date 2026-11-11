@@ -190,6 +190,25 @@ confidence arithmetic/thresholds and review-flag logic unchanged. Do not process
 FAA or write database records as part of this correction. See the
 [regression and offline rerun report](bluebook-tsv-parser-fix-20261110.md).
 
+## 2026-11-10 — Bounded external page text adapter
+
+Manual Blue Book text uses a small `ExternalPageText` record and the existing
+page/quality/document metadata and asset tables; no schema migration or provider
+framework. The pilot CSV proves local PDF order, not Catalog viewer order.
+Require operator-confirmed original object identity and bind image review to
+text/artifact hashes in a command-generated local registry. Keep text origin
+separate from acquisition and from review; NARA community/OCR sources remain
+validation-only pending reuse clarification. Independently created reference
+text alone can be indexed in the current experiment.
+
+Reuse existing chunking, BGE-small and sentence embeddings. Chunk approved pages
+separately so missing/unreviewed pages never enter a citation span. Merge approved
+pages per case and rebuild that case transactionally on a reviewed change.
+Explicit `derived_pdf` assets require additive retrieval/asset-route support;
+never register a pilot PDF as `original_pdf`. FAA response fields/defaults remain
+unchanged. Derived search evidence adds original object/page references. Frontend
+and `/api/ask` behavior are outside this experiment; inspect it through `/api/search`.
+
 ### 2026-11-10 — Phase 4B OCR correction stays temporary and outside ingestion
 
 - Reuse `OllamaProvider` and the pilot's cached original-JPG proofs; run exactly

@@ -60,7 +60,7 @@ def add_adjacent_context(results: list[dict]) -> list[dict]:
             "AND c.chunking_version=anchor.chunking_version "
             "AND c.chunk_index BETWEEN anchor.chunk_index-1 AND anchor.chunk_index+1 "
             "JOIN documents d ON d.document_id=c.document_id JOIN collections co USING(collection_id) "
-            "JOIN assets a ON a.document_id=c.document_id AND a.asset_type='original_pdf' "
+            "JOIN assets a ON a.document_id=c.document_id AND (a.asset_type='original_pdf' OR a.asset_type='derived_pdf') "
             "WHERE anchor.chunk_id=ANY(%s) ORDER BY c.document_id,c.chunk_index",
             ([r["chunk_id"] for r in results],)).fetchall()
         by_doc = defaultdict(dict)
