@@ -691,3 +691,10 @@ Use `--discover --references data/reference-transcriptions` for inventory and
 `--benchmark --references data/reference-transcriptions/registry-draft.json` after
 human registration to run both prompts; see the linked report for exact commands.
 Use `--evaluate` for explicit-page reference-gated trials.
+
+### NARA API OCR scaffold (offline first)
+
+`uap nara fetch`, `uap nara extract`, and `uap nara score` provide independent,
+file-only acquisition, provisional text extraction and heuristic quality checks.
+See [offline examples, storage/versioning and live activation](docs/nara-api-pipeline.md).
+No API key or network is needed for fixtures; real OCR schemas remain unverified.

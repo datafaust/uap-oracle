@@ -1,0 +1,8 @@
+{
+  "body": {"hits": {"hits": [{"_source": {"record": {
+    "naId": 28929106,
+    "title": "Synthetic Blue Book test case (not archival evidence)",
+    "digitalObjects": [{"objectId": "28929107", "objectFilename": "synthetic.jpg", "objectUrl": "https://example.invalid/synthetic.jpg"}]
+  }}}]}},
+  "statusCode": 200
+}

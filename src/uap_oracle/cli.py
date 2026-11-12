@@ -56,7 +56,18 @@ def main():
         group.add_argument("--zip", type=Path)
         group.add_argument("--pdf-dir", type=Path)
         p.add_argument("--limit", type=int)
+    from .nara_api import add_parser, run as run_nara
+    add_parser(sub)
     args = parser.parse_args()
+    if args.command == "nara":
+        try:
+            result = run_nara(args)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(result, indent=2))
+        if result.get("status") == "unsupported_schema":
+            raise SystemExit(1)
+        return
     if args.command == "manual-transcriptions":
         run_cli(args)
         return
