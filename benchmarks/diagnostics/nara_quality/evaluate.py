@@ -4,6 +4,9 @@ No source text is copied into the report. Outputs use ignored NARA quality stora
 """
 
 import argparse
+from collections import Counter
+import csv
+import inspect
 import json
 import os
 from pathlib import Path
@@ -83,12 +86,99 @@ def evaluate(root, extraction_path, registry):
             "inputs_unchanged": True, "pages": rows, "api": api}
 
 
+def audit_collection(root, collection_path, registry):
+    """Recheck stored diagnostics and compare collected API text to eligible refs."""
+    collection = json.loads(collection_path.read_bytes())
+    pilot = root / "derived/bluebook-pilot"
+    originals = [p for folder in (root / "raw/nara/api", root / "manual-transcriptions", registry.parent)
+                 for p in folder.rglob("*") if p.is_file()]
+    originals += [collection_path, pilot / "pilot-page-map.csv"]
+    originals += list(pilot.glob("*/manifest.json")) + list((pilot / "source-verification").glob("*.json"))
+    before = {p: n.sha_file(p) for p in originals}
+    pages, inventory = benchmark.eligible_pairs(root / "manual-transcriptions", registry.parent,
+                                               registry, root / "raw/nara/597821", pilot)
+    references = {(p["case_naid"], p["object_id"]): (p, benchmark.load_reference(registry, p, True))
+                  for p in pages}
+    with (pilot / "pilot-page-map.csv").open(newline="") as stream:
+        page_map = list(csv.DictReader(stream))
+    assert n.sha_file(pilot / "pilot-page-map.csv") == collection["page_map_sha256"]
+    rows = []
+    for case in collection["cases"]:
+        manifest_path = Path(case["manifest_path"])
+        assert n.sha_file(manifest_path) == case["manifest_sha256"]
+        manifest = json.loads(manifest_path.read_bytes())
+        for item in case["pages"]:
+            identity = (case["case_naid"], item["object_id"])
+            local = [p for p in manifest["identity"]["case"]["pages"]
+                     if p["nara_object"]["objectId"] == identity[1]]
+            assert len(local) == 1 and local[0]["case_naid"] == identity[0]
+            local = local[0]
+            assert local["pdf_page_number"] == item["local_pdf_page_number"]
+            matches = [r for r in page_map if (r["case_id"], r["object_id"]) == identity]
+            assert len(matches) == 1 and int(matches[0]["page_num"]) == local["pdf_page_number"]
+            assert matches[0]["source_file"] == local["nara_object"]["objectFilename"]
+            jpg = root / "raw/nara/597821" / local["local_path"]
+            assert n.sha_file(jpg) == local["sha256"] == item["original_jpg_sha256"]
+            before[jpg] = local["sha256"]
+            proof = benchmark.verify_page(root / "raw/nara/597821", local, pilot / "source-verification", False)
+            assert proof in manifest["source_verification"]
+            normalized_path = Path(item["extraction_path"])
+            assert n.sha_file(normalized_path) == item["extraction_sha256"]
+            normalized = json.loads(normalized_path.read_bytes())
+            sources = normalized["sources"]
+            assert normalized == n.extract(Path(sources[0]["artifact_path"]), Path(sources[1]["artifact_path"]))
+            transcription = normalized["records"][0]
+            assert (transcription["case_naid"], transcription["object_id"]) == identity
+            assert transcription["verification_status"] == "unverified"
+            assert n.digest(transcription["text"].encode()) == item["text_sha256"]
+            score_path = Path(item["score_path"])
+            saved = json.loads(score_path.read_bytes())
+            assert saved["source"]["content_sha256"] == item["extraction_sha256"]
+            quality = n.assess(transcription["text"])
+            assert quality["thresholds"] == n.DEFAULT_THRESHOLDS
+            assert all(saved["results"][0][k] == v for k, v in quality.items())
+            before[normalized_path], before[score_path] = n.sha_file(normalized_path), n.sha_file(score_path)
+            row = {"case_naid": identity[0], "object_id": identity[1],
+                   "local_pdf_page_number": item["local_pdf_page_number"], "verification_status": "unverified",
+                   "extraction_path": str(normalized_path), "extraction_sha256": item["extraction_sha256"],
+                   "score_path": str(score_path), "score_sha256": before[score_path],
+                   "jpg_path": str(jpg), "jpg_sha256": local["sha256"], "quality": quality}
+            if identity in references:
+                page, (reference, attestation) = references[identity]
+                row.update(reference_id=page["id"], reference_sha256=attestation["text_sha256"],
+                           comparison=compare(transcription["text"], reference))
+            rows.append(row)
+    assert len(rows) == len({(r["case_naid"], r["object_id"]) for r in rows}) == 45
+    assert sum("comparison" in r for r in rows) == len(pages) == 5
+    assert before == {p: n.sha_file(p) for p in before}
+    return {"experiment": "nara-45-page-scoring-audit-v1", "diagnostic_only": True,
+            "collection_path": str(collection_path), "collection_sha256": n.sha_file(collection_path),
+            "registry_sha256": n.sha_file(registry), "inventory": inventory,
+            "categories": dict(Counter(r["quality"]["classification"] for r in rows)),
+            "triggered_rules": dict(Counter(reason for r in rows for reason in r["quality"]["reasons"])),
+            "numerical_ranges": {key: {"min": min(r["quality"]["counts"][key] for r in rows),
+                                       "max": max(r["quality"]["counts"][key] for r in rows),
+                                       "sum": sum(r["quality"]["counts"][key] for r in rows)}
+                                 for key in rows[0]["quality"]["counts"]},
+            "thresholds": n.DEFAULT_THRESHOLDS, "assessment_sha256": n.digest(inspect.getsource(n.assess).encode()),
+            "metrics_code_sha256": n.sha_file(Path(benchmark.__file__)),
+            "report_code_sha256": n.sha_file(Path(__file__)), "inputs_unchanged": True, "pages": rows}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", type=Path, default=Path("data"))
-    parser.add_argument("--extraction", type=Path, required=True)
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--extraction", type=Path)
+    inputs.add_argument("--collection", type=Path, help="audit the existing 45-page collection offline")
     parser.add_argument("--registry", type=Path, required=True)
     args = parser.parse_args()
+    if args.collection:
+        result = audit_collection(args.data_root, args.collection, args.registry)
+        path = n.save_derived(args.data_root, "quality", result)
+        print(json.dumps({"report": str(path), **{k: result[k] for k in
+                         ("categories", "triggered_rules", "numerical_ranges", "inventory")}}, indent=2))
+        return
     result = evaluate(args.data_root, args.extraction, args.registry)
     path = n.save_derived(args.data_root, "quality", result)
     print(json.dumps({"report": str(path), "inventory": result["inventory"]}, indent=2))

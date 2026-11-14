@@ -416,3 +416,12 @@ derived artifact. Before/after hashes confirmed original JPGs, pilot PDFs,
 manifests/maps/proofs, existing raw acquisitions, OCR inputs and human
 references/registry were unchanged. No database ingestion, embeddings, image
 replacement or model execution occurred.
+
+## Scoring frozen as diagnostics — 2026-11-14
+
+The [final 45-page scoring audit](nara-ocr-scoring-audit-20261114.md) rechecked all
+stored diagnostics, compared the five eligible API/reference pairs, and visually
+spot-checked six original scans. Rules and default thresholds are unchanged.
+New score outputs explicitly declare `diagnostic_only: true`; all categories
+preserve transcription `unverified` status and do not trigger models or ingestion
+rejection. The audit records the scorer's limits before retrieval work begins.

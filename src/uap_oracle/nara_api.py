@@ -270,6 +270,7 @@ def extract(path, records_path=None):
 
 
 def assess(text, thresholds=None):
+    """Diagnostic rules only: no accuracy attestation or processing decision."""
     if thresholds is not None and not isinstance(thresholds, dict):
         raise ValueError("quality thresholds must be a JSON object")
     limits = {**DEFAULT_THRESHOLDS, **(thresholds or {})}
@@ -338,7 +339,8 @@ def run(args):
             records = value.get("records")
             if not isinstance(records, list) or any(not isinstance(row, dict) for row in records):
                 raise ValueError("normalized extraction records must be an array of objects")
-        result = {"version": VERSION, "source": provenance(args.input), "results": []}
+        result = {"version": VERSION, "diagnostic_only": True,
+                  "source": provenance(args.input), "results": []}
         for row in records:
             quality = assess(row["text"], thresholds) if isinstance(row.get("text"), str) else {
                 "classification": "needs_review", "reasons": ["missing_text"], "counts": None}

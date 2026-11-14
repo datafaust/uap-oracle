@@ -380,3 +380,33 @@ def test_usable_diagnostic_does_not_verify_transcription(acquired_ocr, tmp_path)
     assert result['results'][0]['classification'] == 'likely_usable'
     assert output.read_bytes() == before
     assert json.loads(before)['records'][0]['verification_status'] == 'unverified'
+
+
+@pytest.mark.parametrize('text,category', [
+    ('Readable source text about a reported light above the horizon. ' * 3, 'likely_usable'),
+    ('short report', 'needs_review'), ('@#$%' * 30, 'likely_failure')])
+def test_scoring_categories_are_diagnostic_and_never_reject_or_verify(
+        acquired_ocr, tmp_path, monkeypatch, capsys, text, category):
+    import sys
+    from uap_oracle import cli, db
+    from uap_oracle.generation import OllamaProvider
+    path, rewrite = acquired_ocr
+    payload = json.loads(path.read_bytes())
+    payload['digitalObjects'][0]['extractedText'] = text
+    rewrite(payload)
+    output = n.save_derived(tmp_path, '', n.extract(path))
+    before = output.read_bytes()
+    monkeypatch.setattr(db, 'connect', Mock(side_effect=AssertionError('database forbidden')))
+    monkeypatch.setattr(OllamaProvider, 'generate', Mock(side_effect=AssertionError('model forbidden')))
+    monkeypatch.setattr(sys, 'argv', ['uap', 'nara', 'score', '--input', str(output), '--data-root', str(tmp_path)])
+    cli.main()  # Even likely_failure is a successful diagnostic, not a rejection.
+    result = json.loads(capsys.readouterr().out)
+    assert result['diagnostic_only'] is True
+    assert result['results'][0]['classification'] == category
+    assert output.read_bytes() == before
+    assert json.loads(before)['records'][0]['verification_status'] == 'unverified'
+
+
+def test_frozen_diagnostic_thresholds():
+    assert n.DEFAULT_THRESHOLDS == {'min_characters': 80, 'symbol_ratio': 0.20,
+                                   'suspicious_count': 3, 'broken_words': 3, 'repeated_artifacts': 3}
