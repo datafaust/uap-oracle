@@ -4,7 +4,7 @@ Three independent, file-only commands; no database, indexing, model calls, sourc
 image downloads or automatic OCR backfills. Continue development on
 `feature/nara-api-ocr-pipeline`. Authenticated record-search requests have now
 been validated on two existing cases; extracted-OCR retrieval has been verified
-for one case/object. The real transcription parser is not yet implemented.
+for one case/object, with an offline extraction adapter for the verified schema.
 
 ## Offline use
 
@@ -92,10 +92,10 @@ The guide illustrates `contributions/?targetNaId=...` for finding
 contributions; object filtering and community transcription retrieval/selection
 remain provisional. The contribution route/schema has not been validated live.
 Record search and the single-object extracted-text response have been inspected;
-the extracted-text parser remains synthetic-only.
+the extracted-text adapter now supports the inspected real schema.
 Requests are single responses, without pagination or bulk acquisition.
 
-`parse_transcription()` currently accepts only the project-owned
+The synthetic adapter `parse_transcription()` accepts only the project-owned
 `uap-synthetic-transcription-v1` discriminator. Its `text_source` is explicitly
 one of `nara_extracted_ocr`, `nara_community_transcription`, or
 `local_reference_transcription`, matching existing Blue Book source labels.
@@ -103,7 +103,8 @@ These labels on synthetic fixtures do not attest that NARA supplied the text.
 The result is marked `synthetic_unverified`. No correction, stripping, preamble
 removal, or image-review attestation is applied. Optional record enrichment joins
 only by exact case and original object IDs; ambiguous/missing matches fail.
-Unrecognized text schemas yield a persisted `unsupported_schema` result and
+The real extracted-OCR adapter is described below. Unrecognized text schemas
+yield a persisted `unsupported_schema` result and
 CLI exit status 1, with no guessed text. Scoring rejects unsupported extraction.
 
 ## First authenticated test and adapter update
@@ -273,10 +274,58 @@ a5eb0891baabdb8b0475b7442270cad86e39410bfc0a800c4d6be05f6637eddf
 ```
 
 Verification checked stored bytes against the acquisition hash, HTTP status,
-live mode, case/object identities and the single-object count. The existing
-synthetic-only `parse_transcription()` correctly rejects this real payload as
+live mode, case/object identities and the single-object count. At verification time, the
+synthetic-only `parse_transcription()` correctly rejected this real payload as
 `unsupported_schema`; it was deliberately left unchanged. No production code or
 tests were changed, and no quality assessment, database/embedding write, source
 image download or ingestion was performed. No broader schema support is claimed.
 The next adapter change can use this inspected structure while retaining strict
 identity checks and verbatim text, but is outside this verification task.
+
+
+## Offline verified-OCR adapter — 2026-11-14
+
+`uap nara extract --input OCR_RESPONSE_PATH --records RECORD_RESPONSE_PATH`
+now accepts the saved real OCR response and its adjacent `.acquisition.json`.
+The optional record-search response enriches title, filename and URL by exact
+case/object IDs. Without it those fields remain null. No credential is needed.
+
+`parse_extracted_ocr()` checks the response case against the acquisition case
+and endpoint, checks the acquisition object ID against its request parameters,
+and selects that object by ID from the entire `digitalObjects` array. Duplicate
+IDs or an absent requested object fail explicitly; array order is irrelevant.
+The sidecar's content hash is verified by the existing provenance utility.
+The normalized source is `nara_extracted_ocr`; text is preserved character for
+character. `sources` retains raw paths, content hashes and acquisition metadata;
+`adapter_version: nara-extracted-text-v1` identifies the parser. Response
+`page`/`limit`/`total` are retained separately as `response_metadata` and never
+used as viewer or PDF page numbers.
+
+Results distinguish `missing_text` (absent, null, empty or whitespace-only text,
+with its original value retained), `unsupported_schema` (invalid structure/type),
+and `identity_mismatch` (missing acquisition, conflicting request/response IDs,
+wrong endpoint, duplicate IDs or inconsistent record enrichment). These results
+are saved under the existing derived path and produce CLI exit status 1.
+Successful extraction returns `ok`; it does not attest transcription accuracy.
+
+Executed entirely offline on the saved 784-byte response with the API key absent:
+**641 characters**, text SHA-256
+`a5eb0891baabdb8b0475b7442270cad86e39410bfc0a800c4d6be05f6637eddf`, matching
+the acquired string exactly. The normalized result is
+`data/derived/nara-api/ec371e3f7e7f8562398e36f582c3563a8125c9faa3120b2b695817edbc1411f6.json`.
+
+The existing `resolve_page(..., object_id="28929107")` verifier confirmed case
+28929106, original filename `0500.jpg`, local derived-PDF page 1 and the original
+JPG hash `b218f9256f305076dd3bf2eb446402b692a6b6dcb241ab27951d1ad8fafa8d0a`.
+Viewer page 1 came from the saved operator-confirmed registry mapping, not API
+pagination. The verifier checked the pilot manifest, CSV, source proof and PDF
+image. Live record metadata has a newer URL than the pilot; its remote image
+bytes were not fetched or newly verified. No page number is inferred or added
+to normalized output by this adapter.
+
+Checks: **56 focused tests passed** (`pytest -q tests/test_nara_api.py`), including
+synthetic/real adapters, later-array object selection, exact text, missing text,
+identity/schema errors, hash tampering and offline CLI behavior. Hash comparisons
+confirmed the selected raw responses/sidecars, human reference/registry, pilot
+manifest/CSV, original JPG and derived PDF were unchanged. No API calls, scoring,
+database writes, embeddings or OCR model execution were performed.

@@ -165,6 +165,47 @@ def parse_transcription(payload):
     return payload
 
 
+class IdentityMismatch(ValueError):
+    pass
+
+
+def parse_extracted_ocr(payload, acquisition):
+    """Verified direct response; select by acquired object ID, never array order."""
+    if not isinstance(payload, dict) or not isinstance(payload.get("digitalObjects"), list):
+        raise ValueError("expected extracted-text digitalObjects array")
+    case = identifier(payload.get("naId"))
+    for field in ("page", "limit", "total"):
+        if type(payload.get(field)) is not int or payload[field] < (0 if field == "total" else 1):
+            raise ValueError("invalid extracted-text response metadata")
+    if not acquisition:
+        raise IdentityMismatch("extracted OCR requires acquisition metadata")
+    try:
+        requested = identifier(acquisition.get("object_id"))
+    except ValueError:
+        raise IdentityMismatch("acquisition object ID missing or invalid") from None
+    if (str(acquisition.get("case_naid")) != case
+            or acquisition.get("endpoint") != f"extractedText/{case}"
+            or not isinstance(acquisition.get("parameters"), dict)
+            or str(acquisition["parameters"].get("objectId")) != requested):
+        raise IdentityMismatch("response case or acquisition request identity differs")
+    objects = {}
+    for obj in payload["digitalObjects"]:
+        if not isinstance(obj, dict):
+            raise ValueError("invalid extracted-text digital object")
+        object_id = identifier(obj.get("objectId"))
+        if object_id in objects:
+            raise IdentityMismatch("duplicate response object ID")
+        objects[object_id] = obj
+    if requested not in objects:
+        raise IdentityMismatch("requested object absent from response")
+    text = objects[requested].get("extractedText")
+    if text is not None and not isinstance(text, str):
+        raise ValueError("extractedText must be a string or null")
+    return {"case_naid": case, "object_id": requested, "text": text,
+            "text_source": "nara_extracted_ocr",
+            "status": "ok" if text is not None and text.strip() else "missing_text"}
+
+
 def provenance(path):
     result = {"artifact_path": str(path.resolve()), "content_sha256": sha_file(path)}
     sidecar = path.with_suffix(".acquisition.json")
@@ -179,6 +220,7 @@ def provenance(path):
 def extract(path, records_path=None):
     payload = json.loads(path.read_bytes())
     sources = [provenance(path)]
+    details = {}
     try:
         if isinstance(payload, dict) and "body" in payload and isinstance(payload.get("body"), dict) and "hits" in payload["body"]:
             records = parse_records(payload)
@@ -191,28 +233,38 @@ def extract(path, records_path=None):
                                  "original_jpg_url": obj.get("objectUrl"), "text": None,
                                  "text_source": None, "status": "metadata_only"})
         else:
-            text = parse_transcription(payload)
+            real_ocr = isinstance(payload, dict) and "digitalObjects" in payload
+            if real_ocr:
+                text = parse_extracted_ocr(payload, sources[0].get("acquisition"))
+                details = {"adapter_version": "nara-extracted-text-v1",
+                           "response_metadata": {k: payload[k] for k in ("page", "limit", "total")}}
+            else:
+                text = parse_transcription(payload)
             record, obj = {}, {}
             if records_path:
                 sources.append(provenance(records_path))
                 matches = [r for r in parse_records(json.loads(records_path.read_bytes()))
                            if str(r["naId"]) == str(text["case_naid"])]
                 if len(matches) != 1:
-                    raise ValueError("case metadata missing/ambiguous")
+                    raise (IdentityMismatch if real_ocr else ValueError)("case metadata missing/ambiguous")
                 record = matches[0]
                 objects = [o for o in record.get("digitalObjects", [])
                            if str(o.get("objectId")) == str(text["object_id"])]
                 if len(objects) != 1:
-                    raise ValueError("object metadata missing/ambiguous")
+                    raise (IdentityMismatch if real_ocr else ValueError)("object metadata missing/ambiguous")
                 obj = objects[0]
             rows = [{"case_naid": str(text["case_naid"]), "object_id": str(text["object_id"]),
                      "title": record.get("title"), "original_jpg_filename": obj.get("objectFilename"),
                      "original_jpg_url": obj.get("objectUrl"), "text": text["text"],
-                     "text_source": text["text_source"], "status": "synthetic_unverified"}]
-        return {"version": VERSION, "status": "ok", "sources": sources, "records": rows,
+                     "text_source": text["text_source"],
+                     "status": text["status"] if real_ocr else "synthetic_unverified"}]
+        status = "missing_text" if any(r["status"] == "missing_text" for r in rows) else "ok"
+        return {"version": VERSION, "status": status, "sources": sources, "records": rows, **details,
                 "mapping_status": "object_identity_only_no_viewer_or_pdf_order_inferred"}
     except ValueError as exc:
-        return {"version": VERSION, "status": "unsupported_schema", "reason": str(exc),
+        return {"version": VERSION,
+                "status": "identity_mismatch" if isinstance(exc, IdentityMismatch) else "unsupported_schema",
+                "reason": str(exc),
                 "sources": sources, "records": []}
 
 

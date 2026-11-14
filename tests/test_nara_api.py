@@ -220,3 +220,145 @@ def test_retry_recovery_and_invalid_json(tmp_path, monkeypatch):
     with pytest.raises(ValueError):
         n.fetch(tmp_path, "records", "123")
     assert list(tmp_path.iterdir()) == []
+
+
+@pytest.fixture
+def acquired_ocr(tmp_path, monkeypatch):
+    monkeypatch.delenv("NARA_API_KEY", raising=False)
+    monkeypatch.setattr(n, "request_json", Mock(side_effect=AssertionError("network forbidden")))
+    result = n.fetch(tmp_path, "extracted-text", "28929106", "28929107", FIXTURES / "ocr-real-schema.json")
+    path = Path(result["artifact_path"])
+    def rewrite(payload=None, changes=None):
+        if payload is not None:
+            path.write_bytes(n.encoded(payload))
+        sidecar = path.with_suffix(".acquisition.json")
+        acquisition = json.loads(sidecar.read_bytes())
+        acquisition["content_sha256"] = n.sha_file(path)
+        acquisition.update(changes or {})
+        sidecar.write_bytes(n.encoded(acquisition))
+    return path, rewrite
+
+
+def test_real_ocr_verbatim_identity_and_provenance(acquired_ocr):
+    path, _ = acquired_ocr
+    before = {p: p.read_bytes() for p in path.parent.iterdir()}
+    result = n.extract(path, FIXTURES / "records.json")
+    row = result["records"][0]
+    assert result["status"] == "ok" and row["status"] == "ok"
+    assert row["case_naid"] == "28929106" and row["object_id"] == "28929107"
+    assert row["text"] == json.loads(path.read_bytes())["digitalObjects"][0]["extractedText"]
+    assert row["text"].startswith("\n") and row["text"].endswith("\n ")
+    assert row["text_source"] == "nara_extracted_ocr"
+    assert row["original_jpg_filename"] == "synthetic.jpg"
+    assert result["adapter_version"] == "nara-extracted-text-v1"
+    assert result["response_metadata"] == {"page": 1, "limit": 1, "total": 1}
+    assert result["sources"][0]["content_sha256"] == n.sha_file(path)
+    assert result["sources"][0]["acquisition"]["content_sha256"] == n.sha_file(path)
+    assert "pdf_page_number" not in row and "viewer_page" not in row
+    assert before == {p: p.read_bytes() for p in path.parent.iterdir()}
+
+
+def test_real_ocr_selects_requested_object_after_other_objects(acquired_ocr):
+    path, rewrite = acquired_ocr
+    payload = json.loads(path.read_bytes())
+    target = payload["digitalObjects"][0]
+    payload["digitalObjects"] = [{"objectId": "28929108", "extractedText": "Other page"}, target]
+    payload["limit"] = payload["total"] = 2
+    rewrite(payload)
+    result = n.extract(path)
+    assert result["status"] == "ok" and len(result["records"]) == 1
+    assert result["records"][0]["text"] == target["extractedText"]
+    assert result["records"][0]["title"] is None
+
+
+@pytest.mark.parametrize("text", [None, "", " \r\n\t", "absent"])
+def test_real_ocr_missing_text_preserves_original(acquired_ocr, text):
+    path, rewrite = acquired_ocr
+    payload = json.loads(path.read_bytes())
+    if text == "absent":
+        payload["digitalObjects"][0].pop("extractedText")
+    else:
+        payload["digitalObjects"][0]["extractedText"] = text
+    rewrite(payload)
+    result = n.extract(path)
+    assert result["status"] == "missing_text"
+    assert result["records"][0]["status"] == "missing_text"
+    assert result["records"][0]["text"] == (None if text == "absent" else text)
+    assert result["sources"][0]["acquisition"]["object_id"] == "28929107"
+
+
+@pytest.mark.parametrize("changes", [
+    {"case_naid": "123"}, {"object_id": "123"}, {"object_id": None},
+    {"endpoint": "contributions/"}, {"parameters": {"objectId": "123"}},
+    {"parameters": {}}, {"parameters": None}])
+def test_real_ocr_acquisition_identity_mismatch(acquired_ocr, changes):
+    path, rewrite = acquired_ocr
+    rewrite(changes=changes)
+    result = n.extract(path)
+    assert result["status"] == "identity_mismatch" and result["records"] == []
+
+
+@pytest.mark.parametrize("change", ["case", "object", "duplicate", "empty"])
+def test_real_ocr_response_identity_mismatch(acquired_ocr, change):
+    path, rewrite = acquired_ocr
+    payload = json.loads(path.read_bytes())
+    if change == "case":
+        payload["naId"] = "123"
+    elif change == "object":
+        payload["digitalObjects"][0]["objectId"] = "123"
+    elif change == "duplicate":
+        payload["digitalObjects"] *= 2
+    else:
+        payload["digitalObjects"] = []
+    rewrite(payload)
+    assert n.extract(path)["status"] == "identity_mismatch"
+
+
+def test_real_ocr_requires_acquisition_and_rejects_hash_tampering(acquired_ocr):
+    path, _ = acquired_ocr
+    sidecar = path.with_suffix(".acquisition.json")
+    metadata = sidecar.read_bytes()
+    sidecar.unlink()
+    assert n.extract(path)["status"] == "identity_mismatch"
+    sidecar.write_bytes(metadata)
+    path.write_bytes(path.read_bytes() + b"\n")
+    with pytest.raises(ValueError, match="hash mismatch"):
+        n.extract(path)
+
+
+@pytest.mark.parametrize("field,value", [("digitalObjects", {}), ("digitalObjects", [None]),
+                                        ("page", "1"), ("total", -1)])
+def test_real_ocr_unsupported_envelope(acquired_ocr, field, value):
+    path, rewrite = acquired_ocr
+    payload = json.loads(path.read_bytes())
+    payload[field] = value
+    rewrite(payload)
+    assert n.extract(path)["status"] == "unsupported_schema"
+
+
+def test_real_ocr_unsupported_text_and_metadata_mismatch(acquired_ocr):
+    path, rewrite = acquired_ocr
+    payload = json.loads(path.read_bytes())
+    payload["digitalObjects"][0]["extractedText"] = {"unverified": "shape"}
+    rewrite(payload)
+    assert n.extract(path)["status"] == "unsupported_schema"
+    payload["digitalObjects"][0]["extractedText"] = "text"
+    payload["naId"] = "123"
+    rewrite(payload, {"case_naid": "123", "endpoint": "extractedText/123"})
+    assert n.extract(path, FIXTURES / "records.json")["status"] == "identity_mismatch"
+
+
+def test_real_ocr_cli_offline_and_failure_exit(acquired_ocr, tmp_path, monkeypatch, capsys):
+    import sys
+    from uap_oracle import cli, db
+    path, rewrite = acquired_ocr
+    monkeypatch.setattr(db, "connect", Mock(side_effect=AssertionError("database forbidden")))
+    monkeypatch.setattr(sys, "argv", ["uap", "nara", "extract", "--input", str(path), "--data-root", str(tmp_path)])
+    cli.main()
+    result = json.loads(capsys.readouterr().out)
+    assert json.loads(Path(result["output"]).read_bytes())["status"] == "ok"
+    rewrite(changes={"object_id": "123"})
+    with pytest.raises(SystemExit) as exc:
+        cli.main()
+    assert exc.value.code == 1
+    assert json.loads(capsys.readouterr().out)["status"] == "identity_mismatch"

@@ -65,7 +65,7 @@ def main():
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
         print(json.dumps(result, indent=2))
-        if result.get("status") == "unsupported_schema":
+        if result.get("status") in ("unsupported_schema", "identity_mismatch", "missing_text"):
             raise SystemExit(1)
         return
     if args.command == "manual-transcriptions":
