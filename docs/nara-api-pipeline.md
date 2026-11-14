@@ -329,3 +329,13 @@ identity/schema errors, hash tampering and offline CLI behavior. Hash comparison
 confirmed the selected raw responses/sidecars, human reference/registry, pilot
 manifest/CSV, original JPG and derived PDF were unchanged. No API calls, scoring,
 database writes, embeddings or OCR model execution were performed.
+
+## Human-reference quality evaluation — 2026-11-14
+
+The unchanged scorer labels the API transcription and all five eligible benchmark
+OCR pages `likely_usable`, with no reasons, despite three benchmark pages having
+24.75–36.79% order-independent word error. One additional matched reference is
+excluded by existing annotation checks. See the [per-page measurements,
+diagnostics and offline reproduction](nara-ocr-quality-evaluation-20261114.md).
+The current heuristic should not be the sole gate for selective Qwen review;
+no heuristic or threshold was changed and no model was run.
