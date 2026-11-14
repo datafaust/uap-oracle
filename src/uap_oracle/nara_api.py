@@ -257,6 +257,7 @@ def extract(path, records_path=None):
                      "title": record.get("title"), "original_jpg_filename": obj.get("objectFilename"),
                      "original_jpg_url": obj.get("objectUrl"), "text": text["text"],
                      "text_source": text["text_source"],
+                     "verification_status": "unverified",
                      "status": text["status"] if real_ocr else "synthetic_unverified"}]
         status = "missing_text" if any(r["status"] == "missing_text" for r in rows) else "ok"
         return {"version": VERSION, "status": status, "sources": sources, "records": rows, **details,

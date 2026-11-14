@@ -3,8 +3,9 @@
 Three independent, file-only commands; no database, indexing, model calls, source
 image downloads or automatic OCR backfills. Continue development on
 `feature/nara-api-ocr-pipeline`. Authenticated record-search requests have now
-been validated on two existing cases; extracted-OCR retrieval has been verified
-for one case/object, with an offline extraction adapter for the verified schema.
+been validated for the five existing pilot cases; 45 object-level OCR responses
+are collected and extracted. All normalized transcriptions are explicitly
+`unverified`; extraction success does not establish OCR accuracy.
 
 ## Offline use
 
@@ -339,3 +340,79 @@ excluded by existing annotation checks. See the [per-page measurements,
 diagnostics and offline reproduction](nara-ocr-quality-evaluation-20261114.md).
 The current heuristic should not be the sole gate for selective Qwen review;
 no heuristic or threshold was changed and no model was run.
+
+
+## Five-case unverified OCR collection — 2026-11-14
+
+Collected only the cases selected by `config/bluebook-pilot.json`. Their local
+pilot manifests and `pilot-page-map.csv` identify **45 original object IDs**.
+The manifests have no recorded case issues. Local JPG hashes, cached source
+proofs, case IDs, filenames and PDF-page/object mappings were checked before
+acquisition. The exact record-search responses contain the same object sets and
+filenames. No viewer order was inferred from PDF order.
+
+| Case NAID | Original object IDs (inclusive) | Target pages | New OCR requests | OCR extracted | Missing text | Errors |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 28929106 | 28929107–28929111 | 5 | 4 | 5 | 0 | 0 |
+| 28930727 | 28930728–28930741 | 14 | 14 | 14 | 0 | 0 |
+| 28938318 | 28938319–28938320 | 2 | 2 | 2 | 0 | 0 |
+| 28974949 | 28974950–28974963 | 14 | 14 | 14 | 0 | 0 |
+| 29000814 | 29000815–29000824 | 10 | 10 | 10 | 0 | 0 |
+| **Total** | | **45** | **44** | **45** | **0** | **0** |
+
+The bounded operator run used the existing commands sequentially:
+
+```bash
+uap nara fetch --case-naid CASE_NAID
+uap nara fetch --kind extracted-text --case-naid CASE_NAID --object-id OBJECT_ID
+uap nara extract --input OCR_RESPONSE_PATH --records RECORD_RESPONSE_PATH
+uap nara score --input NORMALIZED_OUTPUT_PATH
+```
+
+Before fetching, the run checked existing acquisition sidecars for an exact
+endpoint/parameter/case/object match, live mode, HTTP 200 and matching content
+hash. It reused two stored exact case responses and the stored OCR for
+28929107; cached responses were not refreshed. The remaining **47 fetch commands**
+produced three new record and 44 new OCR acquisitions, all HTTP 200. New fetches
+were sequential with a one-second pause after each completed command; the
+existing client retains its 30-second timeout and bounded retries. These are
+command/acquisition counts, not separately instrumented HTTP-attempt counts.
+No pagination, discovery outside the selected objects or background collection
+was added. Existing raw files were retained unchanged.
+
+All 45 extract commands preserved text exactly and retained acquisition hashes,
+case/object identity and record metadata. Each normalized transcription now has
+`verification_status: "unverified"`, separately from extraction `status: "ok"`.
+Re-extracting the previously saved page produced a new derived artifact; earlier
+immutable outputs were not overwritten. No transcription was promoted to human
+verified status. Newer API image URLs remain separate from earlier pilot URL
+proofs; their image bytes were not fetched or newly verified.
+
+All 45 diagnostic score commands completed with unchanged thresholds:
+**44 likely_usable, one needs_review, zero likely_failure**. Object 28930738
+(local pilot PDF page 11 of case 28930727) triggered `broken_words` with five
+matches. These labels do not establish transcription accuracy; all 45 records
+remain unverified, including those labeled usable. No Qwen work was triggered.
+
+The Git-ignored collection index is:
+
+```text
+data/derived/nara-api/02fe3c70895bd4488f62d5e7fea68dad87df4c59ca9e7096f9e971a2022d7683.json
+```
+
+It lists each object's raw acquisition, immutable hash, normalized-output
+path/hash, exact text hash, score path/diagnostics and existing local PDF mapping,
+plus manifest/selection/page-map hashes. It contains no copied OCR text. Raw
+responses/sidecars remain under `raw/nara/api/`; normalized outputs and diagnostic
+scores remain under `derived/nara-api/` and `derived/nara-api/quality/`, beneath
+the existing data root. The index is the explicit list of the current 45
+unverified outputs; earlier experiment outputs remain as historical versions.
+
+Checks: **57 focused tests passed** (`pytest -q tests/test_nara_api.py`), including
+an explicit check that a usable diagnostic cannot verify or alter a
+transcription. Post-run checks verified 45 unique object identities, exact text,
+raw/normalized/score hash links and Git-ignore coverage for every acquired and
+derived artifact. Before/after hashes confirmed original JPGs, pilot PDFs,
+manifests/maps/proofs, existing raw acquisitions, OCR inputs and human
+references/registry were unchanged. No database ingestion, embeddings, image
+replacement or model execution occurred.

@@ -124,6 +124,7 @@ def test_synthetic_sources_preserved(tmp_path, source):
     path.write_bytes(n.encoded(payload))
     result = n.extract(path)
     assert result["records"][0]["text_source"] == source
+    assert result["records"][0]["verification_status"] == "unverified"
     assert result["records"][0]["title"] is None
 
 
@@ -249,6 +250,7 @@ def test_real_ocr_verbatim_identity_and_provenance(acquired_ocr):
     assert row["text"] == json.loads(path.read_bytes())["digitalObjects"][0]["extractedText"]
     assert row["text"].startswith("\n") and row["text"].endswith("\n ")
     assert row["text_source"] == "nara_extracted_ocr"
+    assert row["verification_status"] == "unverified"
     assert row["original_jpg_filename"] == "synthetic.jpg"
     assert result["adapter_version"] == "nara-extracted-text-v1"
     assert result["response_metadata"] == {"page": 1, "limit": 1, "total": 1}
@@ -283,6 +285,7 @@ def test_real_ocr_missing_text_preserves_original(acquired_ocr, text):
     result = n.extract(path)
     assert result["status"] == "missing_text"
     assert result["records"][0]["status"] == "missing_text"
+    assert result["records"][0]["verification_status"] == "unverified"
     assert result["records"][0]["text"] == (None if text == "absent" else text)
     assert result["sources"][0]["acquisition"]["object_id"] == "28929107"
 
@@ -362,3 +365,18 @@ def test_real_ocr_cli_offline_and_failure_exit(acquired_ocr, tmp_path, monkeypat
         cli.main()
     assert exc.value.code == 1
     assert json.loads(capsys.readouterr().out)["status"] == "identity_mismatch"
+
+
+def test_usable_diagnostic_does_not_verify_transcription(acquired_ocr, tmp_path):
+    path, rewrite = acquired_ocr
+    payload = json.loads(path.read_bytes())
+    payload['digitalObjects'][0]['extractedText'] = 'The witness reported a light above the horizon. ' * 3
+    rewrite(payload)
+    extraction = n.extract(path)
+    output = n.save_derived(tmp_path, '', extraction)
+    before = output.read_bytes()
+    result = n.run(argparse.Namespace(nara_command='score', input=output, text_file=False,
+                                     thresholds=None, data_root=tmp_path))
+    assert result['results'][0]['classification'] == 'likely_usable'
+    assert output.read_bytes() == before
+    assert json.loads(before)['records'][0]['verification_status'] == 'unverified'
