@@ -1,0 +1,74 @@
+{
+  "dataset_id": "bluebook-ocr-pilot-smoke-v1",
+  "collection_id": "nara-597821-ocr-pilot",
+  "status": "draft_agent_reviewed_against_unverified_ocr",
+  "labels_complete": false,
+  "evidence_basis": "Exact quotes from unverified normalized NARA OCR. Known page checks, not recognition accuracy or held-out evaluation.",
+  "questions": [
+    {
+      "number": 1,
+      "question": "Which Delaware report describes a mayonnaise jar shaped object heading north?",
+      "known_supporting_sources": [
+        {
+          "filename": "28929106/28929107.derived.pdf",
+          "page": 1,
+          "evidence": [
+            "mayonnaise"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "question": "What was reported near Fairbanks Alaska in April 1948 about a silvery round flat object oscillating?",
+      "known_supporting_sources": [
+        {
+          "filename": "28930727/28930728.derived.pdf",
+          "page": 1,
+          "evidence": [
+            "Oscillated"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "question": "Which Ernest Harmon AFB report describes a flash and a hand burn near the runway?",
+      "known_supporting_sources": [
+        {
+          "filename": "28938318/28938319.derived.pdf",
+          "page": 1,
+          "evidence": [
+            "felt hand burn"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "question": "Which Oregon City report describes a bright circular light splitting into three objects with portholes?",
+      "known_supporting_sources": [
+        {
+          "filename": "28974949/28974950.derived.pdf",
+          "page": 1,
+          "evidence": [
+            "portholes"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "question": "Which Evanston report mentions advertising lights and a subsequent observation by Hynek?",
+      "known_supporting_sources": [
+        {
+          "filename": "29000814/29000815.derived.pdf",
+          "page": 1,
+          "evidence": [
+            "Hynek."
+          ]
+        }
+      ]
+    }
+  ]
+}
