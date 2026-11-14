@@ -61,7 +61,7 @@ def endpoint(kind, case, obj):
     if obj is not None:
         obj = identifier(obj)
     if kind == "records":
-        return "records/search", {"q": f"naId:{case}"}
+        return "records/search", {"naId_is": case}
     # Candidate endpoints: keep all unverified routing here.
     if kind == "extracted-text" and obj:
         return f"extractedText/{case}", {"objectId": obj}
@@ -81,7 +81,7 @@ def request_json(route, params, *, timeout=30, retries=2):
     if not key:
         raise ValueError("NARA_API_KEY is required for live retrieval; use --fixture offline")
     request = Request(BASE + route + "?" + urlencode(params),
-                      headers={"x-api-key": key, "Accept": "application/json"}, method="GET")
+                      headers={"x-api-key": key, "Content-Type": "application/json", "Accept": "application/json"}, method="GET")
     opener = build_opener(NoRedirect())
     for attempt in range(retries + 1):
         try:

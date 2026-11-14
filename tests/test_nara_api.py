@@ -64,9 +64,13 @@ def test_auth_and_live_request(monkeypatch):
     opener = Mock()
     opener.open.return_value = response
     monkeypatch.setattr(n, "build_opener", Mock(return_value=opener))
-    assert n.request_json("records/search", {"q": "naId:28929106"}) == (b'{}', 200)
+    route, params = n.endpoint("records", "28929106", None)
+    assert params == {"naId_is": "28929106"}
+    assert n.request_json(route, params) == (b'{}', 200)
     request = opener.open.call_args.args[0]
     assert request.get_header("X-api-key") == "test-secret"
+    assert request.get_header("Content-type") == "application/json"
+    assert request.full_url == n.BASE + "records/search?naId_is=28929106"
     assert request.method == "GET"
     assert opener.open.call_args.kwargs["timeout"] == 30
     assert n.NoRedirect().redirect_request(None, None, 302, None, None, "https://example.invalid") is None

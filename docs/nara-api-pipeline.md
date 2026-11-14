@@ -2,7 +2,8 @@
 
 Three independent, file-only commands; no database, indexing, model calls, source
 image downloads or automatic OCR backfills. Continue development on
-`feature/nara-api-ocr-pipeline`. No authenticated API call has been made.
+`feature/nara-api-ocr-pipeline`. Authenticated record-search requests have now
+been validated on two existing cases; OCR retrieval remains unverified.
 
 ## Offline use
 
@@ -86,7 +87,8 @@ Missing optional fields remain null; malformed structures are unsupported.
 `GET extractedText/{naId}?objectId=...` is a **candidate**, isolated in
 `endpoint()`. The guide illustrates `contributions/?targetNaId=...` for finding
 contributions; object filtering and community transcription retrieval/selection
-remain provisional. No live route or response schema has been validated here.
+remain provisional. Extracted-text and contribution routes/schemas have not
+been validated live; record search has (see the validation below).
 Requests are single responses, without pagination or bulk acquisition.
 
 `parse_transcription()` currently accepts only the project-owned
@@ -102,7 +104,7 @@ CLI exit status 1, with no guessed text. Scoring rejects unsupported extraction.
 
 ## First authenticated test and adapter update
 
-After the key arrives, set `NARA_API_KEY` securely in the invoking environment
+Set `NARA_API_KEY` securely in the invoking environment
 (do not commit it or pass it as a CLI argument), then:
 
 ```bash
@@ -110,7 +112,10 @@ uap nara fetch --case-naid 28929106
 uap nara fetch --kind extracted-text --case-naid 28929106 --object-id 28929107
 ```
 
-Search uses `q=naId:28929106`; confirm the exact returned record identity. Live
+Search uses `naId_is=28929106` for an exact identifier match. The earlier
+`q=naId:28929106` returned zero hits. The CLI reads the process environment;
+it does not automatically load `.env`. The live checks loaded only the key from
+that file without displaying it or executing shell content. Live
 fetch uses a 30-second per-attempt timeout and at most three attempts, with
 bounded exponential delays for network failures, 429 and selected 5xx errors.
 Authentication, missing routes and redirects fail immediately; redirects are
@@ -128,7 +133,7 @@ verbatim text. Route fixes belong in `endpoint()` and require no storage changes
 ## Authorization and limits
 
 The user reports that NARA approved the API key and authorized storage of API
-responses; the key has not yet been delivered. This scaffold relies on that
+responses; the key has since been received and tested. This scaffold relies on that
 reported authorization for local NARA response retention. No approval letter or
 additional terms were inspected. It does not imply permission for unrelated
 services/content, public redistribution of images or text, or downstream model
@@ -162,3 +167,32 @@ existing benchmark material, but also that they do not distinguish these OCR
 inputs from the references. It establishes no detection accuracy, calibrated
 confidence or CER/WER improvement. No new image review, transcription edits,
 source copies or model calls were performed.
+
+
+## Authenticated search validation — 2026-11-14
+
+Three requests, each HTTP 200, were made using both headers specified by NARA:
+`Content-Type: application/json` and `x-api-key`. Requests targeted existing local
+Blue Book cases; no image or OCR downloads were attempted.
+
+| Request parameters | Total hits | Identity check |
+| --- | ---: | --- |
+| `naId_is=28929106` | 1 | Case 28929106, five digital objects including 28929107 |
+| `q=28929106` | 2 | Includes case 28929106; keyword search is broader |
+| `naId_is=28938318` | 1 | Case 28938318, two digital objects |
+
+The case titles and object-ID sequences match the existing repaired catalog.
+This verifies metadata identities, not remote image bytes or Catalog viewer
+order. Earlier `q=naId:28929106` returned zero hits (2026-11-13), so exact lookups
+now use `naId_is`. NARA's own [single-record download example](https://github.com/usnationalarchives/Catalog-API/blob/master/bulk-download-scripts/scripts/DownloadObjects_NoPDF_SingleRecord.py)
+also uses this parameter. No downloading behavior from that script was run.
+
+Original successful responses and parameter-specific acquisition sidecars are
+retained under `data/raw/nara/api/records/`; the failed-search response was kept
+as well. SHA-256 values for the two exact requests:
+
+- 28929106: `dff937b9dcfdff92e2dff7affff09f77c1fe2a60e6e6a1c0cd2a59d8baa34c30`
+- 28938318: `f2ee4a927b28df473268bbccdfe2d7573a952780f4a4670c7c858e665606f783`
+
+Credentials and raw responses remain outside Git. No database, ingestion or
+production OCR changes were made.
