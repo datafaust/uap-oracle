@@ -3,7 +3,8 @@
 Three independent, file-only commands; no database, indexing, model calls, source
 image downloads or automatic OCR backfills. Continue development on
 `feature/nara-api-ocr-pipeline`. Authenticated record-search requests have now
-been validated on two existing cases; OCR retrieval remains unverified.
+been validated on two existing cases; extracted-OCR retrieval has been verified
+for one case/object. The real transcription parser is not yet implemented.
 
 ## Offline use
 
@@ -84,11 +85,14 @@ reduced **synthetic** record using that structure, not a captured Blue Book API
 response. Search extraction returns metadata-only rows with null text/source.
 Missing optional fields remain null; malformed structures are unsupported.
 
-`GET extractedText/{naId}?objectId=...` is a **candidate**, isolated in
-`endpoint()`. The guide illustrates `contributions/?targetNaId=...` for finding
+`GET extractedText/{naId}?objectId=...` is isolated in `endpoint()` and has now
+returned an authentic OCR response for case `28929106`, object `28929107`
+(see the verification below). Other objects and pagination remain untested.
+The guide illustrates `contributions/?targetNaId=...` for finding
 contributions; object filtering and community transcription retrieval/selection
-remain provisional. Extracted-text and contribution routes/schemas have not
-been validated live; record search has (see the validation below).
+remain provisional. The contribution route/schema has not been validated live.
+Record search and the single-object extracted-text response have been inspected;
+the extracted-text parser remains synthetic-only.
 Requests are single responses, without pagination or bulk acquisition.
 
 `parse_transcription()` currently accepts only the project-owned
@@ -196,3 +200,83 @@ as well. SHA-256 values for the two exact requests:
 
 Credentials and raw responses remain outside Git. No database, ingestion or
 production OCR changes were made.
+
+
+## Single-object extracted-OCR verification — 2026-11-14
+
+Exactly one authenticated, read-only GET was made, with a 30-second timeout,
+redirects blocked and no retry or alternate route:
+
+```text
+https://catalog.archives.gov/api/v2/extractedText/28929106?objectId=28929107
+```
+
+The key was loaded from the existing local `.env` without printing it or
+executing its contents. Both NARA-requested headers were supplied. The response
+was **HTTP 200**, `Content-Type: application/json; charset=utf-8`, **784 bytes**.
+It is a direct JSON object, not the record-search `body.hits` envelope:
+
+```json
+{
+  "naId": "28929106",
+  "page": 1,
+  "limit": 1,
+  "total": 1,
+  "digitalObjects": [
+    {
+      "extractedText": "<verbatim OCR text omitted from this structural illustration>",
+      "objectId": "28929107"
+    }
+  ]
+}
+```
+
+The placeholder above is documentation only; the acquired JSON retains the
+original bytes. The response contains exactly those keys. Both identifiers are
+strings and match the requested case/object. `extractedText` is the only text
+field: **641 Unicode characters, 641 UTF-8 bytes, 32 LF characters**, including a
+leading newline and apparent recognition errors. No correction or normalization
+was applied. The response supplies no title, JPG filename/URL, OCR model/version,
+confidence, timestamp or explicit transcription-source label. Those fields must
+not be invented. The endpoint identifies this acquisition as extracted text;
+this is not a community contribution or independently authored local reference.
+The text's agreement with the source image was not assessed in this task.
+
+`page`, `limit` and `total` are returned response metadata. This single response
+does not establish pagination behavior, Catalog viewer position or PDF page
+mapping. In particular, `page: 1` must not be used as a document-page citation.
+Case/title/image metadata remain available separately in the earlier saved
+record-search acquisition, joined by identifiers only when an adapter is added.
+
+The existing `fetch()` storage path accepted this response without modification.
+The single HTTP response was passed to that storage path without a second call.
+Exact bytes and the normal acquisition sidecar are retained, Git-ignored, at:
+
+```text
+data/raw/nara/api/extracted-text/28929106-28929107-334a19d0764cfa2a-2084704c5382865ab3e40ac8fef0c5414750279079fd431118a3103101075c9c.json
+```
+
+The sidecar has the same basename with `.acquisition.json` and records endpoint
+`extractedText/28929106`, parameters `{"objectId": "28929107"}`, requested
+case/object IDs, `mode: live`, HTTP status 200, local artifact path, acquisition
+UTC time `2026-11-14T17:21:14.422435+00:00` and content SHA-256:
+
+```text
+2084704c5382865ab3e40ac8fef0c5414750279079fd431118a3103101075c9c
+```
+
+For later exact-text checks, the SHA-256 of the decoded `extractedText` encoded
+as UTF-8 without normalization is:
+
+```text
+a5eb0891baabdb8b0475b7442270cad86e39410bfc0a800c4d6be05f6637eddf
+```
+
+Verification checked stored bytes against the acquisition hash, HTTP status,
+live mode, case/object identities and the single-object count. The existing
+synthetic-only `parse_transcription()` correctly rejects this real payload as
+`unsupported_schema`; it was deliberately left unchanged. No production code or
+tests were changed, and no quality assessment, database/embedding write, source
+image download or ingestion was performed. No broader schema support is claimed.
+The next adapter change can use this inspected structure while retaining strict
+identity checks and verbatim text, but is outside this verification task.
