@@ -42,7 +42,7 @@ def assemble_evidence(results: list[dict], max_bytes: int = MAX_EVIDENCE_BYTES) 
         if evidence_id in seen:
             continue
         candidate = Evidence(evidence_id=evidence_id, **{
-            key: item[key] for key in Evidence.model_fields if key != "evidence_id"
+            key: item[key] for key in Evidence.model_fields if key != "evidence_id" and key in item
         })
         trial = [e.model_dump() for e in [*evidence, candidate]]
         if len(json.dumps(trial, ensure_ascii=False).encode("utf-8")) <= max_bytes:

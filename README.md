@@ -151,10 +151,13 @@ Run `npm run typecheck` and `npm run build` from `frontend/` to verify;
 
 #### Document search and the Blue Book pilot
 
-The page defaults to the existing **Ask** flow. Select **Search**, then choose
-**FAA Records** or **Project Blue Book**. Each search sends one `collection_id`
-to `GET /api/search`; it does not generate an answer. Ranked passages include
-available similarity scores and PDF links. Blue Book results show case NAID,
+The page defaults to **Ask**. Choose **FAA Records** or **Project Blue Book**
+in either mode. Ask sends the selected `collection_id` to `POST /api/ask`,
+using the existing standard top-five BGE/pgvector retrieval and Qwen/Ollama
+pipeline. Switching libraries clears the displayed answer and its feedback.
+Each search sends one `collection_id` to `GET /api/search`; it does not generate an answer. Ranked passages include
+available similarity scores and PDF links. Blue Book search results and expanded
+Ask citations show case NAID,
 object ID, original case-page number, **Unverified OCR**, and the original NARA
 JPG link. **Open locally derived PDF** opens the single-page PDF assembled from
 that scan: its PDF page 1 is distinct from the original case-page number.
@@ -176,15 +179,20 @@ cd frontend
 API_BASE_URL=http://127.0.0.1:8001 npm run dev
 ```
 
-Choose **Search → Project Blue Book**, then try `hand burn`. The frontend never
+Choose **Project Blue Book**, then ask “What did the Ernest Harmon AFB report
+say about a flash and a hand burn?” or search for `hand burn`.
+Ollama and the configured Qwen model must be running for Ask. The frontend never
 connects to PostgreSQL directly. All API and PDF requests use the same
 `API_BASE_URL`. The pilot database contains Blue Book only; FAA search returns
 no results there. To continue FAA Q&A, point the frontend back to the normal
 FAA API (`API_BASE_URL=http://127.0.0.1:8000`) and restart it, with that API's
 FAA database and Ollama running. A future shared database can expose both
 collections through the same API; this change adds no database routing or
-multi-library retrieval. Ask requests and feedback behavior remain unchanged;
-the Search library selector does not filter Ask.
+multi-library retrieval. Selecting a library filters the connected backend; it
+does not switch databases. FAA Ask still uses its existing citations and feedback
+flow. Blue Book OCR remains explicitly unverified, including evidence sent to Qwen.
+The existing 10 KB evidence budget includes provenance, so some retrieved items
+may be omitted. See [Ask validation and limits](docs/bluebook-ask-20261115.md).
 
 Browser regression checks use external Playwright Core and Chrome, without
 adding application dependencies:
@@ -193,6 +201,9 @@ adding application dependencies:
 cd frontend
 NODE_PATH=/path/to/tooling/node_modules node checks/citations.cjs
 NODE_PATH=/path/to/tooling/node_modules node checks/feedback.cjs
+NODE_PATH=/path/to/tooling/node_modules node checks/ask-library.cjs
+# Optional real pilot Qwen answer and source-byte checks:
+NODE_PATH=/path/to/tooling/node_modules LIVE_ASK=1 node checks/ask-library.cjs
 NODE_PATH=/path/to/tooling/node_modules node checks/search.cjs
 # With the frontend connected to the live pilot API:
 NODE_PATH=/path/to/tooling/node_modules LIVE_SEARCH=1 node checks/search.cjs

@@ -1,21 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import SourcePages, { type SourcePage } from "./source-pages";
 
 // Collection identities stay separate from labels and the single-selection control.
 export const LIBRARIES = [
   { id: "nara-493468575", label: "FAA Records" },
   { id: "nara-597821-ocr-pilot", label: "Project Blue Book" },
 ] as const;
-
-type SourcePage = {
-  case_naid: string;
-  object_id: string;
-  case_page_number: number;
-  pdf_page_number: number;
-  verification_status?: string;
-  nara_object?: { objectUrl?: string };
-};
 
 type SearchResult = {
   chunk_id: string;
@@ -36,17 +28,6 @@ type SearchResult = {
 };
 
 export type SearchResponse = { query: string; results: SearchResult[] };
-
-function originalJpgUrl(value?: string) {
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" && url.hostname === "catalog.archives.gov"
-      && !url.username && !url.password && !url.port ? url.href : null;
-  } catch {
-    return null;
-  }
-}
 
 export default function Search({ collectionId }: { collectionId: string }) {
   const [query, setQuery] = useState("");
@@ -106,18 +87,7 @@ export default function Search({ collectionId }: { collectionId: string }) {
               <p>Collection: {label || item.source.collection_id} ({item.source.collection_id})
                 {typeof item.score === "number" && Number.isFinite(item.score) && <> · Score: {item.score.toFixed(4)}</>}</p>
               <p className="passage">{item.passage}</p>
-              {item.source_pages?.map(page => {
-                // Use the manifest's original source URL, not the separately unverified API JPG URL.
-                const jpgUrl = originalJpgUrl(page.nara_object?.objectUrl);
-                return <div key={`${page.case_naid}-${page.object_id}`}>
-                  <p>Case NAID: {page.case_naid} · Object ID: {page.object_id}<br />
-                    Original case-page number: {page.case_page_number} · Derived PDF page: {page.pdf_page_number}</p>
-                  <p>{page.verification_status === "unverified" ? <strong>Unverified OCR</strong>
-                    : `OCR verification status: ${page.verification_status || "unavailable"}`}</p>
-                  {jpgUrl ? <p><a href={jpgUrl} target="_blank" rel="noopener noreferrer">Open original NARA JPG</a></p>
-                    : <p>Original NARA JPG unavailable.</p>}
-                </div>;
-              })}
+              <SourcePages pages={item.source_pages} />
               {item.extraction_ok === false && <p>Extraction quality warning: verify this passage against the source scan or PDF.</p>}
               <p>{derived ? "Derived PDF" : "PDF"} {validRange
                 ? `pages ${item.page_start}–${item.page_end}` : "page range unavailable"} · {item.source.original_filename}</p>
