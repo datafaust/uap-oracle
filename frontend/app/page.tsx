@@ -3,8 +3,32 @@
 import { useState, type FormEvent } from "react";
 import type { AskResponse } from "./ask";
 import Feedback from "./feedback";
+import Search, { LIBRARIES } from "./search";
 
 export default function Home() {
+  const [mode, setMode] = useState("ask");
+  const [library, setLibrary] = useState<string>(LIBRARIES[0].id);
+
+  return <main>
+    <h1>UAP Oracle</h1>
+    <p>Ask about publicly released government UAP records. Answers summarize reports; reported observations are not established facts.</p>
+    <label htmlFor="mode">Mode</label>
+    <select id="mode" value={mode} onChange={event => setMode(event.target.value)}>
+      <option value="ask">Ask</option>
+      <option value="search">Search</option>
+    </select>
+    {mode === "search" && <>
+      <label htmlFor="library">Library</label>
+      <select id="library" value={library} onChange={event => setLibrary(event.target.value)}>
+        {LIBRARIES.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+      </select>
+      <p>Search one library at a time. Blue Book OCR is unverified; compare passages with the source scans.</p>
+    </>}
+    {mode === "ask" ? <Ask /> : <Search key={library} collectionId={library} />}
+  </main>;
+}
+
+function Ask() {
   const [question, setQuestion] = useState("");
   const [result, setResult] = useState<AskResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -50,9 +74,7 @@ export default function Home() {
   }
 
   return (
-    <main>
-      <h1>UAP Oracle</h1>
-      <p>Ask about publicly released government UAP records. Answers summarize reports; reported observations are not established facts.</p>
+    <>
       <form onSubmit={submit}>
         <label htmlFor="question">Question</label>
         <textarea id="question" required maxLength={500} rows={4}
@@ -106,6 +128,6 @@ export default function Home() {
           </ul>
         </>}
       </section>
-    </main>
+    </>
   );
 }

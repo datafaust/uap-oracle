@@ -6,6 +6,7 @@ const config: NextConfig = {
   // Forward through Next.js so local FastAPI needs no CORS changes.
   async rewrites() {
     return [
+      { source: "/api/search", destination: `${apiBaseUrl}/api/search` },
       { source: "/api/ask", destination: `${apiBaseUrl}/api/ask` },
       { source: "/api/feedback", destination: `${apiBaseUrl}/api/feedback` },
       { source: "/api/assets/:assetId", destination: `${apiBaseUrl}/api/assets/:assetId` },
