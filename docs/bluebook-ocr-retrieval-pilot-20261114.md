@@ -129,3 +129,6 @@ changed transcription identity, replacement without duplicates, missing-vector
 repair, HTTP provenance/PDF recovery and existing PDF import regressions.
 Repository-root `pytest -q` encounters an existing duplicate `test_evaluate`
 module name in diagnostics; use the application test directory above.
+
+The follow-up [15-question ranking benchmark](bluebook-retrieval-ranking-20261115.md)
+uses labels grounded in original JPGs and reports page/case metrics separately.
