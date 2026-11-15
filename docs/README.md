@@ -12,6 +12,7 @@ representative ten-PDF sample after fixing a cold-cache download type mismatch.
 | --- | --- |
 | Setup and storage | [README setup](../README.md#setup), `compose.yaml`, `migrations/001_initial.sql` and `002_sentence_embeddings.sql` |
 | Blue Book file-only OCR pilot | `python -m uap_oracle.bluebook_pilot`; [five-case findings](bluebook-ocr-pilot-20261110.md) and [TSV parser correction](bluebook-tsv-parser-fix-20261110.md). Original JPGs stay distinct from derived PDFs/OCR; no database ingestion |
+| Unified FAA + Blue Book API | [Routing, startup and executed checks](unified-library-api-20261115.md); one API and the two existing local databases |
 | Blue Book OCR retrieval pilot | [45-page indexing, CLI workflow and results](bluebook-ocr-retrieval-pilot-20261114.md); [15-question image-grounded ranking baseline](bluebook-retrieval-ranking-20261115.md); existing BGE/pgvector with unverified case/object/JPG provenance |
 | Blue Book offline quality review | [33-page report scope and verification](bluebook-offline-quality-review-20261110.md); local standalone HTML, saved OCR/source images and exportable reviewer classifications |
 | Import and provenance | `source.py`, `extract.py`, `ingest.py`, `chunk.py` in `src/uap_oracle/`; [full-corpus evidence](full-corpus-ingestion-20261108.md) |

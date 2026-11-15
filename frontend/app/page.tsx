@@ -104,7 +104,7 @@ function Ask({ collectionId }: { collectionId: string }) {
               const validRange = validStart && Number.isSafeInteger(evidence.page_end) && evidence.page_end >= evidence.page_start;
               // Only link to the local asset proxy; never accept an external or executable URL.
               const assetUrl = evidence.source.asset_url;
-              const pdfUrl = typeof assetUrl === "string" && /^\/api\/assets\/[A-Za-z0-9_-]+$/.test(assetUrl)
+              const pdfUrl = typeof assetUrl === "string" && /^\/api\/assets\/[A-Za-z0-9_-]+(?:\?collection_id=nara-597821-ocr-pilot)?$/.test(assetUrl)
                 ? assetUrl + (validStart ? `#page=${evidence.page_start}` : "")
                 : null;
               return <li key={`${citation.evidence_id}-${index}`}>

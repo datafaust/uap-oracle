@@ -76,6 +76,7 @@ def search_fixture(monkeypatch, offline_tokenizers):
     import uap_oracle.token_budget as budget
     events = []; calls = []; lexical_loads = []
     class Connection:
+        def __init__(self, collection_id=None): pass
         def __enter__(self): return self
         def __exit__(self, *args): pass
         def execute(self, sql, params=None):
@@ -115,12 +116,12 @@ def test_standard_default_has_no_lexical_work_or_new_response_fields(search_fixt
 
 def test_hybrid_preset_budget_preparation_and_citation_metadata(search_fixture):
     s = search_fixture
-    response = s.client.get("/api/search", params={"q":"question", "collection_id":"only-this", "search_mode":"hybrid-v1",
+    response = s.client.get("/api/search", params={"q":"question", "collection_id":"nara-493468575", "search_mode":"hybrid-v1",
         "candidate_limit":30, "text_view":"original", "reranker":"off"})
     assert response.status_code == 200, response.text
     r = response.json()
-    assert s.calls == [dict(limit=50, collection="only-this", retrieval="narrative-sentences")]
-    assert len(s.loads) == 1 and s.loads[0][1] == "only-this"
+    assert s.calls == [dict(limit=50, collection="nara-493468575", retrieval="narrative-sentences")]
+    assert len(s.loads) == 1 and s.loads[0][1] == "nara-493468575"
     assert s.pairs == [("question", [x.get("derived_search_text", x["passage"]) for x in s.rows[:10]])]
     assert r["results"][0]["passage"] == s.rows[0]["passage"]
     assert r["results"][0]["source"] == s.rows[0]["source"]
@@ -134,7 +135,7 @@ def test_hybrid_preset_budget_preparation_and_citation_metadata(search_fixture):
 def test_multiple_formulations_union_and_context_remain_after_ranking(search_fixture, monkeypatch):
     s = search_fixture
     seen = []
-    def context(results):
+    def context(results, collection_id=None):
         assert len(s.pairs) == 2
         seen.append(results); return [{**r,"context":{"passages":[]}} for r in results]
     monkeypatch.setattr(api, "add_adjacent_context", context)

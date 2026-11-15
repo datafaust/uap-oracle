@@ -3,6 +3,7 @@ from pgvector import Vector
 
 from .sentences import SENTENCE_VERSION
 from .settings import MODEL_NAME
+from .db import asset_url
 
 
 def retrieve_original(conn, vector, version, collection_id, retrieval, pool_limit, exclude=()):
@@ -43,7 +44,7 @@ def retrieve_original(conn, vector, version, collection_id, retrieval, pool_limi
                    "chunk_char_start": r[18], "chunk_char_end": r[19]},
          "source": {"system": r[11], "collection_id": r[10], "collection_url": r[12],
                     "document_url": r[13], "original_filename": r[8], "sha256": r[9],
-                    "asset_url": f"/api/assets/{r[7]}"},
+                    "asset_url": asset_url(r[7], r[10])},
          **pdf_provenance(r[21], r[4], r[5])}
         for r in rows]
 

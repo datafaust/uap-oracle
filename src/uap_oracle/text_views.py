@@ -12,6 +12,7 @@ from .retrieval import retrieve_original
 from .sentences import sentence_spans
 from .settings import MODEL_NAME
 from .source import stable_id
+from .db import asset_url
 
 TextView = Literal["original", "reviewed-spacing-v1"]
 DEFAULT_TEXT_VIEW: TextView = "original"
@@ -122,7 +123,7 @@ def retrieve_spacing(conn, vector, version, collection_id, retrieval, limit):
                            "match": deepcopy(match), "derived_search_text": derived,
                            "source": {"system": r[11], "collection_id": r[10], "collection_url": r[12],
                                       "document_url": r[13], "original_filename": r[8], "sha256": r[9],
-                                      "asset_url": f"/api/assets/{r[7]}"}})
+                                      "asset_url": asset_url(r[7], r[10])}})
         from .retrieval import pdf_provenance
         candidates[-1].update(pdf_provenance(r[15], r[5], r[6]))
     # Deduplicate after adding overlays, so multiple parent chunks cannot occupy result slots.

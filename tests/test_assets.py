@@ -30,7 +30,7 @@ def asset_client(tmp_path, monkeypatch):
             return row
 
     @contextmanager
-    def connect():
+    def connect(collection_id=None):
         yield Connection()
 
     monkeypatch.setattr(api, "connect", connect)

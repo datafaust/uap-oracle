@@ -79,7 +79,7 @@ export default function Search({ collectionId }: { collectionId: string }) {
             const validStart = Number.isSafeInteger(item.page_start) && item.page_start > 0;
             const validRange = validStart && Number.isSafeInteger(item.page_end) && item.page_end >= item.page_start;
             const asset = item.source.asset_url;
-            const pdfUrl = typeof asset === "string" && /^\/api\/assets\/[A-Za-z0-9_-]+$/.test(asset)
+            const pdfUrl = typeof asset === "string" && /^\/api\/assets\/[A-Za-z0-9_-]+(?:\?collection_id=nara-597821-ocr-pilot)?$/.test(asset)
               ? asset + (validStart ? `#page=${item.page_start}` : "") : null;
             const label = LIBRARIES.find(library => library.id === item.source.collection_id)?.label;
             return <li key={item.chunk_id}>
