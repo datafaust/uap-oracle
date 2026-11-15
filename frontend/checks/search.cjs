@@ -142,7 +142,7 @@ const { chromium } = require('playwright-core');
     }
     await page.getByLabel('Mode', { exact: true }).selectOption('ask');
     assert(await page.getByLabel('Question', { exact: true }).isVisible());
-    assert.equal(await page.getByLabel('Library', { exact: true }).count(), 0);
+    assert.equal(await page.getByLabel('Library', { exact: true }).inputValue(), 'nara-493468575');
     assert.deepEqual(errors, []);
     console.log('PASS search filtering, provenance, page distinctions, scores, safe links, loading, empty/error states, library switching and mobile layout (mocked API).');
   } finally {

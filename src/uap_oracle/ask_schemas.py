@@ -47,6 +47,9 @@ class Evidence(AskSchema):
     score: float = Field(allow_inf_nan=False)
     extraction_ok: bool | None
     source: EvidenceSource
+    # Existing retrieval provenance, preserved verbatim for model and client.
+    asset_type: Literal["derived_pdf"] | None = Field(default=None, exclude_if=lambda value: value is None)
+    source_pages: list[dict] = Field(default_factory=list, exclude_if=lambda value: not value)
 
     @model_validator(mode="after")
     def ordered_pages(self) -> Self:

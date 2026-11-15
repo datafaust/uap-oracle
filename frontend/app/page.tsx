@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import type { AskResponse } from "./ask";
 import Feedback from "./feedback";
 import Search, { LIBRARIES } from "./search";
+import SourcePages from "./source-pages";
 
 export default function Home() {
   const [mode, setMode] = useState("ask");
@@ -17,18 +18,16 @@ export default function Home() {
       <option value="ask">Ask</option>
       <option value="search">Search</option>
     </select>
-    {mode === "search" && <>
-      <label htmlFor="library">Library</label>
-      <select id="library" value={library} onChange={event => setLibrary(event.target.value)}>
-        {LIBRARIES.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
-      </select>
-      <p>Search one library at a time. Blue Book OCR is unverified; compare passages with the source scans.</p>
-    </>}
-    {mode === "ask" ? <Ask /> : <Search key={library} collectionId={library} />}
+    <label htmlFor="library">Library</label>
+    <select id="library" value={library} onChange={event => setLibrary(event.target.value)}>
+      {LIBRARIES.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+    </select>
+    <p>Select one library for Ask or Search. Blue Book OCR is unverified; compare passages with the source scans.</p>
+    {mode === "ask" ? <Ask key={library} collectionId={library} /> : <Search key={library} collectionId={library} />}
   </main>;
 }
 
-function Ask() {
+function Ask({ collectionId }: { collectionId: string }) {
   const [question, setQuestion] = useState("");
   const [result, setResult] = useState<AskResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -45,7 +44,7 @@ function Ask() {
       const response = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: question.trim() }),
+        body: JSON.stringify({ question: question.trim(), collection_id: collectionId }),
       });
       // FastAPI validation failures have `detail`, rather than AskResponse.
       const data = await response.json() as AskResponse & { detail?: unknown };
@@ -100,6 +99,7 @@ function Ask() {
           <ul className="citations">
             {result.answer.citations.map((citation, index) => {
               const evidence = result.evidence.find(item => item.evidence_id === citation.evidence_id)!;
+              const derived = evidence.asset_type === "derived_pdf";
               const validStart = Number.isSafeInteger(evidence.page_start) && evidence.page_start > 0;
               const validRange = validStart && Number.isSafeInteger(evidence.page_end) && evidence.page_end >= evidence.page_start;
               // Only link to the local asset proxy; never accept an external or executable URL.
@@ -110,18 +110,20 @@ function Ask() {
               return <li key={`${citation.evidence_id}-${index}`}>
                 <details>
                   <summary>
-                    {evidence.source.original_filename} — {!validRange ? "PDF page unavailable" : evidence.page_start === evidence.page_end
+                    {evidence.source.original_filename} — {derived && "Derived "}{!validRange ? "PDF page unavailable" : evidence.page_start === evidence.page_end
                       ? `PDF page ${evidence.page_start}`
                       : `PDF pages ${evidence.page_start}–${evidence.page_end}`}
                   </summary>
+                  <p>Collection: {LIBRARIES.find(item => item.id === evidence.source.collection_id)?.label || evidence.source.collection_id || "unavailable"}</p>
+                  <SourcePages pages={evidence.source_pages} />
                   {evidence.title && <p className="source-title">{evidence.title}</p>}
-                  {evidence.extraction_ok === false && <p>Extraction quality warning: verify this passage against the original PDF.</p>}
+                  {evidence.extraction_ok === false && <p>Extraction quality warning: verify this passage against the source scan or PDF.</p>}
                   <p className="passage">{evidence.passage}</p>
                   {pdfUrl ? <p>
-                    <a href={pdfUrl} target="_blank" rel="noopener noreferrer">Open original PDF</a>
+                    <a href={pdfUrl} target="_blank" rel="noopener noreferrer">{derived ? "Open locally derived PDF" : "Open original PDF"}</a>
                     {validStart ? ` — PDF page ${evidence.page_start}.` : " — Page jump unavailable."}
                     {" Your browser may download the PDF or ignore the page jump."}
-                  </p> : <p>Original PDF unavailable.</p>}
+                  </p> : <p>{derived ? "Derived PDF unavailable." : "Original PDF unavailable."}</p>}
                 </details>
               </li>;
             })}

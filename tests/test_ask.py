@@ -203,3 +203,30 @@ def test_ollama_malformed_and_bounded_responses(monkeypatch, raw):
     with pytest.raises(GenerationFailure) as exc:
         OllamaProvider(max_response_bytes=100).generate([], {})
     assert exc.value.code == "invalid_model_output"
+
+
+def test_bluebook_evidence_reaches_provider_and_citations_unchanged(setup):
+    client, provider, calls, rows = setup
+    rows[0].update(asset_type="derived_pdf", page_end=1, source_pages=[{
+        "case_naid": "28929106", "object_id": "28929109", "case_page_number": 3,
+        "pdf_page_number": 1, "verification_status": "unverified",
+        "nara_object": {"objectUrl": "https://catalog.archives.gov/source.jpg"},
+        "sha256": "b" * 64,
+    }])
+    rows[0]["source"]["collection_id"] = "nara-597821-ocr-pilot"
+    evidence = assemble_evidence(rows)
+    provider.output = answer([evidence[0].evidence_id])
+    response = client.post("/api/ask", json={"question": "What was reported?",
+                                             "collection_id": "nara-597821-ocr-pilot"})
+    assert response.status_code == 200
+    body = response.json()
+    supplied = json.loads(provider.calls[0][0][1]["content"])
+    assert supplied["evidence"] == body["evidence"]
+    assert body["evidence"][0]["source_pages"] == rows[0]["source_pages"]
+    assert body["evidence"][0]["asset_type"] == "derived_pdf"
+    assert body["evidence"][0]["page_start"] == body["evidence"][0]["page_end"] == 1
+    assert calls == [dict(q="What was reported?", limit=5, collection_id="nara-597821-ocr-pilot")]
+    # The unchanged byte budget includes all source provenance.
+    size = len(json.dumps(body["evidence"], ensure_ascii=False).encode())
+    assert assemble_evidence(rows, max_bytes=size) == evidence
+    assert assemble_evidence(rows, max_bytes=size - 1) == []
