@@ -1,6 +1,7 @@
 import hashlib
 import json
 import uuid
+from dataclasses import dataclass
 from pathlib import Path
 
 from pgvector import Vector
@@ -15,6 +16,16 @@ from .settings import ASSET_DIR, CHUNKING_VERSION, EXTRACTION_VERSION, MODEL_NAM
 from .sentences import SENTENCE_VERSION, ensure_sentences
 from .source import PdfInput, document_fields, faa_narrative_span, stable_id
 from .token_budget import budget_identity
+
+
+@dataclass(frozen=True)
+class PreparedPdfInput(PdfInput):
+    """Source adapter seam: supplied text plus a separately inspectable PDF."""
+    pages: list | None = None
+    title: str | None = None
+    metadata: dict | None = None
+    asset_metadata: dict | None = None
+    extraction_version: str = EXTRACTION_VERSION
 
 
 def save_asset(collection_id: str, sha: str, data: bytes) -> Path:
@@ -41,6 +52,8 @@ def upsert_collection(conn, item: dict):
 
 
 def import_one(conn, collection_id: str, item: PdfInput) -> str:
+    prepared = isinstance(item, PreparedPdfInput)
+    extraction_version = item.extraction_version if prepared else EXTRACTION_VERSION
     data = item.read()
     sha = hashlib.sha256(data).hexdigest()
     doc_id = stable_id(collection_id, item.name)
@@ -48,7 +61,7 @@ def import_one(conn, collection_id: str, item: PdfInput) -> str:
         "SELECT sha256, extraction_version, chunking_version FROM documents WHERE document_id = %s",
         (doc_id,),
     ).fetchone()
-    if current == (sha, EXTRACTION_VERSION, CHUNKING_VERSION):
+    if current == (sha, extraction_version, CHUNKING_VERSION):
         version = model_version()
         missing = conn.execute(
             "SELECT c.chunk_id, c.text FROM chunks c WHERE c.document_id = %s AND NOT EXISTS "
@@ -65,11 +78,12 @@ def import_one(conn, collection_id: str, item: PdfInput) -> str:
         sentences_added = ensure_sentences(conn, doc_id)
         return "processed" if missing or sentences_added else "skipped"
 
-    pages = extract_pages(data)
+    pages = item.pages if prepared else extract_pages(data)
     chunks = make_chunks(pages, select_span=(faa_narrative_span
                          if collection_id == "nara-493468575" else None))
     vectors = embed([x["text"] for x in chunks]) if chunks else []
-    title, date, metadata = document_fields("\n".join(x["text"] for x in pages))
+    title, date, metadata = ((item.title, None, item.metadata) if prepared else
+                             document_fields("\n".join(x["text"] for x in pages)))
     asset_path = save_asset(collection_id, sha, data)
     conn.execute(
         "INSERT INTO documents (document_id, collection_id, original_filename, sha256, page_count, "
@@ -79,7 +93,7 @@ def import_one(conn, collection_id: str, item: PdfInput) -> str:
         "title=EXCLUDED.title, document_date=EXCLUDED.document_date, metadata=EXCLUDED.metadata, "
         "extraction_version=EXCLUDED.extraction_version, chunking_version=EXCLUDED.chunking_version, ingested_at=now()",
         (doc_id, collection_id, item.name, sha, len(pages), title, date, Jsonb(metadata),
-         EXTRACTION_VERSION, CHUNKING_VERSION),
+         extraction_version, CHUNKING_VERSION),
     )
     conn.execute("DELETE FROM assets WHERE document_id = %s", (doc_id,))
     conn.execute("DELETE FROM chunks WHERE document_id = %s", (doc_id,))
@@ -106,8 +120,10 @@ def import_one(conn, collection_id: str, item: PdfInput) -> str:
         )
     conn.execute(
         "INSERT INTO assets (asset_id, document_id, asset_type, mime_type, original_filename, "
-        "storage_uri, sha256, size_bytes) VALUES (%s,%s,'original_pdf','application/pdf',%s,%s,%s,%s)",
-        (stable_id(doc_id, "original_pdf"), doc_id, item.name, str(asset_path), sha, len(data)),
+        "storage_uri, sha256, size_bytes, metadata) VALUES (%s,%s,%s,'application/pdf',%s,%s,%s,%s,%s)",
+        (stable_id(doc_id, "derived_pdf" if prepared else "original_pdf"), doc_id,
+         "derived_pdf" if prepared else "original_pdf", item.name, str(asset_path), sha, len(data),
+         Jsonb((item.asset_metadata or {}) if prepared else {})),
     )
     ensure_sentences(conn, doc_id)
     return "processed"

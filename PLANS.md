@@ -1,8 +1,8 @@
 # UAP Oracle — Development Plan
 
 **Current milestone:** Phase 4 — Scanned Documents and OCR  
-**Updated:** 2026-11-10\
-**Status:** Phases 1–3 complete within documented limits; Phase 4 bounded five-case file-only OCR pilot complete; database ingestion remains deferred
+**Updated:** 2026-11-14\
+**Status:** Phases 1–3 complete within documented limits; Phase 4 bounded five-case file-only OCR pilot and 45-page NARA OCR retrieval pilot complete; broader case ingestion remains deferred
 **Project context:** [`overview.md`](overview.md)  
 **Operator instructions:** [`README.md`](README.md)
 
@@ -274,3 +274,12 @@ unresolved illegibility annotation. Six excluded, zero evaluated; no live model
 call or accuracy claim. Completion remains blocked on explicit human verification.
 Full tests: 283 passed, 4 skipped; experiment tests: 47 passed. See the
 [updated report and registration commands](docs/ocr-correction-experiment.md#recovered-input-matched-pair-benchmark--2026-11-10).
+
+### Phase 4 — NARA OCR embedding pilot (2026-11-14)
+
+Indexed 45 unverified OCR pages across the five selected cases in an isolated
+pgvector database using existing ingestion, BGE and retrieval. Repeat import
+skipped all 45; five known-page queries hit expected pages in top five (ranks
+1, 1, 1, 2, 1). Case/object/JPG/acquisition provenance and HTTP PDF recovery
+were checked for all pages. This does not complete broader real-OCR review or
+combined FAA/Blue Book evaluation. See [commands and evidence](docs/bluebook-ocr-retrieval-pilot-20261114.md).

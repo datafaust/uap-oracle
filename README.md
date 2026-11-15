@@ -12,6 +12,7 @@ local evidence and work-log updates; it does not imply all files are committed.
 | Path | Supported behavior |
 | --- | --- |
 | `python -m uap_oracle.bluebook_pilot` | [Five-case file-only OCR pilot](#blue-book-file-only-ocr-pilot); derived PDFs and original JPG page maps, without ingestion |
+| `uap index-bluebook-ocr`, `uap search` | [45-page unverified NARA OCR retrieval pilot](docs/bluebook-ocr-retrieval-pilot-20261114.md); isolated database, provenance and measured results |
 | `uap inventory`, `uap ingest`, `uap migrate` | Configurable local inputs, repeatable import, ordered SQL migrations |
 | `POST /api/ask` | Local Ollama answers or abstention, with evidence and validated citation IDs |
 | `POST /api/feedback` | Append a local evidence-support rating to JSONL |

@@ -30,6 +30,14 @@ def main():
     from .manual_transcriptions import add_cli, run_cli
     add_cli(sub)
     sub.add_parser("migrate")
+    pilot = sub.add_parser("index-bluebook-ocr", help="Index the explicit 45-page unverified OCR pilot")
+    pilot.add_argument("--index", type=Path, required=True)
+    pilot.add_argument("--raw-root", type=Path, default=Path("data/raw/nara/597821"))
+    pilot.add_argument("--output", type=Path, default=Path("data/derived/bluebook-index-pilot"))
+    search = sub.add_parser("search", help="Query the existing standard retrieval pipeline")
+    search.add_argument("query")
+    search.add_argument("--collection")
+    search.add_argument("--limit", type=int, default=5, choices=range(1, 51))
     sentences = sub.add_parser("index-sentences")
     sentences.add_argument("--collection", default="nara-493468575")
     token_audit = sub.add_parser("audit-tokens")
@@ -59,6 +67,22 @@ def main():
     from .nara_api import add_parser, run as run_nara
     add_parser(sub)
     args = parser.parse_args()
+    if args.command == "index-bluebook-ocr":
+        from .bluebook_index import index_pilot
+        if not args.output.resolve().is_relative_to(Path("data").resolve()):
+            parser.error("generated outputs must be under Git-ignored data/")
+        try:
+            result = index_pilot(args.index, args.raw_root, args.output)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print(json.dumps(result, indent=2))
+        if result["failed"]:
+            raise SystemExit(1)
+        return
+    if args.command == "search":
+        from .api import search
+        print(json.dumps(search(q=args.query, limit=args.limit, collection_id=args.collection), indent=2))
+        return
     if args.command == "nara":
         try:
             result = run_nara(args)
