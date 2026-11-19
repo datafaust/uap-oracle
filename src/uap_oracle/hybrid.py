@@ -5,6 +5,7 @@ from collections import Counter
 from typing import Literal
 
 from .text_views import spacing_view
+from .db import asset_url
 
 SearchMode = Literal["standard", "hybrid-v1"]
 DEFAULT_SEARCH_MODE: SearchMode = "standard"
@@ -106,7 +107,7 @@ def load_lexical_index(conn, collection_id):
             extraction_ok=r[14], match=dict(representation="narrative", text=r[3], sentence_id=None,
                 page_spans=r[6]["page_spans"], chunk_char_start=0, chunk_char_end=len(r[3]), retrieval_method="bm25"),
             source=dict(system=r[11], collection_id=r[10], collection_url=r[12], document_url=r[13],
-                original_filename=r[8], sha256=r[9], asset_url=f"/api/assets/{r[7]}"))
+                original_filename=r[8], sha256=r[9], asset_url=asset_url(r[7], r[10])))
         from .retrieval import pdf_provenance
         item.update(pdf_provenance(r[15], r[4], r[5]))
         derived, _, edits = spacing_view(r[3])

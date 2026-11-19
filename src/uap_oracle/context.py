@@ -3,7 +3,7 @@ from collections import defaultdict
 from copy import deepcopy
 from typing import Literal
 
-from .db import connect
+from .db import connect_library as connect, asset_url
 
 ContextMode = Literal["off", "adjacent"]
 DEFAULT_CONTEXT: ContextMode = "off"
@@ -45,10 +45,10 @@ def attach_context(result: dict, chunks: list[dict], *, max_added_chars=MAX_ADDE
         "added_characters": used, "max_added_characters": max_added_chars, "max_neighbors": MAX_NEIGHBORS}}
 
 
-def add_adjacent_context(results: list[dict]) -> list[dict]:
+def add_adjacent_context(results: list[dict], collection_id=None) -> list[dict]:
     if not results:
         return []
-    with connect() as conn:
+    with connect(collection_id) as conn:
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         # At most three rows per ranked document: its primary and direct neighbors.
         rows = conn.execute(
@@ -69,7 +69,7 @@ def add_adjacent_context(results: list[dict]) -> list[dict]:
                               "chunking_version", "metadata"), row[:8]))
             chunk["source"] = {"system": row[12], "collection_id": row[11], "collection_url": row[13],
                                "document_url": row[14], "original_filename": row[8], "sha256": row[10],
-                               "asset_url": f"/api/assets/{row[9]}"}
+                               "asset_url": asset_url(row[9], row[11])}
             chunk["extraction_ok"] = row[15]
             by_doc[chunk["document_id"]][chunk["chunk_id"]] = chunk
         return [attach_context(result, list(by_doc[result["document_id"]].values())) for result in results]

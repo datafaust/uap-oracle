@@ -98,6 +98,7 @@ def fake_search(monkeypatch):
     results = [result(chunks[1]), result(chunks[-1])]
     events = []
     class Connection:
+        def __init__(self, collection_id=None): pass
         def __enter__(self): return self
         def __exit__(self, *args): pass
         def execute(self, *args): return SimpleNamespace(fetchall=lambda: [])
@@ -118,7 +119,7 @@ def fake_search(monkeypatch):
         ranked = [{**c, "rerank_score": float(i), "retrieval_rank": i + 1} for i, c in enumerate(reversed(candidates))]
         return ranked[:limit], {"profile": "minilm-v1", "candidates": [], "elapsed_ms": 0}
     monkeypatch.setattr(api, "rerank_results", rerank)
-    def expand(ranked):
+    def expand(ranked, collection_id=None):
         events.append("context")
         return [module.attach_context(r, chunks) for r in ranked]
     monkeypatch.setattr(api, "add_adjacent_context", expand)
@@ -159,7 +160,7 @@ def test_api_expands_after_reranking_and_fusion(fake_search, mode, policy):
 def test_api_invalid_context_and_changed_source(fake_search, monkeypatch):
     client = TestClient(api.app)
     assert client.get('/api/search', params={"q": "lights", "context": "unknown"}).status_code == 422
-    def changed(results): raise module.ContextSourceChanged("Search source changed; repeat the query")
+    def changed(results, collection_id=None): raise module.ContextSourceChanged("Search source changed; repeat the query")
     monkeypatch.setattr(api, "add_adjacent_context", changed)
     response = client.get('/api/search', params={"q": "lights", "context": "adjacent"})
     assert response.status_code == 409 and "repeat" in response.json()["detail"]

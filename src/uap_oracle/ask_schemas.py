@@ -31,7 +31,7 @@ class EvidenceSource(AskSchema):
     document_url: str | None  # Verified direct URL only; null remains valid.
     original_filename: NonBlank
     sha256: NonBlank
-    asset_url: Annotated[str, Field(pattern=r"^/api/assets/[^/?#\s]+$")]
+    asset_url: Annotated[str, Field(pattern=r"^/api/assets/[^/?#\s]+(?:\?collection_id=nara-597821-ocr-pilot)?$")]
 
 
 class Evidence(AskSchema):

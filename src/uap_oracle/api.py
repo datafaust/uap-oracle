@@ -4,11 +4,11 @@ from typing import Annotated
 from time import perf_counter
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Response
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pgvector.psycopg import register_vector
 
 from .query_hints import DEFAULT_QUERY_HINT, QueryHint, apply_hint
-from .db import connect
+from .db import connect_library as connect, LibraryUnavailable, LIBRARY_COLLECTIONS
 from .context import DEFAULT_CONTEXT, ContextMode, ContextSourceChanged, add_adjacent_context
 from .embeddings import embed_queries, model_version
 from .token_budget import TokenOverflow, validate_query
@@ -27,6 +27,16 @@ from .generation import AnswerProvider, get_answer_provider
 from .feedback import FeedbackRequest, append_feedback
 
 app = FastAPI(title="UAP Oracle local search")
+
+
+@app.exception_handler(LibraryUnavailable)
+def library_unavailable(request, exc):
+    return JSONResponse(status_code=503, content={"detail": str(exc)})
+
+
+def validate_collection(collection_id):
+    if collection_id is not None and collection_id not in LIBRARY_COLLECTIONS:
+        raise HTTPException(422, f"Unknown collection_id: {collection_id}")
 
 
 @app.post("/api/feedback", status_code=201)
@@ -57,6 +67,7 @@ def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, g
            query_policy: QueryPolicy = DEFAULT_QUERY_POLICY, text_view: TextView = DEFAULT_TEXT_VIEW,
            query_hint: QueryHint = DEFAULT_QUERY_HINT, context: ContextMode = DEFAULT_CONTEXT,
            search_mode: SearchMode = DEFAULT_SEARCH_MODE):
+    validate_collection(collection_id)
     try:
         options = search_options(search_mode, glossary=glossary, retrieval=retrieval, reranker=reranker,
                                  candidate_limit=candidate_limit, query_policy=query_policy,
@@ -91,7 +102,7 @@ def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, g
     version = model_version()
     pools = []
     candidate_retrievals = []
-    with connect() as conn:
+    with connect(collection_id) as conn:
         conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         register_vector(conn)
         if retrieval == "narrative-sentences":
@@ -160,7 +171,7 @@ def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, g
         response["reranking"] = {"profile": "off"}
     if context == "adjacent":
         try:
-            response["results"] = add_adjacent_context(response["results"])
+            response["results"] = add_adjacent_context(response["results"], collection_id)
         except ContextSourceChanged as exc:
             raise HTTPException(409, str(exc)) from exc
     return response
@@ -189,8 +200,9 @@ def ask(request: AskRequest, response: Response,
 
 
 @app.get("/api/assets/{asset_id}")
-def asset(asset_id: str):
-    with connect() as conn:
+def asset(asset_id: str, collection_id: str | None = None):
+    validate_collection(collection_id)
+    with connect(collection_id) as conn:
         row = conn.execute(
             "SELECT storage_uri, original_filename, sha256 FROM assets "
             "WHERE asset_id=%s AND (asset_type='original_pdf' OR asset_type='derived_pdf')", (asset_id,),

@@ -24,7 +24,7 @@ const { chromium } = require('playwright-core');
       chunk_id: 'chunk', document_id: 'doc', title: 'Reported lights',
       passage: 'Original excerpt.\n  <script>unsafe()</script>', score: 0.81234,
       page_start: 1, page_end: 1, extraction_ok: false, asset_type: 'derived_pdf',
-      source: { collection_id: 'nara-597821-ocr-pilot', original_filename: 'case/object.derived.pdf', asset_url: '/api/assets/test-asset' },
+      source: { collection_id: 'nara-597821-ocr-pilot', original_filename: 'case/object.derived.pdf', asset_url: '/api/assets/test-asset?collection_id=nara-597821-ocr-pilot' },
       source_pages: [{ case_naid: '28929106', object_id: '28929109', case_page_number: 3,
         pdf_page_number: 1, verification_status: 'unverified',
         nara_object: { objectUrl: 'https://catalog.archives.gov/source.jpg' } }],
@@ -53,7 +53,7 @@ const { chromium } = require('playwright-core');
     assert(await page.getByText('Case NAID: 28929106 · Object ID: 28929109', { exact: false }).isVisible());
     assert(await page.getByText('Original case-page number: 3 · Derived PDF page: 1', { exact: false }).isVisible());
     assert(await page.getByText('Unverified OCR', { exact: true }).isVisible());
-    assert.equal(await page.getByRole('link', { name: 'Open locally derived PDF' }).getAttribute('href'), '/api/assets/test-asset#page=1');
+    assert.equal(await page.getByRole('link', { name: 'Open locally derived PDF' }).getAttribute('href'), '/api/assets/test-asset?collection_id=nara-597821-ocr-pilot#page=1');
     assert.equal(await page.getByRole('link', { name: 'Open original NARA JPG' }).getAttribute('href'), item.source_pages[0].nara_object.objectUrl);
     assert.equal(await page.getByRole('link', { name: 'Open original PDF', exact: true }).count(), 0);
     await page.setViewportSize({ width: 360, height: 740 });
@@ -142,7 +142,8 @@ const { chromium } = require('playwright-core');
     }
     await page.getByLabel('Mode', { exact: true }).selectOption('ask');
     assert(await page.getByLabel('Question', { exact: true }).isVisible());
-    assert.equal(await page.getByLabel('Library', { exact: true }).inputValue(), 'nara-493468575');
+    assert.equal(await page.getByLabel('Library', { exact: true }).inputValue(),
+      process.env.LIVE_SEARCH ? 'nara-597821-ocr-pilot' : 'nara-493468575');
     assert.deepEqual(errors, []);
     console.log('PASS search filtering, provenance, page distinctions, scores, safe links, loading, empty/error states, library switching and mobile layout (mocked API).');
   } finally {

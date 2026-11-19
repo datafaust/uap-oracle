@@ -67,7 +67,9 @@ def test_invalid_evidence(evidence, field, value):
 
 
 @pytest.mark.parametrize("url", ["/tmp/report.pdf", "https://example.com/report.pdf",
-                                 "/api/assets/", "/api/assets/id/other", "/api/assets/id?x=1"])
+                                 "/api/assets/", "/api/assets/id/other", "/api/assets/id?x=1",
+                                 "/api/assets/id?collection_id=unknown",
+                                 "/api/assets/id?collection_id=nara-597821-ocr-pilot&x=1"])
 def test_evidence_requires_local_asset_route(evidence, url):
     evidence["source"]["asset_url"] = url
     with pytest.raises(ValidationError):

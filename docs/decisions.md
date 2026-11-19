@@ -223,3 +223,13 @@ and `/api/ask` behavior are outside this experiment; inspect it through `/api/se
   Neither valid JSON nor model uncertainty establishes accuracy or index eligibility.
 - The initial three-page trial did not demonstrate improved transcription. Keep
   this a diagnostic experiment; no importer, FAA, API or frontend integration.
+
+### 2026-11-15 — Route selected libraries to existing local databases
+
+Use `collection_id` to select a request-local connection: FAA retains
+`DATABASE_URL`; the Blue Book pilot optionally uses `BLUEBOOK_DATABASE_URL`.
+Unset optional configuration preserves single-database operation. Route PDF
+citations explicitly with the same collection ID; never probe another database
+or fall back on failure. Preserve retrieval/generation settings and all source
+provenance. This avoids migrating or duplicating existing corpora while enabling
+one API instance. See [implementation and executed checks](unified-library-api-20261115.md).

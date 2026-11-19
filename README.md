@@ -163,36 +163,51 @@ JPG link. **Open locally derived PDF** opens the single-page PDF assembled from
 that scan: its PDF page 1 is distinct from the original case-page number.
 Original case-page numbers reflect catalog ordering, not printed page labels.
 
-To use the already indexed, isolated pilot (see [pilot setup/import instructions](docs/bluebook-ocr-retrieval-pilot-20261114.md)),
-start its API from the repository root:
+To use both existing databases through one API (see [pilot setup/import instructions](docs/bluebook-ocr-retrieval-pilot-20261114.md)),
+run from the repository root:
 
 ```sh
+docker compose up -d db
 docker start uap-bluebook-pilot-db
-DATABASE_URL=postgresql://uap:uap_local@localhost:5434/uap_bluebook_pilot \
-  uv run uvicorn uap_oracle.api:app --host 127.0.0.1 --port 8001
+DATABASE_URL=postgresql://uap:uap_local@localhost:5433/uap_oracle \
+BLUEBOOK_DATABASE_URL=postgresql://uap:uap_local@localhost:5434/uap_bluebook_pilot \
+  uv run uvicorn uap_oracle.api:app --host 127.0.0.1 --port 8000
 ```
 
 In another terminal:
 
 ```sh
 cd frontend
-API_BASE_URL=http://127.0.0.1:8001 npm run dev
+API_BASE_URL=http://127.0.0.1:8000 npm run dev
 ```
 
-Choose **Project Blue Book**, then ask “What did the Ernest Harmon AFB report
-say about a flash and a hand burn?” or search for `hand burn`.
-Ollama and the configured Qwen model must be running for Ask. The frontend never
-connects to PostgreSQL directly. All API and PDF requests use the same
-`API_BASE_URL`. The pilot database contains Blue Book only; FAA search returns
-no results there. To continue FAA Q&A, point the frontend back to the normal
-FAA API (`API_BASE_URL=http://127.0.0.1:8000`) and restart it, with that API's
-FAA database and Ollama running. A future shared database can expose both
-collections through the same API; this change adds no database routing or
-multi-library retrieval. Selecting a library filters the connected backend; it
-does not switch databases. FAA Ask still uses its existing citations and feedback
-flow. Blue Book OCR remains explicitly unverified, including evidence sent to Qwen.
+Choose either library for Ask or Search; switching requires no API restart or
+frontend reconfiguration. Try the FAA question “Were three flashing lights
+reported moving above a thunderstorm?” and the Blue Book question “What did the
+Ernest Harmon AFB report say about a flash and a hand burn?” Ollama and the
+configured Qwen model must be running for Ask. All requests and PDF links use the
+same API origin. Both databases' PDF files must exist beneath `UAP_ASSET_DIR`
+(default `data/assets`); this task copies or indexes no data.
+
+`collection_id=nara-493468575` uses `DATABASE_URL` (FAA on port 5433 by default).
+`collection_id=nara-597821-ocr-pilot` uses `BLUEBOOK_DATABASE_URL` when set.
+If that optional variable is unset, both filters use `DATABASE_URL`, preserving
+existing single-database setups, including pilot-only deployments. Omitting
+`collection_id` uses only `DATABASE_URL`; it never fans out across databases.
+CLI import/migration commands continue to use `DATABASE_URL` exclusively.
+Environment settings are read at process startup; the commands above pass them
+explicitly (`.env` is not automatically loaded by the application).
+
+Unknown collection IDs return HTTP 422. An unavailable selected database returns
+503 without falling back to another library; Ask retains its structured
+`retrieval_unavailable` error. Connections have a five-second connection timeout.
+PDF links include `?collection_id=nara-597821-ocr-pilot` for Blue Book and route
+directly to that database, retaining file-boundary/hash checks. FAA links remain
+unchanged. Existing standard/hybrid retrieval settings and feedback are retained.
+Blue Book OCR remains explicitly unverified, including evidence sent to Qwen.
 The existing 10 KB evidence budget includes provenance, so some retrieved items
-may be omitted. See [Ask validation and limits](docs/bluebook-ask-20261115.md).
+may be omitted. See [unified API validation](docs/unified-library-api-20261115.md)
+and [Ask validation and limits](docs/bluebook-ask-20261115.md).
 
 Browser regression checks use external Playwright Core and Chrome, without
 adding application dependencies:

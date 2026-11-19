@@ -14,7 +14,7 @@ const { chromium } = require('playwright-core');
     await library.selectOption('nara-597821-ocr-pilot');
     const evidence = { evidence_id: 'e1', title: null, passage: 'Reported lights.',
       page_start: 1, page_end: 1, extraction_ok: false, asset_type: 'derived_pdf',
-      source: { collection_id: 'nara-597821-ocr-pilot', original_filename: 'case.derived.pdf', asset_url: '/api/assets/test-asset' },
+      source: { collection_id: 'nara-597821-ocr-pilot', original_filename: 'case.derived.pdf', asset_url: '/api/assets/test-asset?collection_id=nara-597821-ocr-pilot' },
       source_pages: [{ case_naid: '28929106', object_id: '28929109', case_page_number: 3,
         pdf_page_number: 1, verification_status: 'unverified',
         nara_object: { objectUrl: 'https://catalog.archives.gov/source.jpg' } }] };
@@ -34,7 +34,7 @@ const { chromium } = require('playwright-core');
     assert(await page.getByText('Original case-page number: 3 · Derived PDF page: 1', { exact: false }).isVisible());
     assert(await page.getByText('Case NAID: 28929106 · Object ID: 28929109', { exact: false }).isVisible());
     assert(await page.getByText('Unverified OCR', { exact: true }).isVisible());
-    assert.equal(await page.getByRole('link', { name: 'Open locally derived PDF' }).getAttribute('href'), '/api/assets/test-asset#page=1');
+    assert.equal(await page.getByRole('link', { name: 'Open locally derived PDF' }).getAttribute('href'), '/api/assets/test-asset?collection_id=nara-597821-ocr-pilot#page=1');
     assert.equal(await page.getByRole('link', { name: 'Open original NARA JPG' }).getAttribute('href'), evidence.source_pages[0].nara_object.objectUrl);
     assert.equal(await page.getByRole('link', { name: 'Open original PDF', exact: true }).count(), 0);
     assert(await page.getByRole('button', { name: 'Yes', exact: true }).isVisible());
