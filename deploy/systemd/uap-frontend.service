@@ -1,0 +1,20 @@
+[Unit]
+Description=UAP Oracle Next.js (local production build)
+After=network.target uap-api.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=fausto
+Group=fausto
+WorkingDirectory=/home/fausto/apps/uap-oracle/frontend
+Environment=NODE_ENV=production
+Environment=API_BASE_URL=http://127.0.0.1:8000
+ExecStartPre=/bin/sh -c 'test "$$(/usr/bin/git branch --show-current)" = main'
+ExecStart=/home/fausto/.nvm/versions/node/v24.22.2/bin/node /home/fausto/apps/uap-oracle/frontend/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

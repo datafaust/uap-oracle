@@ -32,3 +32,9 @@ dist/
 *.sqlite-shm
 *.sqlite3-wal
 *.sqlite3-shm
+
+# Local deployment and database backup artifacts (never commit).
+backups/
+*.dump
+*.sql.gz
+deploy/local/

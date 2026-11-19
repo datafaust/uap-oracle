@@ -119,6 +119,12 @@ support or prevent every unsupported statement/prompt injection. Live answer
 quality and human-reviewed Q&A evaluation remain unverified; Phase 2 acceptance
 is still pending.
 
+### Persistent local services
+
+See [systemd deployment and rollback](docs/local-services.md) for automatic
+startup using the existing PostgreSQL containers and host Python/Node runtimes.
+Service installation/enabling is manual; deploy from stable `main`.
+
 ### Local frontend
 
 With FastAPI running on `http://127.0.0.1:8000` as above (and the indexed

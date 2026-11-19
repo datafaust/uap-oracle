@@ -1,0 +1,19 @@
+[Unit]
+Description=UAP Oracle FastAPI (local)
+After=network.target docker.service ollama.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=fausto
+Group=fausto
+WorkingDirectory=/home/fausto/apps/uap-oracle
+EnvironmentFile=/home/fausto/apps/uap-oracle/.env.services
+ExecStartPre=/bin/sh -c 'test "$$(/usr/bin/git branch --show-current)" = main'
+ExecStart=/home/fausto/apps/uap-oracle/.venv/bin/python -m uvicorn uap_oracle.api:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
