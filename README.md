@@ -157,10 +157,12 @@ Run `npm run typecheck` and `npm run build` from `frontend/` to verify;
 
 #### Document search and the Blue Book pilot
 
-The page defaults to **Ask**. Choose **FAA Records** or **Project Blue Book**
-in either mode. Ask sends the selected `collection_id` to `POST /api/ask`,
-using the existing standard top-five BGE/pgvector retrieval and Qwen/Ollama
-pipeline. Switching libraries clears the displayed answer and its feedback.
+The page defaults to **Ask**. Select **FAA Records**, **Project Blue Book**, or
+both using the library checkboxes; at least one is required. Ask sends
+`collection_ids` to `POST /api/ask`, retrieves five candidates sequentially from
+each selected library using its existing retrieval configuration, and makes one
+Qwen/Ollama call. Changing the selection clears the displayed answer and feedback.
+Search retains its single-library selector.
 Each search sends one `collection_id` to `GET /api/search`; it does not generate an answer. Ranked passages include
 available similarity scores and PDF links. Blue Book search results and expanded
 Ask citations show case NAID,
@@ -187,7 +189,7 @@ cd frontend
 API_BASE_URL=http://127.0.0.1:8000 npm run dev
 ```
 
-Choose either library for Ask or Search; switching requires no API restart or
+Choose one or both libraries for Ask, or one for Search; switching requires no API restart or
 frontend reconfiguration. Try the FAA question “Were three flashing lights
 reported moving above a thunderstorm?” and the Blue Book question “What did the
 Ernest Harmon AFB report say about a flash and a hand burn?” Ollama and the
@@ -199,8 +201,10 @@ same API origin. Both databases' PDF files must exist beneath `UAP_ASSET_DIR`
 `collection_id=nara-597821-ocr-pilot` uses `BLUEBOOK_DATABASE_URL` when set.
 If that optional variable is unset, both filters use `DATABASE_URL`, preserving
 existing single-database setups, including pilot-only deployments. Omitting
-`collection_id` uses only `DATABASE_URL`; it never fans out across databases.
-CLI import/migration commands continue to use `DATABASE_URL` exclusively.
+`collection_id` (and `collection_ids` for Ask) uses only `DATABASE_URL`; it never
+fans out across databases. Legacy Ask `collection_id` remains supported; supplying
+both selector fields returns 422. An empty list returns 422 and duplicates are
+searched once. CLI import/migration commands continue to use `DATABASE_URL` exclusively.
 Environment settings are read at process startup; the commands above pass them
 explicitly (`.env` is not automatically loaded by the application).
 
@@ -211,8 +215,31 @@ PDF links include `?collection_id=nara-597821-ocr-pilot` for Blue Book and route
 directly to that database, retaining file-boundary/hash checks. FAA links remain
 unchanged. Existing standard/hybrid retrieval settings and feedback are retained.
 Blue Book OCR remains explicitly unverified, including evidence sent to Qwen.
-The existing 10 KB evidence budget includes provenance, so some retrieved items
-may be omitted. See [unified API validation](docs/unified-library-api-20261115.md)
+The 10,000-byte serialized UTF-8 evidence budget includes all provenance. Ask
+reserves equal byte shares, initially targeting up to three whole passages per
+library; it then reuses unused capacity in rank round-robin order, targeting three
+before allowing up to five. Oversized passages are skipped and revisited after
+the fair allocation; smaller later passages remain eligible. Raw similarity scores
+are never compared across libraries. Long OCR passages/provenance can mean fewer
+Blue Book passages than FAA passages; whole passages exceeding the total budget
+cannot be supplied.
+
+Responses include `libraries` with each collection's availability, retrieved
+candidate count, and selected evidence count. These counts describe context sent
+to Qwen, not necessarily sources cited by its answer. A searched library can supply
+zero evidence. If any selected library is unavailable, Ask returns structured HTTP
+503 with the failed IDs, retains valid evidence from healthy libraries, and skips
+Qwen rather than generating an answer from an incomplete search. Legacy omission
+of both selectors keeps the original default-database search; when it returns no
+rows (or fails), its status label is `default-database`.
+
+```sh
+curl -s http://127.0.0.1:8000/api/ask -H 'Content-Type: application/json' \
+  -d '{"question":"What do the reports describe about lights?","collection_ids":["nara-493468575","nara-597821-ocr-pilot"]}'
+```
+
+See [multi-library validation and decisions](docs/multi-library-ask-20261123.md)
+and the earlier [unified API validation](docs/unified-library-api-20261115.md)
 and [Ask validation and limits](docs/bluebook-ask-20261115.md).
 
 Browser regression checks use external Playwright Core and Chrome, without

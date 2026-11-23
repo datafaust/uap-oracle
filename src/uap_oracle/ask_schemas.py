@@ -20,6 +20,15 @@ class AskSchema(BaseModel):
 class AskRequest(AskSchema):
     question: Annotated[NonBlank, Field(max_length=500)]
     collection_id: NonBlank | None = None
+    collection_ids: list[NonBlank] | None = Field(default=None, min_length=1)
+
+    @model_validator(mode="after")
+    def unambiguous_selection(self) -> Self:
+        if self.collection_ids is not None:
+            if self.collection_id is not None:
+                raise ValueError("Use collection_id or collection_ids, not both")
+            self.collection_ids = list(dict.fromkeys(self.collection_ids))
+        return self
 
 
 class EvidenceSource(AskSchema):
@@ -74,11 +83,19 @@ class AskError(AskSchema):
     message: NonBlank = Field(description="Safe client-facing detail, without raw provider output")
 
 
+class LibraryResult(AskSchema):
+    collection_id: NonBlank
+    status: Literal["available", "unavailable"]
+    retrieved_count: int = Field(ge=0)
+    evidence_count: int = Field(ge=0)
+
+
 class AskResponse(AskSchema):
     question: NonBlank
     status: Literal["answered", "insufficient_evidence", "error"]
     answer: Answer | None = None
     evidence: list[Evidence] = Field(default_factory=list)
+    libraries: list[LibraryResult] = Field(default_factory=list)
     insufficient_evidence_reason: NonBlank | None = None
     error: AskError | None = None
 

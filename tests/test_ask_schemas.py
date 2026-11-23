@@ -136,3 +136,8 @@ def test_abstention_and_error_cannot_include_answer(evidence, status):
                    error={"code": "provider_timeout", "message": "Timed out"} if status == "error" else None)
     with pytest.raises(ValidationError):
         AskResponse.model_validate(payload)
+
+
+def test_ambiguous_library_selection_rejected():
+    with pytest.raises(ValidationError):
+        AskRequest(question="lights", collection_id="faa", collection_ids=["faa"])

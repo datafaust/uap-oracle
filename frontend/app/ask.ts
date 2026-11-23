@@ -14,7 +14,12 @@ type Evidence = {
   source: { collection_id?: string; original_filename: string; asset_url?: string | null };
 };
 
-type ResponseBase = { question: string; evidence: Evidence[] };
+type ResponseBase = {
+  question: string;
+  evidence: Evidence[];
+  libraries?: { collection_id: string; status: "available" | "unavailable";
+    retrieved_count: number; evidence_count: number }[];
+};
 
 export type AskResponse = ResponseBase & (
   | {

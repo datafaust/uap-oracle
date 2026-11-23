@@ -8,6 +8,7 @@ import SourcePages from "./source-pages";
 
 export default function Home() {
   const [mode, setMode] = useState("ask");
+  const [askLibraries, setAskLibraries] = useState<string[]>([LIBRARIES[0].id]);
   const [library, setLibrary] = useState<string>(LIBRARIES[0].id);
 
   return <main>
@@ -18,16 +19,25 @@ export default function Home() {
       <option value="ask">Ask</option>
       <option value="search">Search</option>
     </select>
-    <label htmlFor="library">Library</label>
+    {mode === "ask" ? <fieldset>
+      <legend>Libraries</legend>
+      {LIBRARIES.map(item => <label key={item.id}>
+        <input type="checkbox" checked={askLibraries.includes(item.id)}
+          onChange={event => setAskLibraries(current => event.target.checked
+            ? LIBRARIES.filter(lib => current.includes(lib.id) || lib.id === item.id).map(lib => lib.id)
+            : current.filter(id => id !== item.id))} /> {item.label}
+      </label>)}
+      {!askLibraries.length && <p role="alert">Select at least one library.</p>}
+    </fieldset> : <><label htmlFor="library">Library</label>
     <select id="library" value={library} onChange={event => setLibrary(event.target.value)}>
       {LIBRARIES.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
-    </select>
-    <p>Select one library for Ask or Search. Blue Book OCR is unverified; compare passages with the source scans.</p>
-    {mode === "ask" ? <Ask key={library} collectionId={library} /> : <Search key={library} collectionId={library} />}
+    </select></>}
+    <p>Select one or more libraries for Ask, or one for Search. Blue Book OCR is unverified; compare passages with the source scans.</p>
+    {mode === "ask" ? <Ask key={askLibraries.join(",")} collectionIds={askLibraries} /> : <Search key={library} collectionId={library} />}
   </main>;
 }
 
-function Ask({ collectionId }: { collectionId: string }) {
+function Ask({ collectionIds }: { collectionIds: string[] }) {
   const [question, setQuestion] = useState("");
   const [result, setResult] = useState<AskResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -35,7 +45,7 @@ function Ask({ collectionId }: { collectionId: string }) {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!question.trim() || loading) return;
+    if (!question.trim() || loading || !collectionIds.length) return;
     setLoading(true);
     setResult(null);
     setError(null);
@@ -44,12 +54,13 @@ function Ask({ collectionId }: { collectionId: string }) {
       const response = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: question.trim(), collection_id: collectionId }),
+        body: JSON.stringify({ question: question.trim(), collection_ids: collectionIds }),
       });
       // FastAPI validation failures have `detail`, rather than AskResponse.
       const data = await response.json() as AskResponse & { detail?: unknown };
       if (data.status === "error") {
         setError(data.error.message);
+        setResult(data);
       } else if (!response.ok) {
         setError(typeof data.detail === "string" ? data.detail : `Request failed (HTTP ${response.status}). Please try again.`);
       } else if (data.status === "answered") {
@@ -78,13 +89,20 @@ function Ask({ collectionId }: { collectionId: string }) {
         <label htmlFor="question">Question</label>
         <textarea id="question" required maxLength={500} rows={4}
           value={question} onChange={event => setQuestion(event.target.value)} disabled={loading} />
-        <button type="submit" disabled={loading || !question.trim()}>
+        <button type="submit" disabled={loading || !question.trim() || !collectionIds.length}>
           {loading ? "Asking…" : "Ask"}
         </button>
       </form>
       <section aria-label="Response" aria-live="polite" aria-busy={loading}>
         {loading && <p>Searching records and preparing an answer…</p>}
         {error && <p role="alert">{error}</p>}
+        {!!result?.libraries?.length && <ul aria-label="Library retrieval status">
+          {result.libraries.map(item => <li key={item.collection_id}>
+            {LIBRARIES.find(lib => lib.id === item.collection_id)?.label || item.collection_id}: {item.status === "unavailable"
+              ? "unavailable; search incomplete"
+              : `searched, ${item.retrieved_count} candidates, ${item.evidence_count} passages supplied as evidence`}
+          </li>)}
+        </ul>}
         {result?.status === "insufficient_evidence" && <>
           <h2>Insufficient evidence</h2>
           <p>{result.insufficient_evidence_reason}</p>

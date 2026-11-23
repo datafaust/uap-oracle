@@ -230,3 +230,70 @@ def test_bluebook_evidence_reaches_provider_and_citations_unchanged(setup):
     size = len(json.dumps(body["evidence"], ensure_ascii=False).encode())
     assert assemble_evidence(rows, max_bytes=size) == evidence
     assert assemble_evidence(rows, max_bytes=size - 1) == []
+
+
+def test_balanced_budget_skips_large_passages_and_reuses_capacity(passage):
+    from uap_oracle.answering import assemble_library_evidence
+    from copy import deepcopy
+
+    def group(collection, lengths):
+        rows = []
+        for i, length in enumerate(lengths):
+            item = deepcopy(passage)
+            item.update(chunk_id=str(i), passage="界" * length, score=1000 if collection == "faa" else -1000)
+            item["source"]["collection_id"] = collection
+            rows.append(item)
+        return rows
+
+    groups = [group("faa", [4000, 500, 500, 500, 500]), group("bluebook", [500] * 5)]
+    evidence = assemble_library_evidence(groups)
+    assert len(json.dumps([e.model_dump() for e in evidence], ensure_ascii=False).encode()) <= 10000
+    assert [sum(e.source.collection_id == c for e in evidence) for c in ("faa", "bluebook")] == [2, 2]
+    assert all(len(e.passage) == 500 for e in evidence)  # whole text, no truncation
+    assert len({e.evidence_id for e in evidence}) == len(evidence)
+    assert {e.source.collection_id for e in assemble_library_evidence(groups[::-1])} == {"faa", "bluebook"}
+    # Unused library capacity can accommodate all five remaining candidates.
+    assert len(assemble_library_evidence([groups[0][1:], []])) == 4
+
+
+def test_fair_three_passage_target_then_flexible_allocation(passage):
+    from copy import deepcopy
+    from uap_oracle.answering import assemble_library_evidence
+    groups = []
+    for collection in ("faa", "bluebook"):
+        rows = []
+        for i in range(5):
+            item = deepcopy(passage)
+            item["chunk_id"] = str(i)
+            item["source"]["collection_id"] = collection
+            rows.append(item)
+        groups.append(rows)
+    evidence = assemble_library_evidence(groups, max_bytes=5000)
+    assert [e.source.collection_id for e in evidence[:6]] == ["faa"] * 3 + ["bluebook"] * 3
+    assert len(evidence) > 6  # spare capacity is reused after the initial three each
+    assert abs(sum(e.source.collection_id == "faa" for e in evidence)
+               - sum(e.source.collection_id == "bluebook" for e in evidence)) <= 1
+    assert len(assemble_library_evidence([groups[0], []])) == 5
+
+
+def test_one_library_without_evidence_is_distinguished(setup, monkeypatch):
+    client, provider, _, rows = setup
+    from uap_oracle.db import FAA_COLLECTION, BLUEBOOK_COLLECTION
+    monkeypatch.setattr(api, "search", lambda **kw: {"results": rows if kw["collection_id"] == FAA_COLLECTION else []})
+    provider.output = answer([assemble_evidence(rows)[0].evidence_id])
+    response = client.post('/api/ask', json={"question": "lights", "collection_ids": [FAA_COLLECTION, BLUEBOOK_COLLECTION]})
+    assert response.status_code == 200
+    body = response.json()
+    assert body["libraries"][1] == dict(collection_id=BLUEBOOK_COLLECTION, status="available", retrieved_count=0, evidence_count=0)
+    assert json.loads(provider.calls[0][0][1]["content"])["libraries"] == body["libraries"]
+    rows.clear()
+    provider.calls.clear()
+    response = client.post('/api/ask', json={"question": "lights", "collection_ids": [FAA_COLLECTION, BLUEBOOK_COLLECTION]})
+    assert response.json()["status"] == "insufficient_evidence" and not provider.calls
+
+
+def test_collection_leak_fails_closed(setup, monkeypatch):
+    client, provider, _, rows = setup
+    monkeypatch.setattr(api, "search", lambda **kw: {"results": rows})
+    response = client.post('/api/ask', json={"question": "lights", "collection_ids": ["nara-597821-ocr-pilot"]})
+    assert response.status_code == 503 and not provider.calls
