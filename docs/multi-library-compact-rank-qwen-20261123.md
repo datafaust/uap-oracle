@@ -156,3 +156,120 @@ strategies using the saved baseline. Raw runs/comparison payloads remain ignored
 Executed focused suite: **109 passed**, one existing Starlette/httpx deprecation
 warning. `git diff --check` passed. Both saved-run guards executed with local raw
 inputs present.
+
+## Diagnostic follow-up — saved artifacts only
+
+**Root cause: upstream NARA OCR corruption, propagated by unnecessary model
+elaboration. Citation resolution and compact selection are intact.** Q5 is the
+only observed new original-source fidelity failure in this replay, but unverified
+OCR plus incidental detail generation is a general vulnerability. The five
+baseline successes did not lose factual/citation support: the denominator grew
+from five answers to seven, and one new answer was partial. Keep the recorded
+6/7 support result; do not relabel OCR fidelity as mere citation-ID validity.
+
+### Exact claim and source chain
+
+Q5 asks only which laboratory the Delaware analysis recommends contacting. Its
+answer correctly names the Applied Physics Laboratory of Johns Hopkins University,
+but adds **“ram-jet missiles fired from Fort Wiles by this laboratory.”** The
+original scans read **“Fort Miles.”** The tentative missile explanation remains qualified; the incorrect launch-site
+name is the material claim that prevents full support.
+
+All three citations resolve within case `28929106`; filenames are
+`28929106/<object_id>.derived.pdf`. Each wrapper has **PDF page 1**, distinct from
+original case pages 2–4:
+
+| Original case page / object | Exact citation ID | Relevant exact model-passage text |
+| --- | --- | --- |
+| 2 / `28929108` | `E-80c2fca37029a854d806eece60b2c501d5446ca3d28df0d1e1029c674010f7cc` | `as fired from Fort wiles by the Applied Physios Laboratory of` |
+| 4 / `28929110` | `E-02580d2abb679b680fce6ca2136f9d1a2e0249da06300ea6f0804b7908c73b67` | `as fired from Fort by the Applied Physics Laboratory of` |
+| 3 / `28929109` | `E-713d6e87c572669ac2c50aa84aa9a9da3c080af081f460e33d93615ade46e841` | `as fired from Fort viles by the Applied Pigsios Laborutory of` |
+
+For each object, compared the exact `provider_messages` evidence with the saved
+API response under `data/raw/nara/api/extracted-text/28929106-<object>-*.json`
+(`digitalObjects[].extractedText`), its hash-addressed normalized record under
+`data/derived/nara-api/`, and the original
+`data/raw/nara/597821/samples/28929106/page-00{2,3,4}.jpg`. Raw → normalized →
+model passage strings are identical, including the bad spellings. Records identify `text_source=nara_extracted_ocr`, not local Tesseract or verified
+human transcription. All three scans read Miles; the derived PDFs embed the
+original JPG bytes.
+
+The model received `extraction_ok=false` and `verification_status=unverified`
+for every cited analysis page, plus case/object/page identities. It received
+text, not the images or a corrected transcript. The separate local reference
+draft `data/reference-transcriptions/28929106/page-002.txt` also reads Miles;
+its hash matches its draft registry, but it was **not** model input. The file
+under `data/manual-transcriptions/` repeats the bad OCR; its directory name alone
+does not establish independent verification.
+
+The added tentative explanation and address match the scans. However, OCR copies
+disagree on the street number (`8021`, `8621`, `3621`); Qwen selects the correct
+`8621` without explaining the discrepancy. This is another vulnerability, not a
+second false claim. These near-duplicate analyses are not independent corroboration;
+none supplies Miles in model text.
+
+### Classification and scope
+
+- **OCR error, established:** the saved upstream extraction already changes Miles
+  to `wiles`/`viles` or drops it. Compaction preserves this text verbatim.
+- **Model detail selection/interpretation, established:** Qwen promotes one noisy
+  spelling into a polished proper name and adds a launch site/address not requested
+  by the question. Its final generic OCR caveat does not make that name accurate.
+  Saved output cannot establish the model's internal reason for choosing it.
+- **Citation misuse:** no wrong-ID, wrong-page, wrong-library or broken-provenance
+  failure was found. The citations locate the correct analysis, but valid IDs and
+  textual agreement with bad OCR do not establish agreement with the original.
+
+All 15 baseline/replay system messages and search responses are identical.
+Baseline Q5 excluded these analysis passages and abstained; improved coverage
+exposes an existing OCR defect in a new answer. No text/warning corruption was found. This run does not isolate the generation
+effects of metadata versus allocation or establish failure frequency elsewhere.
+
+Rechecked the baseline successes against replay answers, exact supplied passages
+and original FAA PDFs/JPGs:
+
+| Question | Finding / similar vulnerability |
+| --- | --- |
+| Q2 | Size/direction supported by F00626/F00368; retain distinction between aircraft flight level and object altitude. Two records need not be independent corroboration. |
+| Q4 | F00611 supports ATC radar versus TCAS distinction; no new mismatch found. |
+| Q6 | Harmon scan supports flash, felt burn and insufficient-data conclusion. Both answers retain OCR caveat; flattened form text can still obscure field/checkbox associations. |
+| Q7 | Oregon City card supports 1 hr 23 mins. Replay gains the caveat omitted in baseline. Other checkbox alternatives in OCR must not be treated as selected findings. |
+| Q10 | Both originals support factual comparison and added fields. Replay drops its OCR caveat despite the retained flag, showing inconsistent uncertainty instruction compliance. |
+
+Also rechecked new Q1: its distance, altitude and light description match F00252,
+but SWG615 exists only in the PDF header/question, not its supplied passage/title.
+This remains an identity-verification gap, not evidence of a second false claim.
+No additional material original-source mismatch was established in these answers.
+
+### Smallest justified next step
+
+Recommend testing this narrow addition to generation instructions before release;
+**do not implement it or claim efficacy from this diagnostic**:
+
+> Answer the requested facts and necessary qualifications only. Omit incidental
+> names, numbers and background details when OCR is uncertain or copies disagree;
+> do not silently reconcile them. State uncertainty about requested facts instead
+> of guessing. Answer supported parts without abstaining solely because unrelated
+> details are uncertain. Retain an explicit unverified-OCR caveat for OCR claims.
+
+For Q5, the desired behavior is a short laboratory/inquiry answer with the OCR
+qualification, omitting the fort/address entirely. This could reduce exposure without blanket OCR abstention. It cannot teach Miles
+from evidence containing only wiles/viles: automatic substitution is unjustified.
+A question specifically asking the fort's name needs explicit uncertainty or
+verified transcription evidence. The existing generic OCR instruction did not
+prevent this failure.
+
+A separately authorized sequential replay should check Q5's core answer/citations,
+all five prior successes, Q7/Q10 caveats, answerable abstentions and the three
+insufficient cases, retaining the same retrieval/model/budget. Prevention and unchanged abstention rates remain untested. Keep compact selection
+and full provenance; no broader pipeline fix is justified by this diagnosis.
+
+Diagnostic verification: both saved run SHA-256 values match committed reviews;
+frozen dataset hash matches both runs; checked all 11 citation references to nine
+unique sources, three Q5 raw/normalized/JPG/derived-PDF hash chains and all sent
+passage strings. Visually compared all three Q5 originals plus four FAA originals,
+Harmon and Oregon City. FAA cited text matches after whitespace normalization.
+Existing offline scorer reproduces committed metrics byte-for-byte. No API calls,
+Qwen inference, OCR runs, database access or production changes were made; this
+follow-up changes documentation only. Historical test results above remain
+historical; no new application tests were needed.
