@@ -410,3 +410,30 @@ def test_scoring_categories_are_diagnostic_and_never_reject_or_verify(
 def test_frozen_diagnostic_thresholds():
     assert n.DEFAULT_THRESHOLDS == {'min_characters': 80, 'symbol_ratio': 0.20,
                                    'suspicious_count': 3, 'broken_words': 3, 'repeated_artifacts': 3}
+
+
+def test_api_size_cap_and_retry_after(monkeypatch):
+    monkeypatch.setenv('NARA_API_KEY','test-secret')
+    response=Mock(status=200)
+    response.__enter__=Mock(return_value=response);response.__exit__=Mock(return_value=False)
+    response.read.return_value=b'oversized'
+    opener=Mock();opener.open.return_value=response
+    monkeypatch.setattr(n,'build_opener',Mock(return_value=opener))
+    with pytest.raises(n.RequestFailure,match='byte limit'):
+        n.request_json('records/search',{},max_bytes=4)
+    response.read.assert_called_once_with(5)
+    response.read.return_value=b'{}'
+    opener.open.side_effect=[HTTPError('url',429,'private',{'Retry-After':'5'},None),response]
+    sleep=Mock();monkeypatch.setattr(n.time,'sleep',sleep)
+    starts=Mock()
+    assert n.request_json('records/search',{},before_request=starts)==(b'{}',200)
+    assert starts.call_count==2 and sleep.call_args.args==(5,)
+    with pytest.raises(n.RequestFailure,match='later operator retry'):
+        n.retry_delay({'Retry-After':'3600'},0)
+
+
+def test_atomic_writer_rejects_symlink(tmp_path):
+    target=tmp_path/'original';target.write_bytes(b'original')
+    link=tmp_path/'link';link.symlink_to(target)
+    with pytest.raises(ValueError,match='symlink'):n.immutable_write(link,b'changed')
+    assert target.read_bytes()==b'original'

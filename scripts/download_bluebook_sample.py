@@ -2,8 +2,6 @@ import csv
 import json
 import random
 import re
-import time
-import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -86,51 +84,9 @@ def valid_case(record):
 
 
 def download_image(url, destination):
-    request = urllib.request.Request(
-        url,
-        headers={"User-Agent": "UAP-Oracle-Research/1.0"},
-    )
-
-    for attempt in range(1, MAX_ATTEMPTS + 1):
-        try:
-            # Never follow redirects to unrelated hosts.
-            class SafeRedirect(urllib.request.HTTPRedirectHandler):
-                def redirect_request(self, req, fp, code, msg, headers, newurl):
-                    parsed = urlparse(newurl)
-                    if (
-                        parsed.scheme != "https"
-                        or parsed.hostname != "catalog.archives.gov"
-                    ):
-                        raise ValueError(f"Unsafe redirect: {newurl}")
-                    return super().redirect_request(
-                        req, fp, code, msg, headers, newurl
-                    )
-
-            opener = urllib.request.build_opener(SafeRedirect)
-
-            temp = destination.with_suffix(".part")
-
-            with opener.open(request, timeout=60) as response:
-                data = response.read(MAX_FILE_BYTES + 1)
-
-            if len(data) > MAX_FILE_BYTES:
-                raise ValueError("Image exceeds configured size limit")
-
-            if not data.startswith(b"\xff\xd8\xff"):
-                raise ValueError("Downloaded file is not a JPEG")
-
-            temp.write_bytes(data)
-            temp.replace(destination)
-            return len(data)
-
-        except Exception as exc:
-            temp = destination.with_suffix(".part")
-            temp.unlink(missing_ok=True)
-
-            if attempt == MAX_ATTEMPTS:
-                raise RuntimeError(f"Failed: {url}: {exc}") from exc
-
-            time.sleep(2 * attempt)
+    # Acquisition transport shared with the manifest workflow; sampling remains historical.
+    from uap_oracle.bluebook_acquire import download_image as safe_download
+    return safe_download(url, destination)
 
 
 def main():
@@ -216,10 +172,6 @@ def main():
 
         for page_number, obj in enumerate(objects, start=1):
             destination = folder / f"page-{page_number:03d}.jpg"
-
-            if destination.exists() and destination.stat().st_size > 0:
-                print(f"  Page {page_number}: already exists")
-                continue
 
             try:
                 size = download_image(obj["objectUrl"], destination)

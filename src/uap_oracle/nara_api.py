@@ -1,6 +1,7 @@
 """Bounded, file-only NARA acquisition and explicitly provisional text adapters."""
 
 from datetime import UTC, datetime
+from email.utils import parsedate_to_datetime
 import hashlib
 import json
 import math
@@ -32,6 +33,8 @@ def digest(data):
 
 def immutable_write(path, data):
     """Publish complete bytes atomically without replacing existing artifacts."""
+    if any(p.is_symlink() for p in (path, *path.parents)):
+        raise ValueError("symlink in artifact path")
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = None
     try:
@@ -76,7 +79,34 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def request_json(route, params, *, timeout=30, retries=2):
+class RequestFailure(ValueError):
+    def __init__(self, message, *, http_status=None, retryable=False):
+        super().__init__(message)
+        self.http_status = http_status
+        self.retryable = retryable
+
+
+def retry_delay(headers, attempt):
+    """Respect Retry-After; long server holds pause the job rather than retry early."""
+    value = headers.get("Retry-After") if headers else None
+    if value is None:
+        return min(2 ** attempt, 4)
+    try:
+        seconds = float(value)
+    except ValueError:
+        try:
+            seconds = (parsedate_to_datetime(value) - datetime.now(UTC)).total_seconds()
+        except (ValueError, TypeError, OverflowError):
+            return min(2 ** attempt, 4)
+    if not math.isfinite(seconds) or seconds > 120:
+        raise RequestFailure("NARA Retry-After requires a later operator retry", retryable=True)
+    return max(0, seconds)
+
+
+def request_json(route, params, *, timeout=30, retries=2, max_bytes=16 * 1024 * 1024,
+                 before_request=None):
+    if not 0 <= retries <= 2 or timeout <= 0 or max_bytes <= 0:
+        raise ValueError("invalid request bounds")
     key = os.environ.get("NARA_API_KEY", "").strip()
     if not key:
         raise ValueError("NARA_API_KEY is required for live retrieval; use --fixture offline")
@@ -84,23 +114,35 @@ def request_json(route, params, *, timeout=30, retries=2):
                       headers={"x-api-key": key, "Content-Type": "application/json", "Accept": "application/json"}, method="GET")
     opener = build_opener(NoRedirect())
     for attempt in range(retries + 1):
+        if before_request:
+            before_request()
+        delay = min(2 ** attempt, 4)
         try:
             with opener.open(request, timeout=timeout) as response:
-                return response.read(), response.status
+                if response.status != 200:
+                    raise RequestFailure("unexpected NARA response status", http_status=response.status)
+                data = response.read(max_bytes + 1)
+                if len(data) > max_bytes:
+                    raise RequestFailure("NARA response exceeds byte limit")
+                return data, response.status
         except HTTPError as exc:
             status = exc.code
+            headers = exc.headers
             exc.close()
             if status not in (429, 500, 502, 503, 504) or attempt == retries:
-                raise ValueError(f"NARA HTTP {status}; check credentials/endpoint or retry later") from None
+                raise RequestFailure(f"NARA HTTP {status}; check credentials/endpoint or retry later",
+                                     http_status=status, retryable=status in (429, 500, 502, 503, 504)) from None
+            delay = retry_delay(headers, attempt)
         except (URLError, TimeoutError, OSError):
             if attempt == retries:
-                raise ValueError("NARA request failed after bounded retries (network/timeout)") from None
-        time.sleep(min(2 ** attempt, 4))
+                raise RequestFailure("NARA request failed after bounded retries (network/timeout)",
+                                     retryable=True) from None
+        time.sleep(delay)
 
 
-def fetch(root, kind, case, obj=None, fixture=None):
+def fetch(root, kind, case, obj=None, fixture=None, *, request_options=None):
     route, params = endpoint(kind, case, obj)
-    data, status = (fixture.read_bytes(), None) if fixture else request_json(route, params)
+    data, status = (fixture.read_bytes(), None) if fixture else request_json(route, params, **(request_options or {}))
     payload = json.loads(data)
     if not isinstance(payload, (dict, list)):
         raise ValueError("API response must be a JSON object or array")
@@ -112,18 +154,23 @@ def fetch(root, kind, case, obj=None, fixture=None):
                 "object_id": str(obj) if obj else None, "mode": "fixture" if fixture else "live"}
     name = f"{case}-{obj or 'case'}-{digest(encoded(identity))[:16]}-{content_hash}"
     path = root / "raw/nara/api" / kind / f"{name}.json"
-    immutable_write(path, data)
     metadata_path = path.with_suffix(".acquisition.json")
     metadata = {**identity, "retrieved_at": datetime.now(UTC).isoformat(), "http_status": status,
                 "content_sha256": content_hash, "artifact_path": str(path.resolve()),
                 "fixture_sha256": sha_file(fixture) if fixture else None}
-    # First acquisition retained; identical reruns do not add timestamps or files.
-    if not metadata_path.exists():
-        try:
-            immutable_write(metadata_path, encoded(metadata))
-        except ValueError:
-            if not metadata_path.exists():
-                raise
+    # First acquisition retained; validate an interrupted/duplicate receipt before reuse.
+    if any(p.is_symlink() for p in (metadata_path, *metadata_path.parents)):
+        raise ValueError("symlink in acquisition path")
+    if metadata_path.exists():
+        previous = json.loads(metadata_path.read_bytes())
+        if (any(previous.get(k) != v for k, v in metadata.items() if k != "retrieved_at")
+                or not previous.get("retrieved_at")):
+            raise ValueError("existing acquisition receipt conflicts with request/response")
+    else:
+        immutable_write(metadata_path, encoded(metadata))
+    # Receipt first: a crash can leave pending metadata, never new unbound raw bytes.
+    # A subsequent fetch may recover the absent response; complete pairs skip in batch control.
+    immutable_write(path, data)
     return {"artifact_path": str(path), "metadata_path": str(metadata_path), "content_sha256": content_hash}
 
 
@@ -259,6 +306,12 @@ def extract(path, records_path=None):
                      "text_source": text["text_source"],
                      "verification_status": "unverified",
                      "status": text["status"] if real_ocr else "synthetic_unverified"}]
+        for row in rows:
+            filename = row.get("original_jpg_filename")
+            if filename and Path(filename).suffix.lower() == ".jp2":
+                row["original_image_filename"] = row.pop("original_jpg_filename")
+                row["original_image_url"] = row.pop("original_jpg_url")
+                row["original_image_format"] = "jp2"
         status = "missing_text" if any(r["status"] == "missing_text" for r in rows) else "ok"
         return {"version": VERSION, "status": status, "sources": sources, "records": rows, **details,
                 "mapping_status": "object_identity_only_no_viewer_or_pdf_order_inferred"}

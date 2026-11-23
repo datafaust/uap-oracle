@@ -9,7 +9,10 @@ records source-reviewed answer/citation quality, retrieval misses, context-budge
 exclusions and sequential latency, with reproduction commands and unchanged pipeline behavior.
 
 The [proposed 50-case Blue Book sample](docs/bluebook-sampling-20261123.md) covers
-1947–1969 and reuses all five pilots; acquisition and further ingestion await review.
+1947–1969 and reuses all five pilots. The [acquisition workflow](docs/bluebook-acquisition-20261123.md)
+now supports offline manifest planning, JPG/JP2 and safe resumption. Live acquisition
+and further ingestion still require explicit authorization; the documented first
+10-case dry run performs no requests.
 
 The supplied 575-PDF collection has been imported and the token-safe retrieval
 foundation is implemented. Commits `2b1a7a3` and `3542846` preserve the foundation
