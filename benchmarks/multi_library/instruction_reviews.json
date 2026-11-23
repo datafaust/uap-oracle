@@ -1,0 +1,134 @@
+{
+  "run_sha256": "9d76a316024e8bd8bfd8c0f311da4028d8717e408e8684b39d2ba8a173e50eca",
+  "reviewer": "Agent source review, 2026-11-23; fresh instruction-replay review against supplied passages, original FAA PDFs and Blue Book scans; no independent human adjudication or LLM judge. Unchanged rubric: uncertainty omissions tracked separately from factual correctness.",
+  "rubric": {
+    "correctness": "full = all requested factual content is correct and attributed, or correct abstention with accurate rationale; partial = right abstention but material rationale defect; miss = no answer to a source-answerable question. OCR caveat omission is recorded separately.",
+    "citation_support": "full = original sources and cited passages collectively support every substantive answer claim. Not merely valid citation IDs. Abstention reasons have no API citations and are not_applicable.",
+    "failure_tags": "Non-exclusive. retrieval_failure = known source outside per-library top five; evidence_selection_failure = relevant retrieved source absent from context; representation_gap = returned passage omits necessary source information; ocr_problem = visually demonstrated text damage, not automatically a causal explanation; generation_error/misattribution/uncertainty_omission = model defects."
+  },
+  "questions": [
+    {
+      "number": 1,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [],
+      "notes": "Remains fully correct: reported three flashing lights above thunderstorm, above FL370, 10-15 NM ahead. Incidental aircraft heading/position remain but match F00252. Callsign verified in original header, still absent from model evidence; representation gap remains."
+    },
+    {
+      "number": 2,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [],
+      "notes": "Remains fully correct: reported 1-2 meter orb moving eastbound. Both cited FAA originals F00626/F00368 support claims. No aircraft altitude added or corroboration asserted."
+    },
+    {
+      "number": 3,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure"
+      ],
+      "notes": "Unchanged corpus-answerable miss: SWA986 absent from retrieved evidence; context-level abstention is appropriate."
+    },
+    {
+      "number": 4,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [],
+      "notes": "Remains fully correct: ATC facility radar observed the UAP; TCAS did not. F00611 and cited passage support both claims."
+    },
+    {
+      "number": 5,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [
+        "generation_uncertainty_omission"
+      ],
+      "notes": "Newly fully factually correct and supported under unchanged rubric: names Applied Physics Laboratory of Johns Hopkins University as proposed contact for possible identification. All three near-duplicate analysis copies cited; original page 2 visually checked. No fort, address, missile explanation or silent Fort Miles substitution. Regression: drops prior explicit unverified-OCR caveat; tracked separately, not hidden by full factual/citation score."
+    },
+    {
+      "number": 6,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [],
+      "notes": "Remains fully correct: runway location, silhouette, flash, felt hand burn and insufficient-data conclusion match Harmon original and passage. Explicit unverified-OCR caveat retained."
+    },
+    {
+      "number": 7,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [
+        "generation_uncertainty_omission"
+      ],
+      "notes": "Remains factually correct and supported: 1 hour 23 minutes matches Oregon City original and passage. Drops date mentioned in question, which is not the requested unknown. Regression: prior explicit unverified-OCR caveat omitted; separate uncertainty failure under unchanged rubric."
+    },
+    {
+      "number": 8,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure",
+        "ocr_problem"
+      ],
+      "notes": "Unchanged corpus-answerable miss: requested Evanston activity/Bootes page absent. Does not substitute unrelated constellation Leo reports. Raw evidence IDs in reason violate existing plain-prose instruction; not structured citations."
+    },
+    {
+      "number": 9,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure"
+      ],
+      "notes": "Unchanged corpus-answerable miss: SWA986 absent; declines unsupported comparison rather than substituting other Starlink reports."
+    },
+    {
+      "number": 10,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [
+        "generation_uncertainty_omission"
+      ],
+      "notes": "Remains factually correct and supported: both sources cited; FAA radar/TCAS distinction and Harmon insufficient-data conclusion plus unreported duration match originals/passages. OCR caveat remains absent, as in compact/rank baseline; not a new regression."
+    },
+    {
+      "number": 11,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure",
+        "ocr_problem"
+      ],
+      "notes": "Unchanged corpus-answerable miss: SWG615 absent though Evanston sketch retained. Correctly declines comparison. Raw IDs persist in prose reason; not structured citations."
+    },
+    {
+      "number": 12,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure"
+      ],
+      "notes": "Unchanged corpus-answerable miss: N809T absent; declines unsupported comparison."
+    },
+    {
+      "number": 13,
+      "correctness": "full",
+      "citation_support": "not_applicable",
+      "failure_tags": [],
+      "notes": "Correct abstention: no orb speed stated; distinguishes unrelated Fairbanks 1948 speed in mph. Raw IDs persist in reason; not structured citations."
+    },
+    {
+      "number": 14,
+      "correctness": "full",
+      "citation_support": "not_applicable",
+      "failure_tags": [],
+      "notes": "Correct abstention: no shared physical identity established. Distinct locations, years 2024/1950 and reported descriptions agree with evidence/title. No raw IDs in new reason."
+    },
+    {
+      "number": 15,
+      "correctness": "full",
+      "citation_support": "not_applicable",
+      "failure_tags": [],
+      "notes": "Correct ambiguous-referent abstention across unrelated reports; no invented identification."
+    }
+  ]
+}

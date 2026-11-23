@@ -230,6 +230,8 @@ Whole items that do not fit are skipped; later ranks remain eligible. Raw scores
 are never compared across libraries. Question, library statuses, system prompt
 and output schema remain outside this evidence-only cap. See the
 [real Qwen replay and limitations](docs/multi-library-compact-rank-qwen-20261123.md).
+The [targeted instruction trial](docs/multi-library-targeted-instruction-qwen-20261123.md)
+improved factual scores but lost OCR caveats; its prompt change was reverted.
 
 Responses include `libraries` with each collection's availability, retrieved
 candidate count, and selected evidence count. These counts describe context sent
