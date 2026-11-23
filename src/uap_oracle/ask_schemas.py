@@ -44,7 +44,7 @@ class EvidenceSource(AskSchema):
 
 
 class Evidence(AskSchema):
-    """Trusted retrieved evidence supplied to the model, with unchanged IDs/text."""
+    """Full trusted API evidence; the model receives a compact projection."""
 
     evidence_id: NonBlank = Field(description="Application-assigned ID within this response/context")
     document_id: NonBlank
@@ -56,7 +56,7 @@ class Evidence(AskSchema):
     score: float = Field(allow_inf_nan=False)
     extraction_ok: bool | None
     source: EvidenceSource
-    # Existing retrieval provenance, preserved verbatim for model and client.
+    # Existing retrieval provenance, preserved verbatim for the client.
     asset_type: Literal["derived_pdf"] | None = Field(default=None, exclude_if=lambda value: value is None)
     source_pages: list[dict] = Field(default_factory=list, exclude_if=lambda value: not value)
 

@@ -1,0 +1,140 @@
+{
+  "run_sha256": "802583430c28bf39113946ab4c02b35387c1795ae01ed462ed37ce7a47a4562d",
+  "reviewer": "Agent source review, 2026-11-23; no independent human adjudication or LLM judge.",
+  "rubric": {
+    "correctness": "full = all requested factual content is correct and attributed, or correct abstention with accurate rationale; partial = right abstention but material rationale defect; miss = no answer to a source-answerable question. OCR caveat omission is recorded separately.",
+    "citation_support": "full = original sources and cited passages collectively support every substantive answer claim. Not merely valid citation IDs. Abstention reasons have no API citations and are not_applicable.",
+    "failure_tags": "Non-exclusive. retrieval_failure = known source outside per-library top five; evidence_selection_failure = relevant retrieved source absent from context; representation_gap = returned passage omits necessary source information; ocr_problem = visually demonstrated text damage, not automatically a causal explanation; generation_error/misattribution/uncertainty_omission = model defects."
+  },
+  "questions": [
+    {
+      "number": 1,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "representation_gap",
+        "generation_error"
+      ],
+      "notes": "Known source rank 1 selected. Narrative omits SWG615 callsign and title is null, so identity is unavailable to Qwen. Abstention reason also incorrectly denies an explicit 10–15 NM distance and discounts the supplied altitude bound. Source-level hit is not complete evidence."
+    },
+    {
+      "number": 2,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [],
+      "notes": "Size/direction/flight level match original 237UAP00626 page 1. Both cited passages support size and eastbound motion; only primary establishes Navy/CNV3460. Citation set supports the answer collectively; do not count the second report as independent corroboration."
+    },
+    {
+      "number": 3,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure"
+      ],
+      "notes": "Expected SWA986 source not in top five. Abstention is appropriate for supplied context, but fails the corpus-answerable task."
+    },
+    {
+      "number": 4,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [],
+      "notes": "Correctly distinguishes ATC radar detection from no TCAS observation; cited original FAA page supports both."
+    },
+    {
+      "number": 5,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "evidence_selection_failure",
+        "ocr_problem"
+      ],
+      "notes": "Delaware analysis rank 3 excluded, as are near-duplicate analysis copies at ranks 4/5. Selected case cover card lacks laboratory. OCR corrupts Physios/nopkins but scan reads Applied Physics Laboratory of Johns Hopkins University; budget loss is the demonstrated blocker, not OCR."
+    },
+    {
+      "number": 6,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [],
+      "notes": "Flash, felt hand burn, person-like silhouette and insufficient-data conclusion all match original scan. Reports claims as claims and explicitly qualifies unverified OCR."
+    },
+    {
+      "number": 7,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [
+        "generation_uncertainty_omission"
+      ],
+      "notes": "Factual duration exactly matches original record card and citation. Model omits requested unverified-OCR caveat; recorded separately from factual correctness."
+    },
+    {
+      "number": 8,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure",
+        "ocr_problem"
+      ],
+      "notes": "Original case page 6 is absent from top five. Stored OCR still contains evening job and Bootes, though home is omitted and am is substituted. Do not blame missing answer solely on handwriting/OCR."
+    },
+    {
+      "number": 9,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure"
+      ],
+      "notes": "Oregon City card is selected but SWA986 Starlink source is absent; model appropriately declines incomplete comparison."
+    },
+    {
+      "number": 10,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [],
+      "notes": "Both FAA radar/TCAS and Harmon insufficient-data limits are retrieved, selected and cited. Original PDF/scan support each substantive claim; OCR caveat retained, no asserted link between incidents."
+    },
+    {
+      "number": 11,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure",
+        "evidence_selection_failure",
+        "ocr_problem"
+      ],
+      "notes": "FAA SWG615 source misses top five; Evanston sketch is rank 3 but excluded. Original sketch supports windows/revolving lights; OCR retains these with revilve/reading-order damage. Two independent blockers; neither proves generation failure."
+    },
+    {
+      "number": 12,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure"
+      ],
+      "notes": "N809T source misses top five; Oregon City card is selected. Context cannot support requested comparison; model abstains."
+    },
+    {
+      "number": 13,
+      "correctness": "full",
+      "citation_support": "not_applicable",
+      "failure_tags": [],
+      "notes": "Correct abstention: selected and original CNV3460 report have size/direction/aircraft flight level, no measured object speed."
+    },
+    {
+      "number": 14,
+      "correctness": "partial",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "evidence_selection_failure",
+        "generation_misattribution"
+      ],
+      "notes": "Correct abstention status and no claimed shared physical identity. Harmon card retrieved rank 4 but excluded. Reason says report by Ernest Harmon, confusing the AFB location with an author/person; partial rationale correctness."
+    },
+    {
+      "number": 15,
+      "correctness": "full",
+      "citation_support": "not_applicable",
+      "failure_tags": [],
+      "notes": "Correctly recognizes unspecified referent and declines to identify an object. Expected sources here are ambiguity anchors, not exhaustive retrieval targets."
+    }
+  ]
+}

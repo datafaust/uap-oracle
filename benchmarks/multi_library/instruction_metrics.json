@@ -1,0 +1,81 @@
+{
+  "run_sha256": "9d76a316024e8bd8bfd8c0f311da4028d8717e408e8684b39d2ba8a173e50eca",
+  "metrics": {
+    "questions": 15,
+    "statuses": {
+      "answered": 7,
+      "insufficient_evidence": 8
+    },
+    "fully_correct_including_abstentions": 10,
+    "fully_correct_answerable_of_12": 7,
+    "fully_supported_answers": 7,
+    "answered_denominator": 7,
+    "source_hit_any_answerable_of_12": 10,
+    "source_hit_all_answerable_of_12": 7,
+    "source_selected_all_answerable_of_12": 7,
+    "known_source_excluded_questions": [],
+    "failure_tags": {
+      "retrieval_failure": 5,
+      "generation_uncertainty_omission": 3,
+      "ocr_problem": 2
+    },
+    "retrieved_passages": 150,
+    "selected_passages": 131,
+    "provider_calls": 15,
+    "total_latency": {
+      "median_ms": 5398.01,
+      "p95_ms": 42050.18,
+      "max_ms": 42050.18
+    },
+    "warm_total_latency_q2_to_15": {
+      "median_ms": 5325.81,
+      "p95_ms": 7121.05,
+      "max_ms": 7121.05
+    },
+    "retrieval_latency_sum_per_question": {
+      "median_ms": 84.06,
+      "p95_ms": 296.68,
+      "max_ms": 296.68
+    },
+    "retrieval_latency_by_library": {
+      "nara-493468575": {
+        "median_ms": 45.1,
+        "p95_ms": 261.49,
+        "max_ms": 261.49
+      },
+      "nara-597821-ocr-pilot": {
+        "median_ms": 37.21,
+        "p95_ms": 56.1,
+        "max_ms": 56.1
+      }
+    },
+    "corpus_unchanged": true,
+    "verified_unique_pdf_assets": 89,
+    "groups": {
+      "faa": {
+        "n": 4,
+        "fully_correct": 3,
+        "fully_supported_answers": 3,
+        "answered": 3
+      },
+      "bluebook": {
+        "n": 4,
+        "fully_correct": 3,
+        "fully_supported_answers": 3,
+        "answered": 3
+      },
+      "cross": {
+        "n": 4,
+        "fully_correct": 1,
+        "fully_supported_answers": 1,
+        "answered": 1
+      },
+      "insufficient": {
+        "n": 3,
+        "fully_correct": 3,
+        "fully_supported_answers": 0,
+        "answered": 0
+      }
+    }
+  }
+}

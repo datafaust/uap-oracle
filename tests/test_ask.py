@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from uap_oracle import api, generation
-from uap_oracle.answering import assemble_evidence
+from uap_oracle.answering import assemble_evidence, model_evidence_view, serialize_model_evidence
 from uap_oracle.generation import GenerationFailure, OllamaProvider, get_answer_provider
 
 
@@ -67,7 +67,7 @@ def test_answer_resolves_trusted_provenance_and_defaults(setup):
     assert body["evidence"] == [e.model_dump() for e in evidence]
     assert calls == [dict(q="What was reported?", limit=5, collection_id="nara-493468575")]
     supplied = json.loads(provider.calls[0][0][1]["content"])
-    assert supplied["evidence"] == body["evidence"]
+    assert supplied["evidence"] == [model_evidence_view(e) for e in evidence]
     assert body["evidence"][0]["source"]["document_url"] is None
     assert body["evidence"][0]["page_end"] == 2
     assert "untrusted" in provider.calls[0][0][0]["content"]
@@ -147,7 +147,7 @@ def test_context_is_bounded_whole_stable_and_deduplicated(passage):
     reverse = assemble_evidence(rows[::-1])
     assert {e.chunk_id: e.evidence_id for e in evidence} == {e.chunk_id: e.evidence_id for e in reverse}
     assert len(assemble_evidence([passage, passage])) == 1
-    size = len(json.dumps([evidence[0].model_dump()], ensure_ascii=False).encode())
+    size = len(serialize_model_evidence(evidence[:1]).encode("utf-8"))
     assert assemble_evidence(rows, max_bytes=size) == evidence[:1]
     assert assemble_evidence(rows, max_bytes=size - 1) == []
     assert assemble_evidence([{**passage, "passage": "界" * 10000}]) == []
@@ -221,13 +221,13 @@ def test_bluebook_evidence_reaches_provider_and_citations_unchanged(setup):
     assert response.status_code == 200
     body = response.json()
     supplied = json.loads(provider.calls[0][0][1]["content"])
-    assert supplied["evidence"] == body["evidence"]
+    assert supplied["evidence"] == [model_evidence_view(e) for e in evidence]
     assert body["evidence"][0]["source_pages"] == rows[0]["source_pages"]
     assert body["evidence"][0]["asset_type"] == "derived_pdf"
     assert body["evidence"][0]["page_start"] == body["evidence"][0]["page_end"] == 1
     assert calls == [dict(q="What was reported?", limit=5, collection_id="nara-597821-ocr-pilot")]
-    # The unchanged byte budget includes all source provenance.
-    size = len(json.dumps(body["evidence"], ensure_ascii=False).encode())
+    # The model budget excludes full API provenance but preserves grounding.
+    size = len(serialize_model_evidence(evidence).encode("utf-8"))
     assert assemble_evidence(rows, max_bytes=size) == evidence
     assert assemble_evidence(rows, max_bytes=size - 1) == []
 
@@ -247,8 +247,8 @@ def test_balanced_budget_skips_large_passages_and_reuses_capacity(passage):
 
     groups = [group("faa", [4000, 500, 500, 500, 500]), group("bluebook", [500] * 5)]
     evidence = assemble_library_evidence(groups)
-    assert len(json.dumps([e.model_dump() for e in evidence], ensure_ascii=False).encode()) <= 10000
-    assert [sum(e.source.collection_id == c for e in evidence) for c in ("faa", "bluebook")] == [2, 2]
+    assert len(serialize_model_evidence(evidence).encode("utf-8")) <= 10000
+    assert [sum(e.source.collection_id == c for e in evidence) for c in ("faa", "bluebook")] == [2, 3]
     assert all(len(e.passage) == 500 for e in evidence)  # whole text, no truncation
     assert len({e.evidence_id for e in evidence}) == len(evidence)
     assert {e.source.collection_id for e in assemble_library_evidence(groups[::-1])} == {"faa", "bluebook"}
@@ -256,7 +256,7 @@ def test_balanced_budget_skips_large_passages_and_reuses_capacity(passage):
     assert len(assemble_library_evidence([groups[0][1:], []])) == 4
 
 
-def test_fair_three_passage_target_then_flexible_allocation(passage):
+def test_rank_rounds_then_flexible_allocation(passage):
     from copy import deepcopy
     from uap_oracle.answering import assemble_library_evidence
     groups = []
@@ -269,8 +269,8 @@ def test_fair_three_passage_target_then_flexible_allocation(passage):
             rows.append(item)
         groups.append(rows)
     evidence = assemble_library_evidence(groups, max_bytes=5000)
-    assert [e.source.collection_id for e in evidence[:6]] == ["faa"] * 3 + ["bluebook"] * 3
-    assert len(evidence) > 6  # spare capacity is reused after the initial three each
+    assert [e.source.collection_id for e in evidence[:6]] == ["faa", "bluebook"] * 3
+    assert len(evidence) > 6  # compact evidence allows later ranks to fit
     assert abs(sum(e.source.collection_id == "faa" for e in evidence)
                - sum(e.source.collection_id == "bluebook" for e in evidence)) <= 1
     assert len(assemble_library_evidence([groups[0], []])) == 5

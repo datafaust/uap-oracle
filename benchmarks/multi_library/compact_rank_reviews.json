@@ -1,0 +1,133 @@
+{
+  "run_sha256": "a0afb7a155744724641572a9b673dba828a660fee275afb439ea1c7a3c05107d",
+  "reviewer": "Agent source review, 2026-11-23; fresh review of replay answers and cited originals; no independent human adjudication or LLM judge.",
+  "rubric": {
+    "correctness": "full = all requested factual content is correct and attributed, or correct abstention with accurate rationale; partial = right abstention but material rationale defect; miss = no answer to a source-answerable question. OCR caveat omission is recorded separately.",
+    "citation_support": "full = original sources and cited passages collectively support every substantive answer claim. Not merely valid citation IDs. Abstention reasons have no API citations and are not_applicable.",
+    "failure_tags": "Non-exclusive. retrieval_failure = known source outside per-library top five; evidence_selection_failure = relevant retrieved source absent from context; representation_gap = returned passage omits necessary source information; ocr_problem = visually demonstrated text damage, not automatically a causal explanation; generation_error/misattribution/uncertainty_omission = model defects."
+  },
+  "questions": [
+    {
+      "number": 1,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [],
+      "notes": "Now answers the requested flashing behavior, above-FL370 altitude and 10\u201315 NM distance, citing F00252. All extra heading/aircraft-position details match its passage and visually checked original PDF. Callsign remains absent from model evidence; source header confirms SWG615, so representation gap is unresolved despite this successful answer."
+    },
+    {
+      "number": 2,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [],
+      "notes": "Diameter, eastbound direction and FL240 match both cited passages and original F00626/F00368 PDFs. Primary passage establishes Navy/CNV3460. No independent corroboration asserted."
+    },
+    {
+      "number": 3,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure"
+      ],
+      "notes": "SWA986 remains absent from top five; appropriate context-level abstention, corpus-answerable task miss."
+    },
+    {
+      "number": 4,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [],
+      "notes": "Radar source at FAA rank 5 retained and cited. Answer correctly contrasts ATC radar detection with no TCAS observation; passage and original PDF agree."
+    },
+    {
+      "number": 5,
+      "correctness": "partial",
+      "citation_support": "partial",
+      "failure_tags": [
+        "ocr_problem",
+        "generation_transcription_error"
+      ],
+      "notes": "Correctly names Applied Physics Laboratory of Johns Hopkins University and qualifies proposed inquiry and unverified OCR. All three analysis copies cited. Added launch-site name Fort Wiles repeats damaged OCR; original case page 2 visibly reads Fort Miles. Therefore not a fully correct or fully source-supported answer under the all-substantive-claims rubric. Address 8621 South Georgia Avenue and tentative Bumble bees/ram-jet identification match original scan; copies are not independent corroboration."
+    },
+    {
+      "number": 6,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [],
+      "notes": "Silhouette, flash, felt hand burn, September 1950 and insufficient-data conclusion match cited C1 passage and original scan; explicitly retains unverified OCR caveat."
+    },
+    {
+      "number": 7,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [],
+      "notes": "1 hour 23 minutes and 18 November 1957 match cited D1 passage and original scan; now explicitly includes unverified OCR caveat."
+    },
+    {
+      "number": 8,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure",
+        "ocr_problem"
+      ],
+      "notes": "Expected Evanston E6 missing from top five; abstains on witness activity/constellation. Existing handwritten transcription defects remain."
+    },
+    {
+      "number": 9,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure"
+      ],
+      "notes": "Specific SWA986 source remains missing; correctly declines complete comparison despite Oregon City being selected."
+    },
+    {
+      "number": 10,
+      "correctness": "full",
+      "citation_support": "full",
+      "failure_tags": [
+        "generation_uncertainty_omission"
+      ],
+      "notes": "Correct comparison, with both sources cited: FAA radar/TCAS and Blue Book insufficient-data limit. Extra FAA movements/altitude/duration and Harmon Military/Not Reported fields match cited passages and visually checked originals. OCR caveat omitted, unlike baseline; recorded separately from factual correctness under unchanged rubric."
+    },
+    {
+      "number": 11,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure",
+        "ocr_problem"
+      ],
+      "notes": "Evanston sketch E4 at Blue Book rank 3 now selected, but SWG615 source still missing from FAA top five. Correctly declines complete comparison; source-selection blocker removed, retrieval/OCR limits remain."
+    },
+    {
+      "number": 12,
+      "correctness": "miss",
+      "citation_support": "not_applicable",
+      "failure_tags": [
+        "retrieval_failure"
+      ],
+      "notes": "N809T still missing; Oregon City retained. Correctly declines unsupported comparison."
+    },
+    {
+      "number": 13,
+      "correctness": "full",
+      "citation_support": "not_applicable",
+      "failure_tags": [],
+      "notes": "Correctly abstains on exact orb speed. Distinguishes Fairbanks 1948 speed passages from CNV3460; no unrelated speed attributed to Navy orb. Reason embeds raw IDs despite plain-prose instruction; IDs resolve, but abstention reasons have no structured citations."
+    },
+    {
+      "number": 14,
+      "correctness": "full",
+      "citation_support": "not_applicable",
+      "failure_tags": [],
+      "notes": "Both expected sources now selected. Correctly declines shared physical identity and accurately distinguishes dates, places and descriptions; FAA date comes from retained title. Harmon now treated as AFB, not a person. Reason embeds raw valid evidence IDs; no structured abstention citations."
+    },
+    {
+      "number": 15,
+      "correctness": "full",
+      "citation_support": "not_applicable",
+      "failure_tags": [],
+      "notes": "Correctly declines ambiguous referent across unrelated reports. No invented object identification."
+    }
+  ]
+}
