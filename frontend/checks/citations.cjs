@@ -38,7 +38,7 @@ const { chromium } = require('playwright-core');
     assert(await input.isDisabled());
     release();
     await page.getByRole('heading', { name: 'Cited sources' }).waitFor();
-    assert.deepEqual(payload, { question: 'Test', collection_id: 'nara-493468575' });
+    assert.deepEqual(payload, { question: 'Test', collection_ids: ['nara-493468575'] });
     // Citation order differs from evidence order: match IDs, never array indices.
     assert.deepEqual(await page.locator('summary').allTextContents(), ['two.pdf — PDF pages 2–3', 'one.pdf — PDF page 1']);
     assert.equal(await page.getByText('Uncited passage.', { exact: true }).count(), 0);

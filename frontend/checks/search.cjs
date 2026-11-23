@@ -142,8 +142,7 @@ const { chromium } = require('playwright-core');
     }
     await page.getByLabel('Mode', { exact: true }).selectOption('ask');
     assert(await page.getByLabel('Question', { exact: true }).isVisible());
-    assert.equal(await page.getByLabel('Library', { exact: true }).inputValue(),
-      process.env.LIVE_SEARCH ? 'nara-597821-ocr-pilot' : 'nara-493468575');
+    assert(await page.getByRole('checkbox', { name: 'FAA Records', exact: true }).isChecked());
     assert.deepEqual(errors, []);
     console.log('PASS search filtering, provenance, page distinctions, scores, safe links, loading, empty/error states, library switching and mobile layout (mocked API).');
   } finally {

@@ -21,8 +21,8 @@ from .text_views import DEFAULT_TEXT_VIEW, TextView, retrieve_spacing, text_view
 from .settings import ASSET_DIR, MODEL_NAME
 from .hybrid import (DEFAULT_SEARCH_MODE, SearchMode, candidate_identity, load_lexical_index,
                      retrieve_hybrid, search_options)
-from .ask_schemas import AskRequest, AskResponse
-from .answering import answer_question, assemble_evidence, error_response
+from .ask_schemas import AskRequest, AskResponse, LibraryResult
+from .answering import answer_question, assemble_library_evidence, error_response
 from .generation import AnswerProvider, get_answer_provider
 from .feedback import FeedbackRequest, append_feedback
 
@@ -180,17 +180,50 @@ def search(q: str = Query(min_length=1, max_length=500), limit: int = Query(5, g
 @app.post("/api/ask", response_model=AskResponse)
 def ask(request: AskRequest, response: Response,
         provider: Annotated[AnswerProvider, Depends(get_answer_provider)]):
+    collections = request.collection_ids or [request.collection_id]
+    for collection in collections:
+        validate_collection(collection)
+    groups, libraries = [], []
+    for collection in collections:
+        try:
+            retrieved = search(q=request.question, limit=5, collection_id=collection)
+            rows = retrieved["results"]
+            # A routing/configuration defect must not leak another library's evidence.
+            if collection is not None and any(row["source"]["collection_id"] != collection for row in rows):
+                raise ValueError("Retrieval returned evidence from another library")
+            groups.append(rows)
+            # Legacy omission searches only DATABASE_URL, just as before. Report
+            # actual returned collections without probing any other database.
+            found = [collection] if collection else list(dict.fromkeys(
+                row["source"]["collection_id"] for row in rows)) or ["default-database"]
+            libraries.extend(LibraryResult(collection_id=cid, status="available",
+                retrieved_count=sum(row["source"]["collection_id"] == cid for row in rows),
+                evidence_count=0) for cid in found)
+        except HTTPException as exc:
+            if exc.status_code == 422:
+                raise
+            groups.append([])
+            libraries.append(LibraryResult(collection_id=collection or "default-database", status="unavailable",
+                                           retrieved_count=0, evidence_count=0))
+        except Exception:
+            groups.append([])
+            libraries.append(LibraryResult(collection_id=collection or "default-database", status="unavailable",
+                                           retrieved_count=0, evidence_count=0))
     try:
-        retrieved = search(q=request.question, limit=5, collection_id=request.collection_id)
-        evidence = assemble_evidence(retrieved["results"])
-    except HTTPException as exc:
-        if exc.status_code == 422:
-            raise
-        result = error_response(request, "retrieval_unavailable")
+        evidence = assemble_library_evidence(groups)
     except Exception:
+        # Invalid source metadata cannot be supplied as trusted evidence.
         result = error_response(request, "retrieval_unavailable")
     else:
-        result = answer_question(request, evidence, provider)
+        for library in libraries:
+            library.evidence_count = sum(e.source.collection_id == library.collection_id for e in evidence)
+        if any(library.status == "unavailable" for library in libraries):
+            result = error_response(request, "retrieval_unavailable", evidence)
+            failed = ", ".join(library.collection_id for library in libraries if library.status == "unavailable")
+            result.error.message = f"Selected libraries unavailable: {failed}. No answer generated; retry later."
+        else:
+            result = answer_question(request, evidence, provider, libraries)
+    result.libraries = libraries
     if result.error:
         response.status_code = {
             "retrieval_unavailable": 503, "provider_unavailable": 503,

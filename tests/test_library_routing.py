@@ -121,3 +121,62 @@ def test_adjacent_context_uses_selected_database(libraries, monkeypatch):
     monkeypatch.setattr(context, "connect", connect)
     assert context.add_adjacent_context([{"chunk_id": "chunk", "document_id": "doc"}], BLUEBOOK)
     assert calls[-1][0] == "postgresql://bluebook"
+
+
+def test_combined_ask_sequential_isolated_and_one_generation(libraries):
+    client, calls, provider_calls, _ = libraries
+    response = client.post('/api/ask', json={"question": "lights", "collection_ids": [FAA, BLUEBOOK]})
+    assert response.status_code == 200
+    body = response.json()
+    assert [c[0] for c in calls] == ["postgresql://faa", "postgresql://bluebook"]
+    assert len(provider_calls) == 1
+    assert len({e["evidence_id"] for e in body["evidence"]}) == 2  # same chunk ID, separate databases
+    assert {e["source"]["collection_id"] for e in body["evidence"]} == {FAA, BLUEBOOK}
+    assert body["libraries"] == [dict(collection_id=c, status="available", retrieved_count=1, evidence_count=1)
+                                 for c in (FAA, BLUEBOOK)]
+    for item in body["evidence"]:
+        assert item["source"]["asset_url"] == db.asset_url("same-id", item["source"]["collection_id"])
+
+
+@pytest.mark.parametrize("failed_url", ["postgresql://faa", "postgresql://bluebook"])
+def test_partial_outage_reports_each_library_without_generation(libraries, failed_url):
+    client, calls, provider_calls, unavailable = libraries
+    unavailable.add(failed_url)
+    response = client.post('/api/ask', json={"question": "lights", "collection_ids": [FAA, BLUEBOOK]})
+    assert response.status_code == 503
+    assert len(calls) == 2 and not provider_calls
+    body = response.json()
+    assert len(body["evidence"]) == 1
+    assert sorted(item["status"] for item in body["libraries"]) == ["available", "unavailable"]
+    failed = next(item["collection_id"] for item in body["libraries"] if item["status"] == "unavailable")
+    assert failed in body["error"]["message"] and "private" not in response.text
+
+
+@pytest.mark.parametrize("selection", [[], ["unknown"], [FAA, "unknown"]])
+def test_invalid_multi_selection_does_not_retrieve(libraries, selection):
+    client, calls, provider_calls, _ = libraries
+    assert client.post('/api/ask', json={"question": "lights", "collection_ids": selection}).status_code == 422
+    assert not calls and not provider_calls
+
+
+def test_duplicate_libraries_are_searched_once(libraries):
+    client, calls, provider_calls, _ = libraries
+    assert client.post('/api/ask', json={"question": "lights", "collection_ids": [FAA, FAA]}).status_code == 200
+    assert len(calls) == len(provider_calls) == 1
+
+
+def test_legacy_omitted_selector_keeps_unfiltered_default_database(libraries, monkeypatch):
+    client, calls, _, _ = libraries
+    seen = []
+    retrieve = api.retrieve_original
+    def legacy_retrieve(conn, vector, version, collection_id, retrieval, limit):
+        seen.append(collection_id)
+        rows = retrieve(conn, vector, version, collection_id, retrieval, limit)
+        # A pilot-only DATABASE_URL remains supported for legacy clients.
+        rows[0]["source"]["collection_id"] = BLUEBOOK
+        return rows
+    monkeypatch.setattr(api, "retrieve_original", legacy_retrieve)
+    response = client.post('/api/ask', json={"question": "lights"})
+    assert response.status_code == 200 and seen == [None]
+    assert calls[0][0] == "postgresql://faa"
+    assert response.json()["libraries"][0]["collection_id"] == BLUEBOOK
