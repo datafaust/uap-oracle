@@ -1,0 +1,89 @@
+{
+  "run_sha256": "802583430c28bf39113946ab4c02b35387c1795ae01ed462ed37ce7a47a4562d",
+  "metrics": {
+    "questions": 15,
+    "statuses": {
+      "insufficient_evidence": 10,
+      "answered": 5
+    },
+    "fully_correct_including_abstentions": 7,
+    "fully_correct_answerable_of_12": 5,
+    "fully_supported_answers": 5,
+    "answered_denominator": 5,
+    "source_hit_any_answerable_of_12": 10,
+    "source_hit_all_answerable_of_12": 7,
+    "source_selected_all_answerable_of_12": 6,
+    "known_source_excluded_questions": [
+      5,
+      11,
+      14
+    ],
+    "failure_tags": {
+      "representation_gap": 1,
+      "generation_error": 1,
+      "retrieval_failure": 5,
+      "evidence_selection_failure": 3,
+      "ocr_problem": 3,
+      "generation_uncertainty_omission": 1,
+      "generation_misattribution": 1
+    },
+    "retrieved_passages": 150,
+    "selected_passages": 90,
+    "provider_calls": 15,
+    "total_latency": {
+      "median_ms": 6183.23,
+      "p95_ms": 43249.63,
+      "max_ms": 43249.63
+    },
+    "warm_total_latency_q2_to_15": {
+      "median_ms": 6144.15,
+      "p95_ms": 8992.87,
+      "max_ms": 8992.87
+    },
+    "retrieval_latency_sum_per_question": {
+      "median_ms": 80.66,
+      "p95_ms": 264.95,
+      "max_ms": 264.95
+    },
+    "retrieval_latency_by_library": {
+      "nara-493468575": {
+        "median_ms": 45.71,
+        "p95_ms": 232.63,
+        "max_ms": 232.63
+      },
+      "nara-597821-ocr-pilot": {
+        "median_ms": 36.69,
+        "p95_ms": 46.52,
+        "max_ms": 46.52
+      }
+    },
+    "corpus_unchanged": true,
+    "verified_unique_pdf_assets": 89,
+    "groups": {
+      "faa": {
+        "n": 4,
+        "fully_correct": 2,
+        "fully_supported_answers": 2,
+        "answered": 2
+      },
+      "bluebook": {
+        "n": 4,
+        "fully_correct": 2,
+        "fully_supported_answers": 2,
+        "answered": 2
+      },
+      "cross": {
+        "n": 4,
+        "fully_correct": 1,
+        "fully_supported_answers": 1,
+        "answered": 1
+      },
+      "insufficient": {
+        "n": 3,
+        "fully_correct": 2,
+        "fully_supported_answers": 0,
+        "answered": 0
+      }
+    }
+  }
+}

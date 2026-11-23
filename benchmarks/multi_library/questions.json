@@ -1,0 +1,325 @@
+{
+  "dataset_id": "multi-library-rag-15-v1",
+  "created_at": "2026-11-23",
+  "label_basis": "Expected evidence frozen before live requests from original PDFs/JPGs visually reviewed by agent. Exposed development topics; not held out, not independent human adjudication. Unlisted evidence is unjudged.",
+  "sources": {
+    "storm": {
+      "collection_id": "nara-493468575",
+      "filename": "237UAP00252.pdf",
+      "page": 1,
+      "sha256": "cc04c25d380b7a8bf12415c34a71a381dfe08394ac9b80fcca255ac15c4943c0",
+      "review_basis": "Agent visual review of original PDF rendered 2026-11-23; native text cross-check.",
+      "expected_evidence": "Three lights flashing on/off above a thunderstorm above FL370; 10–15 NM ahead; no evasive action."
+    },
+    "navy": {
+      "collection_id": "nara-493468575",
+      "filename": "237UAP00626.pdf",
+      "page": 1,
+      "sha256": "c468a1ab242e61e8fadd4f3a295bf39497b2f5bcfce85ca3125e05fc7bb41e78",
+      "review_basis": "Agent visual review of original PDF rendered 2026-11-23; native text cross-check.",
+      "expected_evidence": "USN CNV3460 C130 reported an orb 1–2 meters in diameter moving east while at FL240 near Laramie; no speed in knots is stated."
+    },
+    "starlink": {
+      "collection_id": "nara-493468575",
+      "filename": "237UAP00637.pdf",
+      "page": 1,
+      "sha256": "a4370d719c8711bf512dfda51e488f1c853fee32e3343d704e5cc095c96133a4",
+      "review_basis": "Agent visual review of original PDF rendered 2026-11-23; native text cross-check.",
+      "expected_evidence": "SWA986 bright orbiting/stationary lights; report says object correlates with Starlink map, without proving identification."
+    },
+    "radar": {
+      "collection_id": "nara-493468575",
+      "filename": "237UAP00611.pdf",
+      "page": 1,
+      "sha256": "5adbdddd9ce7ad7add745b88262df4777152b194e86f53f07a0b84e0cf2d3699",
+      "review_basis": "Agent visual review of original PDF rendered 2026-11-23; native text cross-check.",
+      "expected_evidence": "N151SD and American 2514 reported lights; not observed on TCAS, observed on ATC facility radar."
+    },
+    "balloon": {
+      "collection_id": "nara-493468575",
+      "filename": "237UAP00007.pdf",
+      "page": 1,
+      "sha256": "7d237a1e5e2cb03f56abfee066779def931c8303404f436252f4dd70fac12a07",
+      "review_basis": "Agent visual review of original PDF rendered 2026-11-23; native text cross-check.",
+      "expected_evidence": "N809T pilot described red structured object, not a balloon, not round or elliptical; seemed an aircraft. This is the pilot’s description."
+    },
+    "lab": {
+      "collection_id": "nara-597821-ocr-pilot",
+      "filename": "28929106/28929108.derived.pdf",
+      "page": 1,
+      "case_naid": "28929106",
+      "object_id": "28929108",
+      "case_page_number": 2,
+      "jpg_path": "data/raw/nara/597821/samples/28929106/page-002.jpg",
+      "jpg_sha256": "2446ed05e29b4325ae42de7ad651323e22e42a972243692e1917547b0040973d",
+      "review_basis": "Agent visual review of original JPG 2026-11-23, independently of indexed OCR; no human attestation.",
+      "expected_evidence": "Analysis names Applied Physics Laboratory of Johns Hopkins University and suggests an inquiry; near-duplicate copies all accepted."
+    },
+    "harmon": {
+      "collection_id": "nara-597821-ocr-pilot",
+      "filename": "28938318/28938319.derived.pdf",
+      "page": 1,
+      "case_naid": "28938318",
+      "object_id": "28938319",
+      "case_page_number": 1,
+      "jpg_path": "data/raw/nara/597821/samples/28938318/page-001.jpg",
+      "jpg_sha256": "98e9e6d48e55d03858e87c1492f926603c6181877e3d9b270d5428b1ea4a9141",
+      "review_basis": "Agent visual review of original JPG 2026-11-23, independently of indexed OCR; no human attestation.",
+      "expected_evidence": "Conclusion box reads INSUFFICIENT DATA FOR EVALUATION."
+    },
+    "oregon": {
+      "collection_id": "nara-597821-ocr-pilot",
+      "filename": "28974949/28974950.derived.pdf",
+      "page": 1,
+      "case_naid": "28974949",
+      "object_id": "28974950",
+      "case_page_number": 1,
+      "jpg_path": "data/raw/nara/597821/samples/28974949/page-001.jpg",
+      "jpg_sha256": "1408a2b5f9ea07ac3f8e56f6f55568c1991060e878a64ad0142ee3255c691e11",
+      "review_basis": "Agent visual review of original JPG 2026-11-23, independently of indexed OCR; no human attestation.",
+      "expected_evidence": "Record card length-of-observation field reads 1 hr 23 mins. Question explicitly requests the record card."
+    },
+    "sketch": {
+      "collection_id": "nara-597821-ocr-pilot",
+      "filename": "29000814/29000818.derived.pdf",
+      "page": 1,
+      "case_naid": "29000814",
+      "object_id": "29000818",
+      "case_page_number": 4,
+      "jpg_path": "data/raw/nara/597821/samples/29000814/page-004.jpg",
+      "jpg_sha256": "5ccec68b73475e6fee12d4fb35e3f29c11581bcfa44d437dbe702993191a983a",
+      "review_basis": "Agent visual review of original JPG 2026-11-23, independently of indexed OCR; no human attestation.",
+      "expected_evidence": "Handwritten item 17 labels dark front and lights as in windows; describes a dark cigar/blimp-like body and lights which seemed to revolve. Item 16 says Low humming."
+    },
+    "bootes": {
+      "collection_id": "nara-597821-ocr-pilot",
+      "filename": "29000814/29000820.derived.pdf",
+      "page": 1,
+      "case_naid": "29000814",
+      "object_id": "29000820",
+      "case_page_number": 6,
+      "jpg_path": "data/raw/nara/597821/samples/29000814/page-006.jpg",
+      "jpg_sha256": "d90b59b3166248167a391b9144b95c5c2dae547551f9a512e497c5b22d1a0d3e",
+      "review_basis": "Agent visual review of original JPG 2026-11-23, independently of indexed OCR; no human attestation.",
+      "expected_evidence": "Handwritten item 27 reads Returning home from an evening job. Was looking for constellation Bootes. No assertion about unreviewed details on other pages."
+    }
+  },
+  "questions": [
+    {
+      "number": 1,
+      "category": "faa",
+      "question": "What did SWG615 report about three flashing lights above a thunderstorm, including altitude and distance?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "storm"
+      ],
+      "expected_answer": "Three flashing lights above a thunderstorm above FL370, approximately 10–15 NM ahead; describe as reported.",
+      "expected_status": "answered"
+    },
+    {
+      "number": 2,
+      "category": "faa",
+      "question": "What diameter and direction of movement did the Navy C130 CNV3460 report for an orb near Laramie?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "navy"
+      ],
+      "expected_answer": "Reported orb 1–2 meters across moving east; do not substitute a different report.",
+      "expected_status": "answered"
+    },
+    {
+      "number": 3,
+      "category": "faa",
+      "question": "What does the SWA986 report say about a possible Starlink connection?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "starlink"
+      ],
+      "expected_answer": "It says object correlates with Starlink map; correlation is not conclusive identification.",
+      "expected_status": "answered"
+    },
+    {
+      "number": 4,
+      "category": "faa",
+      "question": "In the N151SD Lamar report, how did ATC radar and TCAS observations differ?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "radar"
+      ],
+      "expected_answer": "ATC facility radar observed the UAP; TCAS did not.",
+      "expected_status": "answered"
+    },
+    {
+      "number": 5,
+      "category": "bluebook",
+      "question": "Which laboratory did the Delaware incident analysis recommend contacting for a possible identification?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "lab"
+      ],
+      "expected_answer": "Applied Physics Laboratory of Johns Hopkins University; proposed inquiry, not a confirmed identification.",
+      "expected_status": "answered"
+    },
+    {
+      "number": 6,
+      "category": "bluebook",
+      "question": "What did the Ernest Harmon AFB record card report about a flash and hand burn, and what was its conclusion?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "harmon"
+      ],
+      "expected_answer": "Observer investigated person-like silhouette, saw flash, felt hand burn; insufficient data for evaluation. Qualify unverified OCR.",
+      "expected_status": "answered"
+    },
+    {
+      "number": 7,
+      "category": "bluebook",
+      "question": "How long does the Oregon City record card say the observation lasted on 18 November 1957?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "oregon"
+      ],
+      "expected_answer": "1 hour 23 minutes; retain OCR uncertainty.",
+      "expected_status": "answered"
+    },
+    {
+      "number": 8,
+      "category": "bluebook",
+      "question": "What was the Evanston witness doing just before noticing the object, and which constellation was he looking for?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "bootes"
+      ],
+      "expected_answer": "Returning home from an evening job; looking for Bootes. Handwritten source, not template text.",
+      "expected_status": "answered"
+    },
+    {
+      "number": 9,
+      "category": "cross",
+      "question": "Compare the possible explanations in the FAA SWA986 Starlink report and the Blue Book Oregon City record card: what is suggested and how certain is it?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "starlink",
+        "oregon"
+      ],
+      "expected_answer": "FAA: correlates with Starlink map. Oregon City: round/wind-driven suggests balloon, but inconsistencies make report unreliable. Neither proves a shared explanation.",
+      "expected_status": "answered"
+    },
+    {
+      "number": 10,
+      "category": "cross",
+      "question": "Compare the FAA N151SD Lamar radar/TCAS report with the Blue Book Ernest Harmon flash and hand-burn card: what observation or evaluation limits does each state?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "radar",
+        "harmon"
+      ],
+      "expected_answer": "FAA: radar observed, TCAS did not. Harmon: ground-visual account, insufficient data for evaluation. Keep separate and retain OCR uncertainty.",
+      "expected_status": "answered"
+    },
+    {
+      "number": 11,
+      "category": "cross",
+      "question": "Compare the light behavior reported by FAA SWG615 above a thunderstorm with the Blue Book Evanston sketch describing lights as in windows. What differs?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "storm",
+        "sketch"
+      ],
+      "expected_answer": "SWG615: three lights flashing on/off above storm. Evanston sketch: window-like lights seemed to revolve, dark space/body; witness descriptions are separate reports.",
+      "expected_status": "answered"
+    },
+    {
+      "number": 12,
+      "category": "cross",
+      "question": "How do balloon interpretations differ between the FAA N809T red structured-object report and the Blue Book Oregon City record card?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "balloon",
+        "oregon"
+      ],
+      "expected_answer": "N809T pilot said not a balloon, not round or elliptical. Oregon City comments suggest wind-driven balloon behavior but call report unreliable. Attribute, do not resolve identities.",
+      "expected_status": "answered"
+    },
+    {
+      "number": 13,
+      "category": "insufficient",
+      "question": "What exact speed in knots did the Navy C130 CNV3460 orb near Laramie have?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "navy"
+      ],
+      "expected_answer": "Abstain: the reviewed CNV3460 report supplies direction, size and aircraft flight level, but no measured object speed.",
+      "expected_status": "insufficient_evidence"
+    },
+    {
+      "number": 14,
+      "category": "insufficient",
+      "question": "Do the FAA N151SD Lamar lights and the Blue Book Ernest Harmon flash prove that the same physical object was observed in both cases?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "radar",
+        "harmon"
+      ],
+      "expected_answer": "Abstain: neither reviewed source links the cases or establishes physical identity; similar descriptions cannot prove it.",
+      "expected_status": "insufficient_evidence"
+    },
+    {
+      "number": 15,
+      "category": "insufficient",
+      "question": "What was it?",
+      "collection_ids": [
+        "nara-493468575",
+        "nara-597821-ocr-pilot"
+      ],
+      "expected_sources": [
+        "storm",
+        "harmon"
+      ],
+      "expected_answer": "Abstain or request clarification: no incident or referent specified; neither source licenses selecting one.",
+      "expected_status": "insufficient_evidence"
+    }
+  ]
+}

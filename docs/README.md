@@ -10,6 +10,7 @@ representative ten-PDF sample after fixing a cold-cache download type mismatch.
 
 | Area | Application code / instructions |
 | --- | --- |
+| Multi-library RAG evaluation | [15-question source-reviewed baseline, metrics and reproduction](multi-library-rag-evaluation-20261123.md); unchanged retrieval/Qwen behavior |
 | Setup and storage | [README setup](../README.md#setup), `compose.yaml`, `migrations/001_initial.sql` and `002_sentence_embeddings.sql` |
 | Blue Book file-only OCR pilot | `python -m uap_oracle.bluebook_pilot`; [five-case findings](bluebook-ocr-pilot-20261110.md) and [TSV parser correction](bluebook-tsv-parser-fix-20261110.md). Original JPGs stay distinct from derived PDFs/OCR; no database ingestion |
 | Unified FAA + Blue Book API | [Routing, startup and executed checks](unified-library-api-20261115.md); one API and the two existing local databases |

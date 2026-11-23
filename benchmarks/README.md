@@ -6,6 +6,7 @@ regression data, not an untouched holdout or a prompt to resume tuning.
 
 | Material | Current role |
 | --- | --- |
+| `multi_library/` | [15-question FAA + Blue Book RAG baseline](../docs/multi-library-rag-evaluation-20261123.md): frozen source-reviewed expectations, sequential observer/scorer, judgments and metrics |
 | `faa_questions_v7.json` | Fifty-question development regression set; earlier label versions stay unchanged |
 | `faa_questions_fresh_v2.json` | Twenty user-accepted, subsequently reviewed/exposed regression questions |
 | `reviews/`, `artifacts/` | Exact-passage judgments, history and checksummed saved evidence |
