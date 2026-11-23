@@ -1,0 +1,82 @@
+{
+  "run_sha256": "a0afb7a155744724641572a9b673dba828a660fee275afb439ea1c7a3c05107d",
+  "metrics": {
+    "questions": 15,
+    "statuses": {
+      "answered": 7,
+      "insufficient_evidence": 8
+    },
+    "fully_correct_including_abstentions": 9,
+    "fully_correct_answerable_of_12": 6,
+    "fully_supported_answers": 6,
+    "answered_denominator": 7,
+    "source_hit_any_answerable_of_12": 10,
+    "source_hit_all_answerable_of_12": 7,
+    "source_selected_all_answerable_of_12": 7,
+    "known_source_excluded_questions": [],
+    "failure_tags": {
+      "retrieval_failure": 5,
+      "ocr_problem": 3,
+      "generation_transcription_error": 1,
+      "generation_uncertainty_omission": 1
+    },
+    "retrieved_passages": 150,
+    "selected_passages": 131,
+    "provider_calls": 15,
+    "total_latency": {
+      "median_ms": 5258.01,
+      "p95_ms": 41694.92,
+      "max_ms": 41694.92
+    },
+    "warm_total_latency_q2_to_15": {
+      "median_ms": 5208.84,
+      "p95_ms": 7483.31,
+      "max_ms": 7483.31
+    },
+    "retrieval_latency_sum_per_question": {
+      "median_ms": 95.57,
+      "p95_ms": 252.54,
+      "max_ms": 252.54
+    },
+    "retrieval_latency_by_library": {
+      "nara-493468575": {
+        "median_ms": 51.22,
+        "p95_ms": 220.81,
+        "max_ms": 220.81
+      },
+      "nara-597821-ocr-pilot": {
+        "median_ms": 39.97,
+        "p95_ms": 55.78,
+        "max_ms": 55.78
+      }
+    },
+    "corpus_unchanged": true,
+    "verified_unique_pdf_assets": 89,
+    "groups": {
+      "faa": {
+        "n": 4,
+        "fully_correct": 3,
+        "fully_supported_answers": 3,
+        "answered": 3
+      },
+      "bluebook": {
+        "n": 4,
+        "fully_correct": 2,
+        "fully_supported_answers": 2,
+        "answered": 3
+      },
+      "cross": {
+        "n": 4,
+        "fully_correct": 1,
+        "fully_supported_answers": 1,
+        "answered": 1
+      },
+      "insufficient": {
+        "n": 3,
+        "fully_correct": 3,
+        "fully_supported_answers": 0,
+        "answered": 0
+      }
+    }
+  }
+}

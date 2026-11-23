@@ -82,7 +82,8 @@ curl -X POST http://127.0.0.1:8000/api/ask -H 'Content-Type: application/json' \
 
 The optional `collection_id` filters standard retrieval (`limit=5`, context off).
 Search defaults are unchanged. Whole passages are selected within 10,000 UTF-8
-bytes of serialized evidence; oversized passages are omitted. Chunk-derived
+bytes of compact model-facing evidence; oversized passages are omitted. Full
+provenance remains in API responses for citation resolution and display. Chunk-derived
 stable evidence IDs resolve citations through the response `evidence` list to
 document/chunk IDs, inclusive PDF pages and original `/api/assets/...` routes.
 Direct document URLs remain nullable, distinct from collection URLs.
@@ -219,14 +220,16 @@ PDF links include `?collection_id=nara-597821-ocr-pilot` for Blue Book and route
 directly to that database, retaining file-boundary/hash checks. FAA links remain
 unchanged. Existing standard/hybrid retrieval settings and feedback are retained.
 Blue Book OCR remains explicitly unverified, including evidence sent to Qwen.
-The 10,000-byte serialized UTF-8 evidence budget includes all provenance. Ask
-reserves equal byte shares, initially targeting up to three whole passages per
-library; it then reuses unused capacity in rank round-robin order, targeting three
-before allowing up to five. Oversized passages are skipped and revisited after
-the fair allocation; smaller later passages remain eligible. Raw similarity scores
-are never compared across libraries. Long OCR passages/provenance can mean fewer
-Blue Book passages than FAA passages; whole passages exceeding the total budget
-cannot be supplied.
+The 10,000-byte UTF-8 budget measures the exact compact evidence array sent to
+Qwen, including JSON whitespace. It preserves passages, citation IDs, library and
+filename identity, PDF pages, derived-PDF status and source-page OCR verification.
+Full provenance, hashes and links remain in API evidence for the frontend. Ask
+visits rank 1 from each library, then rank 2 through 5; at equal rank, smaller
+serialized items go first, with stable collection/evidence IDs breaking size ties.
+Whole items that do not fit are skipped; later ranks remain eligible. Raw scores
+are never compared across libraries. Question, library statuses, system prompt
+and output schema remain outside this evidence-only cap. See the
+[real Qwen replay and limitations](docs/multi-library-compact-rank-qwen-20261123.md).
 
 Responses include `libraries` with each collection's availability, retrieved
 candidate count, and selected evidence count. These counts describe context sent

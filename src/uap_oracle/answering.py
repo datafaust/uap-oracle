@@ -9,7 +9,7 @@ from pydantic import ValidationError
 from .ask_schemas import Answer, AskError, AskRequest, AskResponse, AskSchema, Evidence, LibraryResult, NonBlank
 from .generation import AnswerProvider, GenerationFailure
 
-# UTF-8 bytes of the serialized evidence list, including provenance. Keep whole
+# UTF-8 bytes of the compact model-facing evidence list. Keep whole
 # passages: omission is preferable to presenting a truncated claim as full text.
 MAX_EVIDENCE_BYTES = 10000
 
@@ -40,14 +40,33 @@ def assemble_evidence(results: list[dict], max_bytes: int = MAX_EVIDENCE_BYTES) 
     return assemble_library_evidence([results], max_bytes)
 
 
-def assemble_library_evidence(groups: list[list[dict]], max_bytes: int = MAX_EVIDENCE_BYTES) -> list[Evidence]:
-    """Reserve equal byte shares, then reuse unused space in rank round-robin order.
+def model_evidence_view(item):
+    """An allowlist, not a recursive metadata scrub; full Evidence stays intact."""
+    result = {key: getattr(item, key) for key in (
+        'evidence_id', 'title', 'passage', 'page_start', 'page_end', 'extraction_ok')}
+    result.update(collection_id=item.source.collection_id,
+                  original_filename=item.source.original_filename)
+    if item.asset_type is not None:
+        result['asset_type'] = item.asset_type
+    if item.source_pages:
+        result['source_pages'] = [{key: page[key] for key in (
+            'case_naid', 'object_id', 'pdf_page_number', 'case_page_number',
+            'verification_status')} for page in item.source_pages]
+    return result
 
-    Whole passages and provenance count toward the budget. Skip oversized items
-    and revisit them after the fair allocation; raw scores never cross libraries.
-    Single-library requests retain their original top-five selection behavior.
+
+def serialize_model_evidence(items: list[Evidence]) -> str:
+    """Shared exact evidence string for budget accounting and provider input."""
+    return json.dumps([model_evidence_view(item) for item in items], ensure_ascii=False)
+
+
+def assemble_library_evidence(groups: list[list[dict]], max_bytes: int = MAX_EVIDENCE_BYTES) -> list[Evidence]:
+    """Visit each library's ranks 1..5, smaller items first within equal rank.
+
+    Budget the exact compact model serialization, retaining whole passages and
+    full API provenance. Scores never cross libraries; stable identities break
+    size ties so library request order cannot decide which evidence fits.
     """
-    evidence: list[Evidence] = []
     candidates = []
     for group in groups:
         candidates.append([Evidence(
@@ -56,35 +75,17 @@ def assemble_library_evidence(groups: list[list[dict]], max_bytes: int = MAX_EVI
                 separators=(",", ":")).encode()).hexdigest(),
             **{key: item[key] for key in Evidence.model_fields if key != "evidence_id" and key in item}
         ) for item in group[:5]])
+    evidence: list[Evidence] = []
     seen = set()
-    counts = [0] * len(groups)
-
-    def size(items):
-        return len(json.dumps([e.model_dump() for e in items], ensure_ascii=False).encode("utf-8"))
-
-    def take(index, candidate):
-        if candidate.evidence_id in seen or size([*evidence, candidate]) > max_bytes:
-            return False
-        evidence.append(candidate)
-        seen.add(candidate.evidence_id)
-        counts[index] += 1
-        return True
-
-    if len(groups) > 1:
-        share = max_bytes // len(groups)
-        for index, group in enumerate(candidates):
-            allocated = []
-            for candidate in group:
-                if len(allocated) < 3 and size([*allocated, candidate]) <= share:
-                    if take(index, candidate):
-                        allocated.append(candidate)
-    # Try every rank even when an earlier passage is too large. First target
-    # three per library; only then allow up to five to consume spare capacity.
-    for cap in ((3, 5) if len(groups) > 1 else (5,)):
-        for rank in range(5):
-            for index, group in enumerate(candidates):
-                if rank < len(group) and counts[index] < cap:
-                    take(index, group[rank])
+    for rank in range(5):
+        ranked = [group[rank] for group in candidates if rank < len(group)]
+        ranked.sort(key=lambda item: (len(serialize_model_evidence([item]).encode("utf-8")),
+                                      item.source.collection_id, item.evidence_id))
+        for item in ranked:
+            if (item.evidence_id not in seen
+                    and len(serialize_model_evidence([*evidence, item]).encode("utf-8")) <= max_bytes):
+                evidence.append(item)
+                seen.add(item.evidence_id)
     return evidence
 
 
@@ -104,11 +105,13 @@ def answer_question(request: AskRequest, evidence: list[Evidence], provider: Ans
     if not evidence:
         return AskResponse(question=request.question, status="insufficient_evidence",
                            insufficient_evidence_reason="No retrieved passages fit the evidence context.")
+    # Insert the very same serialized array that selection measured.
+    payload = json.dumps({"question": request.question,
+                          "libraries": [item.model_dump() for item in libraries or []]}, ensure_ascii=False)
+    payload = payload[:-1] + ', "evidence": ' + serialize_model_evidence(evidence) + '}'
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": json.dumps({"question": request.question,
-            "libraries": [item.model_dump() for item in libraries or []],
-            "evidence": [e.model_dump() for e in evidence]}, ensure_ascii=False)},
+        {"role": "user", "content": payload},
     ]
     try:
         raw = provider.generate(messages, ModelAnswer.model_json_schema())

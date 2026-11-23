@@ -11,6 +11,7 @@ representative ten-PDF sample after fixing a cold-cache download type mismatch.
 | Area | Application code / instructions |
 | --- | --- |
 | Multi-library RAG evaluation | [15-question source-reviewed baseline, metrics and reproduction](multi-library-rag-evaluation-20261123.md); unchanged retrieval/Qwen behavior |
+| Compact evidence implementation | [Real Qwen replay and baseline comparison](multi-library-compact-rank-qwen-20261123.md); full API provenance preserved |
 | Offline evidence selection | [Compact context and rank-balanced comparison](multi-library-evidence-selection-20261123.md); saved retrieval only, no production change |
 | Setup and storage | [README setup](../README.md#setup), `compose.yaml`, `migrations/001_initial.sql` and `002_sentence_embeddings.sql` |
 | Blue Book file-only OCR pilot | `python -m uap_oracle.bluebook_pilot`; [five-case findings](bluebook-ocr-pilot-20261110.md) and [TSV parser correction](bluebook-tsv-parser-fix-20261110.md). Original JPGs stay distinct from derived PDFs/OCR; no database ingestion |

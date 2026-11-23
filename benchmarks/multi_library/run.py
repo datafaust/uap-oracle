@@ -12,6 +12,7 @@ from urllib.request import urlopen
 
 from fastapi.testclient import TestClient
 from uap_oracle import api, evaluate
+from uap_oracle.answering import model_evidence_view, serialize_model_evidence
 from uap_oracle.ask_schemas import Evidence
 from uap_oracle.db import connect_library, LIBRARY_COLLECTIONS
 from uap_oracle.generation import get_answer_provider
@@ -110,16 +111,19 @@ def run(dataset_path, output):
                 record['candidates'] = [{'collection_id': identity(r)[0], 'chunk_id': r['chunk_id'],
                     'selected': identity(r) in selected_ids,
                     'reason': 'selected' if identity(r) in selected_ids else '10 KB whole-item allocation',
-                    'individual_evidence_bytes': len(json.dumps([Evidence(evidence_id='E-' + hashlib.sha256(
+                    'individual_evidence_bytes': len(serialize_model_evidence([Evidence(evidence_id='E-' + hashlib.sha256(
                         json.dumps(list(identity(r)), separators=(',', ':')).encode()).hexdigest(),
                         **{k: r[k] for k in Evidence.model_fields if k != 'evidence_id' and k in r}
-                    ).model_dump()], ensure_ascii=False).encode())} for r in rows]
+                    )],).encode())} for r in rows]
                 record['retrieved_source_ranks'] = source_hits(dataset, question, rows)
                 record['selected_source_positions'] = source_hits(dataset, question, selected)
-                record['evidence_bytes'] = len(json.dumps(selected, ensure_ascii=False).encode())
+                record['api_evidence_bytes'] = len(json.dumps(selected, ensure_ascii=False).encode())
+                full = [Evidence.model_validate(item) for item in selected]
+                record['evidence_bytes'] = len(serialize_model_evidence(full).encode('utf-8'))
                 if record['provider_calls']:
                     sent = json.loads(record['provider_messages'][1]['content'])['evidence']
-                    assert sent == selected
+                    assert sent == [model_evidence_view(item) for item in full]
+                    assert len(json.dumps(sent, ensure_ascii=False).encode('utf-8')) == record['evidence_bytes']
                 assert record['evidence_bytes'] <= 10000
                 assert record['provider_calls'] <= 1
                 run['questions'].append(record)

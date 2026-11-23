@@ -1,5 +1,6 @@
 """Offline evidence-packaging experiment; never imported by application code."""
 import argparse
+import hashlib
 from collections import Counter
 import json
 from pathlib import Path
@@ -51,14 +52,63 @@ class _ModelEvidence(Evidence):
         return model_view(self)
 
 
+def _legacy_equal_allocation(groups: list[list[dict]], max_bytes: int = answering.MAX_EVIDENCE_BYTES) -> list[Evidence]:
+    """Frozen baseline allocator: reserve equal byte shares, then reuse space.
+
+    Whole passages and provenance count toward the budget. Skip oversized items
+    and revisit them after the fair allocation; raw scores never cross libraries.
+    Single-library requests retain their original top-five selection behavior.
+    """
+    evidence: list[Evidence] = []
+    candidates = []
+    for group in groups:
+        candidates.append([answering.Evidence(
+            evidence_id="E-" + hashlib.sha256(json.dumps(
+                [item["source"]["collection_id"], item["chunk_id"]],
+                separators=(",", ":")).encode()).hexdigest(),
+            **{key: item[key] for key in Evidence.model_fields if key != "evidence_id" and key in item}
+        ) for item in group[:5]])
+    seen = set()
+    counts = [0] * len(groups)
+
+    def size(items):
+        return len(json.dumps([e.model_dump() for e in items], ensure_ascii=False).encode("utf-8"))
+
+    def take(index, candidate):
+        if candidate.evidence_id in seen or size([*evidence, candidate]) > max_bytes:
+            return False
+        evidence.append(candidate)
+        seen.add(candidate.evidence_id)
+        counts[index] += 1
+        return True
+
+    if len(groups) > 1:
+        share = max_bytes // len(groups)
+        for index, group in enumerate(candidates):
+            allocated = []
+            for candidate in group:
+                if len(allocated) < 3 and size([*allocated, candidate]) <= share:
+                    if take(index, candidate):
+                        allocated.append(candidate)
+    # Try every rank even when an earlier passage is too large. First target
+    # three per library; only then allow up to five to consume spare capacity.
+    for cap in ((3, 5) if len(groups) > 1 else (5,)):
+        for rank in range(5):
+            for index, group in enumerate(candidates):
+                if rank < len(group) and counts[index] < cap:
+                    take(index, group[rank])
+    return evidence
+
+
+
 def equal_bytes(groups, compact=False):
-    """Reuse the exact production allocator, substituting only its size view.
+    """Reuse the frozen baseline allocator, substituting only its size view.
 
     This scoped model-class patch is for a sequential offline experiment only.
     Convert selected objects back to the full public Evidence representation.
     """
     with patch.object(answering, 'Evidence', _ModelEvidence if compact else Evidence):
-        selected = answering.assemble_library_evidence(groups)
+        selected = _legacy_equal_allocation(groups)
     return [Evidence.model_validate(Evidence.model_dump(item)) for item in selected]
 
 
@@ -172,8 +222,10 @@ def main():
     if ([q['number'] for q in run['questions']] != list(range(1, 16))
             or [q['number'] for q in dataset['questions']] != list(range(1, 16))):
         raise ValueError('Expected the frozen 15-question run')
+    # answering.py is now replaced by the winning strategy; the baseline
+    # allocator above preserves its historical control. Other paths must match.
     for name, expected in run['implementation_sha256'].items():
-        if digest((root / 'src/uap_oracle' / name).read_bytes()) != expected:
+        if name != 'answering.py' and digest((root / 'src/uap_oracle' / name).read_bytes()) != expected:
             raise ValueError(f'Production implementation changed: {name}')
     # Check the actual output file before writing prompts/passages anywhere.
     subprocess.run(['git', 'check-ignore', '-q', str(args.output.resolve())], cwd=root, check=True)

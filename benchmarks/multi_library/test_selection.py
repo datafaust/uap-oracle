@@ -93,3 +93,51 @@ def test_frozen_replay_source_and_previously_cited_evidence_retention():
     assert rank['reversed_order_regressions'] == {}
     assert rank['order_invariant_question_count'] == 15
     assert result['compact_rank_request_order']['summary']['reversed_order_regressions'] == {4: ['radar']}
+
+
+def test_runtime_matches_winning_strategy_on_frozen_run():
+    path = Path('data/evaluations/multi-library-rag-20261123/live/run.json')
+    if not path.exists():
+        pytest.skip('Ignored baseline run required')
+    for saved in json.loads(path.read_bytes())['questions']:
+        groups = [s['response']['results'] for s in saved['searches']]
+        expected = experiment.rank_balanced(groups)
+        actual = answering.assemble_library_evidence(groups)
+        assert actual == expected
+        assert answering.serialize_model_evidence(actual) == experiment.context(expected)
+        assert answering.assemble_library_evidence(groups[::-1]) == actual
+
+
+def test_runtime_equal_rank_smaller_first_and_exact_budget():
+    big, small = row('A', 1, 'é' * 30), row('B', 1, 'Short.')
+    size = len(answering.serialize_model_evidence(answering.assemble_evidence([small])).encode('utf-8'))
+    selected = answering.assemble_library_evidence([[big], [small]], max_bytes=size)
+    assert [item.chunk_id for item in selected] == ['c-B-1']
+    assert answering.assemble_library_evidence([[small]], max_bytes=size - 1) == []
+    assert selected == answering.assemble_library_evidence([[small], [big]], max_bytes=size)
+
+
+def test_saved_qwen_replay_preserves_full_provenance_and_prompt_budget():
+    path = Path('data/evaluations/multi-library-compact-rank-20261123/live/run.json')
+    if not path.exists():
+        pytest.skip('Ignored Qwen replay required; never generate in tests')
+    reviews = json.loads(Path(__file__).with_name('compact_rank_reviews.json').read_text())
+    assert experiment.digest(path.read_bytes()) == reviews['run_sha256']
+    run = json.loads(path.read_bytes())
+    baseline = json.loads(Path('data/evaluations/multi-library-rag-20261123/live/run.json').read_bytes())
+    assert run['provider'] == baseline['provider']
+    assert run['corpus_before'] == baseline['corpus_before']
+    assert run['corpus_unchanged']
+    for old, new in zip(baseline['questions'], run['questions'], strict=True):
+        assert [s['response'] for s in old['searches']] == [s['response'] for s in new['searches']]
+        groups = [s['response']['results'] for s in new['searches']]
+        selected = answering.assemble_library_evidence(groups)
+        assert new['response']['evidence'] == [e.model_dump() for e in selected]
+        payload = answering.serialize_model_evidence(selected)
+        assert new['provider_messages'][1]['content'].endswith('"evidence": ' + payload + '}')
+        assert len(payload.encode('utf-8')) == new['evidence_bytes'] <= 10000
+        assert new['provider_calls'] == 1 and new['http_status'] == 200
+        assert all(s['collection_id'] == e['source']['collection_id']
+                   for s in new['searches'] for e in s['response']['results'])
+        previous_ids = {c['evidence_id'] for c in (old['response']['answer'] or {}).get('citations', [])}
+        assert previous_ids <= {e.evidence_id for e in selected}
