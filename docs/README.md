@@ -10,6 +10,7 @@ representative ten-PDF sample after fixing a cold-cache download type mismatch.
 
 | Area | Application code / instructions |
 | --- | --- |
+| Blue Book 50-case selection | [Offline sampling assessment and acquisition proposal](bluebook-sampling-20261123.md); 50 cases, no acquisition or ingestion |
 | Multi-library RAG evaluation | [15-question source-reviewed baseline, metrics and reproduction](multi-library-rag-evaluation-20261123.md); unchanged retrieval/Qwen behavior |
 | Compact evidence implementation | [Real Qwen replay and baseline comparison](multi-library-compact-rank-qwen-20261123.md); full API provenance preserved |
 | Targeted Qwen instruction trial | [Before/after and revert decision](multi-library-targeted-instruction-qwen-20261123.md); Q5 fixed experimentally, OCR caveats regressed |

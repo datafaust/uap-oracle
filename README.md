@@ -8,6 +8,9 @@ The [15-question FAA + Blue Book RAG baseline](docs/multi-library-rag-evaluation
 records source-reviewed answer/citation quality, retrieval misses, context-budget
 exclusions and sequential latency, with reproduction commands and unchanged pipeline behavior.
 
+The [proposed 50-case Blue Book sample](docs/bluebook-sampling-20261123.md) covers
+1947–1969 and reuses all five pilots; acquisition and further ingestion await review.
+
 The supplied 575-PDF collection has been imported and the token-safe retrieval
 foundation is implemented. Commits `2b1a7a3` and `3542846` preserve the foundation
 and opt-in hybrid integration respectively. This documentation includes remaining
