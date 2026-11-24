@@ -1,0 +1,366 @@
+{
+  "eligible": [
+    {
+      "case_naid": "28938894",
+      "object_id": "28938895",
+      "case_page_number": 1,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "likely_usable"
+    },
+    {
+      "case_naid": "28941920",
+      "object_id": "28941921",
+      "case_page_number": 1,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "likely_usable"
+    },
+    {
+      "case_naid": "28941920",
+      "object_id": "28941922",
+      "case_page_number": 2,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "likely_usable"
+    },
+    {
+      "case_naid": "28941920",
+      "object_id": "28941923",
+      "case_page_number": 3,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "likely_usable"
+    },
+    {
+      "case_naid": "28941920",
+      "object_id": "28941924",
+      "case_page_number": 4,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "likely_usable"
+    },
+    {
+      "case_naid": "28989289",
+      "object_id": "28989290",
+      "case_page_number": 1,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "likely_usable"
+    },
+    {
+      "case_naid": "28989289",
+      "object_id": "28989291",
+      "case_page_number": 2,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "likely_usable"
+    },
+    {
+      "case_naid": "28989289",
+      "object_id": "28989292",
+      "case_page_number": 3,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "likely_usable"
+    },
+    {
+      "case_naid": "28989289",
+      "object_id": "28989293",
+      "case_page_number": 4,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "likely_usable"
+    },
+    {
+      "case_naid": "28989289",
+      "object_id": "28989294",
+      "case_page_number": 5,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "needs_review"
+    },
+    {
+      "case_naid": "28989289",
+      "object_id": "28989295",
+      "case_page_number": 6,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "needs_review"
+    },
+    {
+      "case_naid": "28989289",
+      "object_id": "28989296",
+      "case_page_number": 7,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "needs_review"
+    },
+    {
+      "case_naid": "28989289",
+      "object_id": "28989297",
+      "case_page_number": 8,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "needs_review"
+    },
+    {
+      "case_naid": "28989289",
+      "object_id": "28989298",
+      "case_page_number": 9,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "needs_review"
+    },
+    {
+      "case_naid": "28989289",
+      "object_id": "28989300",
+      "case_page_number": 11,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "needs_review"
+    },
+    {
+      "case_naid": "28989289",
+      "object_id": "28989301",
+      "case_page_number": 12,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "likely_usable"
+    },
+    {
+      "case_naid": "28989289",
+      "object_id": "28989302",
+      "case_page_number": 13,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "likely_usable"
+    },
+    {
+      "case_naid": "28989289",
+      "object_id": "28989303",
+      "case_page_number": 14,
+      "pdf_page_number": 1,
+      "verification_status": "unverified",
+      "quality": "likely_usable"
+    }
+  ],
+  "skipped": [
+    {
+      "case_naid": "28989289",
+      "object_id": "28989299",
+      "case_page_number": 10,
+      "reason": "null_text",
+      "raw": {
+        "artifact_path": "/home/fausto/apps/uap-oracle/data/raw/nara/api/extracted-text/28989289-28989299-9517e972caa0111d-1e457cbb04c5a369c7b1f53e7fd5c11c8e2a17d68f677148ad1737a93f10db57.json",
+        "content_sha256": "1e457cbb04c5a369c7b1f53e7fd5c11c8e2a17d68f677148ad1737a93f10db57"
+      }
+    }
+  ],
+  "blocked": [],
+  "already_indexed": [],
+  "counts": {
+    "eligible": 18,
+    "skipped": 1,
+    "blocked": 0,
+    "already_indexed": 0
+  },
+  "pilot_counts": {
+    "eligible": 0,
+    "skipped": 0,
+    "blocked": 0,
+    "already_indexed": 45
+  },
+  "pilot_objects": [
+    [
+      "28929106",
+      "28929107"
+    ],
+    [
+      "28929106",
+      "28929108"
+    ],
+    [
+      "28929106",
+      "28929109"
+    ],
+    [
+      "28929106",
+      "28929110"
+    ],
+    [
+      "28929106",
+      "28929111"
+    ],
+    [
+      "28930727",
+      "28930728"
+    ],
+    [
+      "28930727",
+      "28930729"
+    ],
+    [
+      "28930727",
+      "28930730"
+    ],
+    [
+      "28930727",
+      "28930731"
+    ],
+    [
+      "28930727",
+      "28930732"
+    ],
+    [
+      "28930727",
+      "28930733"
+    ],
+    [
+      "28930727",
+      "28930734"
+    ],
+    [
+      "28930727",
+      "28930735"
+    ],
+    [
+      "28930727",
+      "28930736"
+    ],
+    [
+      "28930727",
+      "28930737"
+    ],
+    [
+      "28930727",
+      "28930738"
+    ],
+    [
+      "28930727",
+      "28930739"
+    ],
+    [
+      "28930727",
+      "28930740"
+    ],
+    [
+      "28930727",
+      "28930741"
+    ],
+    [
+      "28938318",
+      "28938319"
+    ],
+    [
+      "28938318",
+      "28938320"
+    ],
+    [
+      "28974949",
+      "28974950"
+    ],
+    [
+      "28974949",
+      "28974951"
+    ],
+    [
+      "28974949",
+      "28974952"
+    ],
+    [
+      "28974949",
+      "28974953"
+    ],
+    [
+      "28974949",
+      "28974954"
+    ],
+    [
+      "28974949",
+      "28974955"
+    ],
+    [
+      "28974949",
+      "28974956"
+    ],
+    [
+      "28974949",
+      "28974957"
+    ],
+    [
+      "28974949",
+      "28974958"
+    ],
+    [
+      "28974949",
+      "28974959"
+    ],
+    [
+      "28974949",
+      "28974960"
+    ],
+    [
+      "28974949",
+      "28974961"
+    ],
+    [
+      "28974949",
+      "28974962"
+    ],
+    [
+      "28974949",
+      "28974963"
+    ],
+    [
+      "29000814",
+      "29000815"
+    ],
+    [
+      "29000814",
+      "29000816"
+    ],
+    [
+      "29000814",
+      "29000817"
+    ],
+    [
+      "29000814",
+      "29000818"
+    ],
+    [
+      "29000814",
+      "29000819"
+    ],
+    [
+      "29000814",
+      "29000820"
+    ],
+    [
+      "29000814",
+      "29000821"
+    ],
+    [
+      "29000814",
+      "29000822"
+    ],
+    [
+      "29000814",
+      "29000823"
+    ],
+    [
+      "29000814",
+      "29000824"
+    ]
+  ],
+  "already_indexed_basis": "protected historical pilot index; no live database inspection",
+  "preservation": {
+    "files_unchanged_sha256_size_mtime_ns": 996,
+    "repeated_preflight_identical": true,
+    "no_pdf_generation": true
+  },
+  "prepared_index": {
+    "path": "/home/fausto/apps/uap-oracle/data/derived/bluebook-expansion-20261124/index.json",
+    "sha256": "d7cb7e64413a154a46a70aec3153324ad5379c8dfe7aa22a610d9115474ebaae"
+  }
+}

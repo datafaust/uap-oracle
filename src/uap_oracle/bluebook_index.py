@@ -1,4 +1,4 @@
-"""Index the explicit, hash-bound NARA OCR pilot through the existing pipeline."""
+"""Validate and index hash-bound NARA OCR mappings through the existing pipeline."""
 import hashlib
 import json
 from pathlib import Path
@@ -18,7 +18,7 @@ def checked_json(path, expected):
     return json.loads(path.read_bytes())
 
 
-def prepare_page(entry, case, manifest, raw_root, output):
+def prepare_page(entry, case, manifest, raw_root, output, *, dry_run=False):
     """Fail closed on broken provenance; never derive page order from API order."""
     case_id, object_id = str(case['case_naid']), str(entry['object_id'])
     sources = manifest['identity']['case']['pages']
@@ -43,7 +43,12 @@ def prepare_page(entry, case, manifest, raw_root, output):
             or proof['remote_sha256'] != source['sha256']
             or proof['method'] != 'catalog_url_bytes_sha256'):
         raise ValueError('missing/mismatched original JPG source proof')
-    normalized = checked_json(entry['extraction_path'], entry['extraction_sha256'])
+    original = checked_json(entry['extraction_path'], entry['extraction_sha256'])
+    normalized = entry.get('normalized_record', original)
+    if 'normalized_record' in entry:
+        if (extract(Path(original['sources'][0]['artifact_path'])) != original
+                or normalized_digest(normalized) != entry['normalized_sha256']):
+            raise ValueError('original/enriched normalized OCR mismatch')
     if normalized.get('status') != 'ok' or len(normalized.get('records', [])) != 1:
         raise ValueError('expected one successful normalized OCR record')
     row = normalized['records'][0]
@@ -69,6 +74,14 @@ def prepare_page(entry, case, manifest, raw_root, output):
                   'normalized_sha256': entry['extraction_sha256'],
                   'text_sha256': entry['text_sha256'], 'sources': normalized['sources'],
                   'api_jpg_url': row['original_jpg_url']}
+    if 'normalized_record' in entry:
+        provenance.update(normalized_record=normalized,
+                          enriched_normalized_sha256=entry['normalized_sha256'],
+                          quality=entry['quality'])
+    if 'acquisition_receipt' in source:
+        checked_json(source['acquisition_receipt'], source['acquisition_receipt_sha256'])
+    if dry_run:
+        return provenance
     # Source bytes/URL are verified only for the older manifest URL. Keep the
     # newer API URL distinct; no image download or equivalence claim is made.
     version = VERSION + ':' + hashlib.sha256(json.dumps(provenance, sort_keys=True).encode()).hexdigest()
@@ -89,27 +102,68 @@ def prepare_page(entry, case, manifest, raw_root, output):
         extraction_version=version)
 
 
-def prepare(index_path, raw_root, output):
+def normalized_digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+def validate_index(index, raw_root, output):
+    """Validate the entire input before any derived-file or ingestion writes."""
     if (output.resolve().is_relative_to(raw_root.resolve())
             or raw_root.resolve().is_relative_to(output.resolve())):
         raise ValueError('output and original input trees must be separate')
-    index = json.loads(index_path.read_bytes())
-    files, identities = [], set()
+    expansion = index.get('version') == 'bluebook-expansion-v1'
+    if not expansion and (index.get('held') or any(
+            c.get('manifest') or any('normalized_record' in p for p in c['pages']) for c in index['cases'])):
+        raise ValueError('inline/partial mappings require an expansion contract')
+    if expansion:
+        from .bluebook_expansion import build_expansion
+        contract = index['contract']
+        for item in contract['inputs'].values():
+            if sha_file(Path(item['path'])) != item['sha256']:
+                raise ValueError('expansion contract input hash mismatch')
+        rebuilt = build_expansion(Path(contract['data_root']), **{
+            key: Path(value['path']) for key, value in contract['inputs'].items()})
+        if rebuilt != index:
+            raise ValueError('expansion differs from validated acquisition contract')
+    identities, validated = set(), []
     for case in index['cases']:
-        manifest = checked_json(case['manifest_path'], case['manifest_sha256'])
+        manifest = case.get('manifest') or checked_json(case['manifest_path'], case['manifest_sha256'])
         if manifest['identity']['case']['issues']:
             raise ValueError('unresolved source manifest issues')
-        if len(case['pages']) != len(manifest['identity']['case']['pages']):
-            raise ValueError('incomplete case page set')
+        source_ids = [str(p['nara_object']['objectId']) for p in manifest['identity']['case']['pages']]
+        page_ids = [str(p['object_id']) for p in case['pages']]
+        if len(source_ids) != len(set(source_ids)) or set(source_ids) != set(page_ids):
+            raise ValueError('incomplete/ambiguous case page set')
         for entry in case['pages']:
             identity = (str(case['case_naid']), str(entry['object_id']))
             if identity in identities:
                 raise ValueError('duplicate case/object identity')
             identities.add(identity)
-            files.append(prepare_page(entry, case, manifest, raw_root, output))
-    if len(files) != 45 or len({c for c, _ in identities}) != 5:
-        raise ValueError('pilot requires exactly 45 unique pages across five cases')
-    return files
+            validated.append(prepare_page(entry, case, manifest, raw_root, output, dry_run=True))
+    if not identities:
+        raise ValueError('empty index')
+    return validated
+
+
+def preflight_index(index, raw_root, output, *, already_indexed=()):
+    protected = set(already_indexed)
+    rows = validate_index(index, raw_root, output)
+    result = {key: [] for key in ('eligible', 'skipped', 'blocked', 'already_indexed')}
+    for row in rows:
+        key = 'already_indexed' if (row['case_naid'], row['object_id']) in protected else 'eligible'
+        result[key].append(row)
+    result['skipped'] = index.get('held', [])
+    result['counts'] = {key: len(value) for key, value in result.items()}
+    return result
+
+
+def prepare(index_path, raw_root, output):
+    index = json.loads(index_path.read_bytes())
+    validate_index(index, raw_root, output)
+    return [prepare_page(entry, case,
+                        case.get('manifest') or checked_json(case['manifest_path'], case['manifest_sha256']),
+                        raw_root, output)
+            for case in index['cases'] for entry in case['pages']]
 
 
 def index_pilot(index_path, raw_root, output):
@@ -119,5 +173,6 @@ def index_pilot(index_path, raw_root, output):
                   'catalog_url': 'https://catalog.archives.gov/id/597821',
                   'raw_metadata': {'series_naid': '597821', 'pilot': True}}
     return ingest(collection, files, source_description=str(index_path),
+                  stop_on_failure=True,
                   input_hashes={'index_sha256': sha_file(index_path), 'adapter_version': VERSION,
                                 'transcription_status': 'unverified'})

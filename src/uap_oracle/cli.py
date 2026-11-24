@@ -30,7 +30,7 @@ def main():
     from .manual_transcriptions import add_cli, run_cli
     add_cli(sub)
     sub.add_parser("migrate")
-    pilot = sub.add_parser("index-bluebook-ocr", help="Index the explicit 45-page unverified OCR pilot")
+    pilot = sub.add_parser("index-bluebook-ocr", help="Index a validated unverified Blue Book OCR manifest")
     pilot.add_argument("--index", type=Path, required=True)
     pilot.add_argument("--raw-root", type=Path, default=Path("data/raw/nara/597821"))
     pilot.add_argument("--output", type=Path, default=Path("data/derived/bluebook-index-pilot"))

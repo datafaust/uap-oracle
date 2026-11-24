@@ -8,6 +8,17 @@ The [15-question FAA + Blue Book RAG baseline](docs/multi-library-rag-evaluation
 records source-reviewed answer/citation quality, retrieval misses, context-budget
 exclusions and sequential latency, with reproduction commands and unchanged pipeline behavior.
 
+The [proposed 50-case Blue Book sample](docs/bluebook-sampling-20261123.md) covers
+1947–1969 and reuses all five pilots. The [acquisition workflow](docs/bluebook-acquisition-20261123.md)
+now supports offline manifest planning, JPG/JP2 and safe resumption. Live acquisition
+and further ingestion still require explicit authorization; the documented first
+10-case dry run performs no requests.
+
+The [18-page Blue Book expansion preflight](docs/bluebook-expansion-preflight-20261124.md)
+passes offline provenance gates while protecting all 45 pilot identities. It
+includes the null-object hold, dry-run command and separately authorized future
+ingestion command; no expansion ingestion has occurred.
+
 The supplied 575-PDF collection has been imported and the token-safe retrieval
 foundation is implemented. Commits `2b1a7a3` and `3542846` preserve the foundation
 and opt-in hybrid integration respectively. This documentation includes remaining
@@ -16,7 +27,7 @@ local evidence and work-log updates; it does not imply all files are committed.
 | Path | Supported behavior |
 | --- | --- |
 | `python -m uap_oracle.bluebook_pilot` | [Five-case file-only OCR pilot](#blue-book-file-only-ocr-pilot); derived PDFs and original JPG page maps, without ingestion |
-| `uap index-bluebook-ocr`, `uap search` | [45-page unverified NARA OCR retrieval pilot](docs/bluebook-ocr-retrieval-pilot-20261114.md); isolated database, provenance and measured results |
+| `uap index-bluebook-ocr`, `uap search` | [45-page unverified NARA OCR retrieval pilot](docs/bluebook-ocr-retrieval-pilot-20261114.md) plus [18-page expansion](docs/bluebook-expansion-ingestion-20261124.md); 63 pages in the existing isolated database, preserved provenance and tested repeat ingestion |
 | `uap inventory`, `uap ingest`, `uap migrate` | Configurable local inputs, repeatable import, ordered SQL migrations |
 | `POST /api/ask` | Local Ollama answers or abstention, with evidence and validated citation IDs |
 | `POST /api/feedback` | Append a local evidence-support rating to JSONL |
@@ -818,6 +829,18 @@ Use `--evaluate` for explicit-page reference-gated trials.
 
 `uap nara fetch`, `uap nara extract`, and `uap nara score` provide independent,
 file-only acquisition, verified extracted-OCR parsing and heuristic quality checks.
+For manifest-driven acquisition limited to missing object OCR, use
+`python -m uap_oracle.bluebook_acquire --data-root DATA --cases CASE --ocr-only`.
+The default is a read-only plan; `--execute` enables authorized live calls.
+This mode never acquires metadata/images or image proofs; its scoped checkpoints
+do not imply full-case ingestion readiness. See the
+[OCR-only workflow](docs/bluebook-acquisition-20261123.md#ocr-only-execution) and
+[nine-case coverage and quality assessment](docs/bluebook-nine-case-ocr-assessment.md).
+For metadata and source images of pages with validated nonempty cached OCR, use
+`python -m uap_oracle.bluebook_acquire --data-root DATA --cases CASE --provenance-only --verify-existing`.
+This also defaults to a read-only plan. It refuses absent/invalid OCR evidence,
+never requests OCR, leaves null-text images out of scope, and uses a separate
+checkpoint identity. See the [targeted provenance audit](docs/bluebook-nine-case-provenance-audit.md).
 See [offline examples, storage/versioning and live activation](docs/nara-api-pipeline.md).
 No API key or network is needed to extract saved responses or run fixtures;
 community-transcription parsing remains provisional.

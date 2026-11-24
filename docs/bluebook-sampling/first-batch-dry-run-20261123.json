@@ -1,0 +1,35 @@
+{
+  "dry_run": true,
+  "inputs_sha256": {
+    "case_manifest": "091c847c875227ed94ebb2ed7654a3475076de082b73183ae7b23ca66dc50b75",
+    "object_manifest": "5aee391cb04af8da985ef8338bc5b7c23f14d4394ef6188fe0b7bad4350a7515",
+    "catalog": "d9f482c5b8570cc61fe73bfdf764be2722960d0532962d60a28e22d80d84205a"
+  },
+  "selected_cases": [
+    "28929106",
+    "28930727",
+    "28938318",
+    "28974949",
+    "29000814",
+    "28938894",
+    "302537019",
+    "302531385",
+    "28941920",
+    "28989289"
+  ],
+  "expected_objects": 84,
+  "images_available": 63,
+  "images_requiring_acquisition": 21,
+  "ocr_responses_requiring_acquisition": 39,
+  "metadata_responses_requiring_acquisition": 5,
+  "images_requiring_source_verification": 18,
+  "estimated_requests": 83,
+  "estimated_requests_with_verification": 83,
+  "maximum_http_attempts": 249,
+  "operation_states": {
+    "completed": 95,
+    "pending": 83
+  },
+  "blocked_on_failure": false,
+  "live_requests_made": 0
+}
