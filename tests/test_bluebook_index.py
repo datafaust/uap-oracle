@@ -168,3 +168,40 @@ def test_prepared_ingestion_repeat_change_repair_and_http_provenance(source):
             conn.execute('DELETE FROM processing_runs WHERE collection_id=%s', (collection_id,))
             conn.execute('DELETE FROM collections WHERE collection_id=%s', (collection_id,))
         shutil.rmtree(ASSET_DIR / collection_id, ignore_errors=True)
+
+
+def fixture_index(source, tmp_path):
+    entry, case, manifest, _, _ = source
+    manifest['identity']['case']['issues'] = []
+    path = save(tmp_path / 'manifest.json', manifest)
+    return {'cases': [{**case, 'manifest_path': str(path), 'manifest_sha256': sha_file(path), 'pages': [entry]}]}
+
+
+def test_preflight_one_page_no_writes_or_models(source, tmp_path, monkeypatch):
+    def forbidden(*args, **kwargs):
+        raise AssertionError('side effect during preflight')
+    monkeypatch.setattr(pilot, 'derived_pdf', forbidden)
+    monkeypatch.setattr(pilot, 'ingest', forbidden)
+    index = fixture_index(source, tmp_path)
+    before = sorted(tmp_path.rglob('*'))
+    report = pilot.preflight_index(index, source[3], source[4])
+    assert report['counts'] == dict(eligible=1, skipped=0, blocked=0, already_indexed=0)
+    assert report['eligible'][0]['case_page_number'] == 3
+    assert not source[4].exists() and sorted(tmp_path.rglob('*')) == before
+    report = pilot.preflight_index(index, source[3], source[4], already_indexed={('10', '11')})
+    assert report['counts']['already_indexed'] == 1 and not report['eligible']
+
+
+@pytest.mark.parametrize('problem', ['duplicate', 'incomplete', 'proof'])
+def test_validate_entire_batch_before_output(source, tmp_path, problem):
+    index = fixture_index(source, tmp_path)
+    if problem == 'duplicate':
+        index['cases'].append(copy.deepcopy(index['cases'][0]))
+    elif problem == 'incomplete':
+        index['cases'][0]['pages'] = []
+    else:
+        index['cases'][0]['pages'][0]['text_sha256'] = 'bad'
+    path = save(tmp_path / 'index.json', index)
+    with pytest.raises(ValueError):
+        pilot.prepare(path, source[3], source[4])
+    assert not source[4].exists()

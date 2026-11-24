@@ -14,6 +14,11 @@ now supports offline manifest planning, JPG/JP2 and safe resumption. Live acquis
 and further ingestion still require explicit authorization; the documented first
 10-case dry run performs no requests.
 
+The [18-page Blue Book expansion preflight](docs/bluebook-expansion-preflight-20261124.md)
+passes offline provenance gates while protecting all 45 pilot identities. It
+includes the null-object hold, dry-run command and separately authorized future
+ingestion command; no expansion ingestion has occurred.
+
 The supplied 575-PDF collection has been imported and the token-safe retrieval
 foundation is implemented. Commits `2b1a7a3` and `3542846` preserve the foundation
 and opt-in hybrid integration respectively. This documentation includes remaining
