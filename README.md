@@ -26,9 +26,11 @@ ingestion occurred in this acquisition batch.
 
 The [36-page ingestion preflight](docs/bluebook-next10b-ingestion-preflight.md)
 prepared and validated all additional candidates: 36 eligible, ten held/null
-exclusions, two already indexed and zero blocked. Read-only SQL confirms the
-93-page / 118-parent / 1,728-sentence baseline is unchanged. Controlled ingestion
-requires separate authorization; the report includes the exact future command.
+exclusions, two already indexed and zero blocked. The authorized
+[36-page ingestion](docs/bluebook-next10b-ingestion.md) is now complete: **129 pages,
+159 parent vectors and 2,221 sentence vectors**. All 93 prior pages were preserved;
+all 36 new pages passed retrieval/citation checks and repeat ingestion skipped all
+36 without duplicate inserts. Ten held/null pages remain excluded.
 
 The [30-page ingestion preflight](docs/bluebook-next-10-ingestion-preflight.md)
 prepared hash-bound inputs and passed offline validation: 30 eligible, five

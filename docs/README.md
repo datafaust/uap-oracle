@@ -10,6 +10,7 @@ representative ten-PDF sample after fixing a cold-cache download type mismatch.
 
 | Area | Application code / instructions |
 | --- | --- |
+| Blue Book latest controlled ingestion | [36 inserted pages, 129 total, preservation, retrieval/citations and idempotency](bluebook-next10b-ingestion.md); 159 parent / 2,221 sentence vectors, all 93 prior pages unchanged |
 | Blue Book latest ingestion preflight | [36 eligible pages, ten holds, two indexed, protected 93-page baseline and future command](bluebook-next10b-ingestion-preflight.md); inputs prepared, no ingestion |
 | Blue Book latest next-ten acquisition | [48-object acquisition report and page-level readiness](bluebook-next-ten-acquisition-20261124.md); 90 requests, 36 additional preparation candidates, nine review holds, one null, two already indexed; database unchanged |
 | Blue Book next-ten controlled ingestion | [30 inserted pages, 93 total, provenance/preservation and repeat validation](bluebook-next-10-ingestion.md); 118 parent / 1,728 sentence vectors, all 63 prior pages unchanged |
