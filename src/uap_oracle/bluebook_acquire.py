@@ -336,7 +336,9 @@ class Pacer:
         self.last = time.monotonic()
 
 
-def plan(rows, hashes, root, output, *, retry_failed=False, ocr_only=False):
+def plan(rows, hashes, root, output, *, retry_failed=False, ocr_only=False, provenance_only=False):
+    if ocr_only and provenance_only:
+        raise ValueError('OCR-only and provenance-only scopes are mutually exclusive')
     items = {}
     for case in dict.fromkeys(r['case_naid'] for r in rows):
         group = [r for r in rows if r['case_naid'] == case]
@@ -347,14 +349,19 @@ def plan(rows, hashes, root, output, *, retry_failed=False, ocr_only=False):
                                         'artifact_path': str(metadata) if metadata else None, 'url_differences': deltas}
         for row in group:
             key = f'{case}/{row["object_id"]}'
-            if not ocr_only:
-                items[key + '/image'] = image_state(row, root, output)
             ocr = cached_api(root, 'extracted-text', case, row['object_id'])
-            items[key + '/ocr'] = ocr_state(ocr, metadata) if ocr else {'state': 'pending', 'reason': 'not_acquired'}
+            state = ocr_state(ocr, metadata) if ocr else {'state': 'pending', 'reason': 'not_acquired'}
+            if provenance_only and state['state'] not in ('completed', 'unavailable'):
+                raise ValueError('provenance-only requires validated cached OCR for every selected object')
+            if not ocr_only and (not provenance_only or state['state'] == 'completed'):
+                items[key + '/image'] = image_state(row, root, output)
+            items[key + '/ocr'] = state
     value = {'version': VERSION, 'inputs_sha256': hashes, 'selected_cases': list(dict.fromkeys(r['case_naid'] for r in rows)),
              'objects': len(rows), 'operations': items}
     if ocr_only:
         value['request_scope'] = 'ocr_only'
+    if provenance_only:
+        value['request_scope'] = 'provenance_only'
     for key, state in items.items():
         failure_path = safe_path(output, f'failures/{key}.json')
         if state['state'] == 'pending' and failure_path.exists() and not retry_failed:
@@ -399,14 +406,14 @@ def summary(value, verify_existing=False):
             'operation_states': dict(sorted(counts.items())), 'blocked_on_failure': bool(counts['failed']), 'live_requests_made': 0}
 
 
-def execute(rows, hashes, root, output, *, verify_existing=False, retry_failed=False, ocr_only=False):
+def execute(rows, hashes, root, output, *, verify_existing=False, retry_failed=False, ocr_only=False, provenance_only=False):
     if ocr_only and verify_existing:
         raise ValueError('OCR-only execution cannot verify images')
     lock_path = safe_path(output, '.lock')
     output.mkdir(parents=True, exist_ok=True)
     with lock_path.open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        value = plan(rows, hashes, root, output, retry_failed=retry_failed, ocr_only=ocr_only)
+        value = plan(rows, hashes, root, output, retry_failed=retry_failed, ocr_only=ocr_only, provenance_only=provenance_only)
         ledger = ledger_path(value, output)
         if any(s['state'] == 'failed' for s in value['operations'].values()):
             value['paused'] = 'failed operation requires review; use --retry-failed for requests without saved evidence'
@@ -421,6 +428,9 @@ def execute(rows, hashes, root, output, *, verify_existing=False, retry_failed=F
                        for r in group for kind in ('image', 'ocr')]
             if ocr_only:
                 actions = [(key, row) for key, row in actions if key.endswith('/ocr')]
+            if provenance_only:
+                actions = [(key, row) for key, row in actions
+                           if key in value['operations'] and not key.endswith('/ocr')]
             for key, row in actions:
                 current = value['operations'][key]
                 if current['state'] != 'pending' or (current.get('reason') == 'source_verification' and not verify_existing):
@@ -471,8 +481,12 @@ def main():
     parser.add_argument('--execute', action='store_true', help='LIVE acquisition; omit for strictly read-only dry run')
     parser.add_argument('--verify-existing', action='store_true', help='allow additional bounded GETs to prove candidate images')
     parser.add_argument('--ocr-only', action='store_true', help='fetch only missing object OCR; never acquire metadata or images')
+    parser.add_argument('--provenance-only', action='store_true',
+                        help='metadata and text-bearing images only; requires cached OCR, never fetches OCR')
     parser.add_argument('--retry-failed', action='store_true', help='explicitly retry prior failed requests after review')
     args = parser.parse_args()
+    if args.ocr_only and args.provenance_only:
+        parser.error('--ocr-only cannot be combined with --provenance-only')
     if args.ocr_only and args.verify_existing:
         parser.error('--ocr-only cannot be combined with --verify-existing')
     root = args.data_root.absolute()
@@ -488,13 +502,13 @@ def main():
         rows, hashes = load_selection(args.case_manifest, args.object_manifest, root, selected)
         if args.execute:
             result = execute(rows, hashes, root, output, verify_existing=args.verify_existing,
-                             retry_failed=args.retry_failed, ocr_only=args.ocr_only)
+                             retry_failed=args.retry_failed, ocr_only=args.ocr_only, provenance_only=args.provenance_only)
             print(json.dumps({'ledger': result, 'status': 'paused' if result.get('paused') else (
                 'pending' if any(v['state'] == 'pending' for v in result['operations'].values()) else 'completed')}, indent=2))
             if result.get('paused'):
                 raise SystemExit(1)
         else:
-            value = plan(rows, hashes, root, output, retry_failed=args.retry_failed, ocr_only=args.ocr_only)
+            value = plan(rows, hashes, root, output, retry_failed=args.retry_failed, ocr_only=args.ocr_only, provenance_only=args.provenance_only)
             print(json.dumps({'dry_run': True, 'inputs_sha256': hashes, **summary(value, args.verify_existing)}, indent=2))
     except (ValueError, OSError, KeyError, RuntimeError) as exc:
         parser.error(str(exc))

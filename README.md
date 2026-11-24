@@ -831,6 +831,11 @@ This mode never acquires metadata/images or image proofs; its scoped checkpoints
 do not imply full-case ingestion readiness. See the
 [OCR-only workflow](docs/bluebook-acquisition-20261123.md#ocr-only-execution) and
 [nine-case coverage and quality assessment](docs/bluebook-nine-case-ocr-assessment.md).
+For metadata and source images of pages with validated nonempty cached OCR, use
+`python -m uap_oracle.bluebook_acquire --data-root DATA --cases CASE --provenance-only --verify-existing`.
+This also defaults to a read-only plan. It refuses absent/invalid OCR evidence,
+never requests OCR, leaves null-text images out of scope, and uses a separate
+checkpoint identity. See the [targeted provenance audit](docs/bluebook-nine-case-provenance-audit.md).
 See [offline examples, storage/versioning and live activation](docs/nara-api-pipeline.md).
 No API key or network is needed to extract saved responses or run fixtures;
 community-transcription parsing remains provisional.

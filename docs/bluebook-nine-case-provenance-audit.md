@@ -1,5 +1,195 @@
 # Nine-case Blue Book provenance audit
 
+## Targeted acquisition completion — 2026-11-24
+
+**18/18 text-bearing pages now have complete, validated acquisition provenance.**
+**GO for offline ingestion preparation; NO-GO for ingestion with the current
+indexer.** No ingestion, database access/writes, embeddings, reindexing, Qwen,
+OCR requests/corrections/rescoring, retrieval changes, service/container changes,
+merge or deployment occurred. This update continues commit `77502e4` on
+`feat/bluebook-50-case-sampling` in its existing isolated worktree; the earlier
+read-only audit is retained below as historical evidence.
+
+### Plan reconciliation and live results
+
+Reviewed the approved case/page CSVs, repaired catalog, OCR37 audit, full and
+OCR-only checkpoints, acquisition orchestrator/client and indexer. Exact scope:
+case metadata **28938894, 28941920, 28989289**; missing image **28938895**;
+existing images **28941921–28941924, 28989290–28989298, 28989300–28989303**.
+All are JPGs. There are no missing OCR responses for these pages.
+
+The unchanged case-wide workflow schedules **22** logical requests because it
+also verifies object **28989299**, ordinal 10, whose saved OCR text is null.
+That image is outside this task's text-bearing dependency scope. Added the small
+`--provenance-only` mode: it requires validated cached OCR for every selected
+object, includes images only for nonempty successful OCR, never requests OCR,
+and retains full-case metadata/order validation. Null OCR remains inventoried
+as unavailable. Scoped ledgers are distinct from full/OCR-only ledgers; shared
+failure gates, URL checks, pacing, byte limits, bounded retries and atomic
+immutable evidence publication are unchanged. No approved sample was edited.
+
+The reconciled plan was **21 logical requests / at most 63 HTTP attempts**:
+three metadata GETs, one missing-image GET and 17 source-proof GETs. Executed
+with existing `execute()` and NARA client, observing the unchanged one-second
+minimum request-start pacing and existing retry limits. Actual result:
+
+| Operation | Requests | Result |
+| --- | ---: | --- |
+| Official record-search metadata | 3 | All acquired, request receipts/hashes validated; full ordered object IDs/filenames equal approved catalog selection |
+| Missing original JPG 28938895 | 1 | Downloaded, full decode validated, original bytes and acquisition receipt preserved |
+| Existing original JPG verification | 17 | Every exact approved catalog URL returned bytes matching its approved/local SHA-256 |
+| OCR or other dependencies | 0 | None requested |
+| **Total HTTP attempts** | **21** | **21 HTTP 200; zero retries, failures or pending target dependencies** |
+
+Request starts ran from **2026-11-24T15:11:32.009623+00:00** through **2026-11-24T15:12:59.002668+00:00**.
+The client followed its normal no-redirect rules; metadata API image URLs have
+the previously documented `medialz` versus catalog `medialive` path differences
+for all 19 objects (18 targets plus the null object). Both URLs are retained;
+byte proofs apply only to the exact approved catalog URLs fetched. No equality
+at the alternative API URLs is asserted. There were no unexpected case/object,
+order, filename, byte-hash or integrity mismatches.
+
+Official metadata response SHA-256 values (complete paths and receipt hashes
+are in the inventory):
+
+| Case NAID | Raw API response SHA-256 |
+| --- | --- |
+| 28938894 | `3b7e3fd06b4266607826b65eb05e54183e719333907db009747ab6d91fb219dd` |
+| 28941920 | `4cb5aaaebdedec37ca75cd44219b58aba9754a92d15605083522eded2915f971` |
+| 28989289 | `2bc872dbcca9410d4320330752b3378df7cc5851234f7521cdac24bce251c3da` |
+
+### Verified page inventory
+
+Every row below passed official metadata response/receipt validation, exact
+case/object binding, full ordered-case catalog/API identity comparison, original
+image decode/hash checks, catalog-URL byte proof, raw OCR identity/receipt/hash
+validation, and exact reconstruction of its preserved normalized OCR/text.
+Catalog ordinals are validated **source object ordering**, not an attestation of
+printed page labels or narrative order. Object 28989299 remains ordinal 10;
+objects at 11–14 were not renumbered. No viewing PDFs or ingestion mappings were
+created. Each OCR text remains `nara_extracted_ocr`, `ok`, and **`unverified`**.
+
+| Case NAID | Object ID | Catalog ordinal | Image acquisition result | Provenance | OCR verification |
+| --- | --- | ---: | --- | --- | --- |
+| 28938894 | 28938895 | 1 | Downloaded + verified | Complete | `unverified` |
+| 28941920 | 28941921 | 1 | Existing hash verified remotely | Complete | `unverified` |
+| 28941920 | 28941922 | 2 | Existing hash verified remotely | Complete | `unverified` |
+| 28941920 | 28941923 | 3 | Existing hash verified remotely | Complete | `unverified` |
+| 28941920 | 28941924 | 4 | Existing hash verified remotely | Complete | `unverified` |
+| 28989289 | 28989290 | 1 | Existing hash verified remotely | Complete | `unverified` |
+| 28989289 | 28989291 | 2 | Existing hash verified remotely | Complete | `unverified` |
+| 28989289 | 28989292 | 3 | Existing hash verified remotely | Complete | `unverified` |
+| 28989289 | 28989293 | 4 | Existing hash verified remotely | Complete | `unverified` |
+| 28989289 | 28989294 | 5 | Existing hash verified remotely | Complete | `unverified` |
+| 28989289 | 28989295 | 6 | Existing hash verified remotely | Complete | `unverified` |
+| 28989289 | 28989296 | 7 | Existing hash verified remotely | Complete | `unverified` |
+| 28989289 | 28989297 | 8 | Existing hash verified remotely | Complete | `unverified` |
+| 28989289 | 28989298 | 9 | Existing hash verified remotely | Complete | `unverified` |
+| 28989289 | 28989300 | 11 | Existing hash verified remotely | Complete | `unverified` |
+| 28989289 | 28989301 | 12 | Existing hash verified remotely | Complete | `unverified` |
+| 28989289 | 28989302 | 13 | Existing hash verified remotely | Complete | `unverified` |
+| 28989289 | 28989303 | 14 | Existing hash verified remotely | Complete | `unverified` |
+
+The committed [18-page inventory](bluebook-sampling/bluebook-18-provenance-20261124.csv)
+records original filenames, both source URLs, data-root-relative artifact paths,
+full metadata/image/OCR hashes, receipt hashes, original normalized-record hashes,
+text hashes/lengths, preserved quality classifications and verification statuses.
+Inventory SHA-256: `34d870a1ba0edcfd274ead65edf4ee7c3ad2c5b7a736fe35ccb86897f43dc993`. It is a provenance
+report, **not** an approved ingestion manifest or a modification of the 50-case
+sample. Original text totals **29,727 characters**; existing classifications
+remain **12 likely_usable / six needs_review**. No accuracy or visual
+transcription review was performed in this acquisition task.
+
+### Evidence integrity, resumption and offline tests
+
+Local data root remains `/home/fausto/apps/uap-oracle/data`. Raw acquisition
+artifacts remain Git-ignored. Audit bundle:
+`acquisition/bluebook-50/audits/provenance18-20261124/` contains the runner and
+offline validator, pre/post scoped plans, execution result, per-attempt accounting,
+before snapshot, preservation result, final validation summary
+(`validation-final.json`) and post-full plan.
+The scoped acquisition ledger is:
+`acquisition/bluebook-50/batches/177c5b0538849f808220d3638165b3c191c3c40d394c6aa93c48b4980e016421.json`.
+
+- **920 pre-existing evidence files** across the five audited roots retained
+  identical SHA-256, byte length and nanosecond mtime. Existing original scans,
+  OCR responses/receipts, normalized/quality artifacts, pilot proofs/manifests,
+  catalog/sidecars and full/OCR-only checkpoints were preserved.
+- Exactly **26 new non-audit files**: three raw metadata responses plus three
+  receipts, 18 image receipts, one JPG, one scoped ledger. The validator compared
+  the entire new-file set to this exact allowlist. No unrelated cases/images,
+  null-text image, OCR, JP2s or other source artifacts were acquired.
+- **Two repeated read-only scoped plans** with sockets disabled were identical
+  and scheduled **zero requests**. All **946** non-audit evidence files retained
+  identical hashes/sizes/mtimes through validation. No resumed live execution was
+  needed. The full-case plan correctly retains one out-of-scope pending proof
+  (28989299) and one unavailable OCR; it must not be used as the target resume.
+- Approved case CSV, object CSV and catalog hashes remain the values recorded
+  below. Source OCR, normalized and saved quality hashes/text were checked against
+  the prior OCR37 inventory; scores were read, never recomputed. Enrichment was
+  reconstructed **in memory only** against the new metadata; original one-source
+  normalized artifacts remain unchanged and unenriched on disk.
+- Focused offline suite: **111 passed, one database integration test skipped**;
+  one existing Starlette/httpx deprecation warning. Tests cover acquisition,
+  indexer and NARA adapter. Four new tests cover missing/invalid cached OCR,
+  null-image exclusion, metadata-only API use, scoped checkpoint isolation,
+  no-request resume, CLI planning/execution and incompatible scope flags.
+  Ran with sockets disabled, `PYTHONDONTWRITEBYTECODE=1`, `PYTHONPATH=src`,
+  `UAP_TEST_DB=0`, `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, and pytest cache
+  disabled, using the existing environment; no models were run/downloaded.
+
+Reproduce the now-zero-request scoped dry run from the worktree:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src \
+  /home/fausto/apps/uap-oracle/.venv/bin/python -m uap_oracle.bluebook_acquire \
+  --data-root /home/fausto/apps/uap-oracle/data \
+  --cases 28938894 28941920 28989289 --provenance-only --verify-existing
+```
+
+Offline tests used `pytest.main(['-q', '-p', 'no:cacheprovider',
+ 'tests/test_bluebook_acquire.py', 'tests/test_bluebook_index.py',
+ 'tests/test_nara_api.py'])` after disabling `socket.socket.connect` and
+`socket.create_connection`, as in the historical audit's example below.
+
+### Ingestion recommendation and remaining blockers
+
+**Acquisition: GO — all 18 target provenance chains complete, no unresolved
+acquisition exception. Preparation: GO — prepare a separately validated offline
+expansion. Ingestion: NO-GO — current compatibility restrictions still block all
+18; this task neither changes those restrictions nor authorizes ingestion.**
+
+Next step is an offline adapter/mapping change with focused tests, starting with
+the complete four-page case 28941920, then singleton 28938894 and partial case
+28989289. Specifically:
+
+1. Create new versioned, metadata-enriched normalized records from the unchanged
+   OCR, preserving text/quality and `unverified`; do not overwrite old artifacts.
+2. Build hash-bound expansion manifests/index and deterministic image-receipt to
+   pilot-proof validation, safe mixed raw/acquisition paths, explicit object ↔
+   catalog ordinal ↔ derived viewing PDF page mappings. Acquisition receipts are
+   now complete but still differ from the indexer's expected embedded proof schema.
+3. Replace the fixed **45 pages/five cases** pilot restriction with an explicit,
+   validated expansion contract before derived-file writes. Preserve all existing
+   pilot identities/inputs and keep expansion pairs disjoint.
+4. For 28989289's **13 target pages**, preserve the complete 14-object inventory
+   and explicit held/non-indexed object **28989299** (ordinal 10, saved null text,
+   existing image still without remote proof). Validate admitted + held coverage;
+   do not manufacture text, omit the gap or renumber 11–14. This policy limitation
+   is still a blocker for that case, not a failure of its 13 acquired chains.
+
+The singleton and four-page case still need steps 1–3; the 13-page partial case
+also needs step 4. The six `needs_review` flags remain visible, distinct from
+technical provenance eligibility. JPG-only index assumptions remain a broader
+JP2 limitation, but every target here is JPG. Detailed indexer restrictions and
+original evidence are preserved in the historical sections below. No further
+live requests are required to prepare these 18 pages; ingestion requires a
+separate authorized task after the offline compatibility gates pass.
+
+---
+
+## Historical read-only audit — before targeted acquisition
+
 Diagnostic audit on **2026-11-24**, from `19a7991` on
 `feat/bluebook-50-case-sampling` in `/tmp/uap-oracle-bluebook-50`.
 No NARA requests/downloads, OCR inference/correction/rescoring, database access,

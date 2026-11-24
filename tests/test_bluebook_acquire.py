@@ -455,3 +455,81 @@ def test_ocr_only_cli_and_conflicting_image_flag(batch, monkeypatch, capsys):
     assert error.value.code == 2
     with pytest.raises(ValueError, match='cannot verify images'):
         execute(batch, ocr_only=True, verify_existing=True)
+
+
+def test_provenance_only_requires_cached_ocr_before_any_requests(batch):
+    with pytest.raises(ValueError, match='validated cached OCR'):
+        execute(batch, provenance_only=True, verify_existing=True)
+    assert not batch['calls']
+    with pytest.raises(ValueError, match='mutually exclusive'):
+        execute(batch, provenance_only=True, ocr_only=True)
+
+
+def test_provenance_only_excludes_null_images_and_preserves_other_ledgers(batch, monkeypatch):
+    original = batch['api_response']
+    def response(route, params, **kwargs):
+        data, status = original(route, params, **kwargs)
+        value = json.loads(data)
+        if route.startswith('extractedText/') and params['objectId'] == '1012':
+            value['digitalObjects'][0]['extractedText'] = None
+        return n.encoded(value), status
+    monkeypatch.setattr(n, 'request_json', response)
+    execute(batch, ocr_only=True)
+    full = b.plan(batch['rows'], batch['hashes'], batch['root'], batch['output'])
+    full_path = b.ledger_path(full, batch['output'])
+    b.checkpoint(full_path, full)
+    before = full_path.read_bytes()
+    batch['calls'].clear()
+    def metadata_only(route, params, **kwargs):
+        assert route == 'records/search'
+        return original(route, params, **kwargs)
+    monkeypatch.setattr(n, 'request_json', metadata_only)
+    result = execute(batch, provenance_only=True, verify_existing=True)
+    assert result['request_scope'] == 'provenance_only'
+    assert '101/1012/image' not in result['operations']
+    assert result['operations']['101/1012/ocr']['state'] == 'unavailable'
+    assert len(batch['calls']) == 4  # Two metadata + two nonempty-page images.
+    assert full_path.read_bytes() == before
+    assert b.ledger_path(result, batch['output']) != full_path
+    monkeypatch.setattr(n, 'request_json', Mock(side_effect=AssertionError('unexpected API request')))
+    monkeypatch.setattr(b, 'request_image', Mock(side_effect=AssertionError('unexpected image request')))
+    assert execute(batch, provenance_only=True, verify_existing=True) == result
+    assert b.summary(b.plan(batch['rows'], batch['hashes'], batch['root'], batch['output'],
+                            provenance_only=True), True)['estimated_requests'] == 0
+
+
+def test_provenance_only_cli_plan_and_execute(batch, monkeypatch, capsys):
+    execute(batch, ocr_only=True)
+    batch['calls'].clear()
+    argv = ['acquire', '--case-manifest', str(batch['cases']), '--object-manifest',
+            str(batch['pages']), '--data-root', str(batch['root']), '--output',
+            str(batch['output']), '--cases', '101', '--provenance-only', '--verify-existing']
+    monkeypatch.setattr('sys.argv', argv)
+    b.main()
+    dry = json.loads(capsys.readouterr().out)
+    assert dry['request_scope'] == 'provenance_only' and dry['estimated_requests'] == 3
+    assert dry['ocr_responses_requiring_acquisition'] == 0 and not batch['calls']
+    monkeypatch.setattr('sys.argv', argv + ['--execute'])
+    b.main()
+    assert json.loads(capsys.readouterr().out)['status'] == 'completed'
+    assert len(batch['calls']) == 3
+    assert not any(c[0] == 'api' and c[1].startswith('extractedText/') for c in batch['calls'])
+    monkeypatch.setattr('sys.argv', argv + ['--ocr-only'])
+    with pytest.raises(SystemExit) as error:
+        b.main()
+    assert error.value.code == 2
+
+
+def test_provenance_only_rejects_invalid_cached_ocr_before_network(batch, monkeypatch):
+    original = batch['api_response']
+    def response(route, params, **kwargs):
+        data, status = original(route, params, **kwargs)
+        value = json.loads(data)
+        value['digitalObjects'][0]['objectId'] = '9999'
+        return n.encoded(value), status
+    monkeypatch.setattr(n, 'request_json', response)
+    n.fetch(batch['root'], 'extracted-text', '101', '1011')
+    count = len(batch['calls'])
+    with pytest.raises(ValueError, match='validated cached OCR'):
+        execute(batch, provenance_only=True, verify_existing=True)
+    assert len(batch['calls']) == count
