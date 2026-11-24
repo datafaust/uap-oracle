@@ -8,6 +8,16 @@ The [15-question FAA + Blue Book RAG baseline](docs/multi-library-rag-evaluation
 records source-reviewed answer/citation quality, retrieval misses, context-budget
 exclusions and sequential latency, with reproduction commands and unchanged pipeline behavior.
 
+The [latest ten-case expansion](docs/bluebook-next10c-expansion-20261124.md)
+acquired 67 OCR responses and indexed **62 eligible pages**, preserving all 129
+prior pages. Blue Book on port **5434** now has **191 pages, 236 parent vectors
+and 3,279 sentence vectors**. All new pages passed retrieval/citation/source-image
+checks; repeat ingestion inserted zero duplicates. Across the unchanged
+**50-case / 381-object** sample, OCR coverage is **205 nonempty texts, 22 confirmed
+null responses, and 154 unacquired responses**; **14 unindexed text pages remain
+held for review**. All OCR remains unverified. See the report for explicit
+coverage denominators, the refreshed inventory, safety gates and reproduction.
+
 The [proposed 50-case Blue Book sample](docs/bluebook-sampling-20261123.md) covers
 1947–1969 and reuses all five pilots. The [acquisition workflow](docs/bluebook-acquisition-20261123.md)
 now supports offline manifest planning, JPG/JP2 and safe resumption. Live acquisition
@@ -17,7 +27,7 @@ verified 35 existing JPGs and preserved 34 nonempty OCR texts: 30 likely usable,
 four needing review, plus one null-text hold. Repeat dry runs schedule zero requests;
 the 30 approved pages have now been ingested, with all five holds excluded.
 
-The [latest next-ten acquisition](docs/bluebook-next-ten-acquisition-20261124.md)
+The [preceding next-ten acquisition](docs/bluebook-next-ten-acquisition-20261124.md)
 completed the inventory refresh's 90 requests for 48 objects: 36 additional pages
 are eligible for ingestion preparation, nine remain held for review, one has null
 OCR and two were already indexed. All OCR remains unverified. Evidence and the
@@ -53,7 +63,7 @@ local evidence and work-log updates; it does not imply all files are committed.
 | Path | Supported behavior |
 | --- | --- |
 | `python -m uap_oracle.bluebook_pilot` | [Five-case file-only OCR pilot](#blue-book-file-only-ocr-pilot); derived PDFs and original JPG page maps, without ingestion |
-| `uap index-bluebook-ocr`, `uap search` | [45-page unverified NARA OCR retrieval pilot](docs/bluebook-ocr-retrieval-pilot-20261114.md) plus [18-page expansion](docs/bluebook-expansion-ingestion-20261124.md) plus [30-page controlled ingestion](docs/bluebook-next-10-ingestion.md); 93 pages in the existing isolated database, preserved provenance and tested repeat ingestion |
+| `uap index-bluebook-ocr`, `uap search` | [Blue Book controlled ingestion and current inventory](docs/bluebook-next10c-expansion-20261124.md); 191 pages in the existing port-5434 database, preserved provenance and tested repeat ingestion |
 | `uap inventory`, `uap ingest`, `uap migrate` | Configurable local inputs, repeatable import, ordered SQL migrations |
 | `POST /api/ask` | Local Ollama answers or abstention, with evidence and validated citation IDs |
 | `POST /api/feedback` | Append a local evidence-support rating to JSONL |

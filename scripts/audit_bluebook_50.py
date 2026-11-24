@@ -31,6 +31,8 @@ def fingerprint():
     """Detect evidence changes, including byte content, file additions and mtimes."""
     paths = [p for folder in ('raw/nara/597821', 'raw/nara/api', 'derived/bluebook-pilot',
                              'derived/nara-api', 'derived/bluebook-expansion-20261124',
+                             'derived/bluebook-next30-20261124', 'derived/bluebook-next10b-20261124',
+                             'derived/bluebook-next10c-20261124',
                              'acquisition/bluebook-50', 'assets')
              for p in (DATA / folder).rglob('*') if p.is_file()]
     return {str(p.relative_to(DATA)): (sha(p), p.stat().st_size, p.stat().st_mtime_ns)
@@ -54,7 +56,11 @@ def relative(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true', help='write inventory; otherwise compare existing CSV')
+    parser.add_argument('--expected-counts', nargs=3, type=int, default=(129, 159, 2221), metavar=('PAGES','PARENTS','SENTENCES'))
+    parser.add_argument('--additional-index', type=Path, action='append', default=[])
     args = parser.parse_args()
+    args.additional_index = [p.resolve() for p in args.additional_index]
+    expected_pages, expected_parents, expected_sentences = args.expected_counts
     before = fingerprint()
     # Explicit target; no application settings or default FAA connection.
     conn = psycopg.connect('postgresql://uap:uap_local@127.0.0.1:5434/uap_bluebook_pilot',
@@ -65,7 +71,9 @@ def main():
         assert identity == {'db': 'uap_bluebook_pilot', 'usr': 'uap', 'read_only': 'on'}
         db_before = database_fingerprint(conn)
         counts = {t: conn.execute(f'SELECT count(*) n FROM {t}').fetchone()['n'] for t in TABLES}
-        assert counts == dict(zip(TABLES, (1, 63, 63, 63, 86, 86, 1335, 4, 0))), counts
+        assert counts['collections'] == 1 and counts['processing_events'] == 0, counts
+        assert [counts[t] for t in TABLES[1:7]] == [expected_pages]*3+[expected_parents]*2+[expected_sentences], counts
+        assert conn.info.port == 5434 and conn.info.host == '127.0.0.1'
         assert conn.execute('SELECT collection_id FROM collections').fetchone()['collection_id'] == 'nara-597821-ocr-pilot'
         docs = conn.execute('SELECT * FROM documents ORDER BY document_id').fetchall()
         pages = {p['document_id']: p for p in conn.execute('SELECT * FROM pages').fetchall()}
@@ -89,27 +97,43 @@ def main():
         summary = acquisition.summary(plan, verify_existing=True)
         # Read hash-bound historical classifications. Never call assess()/score.
         assessment_path = DATA / 'acquisition/bluebook-50/audits/ocr37-20261124T002657Z/combined-assessment.json'
-        assessment = json.loads(assessment_path.read_bytes())
         catalog = {str(c['naId']): c for c in json.loads((DATA / 'raw/nara/597821/catalog-export-597821-repaired.json').read_bytes())}
-        qualities = {}
-        for p in assessment['pages']:
-            if p.get('score_path'):
-                score_path = Path(p['score_path'])
-                assert sha(score_path) == p['score_sha256']
-                score = json.loads(score_path.read_bytes())
-                assert score['source']['content_sha256'] == p['extraction_sha256']
-                assert sha(Path(p['extraction_path'])) == p['extraction_sha256']
-                assert score['results'] == [p['quality']]
-                qualities[p['object_id']] = (p['quality']['classification'], relative(score_path), sha(score_path))
+        # Read existing scores only; validate against the unchanged normalized source.
+        qualities, scored_text = {}, {}
+        for score_path in sorted((DATA / 'derived/nara-api/quality').glob('*.json')):
+            assert score_path.stem == sha(score_path), 'saved score filename/hash conflict'
+            score = json.loads(score_path.read_bytes())
+            if not score.get('diagnostic_only') or len(score.get('results', [])) != 1:
+                continue
+            q = score['results'][0]
+            if not q.get('object_id') or q.get('text_source') != 'nara_extracted_ocr':
+                continue
+            source_path = Path(score['source']['artifact_path'])
+            if not source_path.is_absolute(): source_path = ROOT / source_path
+            assert sha(source_path) == score['source']['content_sha256']
+            record = json.loads(source_path.read_bytes())['records'][0]
+            assert all(q[k] == record[k] for k in ('case_naid','object_id','text_source'))
+            assert q['thresholds'] == api.DEFAULT_THRESHOLDS
+            prior = qualities.get(q['object_id'])
+            if prior: assert prior[0] == q['classification'], 'conflicting saved scores'
+            if q['object_id'] in scored_text:
+                assert scored_text[q['object_id']] == (q['case_naid'], record['text'])
+            scored_text[q['object_id']] = (q['case_naid'], record['text'])
+            qualities[q['object_id']] = (q['classification'], relative(score_path), sha(score_path))
         db = {(d['metadata']['case_naid'], d['metadata']['object_id']): d for d in docs}
         assert len(db) == len(docs)
         assert set(db) <= {(r['case_naid'], r['object_id']) for r in rows}
         # Check indexed identity sets against the preserved ingestion artifacts.
         pilot_path = DATA / 'derived/nara-api/02fe3c70895bd4488f62d5e7fea68dad87df4c59ca9e7096f9e971a2022d7683.json'
         expansion_path = DATA / 'derived/bluebook-expansion-20261124/index.json'
-        indices = [json.loads(p.read_bytes()) for p in (pilot_path, expansion_path)]
+        index_paths = [pilot_path, expansion_path,
+                       DATA / 'derived/bluebook-next30-20261124/index.json',
+                       DATA / 'derived/bluebook-next10b-20261124/index.json', *args.additional_index]
+        indices = [json.loads(p.read_bytes()) for p in index_paths]
         expected = [(c['case_naid'], str(p['object_id'])) for i in indices for c in i['cases'] for p in c['pages']]
-        assert len(expected) == len(set(expected)) == 63 and set(expected) == set(db)
+        assert len(expected) == len(set(expected)) == expected_pages and set(expected) == set(db)
+        holds = {(p['case_naid'], p['object_id']) for i in indices for p in i.get('held', [])}
+        assert not holds & set(db), 'review/null hold unexpectedly indexed'
         result = []
         for case in cases:
             case_id = case['case_naid']
@@ -131,6 +155,7 @@ def main():
                 ocr_status = ('text_available' if isinstance(text, str) and text.strip() else
                               'null_text' if extracted and text is None else
                               'empty_text' if extracted else 'not_acquired')
+                if obj in scored_text: assert scored_text[obj] == (case_id, text), 'saved score/source text conflict'
                 quality, score_path, score_sha = qualities.get(obj, ('not_scored', '', ''))
                 image_status = ('verified' if image['state'] == 'completed' else
                                 'available_unverified' if image.get('reason') == 'source_verification' else 'missing')
@@ -140,7 +165,7 @@ def main():
                     if image_status != 'verified': blockers.append('acquire_image' if image_status == 'missing' else 'verify_image_provenance')
                     if not metadata: blockers.append('acquire_case_metadata')
                     if ocr_status != 'text_available': blockers.append('acquire_ocr' if ocr_status == 'not_acquired' else 'known_unavailable_ocr_needs_separate_text_strategy')
-                    if ocr_status == 'text_available': blockers.append('prepare_validate_and_index')
+                    if ocr_status == 'text_available': blockers.append('held_for_source_review' if quality == 'needs_review' else 'prepare_validate_and_index')
                     if row['original_filename'].endswith('.jp2'): blockers.append('jp2_index_adapter_and_fidelity_validation')
                 v = vectors[doc['document_id']] if doc else {}
                 asset = assets[doc['document_id']] if doc else None
@@ -175,14 +200,14 @@ def main():
                     asset_id=asset['asset_id'] if asset else '', parent_vectors=v.get('parents', 0),
                     sentence_vectors=v.get('sentences', 0), remaining_requirements=';'.join(blockers)))
         assert len(cases) == 50 and len(result) == len(rows)
-        assert sum(r['ingestion_status'] == 'indexed' for r in result) == 63
-        assert sum(r['parent_vectors'] for r in result) == 86
-        assert sum(r['sentence_vectors'] for r in result) == 1335
+        assert sum(r['ingestion_status'] == 'indexed' for r in result) == expected_pages
+        assert sum(r['parent_vectors'] for r in result) == expected_parents
+        assert sum(r['sentence_vectors'] for r in result) == expected_sentences
         # Reuse all saved OCR first, then already-downloaded JPG cases, then new images.
         unindexed = [c for c in cases if any(r['case_naid'] == c['case_naid'] and r['ingestion_status'] != 'indexed' for r in result)]
         def priority(c):
             group = [r for r in result if r['case_naid'] == c['case_naid'] and r['ingestion_status'] != 'indexed']
-            return (all(r['ocr_status'] in ('null_text', 'empty_text') for r in group),
+            return (not any(r['ocr_status']=='not_acquired' or (r['ocr_status']=='text_available' and r['ocr_quality']=='likely_usable') for r in group), all(r['ocr_status'] in ('null_text', 'empty_text') for r in group),
                     sum(r['image_status'] == 'missing' for r in group) > 0,
                     len(group), c['case_naid'])
         unindexed.sort(key=priority)
@@ -198,6 +223,7 @@ def main():
             batches.append(dict(batch=len(batches)+1, cases=ids, objects=len(group), acquire_images=new,
                                 verify_images=verify, metadata_requests=meta, ocr_requests=ocr,
                                 potential_new_text_pages=sum(r['ingestion_status'] != 'indexed' and r['ocr_status'] not in ('null_text','empty_text') for r in group),
+                                review_held_pages=sum(r['ingestion_status'] != 'indexed' and r['ocr_quality']=='needs_review' for r in group),
                                 confirmed_null=sum(r['ocr_status'] == 'null_text' for r in group),
                                 logical_requests=new+verify+meta+ocr, maximum_attempts=3*(new+verify+meta+ocr)))
         batch_by_case = {case: b['batch'] for b in batches for case in b['cases']}
@@ -214,12 +240,15 @@ def main():
         assert CSV.read_text(encoding='utf-8') == content, 'inventory differs from evidence/database'
     print(json.dumps(dict(database=identity, database_counts=counts, database_fingerprints=db_before,
         inputs_sha256=hashes, evidence_files_unchanged=len(before),
-        historical_indices_sha256={str(p.relative_to(DATA)): sha(p) for p in (pilot_path, expansion_path)},
+        historical_indices_sha256={str(p.relative_to(DATA)): sha(p) for p in index_paths},
         assessment_sha256=sha(assessment_path), acquisition=summary,
         case_status=dict(Counter(next(r['case_ingestion_status'] for r in result if r['case_naid']==c['case_naid']) for c in cases)),
         images=dict(Counter(r['image_status'] for r in result)), ocr=dict(Counter(r['ocr_status'] for r in result)),
         quality=dict(Counter(r['ocr_quality'] for r in result)),
-        unindexed_text_eligible=sum(r['ingestion_status']=='not_indexed' and r['ocr_status']=='text_available' and r['image_status']=='verified' and r['metadata_status']=='api_available' for r in result),
+        provenance_complete_unindexed_text=sum(r['ingestion_status']=='not_indexed' and r['ocr_status']=='text_available' and r['image_status']=='verified' and r['metadata_status']=='api_available' for r in result),
+        unindexed_quality=dict(Counter(r['ocr_quality'] for r in result if r['ingestion_status']=='not_indexed')),
+        unindexed_ocr=dict(Counter(r['ocr_status'] for r in result if r['ingestion_status']=='not_indexed')),
+        immediately_ingestible_pages=sum(r['ingestion_status']=='not_indexed' and r['ocr_status']=='text_available' and r['image_status']=='verified' and r['metadata_status']=='api_available' and r['ocr_quality']=='likely_usable' for r in result),
         batches=batches, csv_sha256=api.digest(content.encode())), indent=2))
 
 
