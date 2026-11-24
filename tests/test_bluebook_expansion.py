@@ -167,3 +167,154 @@ def test_cli_reports_blocked_objects_and_does_not_publish(inputs, tmp_path, monk
     assert report['counts']['blocked'] == 1
     assert report['blocked'][0]['object_id'] == '28989290'
     assert not destination.exists()
+
+
+@pytest.fixture
+def explicit_inputs(inputs, tmp_path):
+    """Two saved acquisitions: usable text and an explicit, fully sourced null hold."""
+    root = inputs['data_root']
+    selected = expansion.acquisition.read_csv(inputs['inventory'])
+    first = selected[0]
+    enriched_path = save(root / 'derived/enriched.json', api.extract(
+        root / first['ocr_response'], root / first['metadata_response']))
+    # Synthetic saved diagnostic, not a real OCR quality claim.
+    score = save(root / 'derived/score.json', {
+        'diagnostic_only': True, 'source': api.provenance(enriched_path),
+        'results': [{'case_naid': first['case_naid'], 'object_id': first['object_id'],
+                     'text_source': 'nara_extracted_ocr', 'classification': 'likely_usable',
+                     'thresholds': api.DEFAULT_THRESHOLDS}]})
+    first.update(extraction_path=str(enriched_path.relative_to(root)), extraction_sha256=api.sha_file(enriched_path),
+                 score_path=str(score.relative_to(root)), score_sha256=api.sha_file(score), quality='likely_usable')
+    second = dict(first, object_id='28989299', catalog_ordinal='2', original_filename='2.jpg',
+                  catalog_url='https://catalog.archives.gov/medialive/2.jpg',
+                  api_url='https://catalog.archives.gov/medialive/2.jpg', text_characters='', text_sha256='',
+                  quality='unavailable', score_path='', score_sha256='', reason='null_text')
+    raw = expansion.acquisition.cached_api(root, 'extracted-text', second['case_naid'], second['object_id'])
+    image = root / 'acquisition/bluebook-50/images/28989289/28989299.jpg'
+    image.write_bytes((root / first['image_path']).read_bytes())
+    row = expansion.acquisition.read_csv(inputs['object_manifest'])[1]
+    receipt = save(image.with_suffix('.acquisition.json'), {
+        'identity': expansion.acquisition.image_identity(row),
+        'image': expansion.acquisition.validate_image(image.read_bytes(), '.jpg'),
+        'path': str(image), 'method': 'catalog_url_bytes_sha256', 'retrieved_at': 'synthetic'})
+    original = save(root / 'derived/null-original.json', api.extract(raw))
+    enriched = save(root / 'derived/null-enriched.json', api.extract(raw, root / first['metadata_response']))
+    for field, path, hash_field in (
+            ('ocr_response', raw, 'ocr_sha256'), ('image_path', image, 'image_sha256'),
+            ('image_receipt', receipt, 'image_receipt_sha256'),
+            ('original_normalized_path', original, 'original_normalized_sha256'),
+            ('extraction_path', enriched, 'extraction_sha256')):
+        second[field] = str(path.relative_to(root))
+        second[hash_field] = api.sha_file(path)
+    second['ocr_receipt_sha256'] = api.sha_file(raw.with_suffix('.acquisition.json'))
+    csv_file(inputs['inventory'], selected)
+    return {**inputs, 'held_inventory': csv_file(tmp_path / 'holds.csv', [second])}
+
+
+def test_explicit_null_hold_contract_and_unrenumbered_page(explicit_inputs, tmp_path, monkeypatch):
+    def forbidden(*a, **k):
+        raise AssertionError('preflight attempted processing')
+    monkeypatch.setattr(api, 'assess', forbidden)
+    monkeypatch.setattr(indexer, 'ingest', forbidden)
+    monkeypatch.setattr(indexer, 'derived_pdf', forbidden)
+    result = expansion.build_expansion(**explicit_inputs)
+    report = indexer.preflight_index(result, explicit_inputs['data_root'], tmp_path / 'output')
+    assert report['counts'] == dict(eligible=1, skipped=1, blocked=0, already_indexed=0)
+    assert report['skipped'][0]['case_page_number'] == 2
+    assert report['skipped'][0]['reason'] == 'null_text'
+    assert result['contract']['inputs']['held_inventory']['sha256'] == api.sha_file(explicit_inputs['held_inventory'])
+    changed = copy.deepcopy(result)
+    changed['held'] = []
+    with pytest.raises(ValueError, match='contract'):
+        indexer.validate_index(changed, explicit_inputs['data_root'], tmp_path / 'output')
+
+
+@pytest.mark.parametrize('problem', ['missing_hold', 'overlap', 'reason', 'score_hash', 'classification',
+                                     'score_identity', 'thresholds', 'enriched_text', 'hold_outside_selection'])
+def test_explicit_holds_fail_closed(explicit_inputs, tmp_path, problem):
+    rows = expansion.acquisition.read_csv(explicit_inputs['inventory'])
+    holds = expansion.acquisition.read_csv(explicit_inputs['held_inventory'])
+    if problem == 'missing_hold':
+        holds = []
+    elif problem == 'overlap':
+        holds = [dict(rows[0], reason='needs_review')]
+    elif problem == 'reason':
+        holds[0]['reason'] = 'needs_review'
+    elif problem == 'score_hash':
+        rows[0]['score_sha256'] = 'bad'
+    elif problem == 'classification':
+        rows[0]['quality'] = 'needs_review'
+    elif problem in ('score_identity', 'thresholds'):
+        path = explicit_inputs['data_root'] / rows[0]['score_path']
+        score = json.loads(path.read_bytes())
+        if problem == 'score_identity':
+            score['results'][0]['object_id'] = '999'
+        else:
+            score['results'][0]['thresholds'] = {'min_characters': 1}
+        save(path, score)
+        rows[0]['score_sha256'] = api.sha_file(path)
+    elif problem == 'enriched_text':
+        path = explicit_inputs['data_root'] / rows[0]['extraction_path']
+        enriched = json.loads(path.read_bytes())
+        enriched['records'][0]['text'] = 'Altered'
+        save(path, enriched)
+        rows[0]['extraction_sha256'] = api.sha_file(path)
+    else:
+        holds[0]['object_id'] = '999'
+    csv_file(explicit_inputs['inventory'], rows)
+    if holds:
+        csv_file(explicit_inputs['held_inventory'], holds)
+    else:
+        explicit_inputs['held_inventory'].write_text('case_naid,object_id\n')
+    with pytest.raises(ValueError):
+        result = expansion.build_expansion(**explicit_inputs)
+        indexer.validate_index(result, explicit_inputs['data_root'], tmp_path / 'output')
+    assert not (tmp_path / 'output').exists()
+
+
+def test_review_hold_keeps_selected_catalog_ordinal(explicit_inputs, tmp_path):
+    root = explicit_inputs['data_root']
+    first = expansion.acquisition.read_csv(explicit_inputs['inventory'])[0]
+    second = expansion.acquisition.read_csv(explicit_inputs['held_inventory'])[0]
+    # Change only synthetic fixtures to exercise a review exclusion before an eligible page.
+    raw = root / second['ocr_response']
+    payload = json.loads(raw.read_bytes())
+    payload['digitalObjects'][0]['extractedText'] = 'Second source text.'
+    save(raw, payload)
+    receipt = raw.with_suffix('.acquisition.json')
+    value = json.loads(receipt.read_bytes())
+    value['content_sha256'] = api.sha_file(raw)
+    save(receipt, value)
+    second.update(quality='likely_usable', reason='', text_characters='19',
+                  text_sha256=api.digest(b'Second source text.'),
+                  ocr_sha256=api.sha_file(raw), ocr_receipt_sha256=api.sha_file(receipt))
+    for field, hash_field, result in (
+            ('original_normalized_path', 'original_normalized_sha256', api.extract(raw)),
+            ('extraction_path', 'extraction_sha256', api.extract(raw, root / second['metadata_response']))):
+        path = save(root / second[field], result)
+        second[hash_field] = api.sha_file(path)
+    score = save(root / 'derived/second-score.json', {
+        'diagnostic_only': True, 'source': api.provenance(root / second['extraction_path']),
+        'results': [{'case_naid': second['case_naid'], 'object_id': second['object_id'],
+                     'text_source': 'nara_extracted_ocr', 'classification': 'likely_usable',
+                     'thresholds': api.DEFAULT_THRESHOLDS}]})
+    second.update(score_path=str(score.relative_to(root)), score_sha256=api.sha_file(score))
+    first.update(quality='needs_review', reason='needs_review')
+    path = root / first['score_path']
+    score = json.loads(path.read_bytes())
+    score['results'][0]['classification'] = 'needs_review'
+    save(path, score)
+    first['score_sha256'] = api.sha_file(path)
+    csv_file(explicit_inputs['inventory'], [second])
+    csv_file(explicit_inputs['held_inventory'], [first])
+    result = expansion.build_expansion(**explicit_inputs)
+    report = indexer.preflight_index(result, root, tmp_path / 'output')
+    assert report['counts'] == dict(eligible=1, skipped=1, blocked=0, already_indexed=0)
+    assert report['eligible'][0]['case_page_number'] == 2
+    assert report['eligible'][0]['pdf_page_number'] == 1
+    assert report['skipped'][0]['reason'] == 'needs_review'
+    # An explicit hold cannot be changed to likely_usable by editing the CSV alone.
+    first['quality'] = 'likely_usable'
+    csv_file(explicit_inputs['held_inventory'], [first])
+    with pytest.raises(ValueError, match='classification'):
+        expansion.build_expansion(**explicit_inputs)

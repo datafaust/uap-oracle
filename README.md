@@ -11,13 +11,24 @@ exclusions and sequential latency, with reproduction commands and unchanged pipe
 The [proposed 50-case Blue Book sample](docs/bluebook-sampling-20261123.md) covers
 1947–1969 and reuses all five pilots. The [acquisition workflow](docs/bluebook-acquisition-20261123.md)
 now supports offline manifest planning, JPG/JP2 and safe resumption. Live acquisition
-and further ingestion still require explicit authorization; the documented first
-10-case dry run performs no requests.
+and further ingestion require explicit authorization. The authorized
+[next-ten acquisition](docs/bluebook-next-10-acquisition.md) completed 80 requests,
+verified 35 existing JPGs and preserved 34 nonempty OCR texts: 30 likely usable,
+four needing review, plus one null-text hold. Repeat dry runs schedule zero requests;
+the 30 approved pages have now been ingested, with all five holds excluded.
+
+The [30-page ingestion preflight](docs/bluebook-next-10-ingestion-preflight.md)
+prepared hash-bound inputs and passed offline validation: 30 eligible, five
+explicit holds, no conflicts with the existing 63 indexed pages. The authorized
+[30-page ingestion](docs/bluebook-next-10-ingestion.md) brought the port-5434 Blue Book
+database to **93 pages, 118 parent vectors and 1,728 sentence vectors**. All 63 prior
+pages were preserved; repeat ingestion skipped all 30 without duplicate inserts.
 
 The [18-page Blue Book expansion preflight](docs/bluebook-expansion-preflight-20261124.md)
 passes offline provenance gates while protecting all 45 pilot identities. It
-includes the null-object hold, dry-run command and separately authorized future
-ingestion command; no expansion ingestion has occurred.
+includes the null-object hold and dry-run command. The subsequently authorized
+[18-page ingestion](docs/bluebook-expansion-ingestion-20261124.md) brought the
+isolated Blue Book database to 63 pages.
 
 The supplied 575-PDF collection has been imported and the token-safe retrieval
 foundation is implemented. Commits `2b1a7a3` and `3542846` preserve the foundation
@@ -27,7 +38,7 @@ local evidence and work-log updates; it does not imply all files are committed.
 | Path | Supported behavior |
 | --- | --- |
 | `python -m uap_oracle.bluebook_pilot` | [Five-case file-only OCR pilot](#blue-book-file-only-ocr-pilot); derived PDFs and original JPG page maps, without ingestion |
-| `uap index-bluebook-ocr`, `uap search` | [45-page unverified NARA OCR retrieval pilot](docs/bluebook-ocr-retrieval-pilot-20261114.md) plus [18-page expansion](docs/bluebook-expansion-ingestion-20261124.md); 63 pages in the existing isolated database, preserved provenance and tested repeat ingestion |
+| `uap index-bluebook-ocr`, `uap search` | [45-page unverified NARA OCR retrieval pilot](docs/bluebook-ocr-retrieval-pilot-20261114.md) plus [18-page expansion](docs/bluebook-expansion-ingestion-20261124.md) plus [30-page controlled ingestion](docs/bluebook-next-10-ingestion.md); 93 pages in the existing isolated database, preserved provenance and tested repeat ingestion |
 | `uap inventory`, `uap ingest`, `uap migrate` | Configurable local inputs, repeatable import, ordered SQL migrations |
 | `POST /api/ask` | Local Ollama answers or abstention, with evidence and validated citation IDs |
 | `POST /api/feedback` | Append a local evidence-support rating to JSONL |
