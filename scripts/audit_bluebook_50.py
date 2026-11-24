@@ -27,7 +27,7 @@ def sha(path):
     return api.sha_file(path)
 
 
-def fingerprint():
+def fingerprint(additional_indices=()):
     """Detect evidence changes, including byte content, file additions and mtimes."""
     paths = [p for folder in ('raw/nara/597821', 'raw/nara/api', 'derived/bluebook-pilot',
                              'derived/nara-api', 'derived/bluebook-expansion-20261124',
@@ -35,8 +35,9 @@ def fingerprint():
                              'derived/bluebook-next10c-20261124',
                              'acquisition/bluebook-50', 'assets')
              for p in (DATA / folder).rglob('*') if p.is_file()]
+    paths.extend(p for index in additional_indices for p in index.parent.rglob('*') if p.is_file())
     return {str(p.relative_to(DATA)): (sha(p), p.stat().st_size, p.stat().st_mtime_ns)
-            for p in sorted(paths)}
+            for p in sorted(set(paths))}
 
 
 def database_fingerprint(conn):
@@ -61,7 +62,7 @@ def main():
     args = parser.parse_args()
     args.additional_index = [p.resolve() for p in args.additional_index]
     expected_pages, expected_parents, expected_sentences = args.expected_counts
-    before = fingerprint()
+    before = fingerprint(args.additional_index)
     # Explicit target; no application settings or default FAA connection.
     conn = psycopg.connect('postgresql://uap:uap_local@127.0.0.1:5434/uap_bluebook_pilot',
                            options='-c default_transaction_read_only=on', row_factory=dict_row)
@@ -204,7 +205,14 @@ def main():
         assert sum(r['parent_vectors'] for r in result) == expected_parents
         assert sum(r['sentence_vectors'] for r in result) == expected_sentences
         # Reuse all saved OCR first, then already-downloaded JPG cases, then new images.
-        unindexed = [c for c in cases if any(r['case_naid'] == c['case_naid'] and r['ingestion_status'] != 'indexed' for r in result)]
+        # Review-held and known-unavailable pages have no acquisition/indexing
+        # action in this workflow. Keep their blockers in the inventory without
+        # recommending another full-case request batch for them.
+        unindexed = [c for c in cases if any(
+            r['case_naid'] == c['case_naid'] and r['ingestion_status'] != 'indexed'
+            and (r['ocr_status'] == 'not_acquired'
+                 or (r['ocr_status'] == 'text_available' and r['ocr_quality'] == 'likely_usable'))
+            for r in result)]
         def priority(c):
             group = [r for r in result if r['case_naid'] == c['case_naid'] and r['ingestion_status'] != 'indexed']
             return (not any(r['ocr_status']=='not_acquired' or (r['ocr_status']=='text_available' and r['ocr_quality']=='likely_usable') for r in group), all(r['ocr_status'] in ('null_text', 'empty_text') for r in group),
@@ -229,7 +237,7 @@ def main():
         batch_by_case = {case: b['batch'] for b in batches for case in b['cases']}
         for r in result: r['recommended_batch'] = batch_by_case.get(r['case_naid'], '')
         assert database_fingerprint(conn) == db_before
-    assert fingerprint() == before, 'evidence changed during audit'
+    assert fingerprint(args.additional_index) == before, 'evidence changed during audit'
     buffer = io.StringIO(newline='')
     writer = csv.DictWriter(buffer, fieldnames=list(result[0]), lineterminator='\n')
     writer.writeheader(); writer.writerows(result)

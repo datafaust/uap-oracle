@@ -1,6 +1,6 @@
 # Blue Book 50-case progress audit — 2026-11-24
 
-> Historical 63-page audit. The [current reconciliation and reproduction command](bluebook-next10c-expansion-20261124.md) supersede the counts and commands below. The linked 381-object CSV now reflects the current database and evidence.
+> Historical 63-page audit. The [current reconciliation and reproduction command](bluebook-approved-ocr-completion-20261124.md) supersede the counts and commands below. The linked 381-object CSV now reflects the current database and evidence.
 
 **The approved sample contains 50 cases / 381 catalog objects: 63 indexed pages,
 318 unindexed objects, and no cached text-bearing pages awaiting ingestion.**

@@ -10,7 +10,7 @@ representative ten-PDF sample after fixing a cold-cache download type mismatch.
 
 | Area | Application code / instructions |
 | --- | --- |
-| Blue Book current expansion and 50-case inventory | [62 new pages, 191 total, acquisition/preflight/preservation/retrieval checks and OCR coverage](bluebook-next10c-expansion-20261124.md); 236 parent / 3,279 sentence vectors; 22 null, 154 unacquired OCR responses, 14 review holds across 381 objects |
+| Blue Book current expansion and 50-case inventory | [Approved OCR acquisition complete: 83 new pages, 274 total, validation and final coverage](bluebook-approved-ocr-completion-20261124.md); 333 parent / 4,542 sentence vectors; 294 nonempty texts, 87 nulls, zero unacquired OCR responses, 20 review holds across 381 objects. [Ten-case batch](bluebook-remaining10-expansion-20261124.md), [final two-case batch](bluebook-remaining2-acquisition-20261124.md) |
 | Blue Book preceding 36-page ingestion | [36 inserted pages, 129 total, preservation, retrieval/citations and idempotency](bluebook-next10b-ingestion.md); 159 parent / 2,221 sentence vectors, all 93 prior pages unchanged |
 | Blue Book preceding ingestion preflight | [36 eligible pages, ten holds, two indexed, protected 93-page baseline and future command](bluebook-next10b-ingestion-preflight.md); inputs prepared, no ingestion |
 | Blue Book preceding next-ten acquisition | [48-object acquisition report and page-level readiness](bluebook-next-ten-acquisition-20261124.md); 90 requests, 36 additional preparation candidates, nine review holds, one null, two already indexed; database unchanged |
