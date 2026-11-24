@@ -130,7 +130,7 @@ def import_one(conn, collection_id: str, item: PdfInput) -> str:
 
 
 def ingest(collection: dict, files: list[PdfInput], *, source_description: str,
-           input_hashes: dict | None = None) -> dict:
+           input_hashes: dict | None = None, stop_on_failure: bool = False) -> dict:
     run_id = str(uuid.uuid4())
     counts = {"processed": 0, "skipped": 0, "failed": 0}
     with connect() as conn:
@@ -157,6 +157,8 @@ def ingest(collection: dict, files: list[PdfInput], *, source_description: str,
                     (run_id, item.name, f"{type(exc).__name__}: {exc}"[:1000]),
                 )
                 conn.commit()
+                if stop_on_failure:
+                    break
         conn.execute(
             "UPDATE processing_runs SET finished_at=now(), status=%s, success_count=%s, "
             "skipped_count=%s, failure_count=%s WHERE run_id=%s",

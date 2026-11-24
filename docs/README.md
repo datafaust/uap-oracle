@@ -10,6 +10,7 @@ representative ten-PDF sample after fixing a cold-cache download type mismatch.
 
 | Area | Application code / instructions |
 | --- | --- |
+| Blue Book 18-page expansion ingestion | [Executed safety checks, 63-page database counts, provenance, pilot preservation and repeat ingestion](bluebook-expansion-ingestion-20261124.md); 18 new unverified OCR pages, 45 pilot pages unchanged |
 | Blue Book 50-case selection | [Offline sampling assessment and acquisition proposal](bluebook-sampling-20261123.md); 50 cases, no acquisition or ingestion |
 | Blue Book nine-case OCR assessment | [OCR-only acquisition, 82-page quality/readiness table and indexing blockers](bluebook-nine-case-ocr-assessment.md); all 37 pending responses acquired, 18 new nonempty texts, no ingestion |
 | Multi-library RAG evaluation | [15-question source-reviewed baseline, metrics and reproduction](multi-library-rag-evaluation-20261123.md); unchanged retrieval/Qwen behavior |

@@ -173,5 +173,6 @@ def index_pilot(index_path, raw_root, output):
                   'catalog_url': 'https://catalog.archives.gov/id/597821',
                   'raw_metadata': {'series_naid': '597821', 'pilot': True}}
     return ingest(collection, files, source_description=str(index_path),
+                  stop_on_failure=True,
                   input_hashes={'index_sha256': sha_file(index_path), 'adapter_version': VERSION,
                                 'transcription_status': 'unverified'})
