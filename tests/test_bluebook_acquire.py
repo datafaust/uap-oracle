@@ -383,3 +383,75 @@ def test_request_failures_shared_across_subset_queues(batch,monkeypatch):
     monkeypatch.setattr(n,'request_json',original)
     result=b.execute(batch['rows'][:2],batch['hashes'],batch['root'],batch['output'],retry_failed=True)
     assert all(s['state']=='completed' for s in result['operations'].values())
+
+
+@pytest.mark.parametrize('text', ['Source OCR text', None])
+def test_ocr_only_without_metadata_or_images_and_resume(batch, monkeypatch, text):
+    full = b.plan(batch['rows'], batch['hashes'], batch['root'], batch['output'])
+    full_path = b.ledger_path(full, batch['output'])
+    b.checkpoint(full_path, full)
+    before = full_path.read_bytes()
+    original = batch['api_response']
+    def response(route, params, **kwargs):
+        assert route.startswith('extractedText/')
+        data, status = original(route, params, **kwargs)
+        value = json.loads(data)
+        value['digitalObjects'][0]['extractedText'] = text
+        return n.encoded(value), status
+    monkeypatch.setattr(n, 'request_json', response)
+    monkeypatch.setattr(b, 'image_state', Mock(side_effect=AssertionError('image work forbidden')))
+    result = execute(batch, ocr_only=True)
+    assert result['request_scope'] == 'ocr_only'
+    assert len(result['operations']) == 3 and all(k.endswith('/ocr') for k in result['operations'])
+    expected = 'completed' if text else 'unavailable'
+    assert {s['state'] for s in result['operations'].values()} == {expected}
+    assert all(s['verification_status'] == 'unverified' for s in result['operations'].values())
+    assert len(batch['calls']) == 3
+    assert not (batch['root'] / 'raw/nara/api/records').exists()
+    assert not (batch['output'] / 'images').exists()
+    assert b.ledger_path(result, batch['output']) != full_path
+    assert full_path.read_bytes() == before
+    assert b.summary(result)['estimated_requests'] == 0
+    monkeypatch.setattr(n, 'request_json', Mock(side_effect=AssertionError('resume requested network')))
+    assert execute(batch, ocr_only=True)['operations'] == result['operations']
+
+
+def test_ocr_only_reuses_cache_and_retains_failed_request_gate(batch, monkeypatch):
+    n.fetch(batch['root'], 'extracted-text', '101', '1011')
+    original = batch['api_response']
+    def fail(route, params, **kwargs):
+        assert params['objectId'] != '1011'
+        raise n.RequestFailure('private', http_status=403)
+    monkeypatch.setattr(n, 'request_json', fail)
+    result = execute(batch, ocr_only=True)
+    assert result['operations']['101/1011/ocr']['state'] == 'completed'
+    assert result['operations']['101/1012/ocr']['state'] == 'failed'
+    assert result['operations']['202/2021/ocr']['state'] == 'pending'
+    assert result['paused'] and 'private' not in json.dumps(result)
+    monkeypatch.setattr(n, 'request_json', Mock(side_effect=AssertionError('failed request retried')))
+    assert execute(batch, ocr_only=True)['paused']
+    monkeypatch.setattr(n, 'request_json', original)
+    assert not execute(batch, ocr_only=True, retry_failed=True).get('paused')
+    assert len(batch['calls']) == 3  # Initial cached response plus two missing responses.
+
+
+def test_ocr_only_cli_and_conflicting_image_flag(batch, monkeypatch, capsys):
+    argv = ['acquire', '--case-manifest', str(batch['cases']), '--object-manifest',
+            str(batch['pages']), '--data-root', str(batch['root']), '--cases', '101', '--ocr-only']
+    monkeypatch.setattr('sys.argv', argv)
+    b.main()
+    dry = json.loads(capsys.readouterr().out)
+    assert dry['request_scope'] == 'ocr_only' and dry['estimated_requests'] == 2
+    assert dry['metadata_responses_requiring_acquisition'] == dry['images_requiring_acquisition'] == 0
+    assert not batch['calls'] and not batch['output'].exists()
+    monkeypatch.setattr('sys.argv', argv + ['--execute'])
+    b.main()
+    result = json.loads(capsys.readouterr().out)
+    assert result['status'] == 'completed' and len(batch['calls']) == 2
+    assert all(c[0] == 'api' and c[1].startswith('extractedText/') for c in batch['calls'])
+    monkeypatch.setattr('sys.argv', argv + ['--verify-existing', '--execute'])
+    with pytest.raises(SystemExit) as error:
+        b.main()
+    assert error.value.code == 2
+    with pytest.raises(ValueError, match='cannot verify images'):
+        execute(batch, ocr_only=True, verify_existing=True)

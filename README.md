@@ -824,6 +824,13 @@ Use `--evaluate` for explicit-page reference-gated trials.
 
 `uap nara fetch`, `uap nara extract`, and `uap nara score` provide independent,
 file-only acquisition, verified extracted-OCR parsing and heuristic quality checks.
+For manifest-driven acquisition limited to missing object OCR, use
+`python -m uap_oracle.bluebook_acquire --data-root DATA --cases CASE --ocr-only`.
+The default is a read-only plan; `--execute` enables authorized live calls.
+This mode never acquires metadata/images or image proofs; its scoped checkpoints
+do not imply full-case ingestion readiness. See the
+[OCR-only workflow](docs/bluebook-acquisition-20261123.md#ocr-only-execution) and
+[nine-case coverage and quality assessment](docs/bluebook-nine-case-ocr-assessment.md).
 See [offline examples, storage/versioning and live activation](docs/nara-api-pipeline.md).
 No API key or network is needed to extract saved responses or run fixtures;
 community-transcription parsing remains provisional.

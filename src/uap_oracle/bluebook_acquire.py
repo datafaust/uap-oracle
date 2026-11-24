@@ -336,21 +336,25 @@ class Pacer:
         self.last = time.monotonic()
 
 
-def plan(rows, hashes, root, output, *, retry_failed=False):
+def plan(rows, hashes, root, output, *, retry_failed=False, ocr_only=False):
     items = {}
     for case in dict.fromkeys(r['case_naid'] for r in rows):
         group = [r for r in rows if r['case_naid'] == case]
         metadata = cached_api(root, 'records', case)
         deltas = metadata_check(metadata, group) if metadata else []
-        items[f'{case}/metadata'] = {'state': 'completed' if metadata else 'pending',
-                                    'artifact_path': str(metadata) if metadata else None, 'url_differences': deltas}
+        if not ocr_only:
+            items[f'{case}/metadata'] = {'state': 'completed' if metadata else 'pending',
+                                        'artifact_path': str(metadata) if metadata else None, 'url_differences': deltas}
         for row in group:
             key = f'{case}/{row["object_id"]}'
-            items[key + '/image'] = image_state(row, root, output)
+            if not ocr_only:
+                items[key + '/image'] = image_state(row, root, output)
             ocr = cached_api(root, 'extracted-text', case, row['object_id'])
             items[key + '/ocr'] = ocr_state(ocr, metadata) if ocr else {'state': 'pending', 'reason': 'not_acquired'}
     value = {'version': VERSION, 'inputs_sha256': hashes, 'selected_cases': list(dict.fromkeys(r['case_naid'] for r in rows)),
              'objects': len(rows), 'operations': items}
+    if ocr_only:
+        value['request_scope'] = 'ocr_only'
     for key, state in items.items():
         failure_path = safe_path(output, f'failures/{key}.json')
         if state['state'] == 'pending' and failure_path.exists() and not retry_failed:
@@ -370,7 +374,10 @@ def plan(rows, hashes, root, output, *, retry_failed=False):
 
 
 def ledger_path(value, output):
-    name = api.digest(api.encoded({'hashes': value['inputs_sha256'], 'cases': value['selected_cases']}))
+    identity = {'hashes': value['inputs_sha256'], 'cases': value['selected_cases']}
+    if value.get('request_scope'):
+        identity['request_scope'] = value['request_scope']
+    name = api.digest(api.encoded(identity))
     return safe_path(output, f'batches/{name}.json')
 
 
@@ -383,7 +390,8 @@ def summary(value, verify_existing=False):
     ocr = sum(k.endswith('/ocr') and v['state'] == 'pending' for k,v in ops.items())
     meta = sum(k.endswith('/metadata') and v['state'] == 'pending' for k,v in ops.items())
     requests = 0 if counts['failed'] else new + ocr + meta + (verify if verify_existing else 0)
-    return {'selected_cases': value['selected_cases'], 'expected_objects': value['objects'],
+    return {'request_scope': value.get('request_scope', 'all'),
+            'selected_cases': value['selected_cases'], 'expected_objects': value['objects'],
             'images_available': len(images)-new, 'images_requiring_acquisition': new,
             'ocr_responses_requiring_acquisition': ocr, 'metadata_responses_requiring_acquisition': meta,
             'images_requiring_source_verification': verify, 'estimated_requests': requests,
@@ -391,12 +399,14 @@ def summary(value, verify_existing=False):
             'operation_states': dict(sorted(counts.items())), 'blocked_on_failure': bool(counts['failed']), 'live_requests_made': 0}
 
 
-def execute(rows, hashes, root, output, *, verify_existing=False, retry_failed=False):
+def execute(rows, hashes, root, output, *, verify_existing=False, retry_failed=False, ocr_only=False):
+    if ocr_only and verify_existing:
+        raise ValueError('OCR-only execution cannot verify images')
     lock_path = safe_path(output, '.lock')
     output.mkdir(parents=True, exist_ok=True)
     with lock_path.open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        value = plan(rows, hashes, root, output, retry_failed=retry_failed)
+        value = plan(rows, hashes, root, output, retry_failed=retry_failed, ocr_only=ocr_only)
         ledger = ledger_path(value, output)
         if any(s['state'] == 'failed' for s in value['operations'].values()):
             value['paused'] = 'failed operation requires review; use --retry-failed for requests without saved evidence'
@@ -409,6 +419,8 @@ def execute(rows, hashes, root, output, *, verify_existing=False, retry_failed=F
             metadata = cached_api(root, 'records', case)
             actions = [(f'{case}/metadata', None)] + [(f'{case}/{r["object_id"]}/{kind}', r)
                        for r in group for kind in ('image', 'ocr')]
+            if ocr_only:
+                actions = [(key, row) for key, row in actions if key.endswith('/ocr')]
             for key, row in actions:
                 current = value['operations'][key]
                 if current['state'] != 'pending' or (current.get('reason') == 'source_verification' and not verify_existing):
@@ -442,7 +454,7 @@ def execute(rows, hashes, root, output, *, verify_existing=False, retry_failed=F
                                {'operation': key, **value['operations'][key]})
                     checkpoint(ledger, value)
                     return value
-            if value['operations'][f'{case}/metadata']['state'] != 'completed':
+            if not ocr_only and value['operations'][f'{case}/metadata']['state'] != 'completed':
                 break
         return value
 
@@ -458,8 +470,11 @@ def main():
     group.add_argument('--cases', nargs='+')
     parser.add_argument('--execute', action='store_true', help='LIVE acquisition; omit for strictly read-only dry run')
     parser.add_argument('--verify-existing', action='store_true', help='allow additional bounded GETs to prove candidate images')
+    parser.add_argument('--ocr-only', action='store_true', help='fetch only missing object OCR; never acquire metadata or images')
     parser.add_argument('--retry-failed', action='store_true', help='explicitly retry prior failed requests after review')
     args = parser.parse_args()
+    if args.ocr_only and args.verify_existing:
+        parser.error('--ocr-only cannot be combined with --verify-existing')
     root = args.data_root.absolute()
     output = args.output.absolute() if args.output else root / 'acquisition/bluebook-50'
     try:
@@ -472,13 +487,14 @@ def main():
             raise ValueError('unknown or duplicate requested case')
         rows, hashes = load_selection(args.case_manifest, args.object_manifest, root, selected)
         if args.execute:
-            result = execute(rows, hashes, root, output, verify_existing=args.verify_existing, retry_failed=args.retry_failed)
+            result = execute(rows, hashes, root, output, verify_existing=args.verify_existing,
+                             retry_failed=args.retry_failed, ocr_only=args.ocr_only)
             print(json.dumps({'ledger': result, 'status': 'paused' if result.get('paused') else (
                 'pending' if any(v['state'] == 'pending' for v in result['operations'].values()) else 'completed')}, indent=2))
             if result.get('paused'):
                 raise SystemExit(1)
         else:
-            value = plan(rows, hashes, root, output, retry_failed=args.retry_failed)
+            value = plan(rows, hashes, root, output, retry_failed=args.retry_failed, ocr_only=args.ocr_only)
             print(json.dumps({'dry_run': True, 'inputs_sha256': hashes, **summary(value, args.verify_existing)}, indent=2))
     except (ValueError, OSError, KeyError, RuntimeError) as exc:
         parser.error(str(exc))

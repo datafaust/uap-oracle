@@ -1,5 +1,39 @@
 # Blue Book acquisition compatibility and resumption — 2026-11-23
 
+**Follow-up:** the [nine-case OCR assessment](bluebook-nine-case-ocr-assessment.md)
+records the later authorized OCR-only acquisition. The original full-acquisition
+readiness/dry-run findings below remain historical.
+
+## OCR-only execution
+
+Use `--ocr-only` with an explicit approved case selection when authorization
+covers object OCR but excludes metadata/images:
+
+```bash
+PYTHONPATH=src /home/fausto/apps/uap-oracle/.venv/bin/python \
+  -m uap_oracle.bluebook_acquire \
+  --data-root /home/fausto/apps/uap-oracle/data --cases 28938894 --ocr-only
+# Append --execute only for authorized live acquisition; otherwise this is read-only.
+```
+
+This scope queues only object OCR, reuses validated response/receipt pairs,
+and never acquires metadata, images or image proofs. Cached API metadata is
+validated/enriched if present; absent metadata is not fabricated or fetched.
+Without it, the existing extractor still validates response/request case/object
+identity, but leaves filenames, URLs and titles unenriched. A separate
+`request_scope: ocr_only` ledger identity preserves full-acquisition checkpoints;
+shared per-operation failures still require review. Existing pacing, bounded
+retries, byte limits, immutable raw publication and locks apply unchanged.
+`--verify-existing` conflicts with `--ocr-only` and is rejected.
+
+OCR-only case completion describes **OCR operations only**, not image/metadata
+or ingestion readiness. Image/metadata counts of zero in that scoped dry run
+mean those operations are outside the queue, not that the sources exist.
+Use an ordinary offline plan to inspect full acquisition completeness. A saved
+null-text response remains `unavailable / missing_text` and is skipped on resume.
+
+## Original full-acquisition readiness record (before live acquisition)
+
 Acquisition code is ready for an **explicitly authorized** first batch. No live
 NARA acquisition or ingestion was performed. This completes the acquisition
 fixes identified in the [readiness audit](bluebook-acquisition-readiness-20261123.md),
