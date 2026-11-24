@@ -24,6 +24,12 @@ OCR and two were already indexed. All OCR remains unverified. Evidence and the
 93-page database were preserved; repeat dry runs schedule zero requests. No
 ingestion occurred in this acquisition batch.
 
+The [36-page ingestion preflight](docs/bluebook-next10b-ingestion-preflight.md)
+prepared and validated all additional candidates: 36 eligible, ten held/null
+exclusions, two already indexed and zero blocked. Read-only SQL confirms the
+93-page / 118-parent / 1,728-sentence baseline is unchanged. Controlled ingestion
+requires separate authorization; the report includes the exact future command.
+
 The [30-page ingestion preflight](docs/bluebook-next-10-ingestion-preflight.md)
 prepared hash-bound inputs and passed offline validation: 30 eligible, five
 explicit holds, no conflicts with the existing 63 indexed pages. The authorized
