@@ -10,6 +10,7 @@ representative ten-PDF sample after fixing a cold-cache download type mismatch.
 
 | Area | Application code / instructions |
 | --- | --- |
+| Blue Book next-ten ingestion preflight | [30 eligible pages, five holds, protected 63-page baseline and future command](bluebook-next-10-ingestion-preflight.md); prepared inputs only, no ingestion |
 | Blue Book next-ten acquisition | [35-page provenance, request counts, OCR scores and preparation recommendation](bluebook-next-10-acquisition.md); 34 nonempty texts, one null hold, no ingestion |
 | Blue Book 18-page expansion ingestion | [Executed safety checks, 63-page database counts, provenance, pilot preservation and repeat ingestion](bluebook-expansion-ingestion-20261124.md); 18 new unverified OCR pages, 45 pilot pages unchanged |
 | Blue Book 50-case selection | [Offline sampling assessment and acquisition proposal](bluebook-sampling-20261123.md); 50 cases, no acquisition or ingestion |

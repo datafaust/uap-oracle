@@ -17,6 +17,11 @@ verified 35 existing JPGs and preserved 34 nonempty OCR texts: 30 likely usable,
 four needing review, plus one null-text hold. Repeat dry runs schedule zero requests;
 these pages have not been ingested.
 
+The [30-page ingestion preflight](docs/bluebook-next-10-ingestion-preflight.md)
+prepared hash-bound inputs and passed offline validation: 30 eligible, five
+explicit holds, no conflicts with the existing 63 indexed pages. Ingestion remains
+separately authorized; the report includes the port-5434 target and future command.
+
 The [18-page Blue Book expansion preflight](docs/bluebook-expansion-preflight-20261124.md)
 passes offline provenance gates while protecting all 45 pilot identities. It
 includes the null-object hold and dry-run command. The subsequently authorized
