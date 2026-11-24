@@ -17,6 +17,13 @@ verified 35 existing JPGs and preserved 34 nonempty OCR texts: 30 likely usable,
 four needing review, plus one null-text hold. Repeat dry runs schedule zero requests;
 the 30 approved pages have now been ingested, with all five holds excluded.
 
+The [latest next-ten acquisition](docs/bluebook-next-ten-acquisition-20261124.md)
+completed the inventory refresh's 90 requests for 48 objects: 36 additional pages
+are eligible for ingestion preparation, nine remain held for review, one has null
+OCR and two were already indexed. All OCR remains unverified. Evidence and the
+93-page database were preserved; repeat dry runs schedule zero requests. No
+ingestion occurred in this acquisition batch.
+
 The [30-page ingestion preflight](docs/bluebook-next-10-ingestion-preflight.md)
 prepared hash-bound inputs and passed offline validation: 30 eligible, five
 explicit holds, no conflicts with the existing 63 indexed pages. The authorized
