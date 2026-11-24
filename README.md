@@ -11,13 +11,17 @@ exclusions and sequential latency, with reproduction commands and unchanged pipe
 The [proposed 50-case Blue Book sample](docs/bluebook-sampling-20261123.md) covers
 1947–1969 and reuses all five pilots. The [acquisition workflow](docs/bluebook-acquisition-20261123.md)
 now supports offline manifest planning, JPG/JP2 and safe resumption. Live acquisition
-and further ingestion still require explicit authorization; the documented first
-10-case dry run performs no requests.
+and further ingestion require explicit authorization. The authorized
+[next-ten acquisition](docs/bluebook-next-10-acquisition.md) completed 80 requests,
+verified 35 existing JPGs and preserved 34 nonempty OCR texts: 30 likely usable,
+four needing review, plus one null-text hold. Repeat dry runs schedule zero requests;
+these pages have not been ingested.
 
 The [18-page Blue Book expansion preflight](docs/bluebook-expansion-preflight-20261124.md)
 passes offline provenance gates while protecting all 45 pilot identities. It
-includes the null-object hold, dry-run command and separately authorized future
-ingestion command; no expansion ingestion has occurred.
+includes the null-object hold and dry-run command. The subsequently authorized
+[18-page ingestion](docs/bluebook-expansion-ingestion-20261124.md) brought the
+isolated Blue Book database to 63 pages.
 
 The supplied 575-PDF collection has been imported and the token-safe retrieval
 foundation is implemented. Commits `2b1a7a3` and `3542846` preserve the foundation
