@@ -879,7 +879,15 @@ The [targeted source recovery](docs/bluebook-missing-image-recovery-20261124.md)
 subsequently acquired the remaining 72 JP2 originals and three metadata records,
 with zero OCR requests. It preserves the frozen experimental inventory and provides
 a separately validated acquisition overlay plus a current 381-page source-readiness
-CSV. All 72 pages await separately authorized inference and human review.
+CSV. The [72-page Qwen recovery](docs/bluebook-qwen-vision-ocr-recovery-complete.md)
+uses that overlay in a fresh, file-only run and extends the review package. All
+transcriptions require human review before any production use.
+
+```bash
+# Validate/rebuild review without inference; add --execute for one batch of 10.
+.venv/bin/python -B scripts/recover_qwen_vision_overlay.py \
+  --output data/experiments/vision-ocr/recovered-72-20261124
+```
 
 ### NARA API OCR scaffold (offline first)
 

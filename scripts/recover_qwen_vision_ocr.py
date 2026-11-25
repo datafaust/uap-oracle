@@ -172,7 +172,7 @@ def infer(row, data, output):
     print(obj, result['success'], round(result['wall_seconds'], 2), flush=True)
 
 
-def review(rows, previous, output, data):
+def review(rows, previous, output, data, saved_folders=None, review_notes=None):
     target = output / 'human-review'
     target.mkdir(exist_ok=True)
     entries = []
@@ -182,7 +182,8 @@ def review(rows, previous, output, data):
     for row in rows:
         if row['recovery_state'] not in ('previous_saved', 'recovered_saved'):
             continue
-        folder = previous if row['recovery_state'] == 'previous_saved' else output
+        folder = (saved_folders or {}).get(row['object_id'],
+            previous if row['recovery_state'] == 'previous_saved' else output)
         result = validate_saved(row, folder, data)
         obj = row['object_id']
         text = result['response']['message']['content']
@@ -192,6 +193,10 @@ def review(rows, previous, output, data):
             flags.extend(['handwriting_manual_review', 'scan_quality_manual_review'])
             if obj == '302581600':
                 flags.append('diagram_labels_only')
+        triage = (review_notes or {}).get(obj, {})
+        flags.extend(triage.get('flags', []))
+        if triage.get('note'):
+            note += '\nVisual triage (not OCR approval): ' + triage['note']
         def href(path):
             return Path(os.path.relpath(path, target)).as_posix()
         entry = dict(row, case_title=row['title'], page_number=int(row['case_page_number']),
@@ -201,6 +206,7 @@ def review(rows, previous, output, data):
             known_ocr_issues='; '.join(flags) + '\n' + note,
             quality_warnings='; '.join(flags), review_decision='', reviewer='', review_notes='',
             decision_options='Accept / Needs correction / Unusable',
+            page_kind=triage.get('page_kind', 'unreviewed'),
             transcript_sha256=experiment.sha(folder / f'{obj}.txt'),
             response_sha256=experiment.sha(folder / f'{obj}.json'),
             display_sha256=result['submitted_sha256'], wall_seconds=result['wall_seconds'],
