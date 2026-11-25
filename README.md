@@ -870,6 +870,11 @@ repetition failure. It includes file-only reproduction commands; outputs stay
 under ignored `data/experiments/`. No experimental text was ingested, and
 independent human-reference verification remains pending.
 
+The [follow-up recovery](docs/bluebook-qwen-vision-ocr-recovery.md) reconciles all
+87 null objects, processes remaining verified local images, and packages saved
+candidates in a side-by-side viewer and decision CSV. It never acquires missing
+images or writes to the database.
+
 ### NARA API OCR scaffold (offline first)
 
 `uap nara fetch`, `uap nara extract`, and `uap nara score` provide independent,
