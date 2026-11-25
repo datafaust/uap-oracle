@@ -875,6 +875,12 @@ The [follow-up recovery](docs/bluebook-qwen-vision-ocr-recovery.md) reconciles a
 candidates in a side-by-side viewer and decision CSV. It never acquires missing
 images or writes to the database.
 
+The [targeted source recovery](docs/bluebook-missing-image-recovery-20261124.md)
+subsequently acquired the remaining 72 JP2 originals and three metadata records,
+with zero OCR requests. It preserves the frozen experimental inventory and provides
+a separately validated acquisition overlay plus a current 381-page source-readiness
+CSV. All 72 pages await separately authorized inference and human review.
+
 ### NARA API OCR scaffold (offline first)
 
 `uap nara fetch`, `uap nara extract`, and `uap nara score` provide independent,

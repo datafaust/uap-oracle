@@ -10,6 +10,7 @@ representative ten-PDF sample after fixing a cold-cache download type mismatch.
 
 | Area | Application code / instructions |
 | --- | --- |
+| Blue Book missing image recovery | [72 originals, three metadata records, preservation and offline overlay validation](bluebook-missing-image-recovery-20261124.md); zero OCR requests, 72 newly eligible pages, frozen experiment preserved |
 | Blue Book Qwen Vision recovery | [Remaining local pages and complete human-review package](bluebook-qwen-vision-ocr-recovery.md); no ingestion |
 | Blue Book Qwen Vision null-OCR experiment | [Ten-page offline recovery, references, latency and review requirements](bluebook-qwen-vision-ocr-evaluation.md); no ingestion, human-reference verification pending |
 | Blue Book current expansion and 50-case inventory | [Approved OCR acquisition complete: 83 new pages, 274 total, validation and final coverage](bluebook-approved-ocr-completion-20261124.md); 333 parent / 4,542 sentence vectors; 294 nonempty texts, 87 nulls, zero unacquired OCR responses, 20 review holds across 381 objects. [Ten-case batch](bluebook-remaining10-expansion-20261124.md), [final two-case batch](bluebook-remaining2-acquisition-20261124.md) |

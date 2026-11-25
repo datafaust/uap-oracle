@@ -533,3 +533,33 @@ def test_provenance_only_rejects_invalid_cached_ocr_before_network(batch, monkey
     with pytest.raises(ValueError, match='validated cached OCR'):
         execute(batch, provenance_only=True, verify_existing=True)
     assert len(batch['calls']) == count
+
+
+def test_normal_scope_recovers_jp2_after_cached_null_without_ocr_requests(batch, monkeypatch):
+    original = batch['api_response']
+    def null_response(route, params, **kwargs):
+        data, status = original(route, params, **kwargs)
+        payload = json.loads(data)
+        if route.startswith('extractedText/'):
+            payload['digitalObjects'][0]['extractedText'] = None
+        return n.encoded(payload), status
+    monkeypatch.setattr(n, 'request_json', null_response)
+    scoped = execute(batch, ocr_only=True)
+    assert all(v['state']=='unavailable' for v in scoped['operations'].values())
+    assert b.summary(b.plan(batch['rows'], batch['hashes'], batch['root'], batch['output']))['estimated_requests']==5
+    protected = {p:p.read_bytes() for p in (batch['root']/'raw/nara/api/extracted-text').glob('*')}
+    batch['calls'].clear()
+    def metadata_only(route, params, **kwargs):
+        assert route == 'records/search', 'cached null OCR must never be refetched'
+        return original(route, params, **kwargs)
+    monkeypatch.setattr(n, 'request_json', metadata_only)
+    result = execute(batch)
+    assert b.summary(result)['operation_states']=={'completed':5,'unavailable':3}
+    assert len(batch['calls'])==5
+    jp2, receipt = b.image_paths(batch['rows'][1], batch['output'])
+    assert jp2.read_bytes()==JP2 and receipt.is_file()
+    assert protected == {p:p.read_bytes() for p in protected}
+    monkeypatch.setattr(n,'request_json',Mock(side_effect=AssertionError('resumption API request')))
+    monkeypatch.setattr(b,'request_image',Mock(side_effect=AssertionError('resumption image request')))
+    assert execute(batch)==result
+    assert b.summary(b.plan(batch['rows'],batch['hashes'],batch['root'],batch['output']))['estimated_requests']==0

@@ -1,0 +1,19 @@
+{
+  "image_states": {
+    "available_unverified": 1,
+    "verified": 380
+  },
+  "inputs_sha256": {
+    "case_manifest": "091c847c875227ed94ebb2ed7654a3475076de082b73183ae7b23ca66dc50b75",
+    "catalog": "d9f482c5b8570cc61fe73bfdf764be2722960d0532962d60a28e22d80d84205a",
+    "inventory": "b9d82c463db1da0c2d861683ad6d95eecb6ce475273e38d696b138832a4a4777",
+    "object_manifest": "5aee391cb04af8da985ef8338bc5b7c23f14d4394ef6188fe0b7bad4350a7515",
+    "previous_run": "7ad959d574e5c718dcd8e2060786851cf25a2f15f852c854e3962f5f36710e74",
+    "saved_recovery_run": "17f161472374bcb9ec0142953adf60bd1e1f29d03cb581aef419e526ea254add"
+  },
+  "newly_eligible": 72,
+  "null_pages": 87,
+  "overlay_sha256": "2d8cb7e39c8d11061140a496541687b6f1b773d551e19412b0594b6f7792c9ac",
+  "readiness_sha256": "363f238661165dc00d5deb14b4b5a002e32b74943399680741d27515f59a0678",
+  "saved_review_holds": 15
+}
