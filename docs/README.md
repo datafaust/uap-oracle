@@ -10,6 +10,7 @@ representative ten-PDF sample after fixing a cold-cache download type mismatch.
 
 | Area | Application code / instructions |
 | --- | --- |
+| Blue Book Qwen Vision null-OCR experiment | [Ten-page offline recovery, references, latency and review requirements](bluebook-qwen-vision-ocr-evaluation.md); no ingestion, human-reference verification pending |
 | Blue Book current expansion and 50-case inventory | [Approved OCR acquisition complete: 83 new pages, 274 total, validation and final coverage](bluebook-approved-ocr-completion-20261124.md); 333 parent / 4,542 sentence vectors; 294 nonempty texts, 87 nulls, zero unacquired OCR responses, 20 review holds across 381 objects. [Ten-case batch](bluebook-remaining10-expansion-20261124.md), [final two-case batch](bluebook-remaining2-acquisition-20261124.md) |
 | Blue Book preceding 36-page ingestion | [36 inserted pages, 129 total, preservation, retrieval/citations and idempotency](bluebook-next10b-ingestion.md); 159 parent / 2,221 sentence vectors, all 93 prior pages unchanged |
 | Blue Book preceding ingestion preflight | [36 eligible pages, ten holds, two indexed, protected 93-page baseline and future command](bluebook-next10b-ingestion-preflight.md); inputs prepared, no ingestion |

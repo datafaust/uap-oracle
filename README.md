@@ -862,6 +862,14 @@ Use `--discover --references data/reference-transcriptions` for inventory and
 human registration to run both prompts; see the linked report for exact commands.
 Use `--evaluate` for explicit-page reference-gated trials.
 
+### Qwen Vision null-OCR experiment
+
+The [ten-page offline evaluation](docs/bluebook-qwen-vision-ocr-evaluation.md)
+found promising typed-text recovery, unreliable handwriting/form fields and one
+repetition failure. It includes file-only reproduction commands; outputs stay
+under ignored `data/experiments/`. No experimental text was ingested, and
+independent human-reference verification remains pending.
+
 ### NARA API OCR scaffold (offline first)
 
 `uap nara fetch`, `uap nara extract`, and `uap nara score` provide independent,
