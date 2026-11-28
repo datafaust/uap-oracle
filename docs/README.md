@@ -10,6 +10,7 @@ representative ten-PDF sample after fixing a cold-cache download type mismatch.
 
 | Area | Application code / instructions |
 | --- | --- |
+| Blue Book visual metadata API probe | [Bounded v2 probes and capture recommendation](bluebook-visual-metadata-api-probe.md); ten attempts including docs, no additional visual fields in three cases / 59 objects; tag endpoint timed out |
 | Blue Book visual metadata audit | [Offline metadata findings and 20-page experiment inventory](bluebook-visual-classification-metadata-audit.md); zero explicit visual-content indicators in 381 objects, Set 2 plus five seeded additions; no inference |
 | Blue Book Qwen OCR ingestion | [82 candidates indexed with provenance and review status](bluebook-qwen-ocr-ingestion.md); 356 pages / 425 parent / 5,946 sentence vectors, all unverified |
 | Blue Book missing image recovery | [72 originals, three metadata records, preservation and offline overlay validation](bluebook-missing-image-recovery-20261124.md); zero OCR requests, 72 newly eligible pages, frozen experiment preserved |
