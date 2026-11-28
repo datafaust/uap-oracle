@@ -18,7 +18,6 @@
 <nav class="links" aria-label="Source files"><a id="original" target="_blank" rel="noreferrer">Original local scan</a><a id="rawText" target="_blank">Exact saved TXT</a><a id="displayFile" target="_blank">Full-resolution browser image</a><a id="nara" target="_blank" rel="noreferrer">Original NARA image URL ↗</a><a id="response" target="_blank">Saved Qwen response</a><a id="proof" target="_blank">Saved source-byte proof</a></nav>
 <section class="review-controls" aria-label="Page review"><p id="currentDecision" class="review-status" aria-live="polite"></p>
 <div class="review-fields"><label for="decision">Decision<select id="decision"><option value="">Unreviewed</option><option>Accept</option><option>Needs correction</option><option>Unusable</option></select></label>
-<label for="reviewer">Reviewer name<input id="reviewer" type="text" autocomplete="off"></label>
 <label class="notes" for="reviewNotes">Review notes<textarea id="reviewNotes"></textarea></label></div>
 <button id="saveReview" type="button">Save page review</button><p>Choose a decision and save explicitly. Viewing or navigating never approves a page. Unreviewed clears the saved decision while retaining your notes.</p></section>
 <div class="panels"><section class="panel" aria-label="Original scan"><div class="panelhead"><strong>Original scan</strong><button type="button" id="fit">Fit width</button><button type="button" id="actual">Actual pixels</button><button type="button" id="zoomOut">−</button><button type="button" id="zoomIn">+</button><span id="scale"></span></div><div class="imageviewport" id="imageviewport"><img id="scan" alt=""></div></section>
@@ -50,7 +49,7 @@ function persist(next){
 }
 function renderReview(){
   const row=reviewState[ReviewDecisions.key(pages[index])];
-  $('decision').value=row?.review_decision||'';$('reviewer').value=row?.reviewer||'';$('reviewNotes').value=row?.review_notes||'';
+  $('decision').value=row?.review_decision||'';$('reviewNotes').value=row?.review_notes||'';
   $('currentDecision').textContent='Current saved decision: '+(row?.review_decision||'Unreviewed');
   const counts={'Accept':0,'Needs correction':0,'Unusable':0,'':0};
   pages.forEach((p,i)=>{const decision=reviewState[ReviewDecisions.key(p)]?.review_decision||'';counts[decision]++;$('page').options[i].textContent=`${i+1}. ${p.object_id} · case ${p.case_naid} · page ${p.page_number} · ${p.image_format} · ${decision||'Unreviewed'}`});
@@ -58,7 +57,7 @@ function renderReview(){
 }
 $('saveReview').onclick=()=>{
  try{
-  const row=ReviewDecisions.validate({...pages[index],review_set_id:reviewSetId,review_decision:$('decision').value,reviewer:$('reviewer').value,review_notes:$('reviewNotes').value},pages,reviewSetId);
+  const row=ReviewDecisions.validate({...pages[index],review_set_id:reviewSetId,review_decision:$('decision').value,reviewer:reviewState[ReviewDecisions.key(pages[index])]?.reviewer||'',review_notes:$('reviewNotes').value},pages,reviewSetId);
   persist({...reviewState,[ReviewDecisions.key(row)]:row});renderReview();message('Page review saved'+(storageWritable?' locally.':' in this tab only.'));
  }catch(error){message('Review not saved: '+error.message)}
 };

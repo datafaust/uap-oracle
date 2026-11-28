@@ -37,10 +37,10 @@ try{
  assert(await evaluate(`Object.keys(reviewState).length===0 && $('decision').value===''`));
  assert(await evaluate(`(async()=>{for(let i=0;i<pages.length;i++){show(i);await $('scan').decode();if($('transcript').textContent!==pages[i].transcript)return false;}return true})()`));
  const notes='Firefox, "quotes"\nUnicode café 日本語';
- await evaluate(`show(0);$('decision').value='Accept';$('reviewer').value='Firefox tester';$('reviewNotes').value=${JSON.stringify(notes)};$('saveReview').click();show(1);show(0);true`);
+ await evaluate(`show(0);$('decision').value='Accept';$('reviewNotes').value=${JSON.stringify(notes)};$('saveReview').click();show(1);show(0);true`);
  assert(await evaluate(`$('decision').value==='Accept' && $('reviewNotes').value===${JSON.stringify(notes)}`));
  await navigate();
- assert(await evaluate(`show(0);$('decision').value==='Accept' && $('reviewer').value==='Firefox tester'`));
+ assert(await evaluate(`show(0);$('decision').value==='Accept'`));
  // Import through the viewer File API handler in this browser, preserving notes.
  const csv=await evaluate(`ReviewDecisions.exportCSV(reviewState,pages,reviewSetId)`);
  await evaluate(`localStorage.removeItem(storageKey);true`);await navigate();

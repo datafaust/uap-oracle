@@ -47,19 +47,20 @@ assert(Math.abs(await evaluate(`document.getElementById('scan').getBoundingClien
 let reviewChecks=null;
 if(reviewFlag==='--decisions'){
  const ready=()=>evaluate(`new Promise(resolve=>{const check=()=>document.readyState==='complete'&&typeof reviewState!=='undefined'?resolve(true):setTimeout(check,20);check()})`);
+ assert(await evaluate(`document.getElementById('reviewer')===null`));
  const pristine=await evaluate(`Object.keys(reviewState).length===0 && $('currentDecision').textContent.endsWith('Unreviewed')`);
  assert(pristine,'Fresh profile must start unreviewed');
  // Viewing every page above must not create any approval or storage entry.
  assert(await evaluate(`localStorage.getItem(storageKey)===null`));
  const notes='Test, "quoted"\nUnicode: café 日本語';
- await evaluate(`show(0);$('decision').value='Accept';$('reviewer').value='Test reviewer';$('reviewNotes').value=${JSON.stringify(notes)};$('saveReview').click();show(1);show(0)`);
+ await evaluate(`show(0);$('decision').value='Accept';$('reviewNotes').value=${JSON.stringify(notes)};$('saveReview').click();show(1);show(0)`);
  assert(await evaluate(`$('decision').value==='Accept' && $('reviewNotes').value===${JSON.stringify(notes)}`));
  await send('Page.reload');await ready();
- assert(await evaluate(`$('decision').value==='Accept' && $('reviewer').value==='Test reviewer' && $('reviewNotes').value===${JSON.stringify(notes)}`));
- await evaluate(`show(1);$('decision').value='Needs correction';$('reviewer').value='Second reviewer';$('saveReview').click();show(2);$('decision').value='Unusable';$('reviewer').value='Third reviewer';$('saveReview').click()`);
+ assert(await evaluate(`$('decision').value==='Accept' && $('reviewNotes').value===${JSON.stringify(notes)}`));
+ await evaluate(`show(1);$('decision').value='Needs correction';$('saveReview').click();show(2);$('decision').value='Unusable';$('saveReview').click()`);
  assert(await evaluate(`$('progress').textContent.includes('Accepted: 1') && $('progress').textContent.includes('Needs correction: 1') && $('progress').textContent.includes('Unusable: 1') && $('progress').textContent.includes('Unreviewed: '+(pages.length-3))`));
  assert(await evaluate(`pages.length>=3`));
- await evaluate(`for(let i=3;i<pages.length;i++){show(i);$('decision').value=['Accept','Needs correction','Unusable'][i%3];$('reviewer').value='Reviewer '+i;$('reviewNotes').value='Notes for '+pages[i].object_id;$('saveReview').click()}`);
+ await evaluate(`for(let i=3;i<pages.length;i++){show(i);$('decision').value=['Accept','Needs correction','Unusable'][i%3];$('reviewNotes').value='Notes for '+pages[i].object_id;$('saveReview').click()}`);
  assert(await evaluate(`Object.keys(reviewState).length===pages.length && $('progress').textContent.endsWith('Unreviewed: 0')`));
  const downloads=fs.mkdtempSync(path.join(profile,'downloads-'));
  await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:downloads});
@@ -103,7 +104,7 @@ if(reviewFlag==='--decisions'){
  const injected=await send('Page.addScriptToEvaluateOnNewDocument',{source:`Object.defineProperty(window,'localStorage',{configurable:true,get(){throw Error('storage disabled for test')}})`});
  await send('Page.reload');await ready();
  assert(await evaluate(`Object.keys(reviewState).length===0 && $('reviewMessage').textContent.includes('storage disabled for test')`));
- await evaluate(`$('decision').value='Accept';$('reviewer').value='Memory reviewer';$('saveReview').click()`);
+ await evaluate(`$('decision').value='Accept';$('saveReview').click()`);
  assert(await evaluate(`$('currentDecision').textContent.endsWith('Accept') && $('reviewMessage').textContent.includes('this tab only')`));
  await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:injected.identifier});
  await send('Page.reload');await ready();

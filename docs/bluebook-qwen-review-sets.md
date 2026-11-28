@@ -28,12 +28,12 @@ preserved.
 ## Review and save decisions
 
 Each page starts **Unreviewed**. Viewing, zooming or navigating never approves it.
-Choose **Accept / Needs correction / Unusable**, enter a reviewer name and notes,
+Choose **Accept / Needs correction / Unusable**, optionally enter notes,
 then click **Save page review**. The current saved decision is shown above the
-controls. Reviewer name is required for any reviewed decision; notes are optional.
+controls. No reviewer name is requested or required. Notes are optional.
 Changes in the form are not saved until you click Save. Save **Unreviewed** to
 remove a decision while retaining draft notes. Navigation restores that page's
-saved reviewer, notes and decision. Progress counts show accepted, needs
+saved notes and decision. Progress counts show accepted, needs
 correction, unusable and unreviewed pages.
 
 Accept means a faithful, usable transcription; Needs correction means errors or
@@ -58,6 +58,8 @@ The export contains all pages, with blank `review_decision` for Unreviewed pages
 It includes the existing decision-template columns: `case_naid`, `object_id`,
 `page_number`, `image_sha256`, `transcript_sha256`, `decision_options`,
 `review_decision`, `reviewer`, and `review_notes`, plus `review_set_id`.
+The legacy `reviewer` column remains optional on import and blank for new
+reviews on export; existing names are preserved as compatibility metadata.
 CSV is UTF-8 with quoted fields; commas, quotes, Unicode and multiline notes are
 preserved. Export includes saved state, not unsaved form edits. Browsers may
 rename a download if a file with the same name already exists; keep the newest
@@ -65,13 +67,13 @@ backup deliberately. The original generated `decisions.csv` is never edited.
 
 Use **Import decisions.csv** to choose a previous export. The viewer validates
 **every row before changing anything**: case NAID, object ID, original image
-SHA-256, Qwen transcript SHA-256, decision value, reviewer and (when present)
+SHA-256, Qwen transcript SHA-256, decision value and (when present)
 review-set ID must match. Unknown/duplicate pages, malformed CSV, stale hashes,
 wrong sets and conflicting existing decisions reject the entire import with an
 explanation. Existing state is unchanged on rejection. Identical records merge;
 blank template rows never erase decisions or draft notes. A legacy decision CSV
 or full review-manifest CSV without `review_set_id` is accepted only when every
-page's IDs and both hashes match this set. Imports preserve reviewer/notes and
+page's IDs and both hashes match this set. Imports preserve notes and any legacy reviewer metadata, and
 save matching decisions locally when storage is available.
 
 To restore a backup, reopen the same viewer (or its unchanged directory tree) in

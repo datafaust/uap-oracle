@@ -28,7 +28,8 @@ assert.throws(()=>r.load(stored,pages,'other-set'),/Invalid saved review set/);
 assert.throws(()=>r.load(stored,[{...pages[0],transcript_sha256:'c'.repeat(64)},pages[1]],set),/Stale/);
 assert.throws(()=>r.load('{',pages,set));
 assert.throws(()=>r.importCSV(csv.replace('"Accept"','"Accepted"'),{},pages,set),/Invalid review decision/);
-assert.throws(()=>r.validate({...decision,reviewer:' '},pages,set),/Reviewer/);
+assert.equal(r.validate({...decision,reviewer:undefined},pages,set).reviewer,'');
+assert.equal(r.validate({...decision,reviewer:''},pages,set).review_decision,'Accept');
 const conflicts={[r.key(decision)]:{...decision,review_notes:'keep original'}};
 assert.throws(()=>r.importCSV(csv,conflicts,pages,set),/Conflicting/);
 assert.equal(conflicts[r.key(decision)].review_notes,'keep original');
@@ -42,4 +43,7 @@ assert.throws(()=>r.importCSV(csv.replace('"Accept"','"Accept"bad'),{},pages,set
 const legacy=csv.split('\r\n')[0].split(',').slice(1).join(',')+'\r\n'+
  r.exportCSV(state,[pages[0]],set).slice(r.exportCSV(state,[pages[0]],set).indexOf('\r\n')+2).replace(/^"fixture-set",/,'');
 assert.equal(r.importCSV(legacy,{},pages,set)[r.key(decision)].review_decision,'Accept');
+const noReviewer=csv.replace('"reviewer"','"unused_legacy_column"');
+assert.equal(r.importCSV(noReviewer,{},pages,set)[r.key(decision)].review_decision,'Accept');
+assert.equal(r.importCSV(noReviewer,state,pages,set)[r.key(decision)].reviewer,decision.reviewer);
 console.log('Review CSV/state checks passed');

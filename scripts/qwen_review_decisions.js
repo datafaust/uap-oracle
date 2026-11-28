@@ -6,6 +6,7 @@ const ReviewDecisions = (() => {
   const choices = ['', 'Accept', 'Needs correction', 'Unusable'];
   const key = r => JSON.stringify([r.case_naid, r.object_id]);
   function validate(row, pages, setId) {
+    row = {...row, reviewer: row.reviewer ?? ''};
     const page = pages.find(p => key(p) === key(row));
     if (!page) throw Error('Unknown case/object: ' + row.object_id);
     if (row.review_set_id && row.review_set_id !== setId) throw Error('Different review set: ' + row.object_id);
@@ -17,7 +18,6 @@ const ReviewDecisions = (() => {
     }
     if (!choices.includes(row.review_decision)) throw Error('Invalid review decision: ' + row.object_id);
     if (typeof row.reviewer !== 'string' || typeof row.review_notes !== 'string') throw Error('Missing reviewer/notes fields');
-    if (row.review_decision && !row.reviewer.trim()) throw Error('Reviewer name required: ' + row.object_id);
     return Object.fromEntries(fields.map(f => [f, f === 'review_set_id' ? setId : f === 'page_number' ? String(page.page_number) :
       f === 'decision_options' ? choices.slice(1).join(' / ') : row[f]]));
   }
@@ -40,7 +40,7 @@ const ReviewDecisions = (() => {
     if (rows.length < 2) throw Error('CSV must contain headers and decisions');
     const headers = rows.shift();
     if (new Set(headers).size !== headers.length) throw Error('Duplicate CSV headers');
-    for (const f of [...binding, 'review_decision', 'reviewer', 'review_notes']) if (!headers.includes(f)) throw Error('Missing CSV column: ' + f);
+    for (const f of [...binding, 'review_decision', 'review_notes']) if (!headers.includes(f)) throw Error('Missing CSV column: ' + f);
     return rows.map(r => {
       if (r.length !== headers.length) throw Error('CSV column count mismatch');
       return Object.fromEntries(headers.map((h, i) => [h, r[i]]));
@@ -56,8 +56,8 @@ const ReviewDecisions = (() => {
       // Blank template rows never erase a recorded decision or draft notes.
       if (!r.review_decision && !r.reviewer && !r.review_notes) continue;
       const old = merged[id];
-      if (old && ['review_decision', 'reviewer', 'review_notes'].some(f => old[f] !== r[f])) throw Error('Conflicting existing review: ' + r.object_id);
-      merged[id] = r;
+      if (old && ['review_decision', 'review_notes'].some(f => old[f] !== r[f])) throw Error('Conflicting existing review: ' + r.object_id);
+      merged[id] = {...r, reviewer: old?.reviewer || r.reviewer};
     }
     return merged; // All-or-nothing; caller saves only after every row passes.
   }
