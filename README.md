@@ -889,6 +889,10 @@ transcriptions require human review before any production use.
   --output data/experiments/vision-ocr/recovered-72-20261124
 ```
 
+For a reproducible, separate 15-page human-review sample, see
+[seeded review sets](docs/bluebook-qwen-review-sets.md). Set 2 excludes the original
+ten-page evaluation and reuses the offline viewer with its own decisions CSV.
+
 ### NARA API OCR scaffold (offline first)
 
 `uap nara fetch`, `uap nara extract`, and `uap nara score` provide independent,
