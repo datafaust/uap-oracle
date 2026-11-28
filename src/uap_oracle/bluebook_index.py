@@ -108,6 +108,9 @@ def normalized_digest(value):
 
 def validate_index(index, raw_root, output):
     """Validate the entire input before any derived-file or ingestion writes."""
+    if index.get('version') == 'bluebook-qwen-v1':
+        from .bluebook_qwen import validate_index as validate_qwen
+        return [r['provenance'] for r in validate_qwen(index)]
     if (output.resolve().is_relative_to(raw_root.resolve())
             or raw_root.resolve().is_relative_to(output.resolve())):
         raise ValueError('output and original input trees must be separate')
@@ -159,6 +162,9 @@ def preflight_index(index, raw_root, output, *, already_indexed=()):
 
 def prepare(index_path, raw_root, output):
     index = json.loads(index_path.read_bytes())
+    if index.get('version') == 'bluebook-qwen-v1':
+        from .bluebook_qwen import validate_index as validate_qwen, prepare_page as prepare_qwen
+        return [prepare_qwen(row, output) for row in validate_qwen(index)]
     validate_index(index, raw_root, output)
     return [prepare_page(entry, case,
                         case.get('manifest') or checked_json(case['manifest_path'], case['manifest_sha256']),
@@ -167,6 +173,9 @@ def prepare(index_path, raw_root, output):
 
 
 def index_pilot(index_path, raw_root, output):
+    if json.loads(index_path.read_bytes()).get('version') == 'bluebook-qwen-v1':
+        from .bluebook_qwen import index_qwen
+        return index_qwen(index_path, raw_root, output)
     files = prepare(index_path, raw_root, output)
     collection = {'collection_id': COLLECTION, 'source_system': 'NARA', 'naid': None,
                   'title': 'Project Blue Book: unverified NARA API OCR retrieval pilot',

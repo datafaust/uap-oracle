@@ -867,7 +867,7 @@ Use `--evaluate` for explicit-page reference-gated trials.
 The [ten-page offline evaluation](docs/bluebook-qwen-vision-ocr-evaluation.md)
 found promising typed-text recovery, unreliable handwriting/form fields and one
 repetition failure. It includes file-only reproduction commands; outputs stay
-under ignored `data/experiments/`. No experimental text was ingested, and
+under ignored `data/experiments/`. That experiment performed no ingestion, and
 independent human-reference verification remains pending.
 
 The [follow-up recovery](docs/bluebook-qwen-vision-ocr-recovery.md) reconciles all
@@ -881,17 +881,27 @@ with zero OCR requests. It preserves the frozen experimental inventory and provi
 a separately validated acquisition overlay plus a current 381-page source-readiness
 CSV. The [72-page Qwen recovery](docs/bluebook-qwen-vision-ocr-recovery-complete.md)
 uses that overlay in a fresh, file-only run and extends the review package. All
-transcriptions require human review before any production use.
+transcriptions remain unverified; later local ingestion was separately authorized.
 
 ```bash
-# Validate/rebuild review without inference; add --execute for one batch of 10.
-.venv/bin/python -B scripts/recover_qwen_vision_overlay.py \
-  --output data/experiments/vision-ocr/recovered-72-20261124
+# Refresh only the existing review HTML; no inference or decision-file writes.
+.venv/bin/python -B scripts/qwen_review_viewer.py \
+  --refresh data/experiments/vision-ocr/recovered-72-20261124/human-review/set-02 \
+  --catalog data/raw/nara/597821/catalog-export-597821-repaired.json
 ```
 
 For a reproducible, separate 15-page human-review sample, see
 [seeded review sets](docs/bluebook-qwen-review-sets.md). Set 2 excludes the original
 ten-page evaluation and reuses the offline viewer with its own decisions CSV.
+
+The [controlled Qwen ingestion](docs/bluebook-qwen-ocr-ingestion.md) adds **82**
+provenance-valid candidates to Blue Book on port **5434**: 15 human-accepted and
+67 not individually reviewed, all with `qwen_vision` extraction and **unverified**
+transcription status. Five candidates remain excluded. Local totals are **356
+pages / 425 parent vectors / 5,946 sentence vectors**. Existing NARA OCR and review
+holds are preserved. The existing `index-bluebook-ocr` command accepts the new
+hash-bound Qwen contract; see the report for preflight, target checks and safe
+repeat instructions. Do not use the default FAA connection for this import.
 
 ### NARA API OCR scaffold (offline first)
 

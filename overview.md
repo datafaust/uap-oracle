@@ -1,6 +1,6 @@
 # UAP Archive Intelligence — Project Overview
 
-**Status:** Phases 1–3 complete for the local prototype (2026-11-09); **Phase 4 multi-source scanned-document ingestion and OCR is active (source acquisition complete; implementation pending)**\
+**Status:** Phases 1–3 complete for the local prototype (2026-11-09); **Phase 4 multi-source retrieval is active; OCR fidelity and human review remain incomplete**\
 **Primary audience:** Codex and contributors working in this repository\
 **Architecture decision:** Local Python/FastAPI + PostgreSQL/pgvector; public deployment remains deferred\
 **Initial source:** U.S. National Archives and Records Administration (NARA), FAA UAP records, collection NAID `493468575`
@@ -528,6 +528,16 @@ production readiness.
 **Phase 3 signoff:** Complete for the **local functional research prototype**, with documented browser/viewer and validation limitations. Preserve UI/API contracts and source provenance while broadening document coverage.
 
 ## 11. Current milestone: Phase 4 — Project Blue Book OCR and multi-source retrieval
+
+**Local retrieval update (2026-11-28):** Blue Book contains 356 indexed pages:
+274 original NARA OCR pages plus 82 Qwen candidates, with 425 parent and 5,946
+sentence vectors. Of the new Qwen pages, 15 have hash-bound human Accept decisions
+and 67 are not individually reviewed; all remain unverified. Five Qwen candidates
+and 20 NARA OCR texts remain excluded. See the [executed ingestion report](docs/bluebook-qwen-ocr-ingestion.md).
+This expands local retrieval coverage without closing OCR-accuracy or human-review
+gates below. Earlier dated exploration/status statements describe their original
+scope, not this updated database count.
+
 
 **Status: ACTIVE — source acquisition and catalog cross-reference completed; OCR evaluation, ingestion and unified retrieval NOT YET VERIFIED (2026-11-10).** Expand the working FAA research system to the **NARA Project Blue Book sanitized case files, series NAID `597821`**, using the representative scans already collected. Do not conflate this textual case-file series with **NAID `542184`**, a different Project Blue Book still-picture/film series that includes radar imagery.
 

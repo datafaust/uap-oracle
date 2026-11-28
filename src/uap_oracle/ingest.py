@@ -130,12 +130,19 @@ def import_one(conn, collection_id: str, item: PdfInput) -> str:
 
 
 def ingest(collection: dict, files: list[PdfInput], *, source_description: str,
-           input_hashes: dict | None = None, stop_on_failure: bool = False) -> dict:
+           input_hashes: dict | None = None, stop_on_failure: bool = False,
+           preserve_collection: bool = False) -> dict:
     run_id = str(uuid.uuid4())
     counts = {"processed": 0, "skipped": 0, "failed": 0}
     with connect() as conn:
         register_vector(conn)
-        upsert_collection(conn, collection)
+        if preserve_collection:
+            current = conn.execute('SELECT to_jsonb(c) FROM collections c WHERE collection_id=%s',
+                                   (collection['collection_id'],)).fetchone()
+            if current is None or current[0] != collection:
+                raise ValueError('existing collection differs; refusing to overwrite')
+        else:
+            upsert_collection(conn, collection)
         conn.execute(
             "INSERT INTO processing_runs (run_id, collection_id, status, pipeline_version, config, file_count) "
             "VALUES (%s,%s,'running',%s,%s,%s)",
