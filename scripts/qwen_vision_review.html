@@ -13,13 +13,13 @@
 <div class="toolbar"><button id="previous" type="button">← Previous</button><label for="page">Review page</label><select id="page"></select><button id="next" type="button">Next →</button><span id="counter" aria-live="polite"></span></div>
 <div class="links"><a href="review-manifest.csv">CSV manifest</a><a href="review-manifest.json">JSON manifest</a><a href="README.txt">Original package instructions</a></div>
 <div class="toolbar"><button id="exportDecisions" type="button">Export decisions.csv</button><label for="importDecisions">Import decisions.csv</label><input id="importDecisions" type="file" accept=".csv,text/csv"></div>
-<p id="progress" aria-live="polite"></p><p id="reviewMessage" role="status"></p></header>
+<p id="progress" aria-live="polite"></p><p id="reviewMessage"></p></header>
 <main><h2 id="identity"></h2><p id="caseTitle"></p><p id="issues" class="notice"></p><p id="provenance"></p><p id="pageKind" class="muted"></p>
 <nav class="links" aria-label="Source files"><a id="original" target="_blank" rel="noreferrer">Original local scan</a><a id="rawText" target="_blank">Exact saved TXT</a><a id="displayFile" target="_blank">Full-resolution browser image</a><a id="nara" target="_blank" rel="noreferrer">Original NARA image URL ↗</a><a id="response" target="_blank">Saved Qwen response</a><a id="proof" target="_blank">Saved source-byte proof</a></nav>
 <section class="review-controls" aria-label="Page review"><p id="currentDecision" class="review-status" aria-live="polite"></p>
 <div class="review-fields"><label for="decision">Decision<select id="decision"><option value="">Unreviewed</option><option>Accept</option><option>Needs correction</option><option>Unusable</option></select></label>
 <label class="notes" for="reviewNotes">Review notes<textarea id="reviewNotes"></textarea></label></div>
-<button id="saveReview" type="button">Save page review</button><p>Choose a decision and save explicitly. Viewing or navigating never approves a page. Unreviewed clears the saved decision while retaining your notes.</p></section>
+<button id="saveReview" type="button">Save page review</button><p id="saveStatus" role="status" aria-live="polite"></p><p>Choose a decision and save explicitly. Viewing or navigating never approves a page. Unreviewed clears the saved decision while retaining your notes.</p></section>
 <div class="panels"><section class="panel" aria-label="Original scan"><div class="panelhead"><strong>Original scan</strong><button type="button" id="fit">Fit width</button><button type="button" id="actual">Actual pixels</button><button type="button" id="zoomOut">−</button><button type="button" id="zoomIn">+</button><span id="scale"></span></div><div class="imageviewport" id="imageviewport"><img id="scan" alt=""></div></section>
 <section class="panel" aria-label="Qwen transcription"><div class="panelhead"><strong>Saved Qwen transcription · unverified</strong></div><pre class="transcript" id="transcript"></pre></section></div>
 <details><summary>Paths, page numbering and verification</summary><p>Page number means 1-based position in the saved NARA catalog object list, not a printed page or separately verified catalog-viewer position. JP2 display uses the existing full-resolution PNG submitted in the experiment; decoded RGB equality to the original JP2 was verified. The transcript panel contains the exact saved text, including repetitions.</p><pre class="paths" id="paths"></pre></details>
@@ -37,7 +37,7 @@ $('page').onchange=()=>show(Number($('page').value));$('previous').onclick=()=>s
 const reviewSetId=__SET_ID__;
 const storageKey='qwen-ocr-review:v1:'+reviewSetId;
 let reviewState={}, storageWritable=true, storageNotice='';
-function message(text){$('reviewMessage').textContent=text+(storageNotice?'\n'+storageNotice:'')}
+function message(text){const detail=text+(storageNotice?'\n'+storageNotice:'');$('reviewMessage').textContent=detail;$('saveStatus').textContent=detail}
 try { reviewState=ReviewDecisions.load(localStorage.getItem(storageKey),pages,reviewSetId); }
 catch(error){storageWritable=false;storageNotice='Saved reviews could not be restored: '+error.message+'. Existing storage is preserved. This session can export CSV but cannot overwrite that storage.';}
 function persist(next){
@@ -51,6 +51,7 @@ function renderReview(){
   const row=reviewState[ReviewDecisions.key(pages[index])];
   $('decision').value=row?.review_decision||'';$('reviewNotes').value=row?.review_notes||'';
   $('currentDecision').textContent='Current saved decision: '+(row?.review_decision||'Unreviewed');
+  $('saveStatus').textContent=(row?.review_decision?'Saved decision: '+row.review_decision+'.':'This page is Unreviewed.')+(storageNotice?'\n'+storageNotice:'');
   const counts={'Accept':0,'Needs correction':0,'Unusable':0,'':0};
   pages.forEach((p,i)=>{const decision=reviewState[ReviewDecisions.key(p)]?.review_decision||'';counts[decision]++;$('page').options[i].textContent=`${i+1}. ${p.object_id} · case ${p.case_naid} · page ${p.page_number} · ${p.image_format} · ${decision||'Unreviewed'}`});
   $('progress').textContent=`Accepted: ${counts.Accept} · Needs correction: ${counts['Needs correction']} · Unusable: ${counts.Unusable} · Unreviewed: ${counts['']}`;
@@ -58,9 +59,11 @@ function renderReview(){
 $('saveReview').onclick=()=>{
  try{
   const row=ReviewDecisions.validate({...pages[index],review_set_id:reviewSetId,review_decision:$('decision').value,reviewer:reviewState[ReviewDecisions.key(pages[index])]?.reviewer||'',review_notes:$('reviewNotes').value},pages,reviewSetId);
-  persist({...reviewState,[ReviewDecisions.key(row)]:row});renderReview();message('Page review saved'+(storageWritable?' locally.':' in this tab only.'));
+  persist({...reviewState,[ReviewDecisions.key(row)]:row});renderReview();
+  message(storageWritable ? 'Saved: '+(row.review_decision||'Unreviewed')+' in browser storage.' : 'Saved: '+(row.review_decision||'Unreviewed')+' in this tab only. Export decisions.csv to keep it.');
  }catch(error){message('Review not saved: '+error.message)}
 };
+for(const [id,event] of [['decision','change'],['reviewNotes','input']]){$(id).addEventListener(event,()=>{$('saveStatus').textContent='Unsaved changes — click Save page review.'})}
 $('exportDecisions').onclick=()=>{
  const csv=ReviewDecisions.exportCSV(reviewState,pages,reviewSetId);
  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));

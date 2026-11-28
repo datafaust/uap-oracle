@@ -31,7 +31,14 @@ Each page starts **Unreviewed**. Viewing, zooming or navigating never approves i
 Choose **Accept / Needs correction / Unusable**, optionally enter notes,
 then click **Save page review**. The current saved decision is shown above the
 controls. No reviewer name is requested or required. Notes are optional.
-Changes in the form are not saved until you click Save. Save **Unreviewed** to
+Changes in the form are not saved until you click Save. Confirmation or an error
+appears directly beside the Save button. “Saved … in browser storage” means
+the decision persists in this browser; it does not modify a CSV on disk. Use
+**Export decisions.csv** to create a file. “In this tab only” means browser
+storage is unavailable: export before closing or reloading. An Unreviewed save
+remains Unreviewed; select a review decision explicitly to change that status.
+After the viewer HTML is refreshed, reload an already-open tab to use the update.
+Unsaved form edits are marked beside Save. Save **Unreviewed** to
 remove a decision while retaining draft notes. Navigation restores that page's
 saved notes and decision. Progress counts show accepted, needs
 correction, unusable and unreviewed pages.

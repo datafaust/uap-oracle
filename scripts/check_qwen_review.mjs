@@ -52,8 +52,18 @@ if(reviewFlag==='--decisions'){
  assert(pristine,'Fresh profile must start unreviewed');
  // Viewing every page above must not create any approval or storage entry.
  assert(await evaluate(`localStorage.getItem(storageKey)===null`));
+ await evaluate(`$('decision').value='';$('reviewNotes').value='Draft only';$('saveReview').click()`);
+ assert(await evaluate(`$('currentDecision').textContent.endsWith('Unreviewed') && $('saveStatus').textContent.includes('Saved: Unreviewed')`));
+ await evaluate(`reviewState={};localStorage.removeItem(storageKey);renderReview()`);
  const notes='Test, "quoted"\nUnicode: café 日本語';
- await evaluate(`show(0);$('decision').value='Accept';$('reviewNotes').value=${JSON.stringify(notes)};$('saveReview').click();show(1);show(0)`);
+ await evaluate(`show(0);$('decision').value='Accept';$('reviewNotes').value=${JSON.stringify(notes)};$('saveReview').scrollIntoView({block:'center'})`);
+ const savePoint=await evaluate(`(()=>{const box=$('saveReview').getBoundingClientRect();return {x:box.x+box.width/2,y:box.y+box.height/2}})()`);
+ await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...savePoint});
+ await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...savePoint});
+ assert(await evaluate(`$('currentDecision').textContent.endsWith('Accept') && $('saveStatus').textContent.includes('Saved: Accept in browser storage.')`));
+ await evaluate(`$('decision').value='Needs correction';$('decision').dispatchEvent(new Event('change'))`);
+ assert(await evaluate(`$('saveStatus').textContent.includes('Unsaved changes') && $('currentDecision').textContent.endsWith('Accept')`));
+ await evaluate(`show(1);show(0)`);
  assert(await evaluate(`$('decision').value==='Accept' && $('reviewNotes').value===${JSON.stringify(notes)}`));
  await send('Page.reload');await ready();
  assert(await evaluate(`$('decision').value==='Accept' && $('reviewNotes').value===${JSON.stringify(notes)}`));
@@ -105,10 +115,10 @@ if(reviewFlag==='--decisions'){
  await send('Page.reload');await ready();
  assert(await evaluate(`Object.keys(reviewState).length===0 && $('reviewMessage').textContent.includes('storage disabled for test')`));
  await evaluate(`$('decision').value='Accept';$('saveReview').click()`);
- assert(await evaluate(`$('currentDecision').textContent.endsWith('Accept') && $('reviewMessage').textContent.includes('this tab only')`));
+ assert(await evaluate(`$('currentDecision').textContent.endsWith('Accept') && $('saveStatus').textContent.includes('this tab only')`));
  await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:injected.identifier});
  await send('Page.reload');await ready();
- reviewChecks={navigation_reload:true,all_pages_reviewed:true,csv_download_import_roundtrip:true,hash_mismatch_rejected:true,
+ reviewChecks={trusted_mouse_save:true,inline_save_feedback:true,navigation_reload:true,all_pages_reviewed:true,csv_download_import_roundtrip:true,hash_mismatch_rejected:true,
   stale_storage_rejected:true,set_namespace_isolated:true,no_implicit_approval:true,storage_unavailable:true};
 }
 const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
