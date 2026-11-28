@@ -107,3 +107,42 @@ def test_mismatch_fails_before_output(inputs, tmp_path, damage):
     with pytest.raises(ValueError):
         review.build(manifest, excluded, catalog, tmp_path / 'out', 2, 7)
     assert not (tmp_path / 'out').exists()
+
+
+def test_refresh_only_changes_html_and_retains_set_identity(inputs, tmp_path):
+    from qwen_review_viewer import refresh, render
+    source, manifest, excluded, catalog = inputs
+    out = tmp_path / 'set-02'
+    review.build(manifest, excluded, catalog, out, 2, 7)
+    (out / 'decisions.csv').write_text('existing human decisions')
+    before = {p: (review.sha(p), p.stat().st_mtime_ns) for p in out.iterdir() if p.name != 'index.html'}
+    assert refresh(out, catalog) == 2
+    assert before == {p: (review.sha(p), p.stat().st_mtime_ns) for p in before}
+    html = (out / 'index.html').read_text()
+    assert '__SET_ID__' not in html and '__REVIEW_SCRIPT__' not in html
+    assert 'localStorage' in html and 'Export decisions.csv' in html
+    rows = json.loads((out / 'review-manifest.json').read_text())
+    assert html == render(rows, out, 7)
+    assert render(rows, tmp_path / 'different-set', 7) != html
+
+
+def test_legacy_set_one_manifest_adapter_does_not_change_evidence(inputs):
+    from qwen_review_viewer import read_entries
+    source, manifest, excluded, catalog = inputs
+    rows = json.loads(manifest.read_text())
+    legacy = []
+    for row in rows:
+        item = {k:v for k,v in row.items() if not k.endswith('_href') and k not in ('transcript','case_page_number','original_url')}
+        for key, absolute in [('image_href','absolute_local_image_path'),
+                              ('transcript_href','absolute_local_qwen_transcript_path'),
+                              ('display_href','absolute_local_display_path'),
+                              ('response_href','absolute_local_response_path')]:
+            item[absolute] = str(source / row[key])
+        legacy.append(item)
+    manifest.write_text(json.dumps(dict(pages=legacy)))
+    before = {p:review.sha(p) for p in source.iterdir()}
+    adapted = read_entries(manifest)
+    cat = {str(c['naId']):c for c in json.loads(catalog.read_text())}
+    for row in adapted:
+        review.validate_page(row, source, cat)
+    assert before == {p:review.sha(p) for p in before}

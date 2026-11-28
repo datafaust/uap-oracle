@@ -10,6 +10,7 @@ import random
 from urllib.parse import unquote
 
 from PIL import Image
+from qwen_review_viewer import render
 
 
 CRITERIA = ('Exclude explicit prior object IDs; sort by object ID; group by saved '
@@ -122,16 +123,8 @@ def build(source_manifest, exclusions, catalog_path, output, count=15, seed=2026
                    selected_formats=dict(Counter(r['image_format'] for r in entries)),
                    selected_page_kinds=dict(Counter(r['page_kind'] for r in entries)),
                    pages=[{k:r[k] for k in ('case_naid', 'object_id', 'page_number', 'image_format', 'page_kind')} for r in entries])
-    template_path = Path(__file__).with_name('qwen_vision_review.html')
-    template = template_path.read_text()
-    template = template.replace('Qwen OCR human-review index', output.name + ' · Qwen OCR human-review index')
-    template = template.replace('Review order starts with the repetition failure, difficult forms and handwriting.',
-                                f'Seeded random diversity sample; seed {seed}. See selection.json for criteria.')
-    template = template.replace('Copy the CSV to decisions.csv and record', 'Record in the separate decisions.csv:')
-    template = template.replace('<a href="review-manifest.csv">', '<a href="decisions.csv">Review decisions</a><a href="selection.json">Sampling summary</a><a href="review-manifest.csv">')
-    payload = json.dumps(entries).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
     output.mkdir(parents=True)
-    (output / 'index.html').write_text(template.replace('__PAYLOAD__', payload).replace('__COUNT__', str(count)))
+    (output / 'index.html').write_text(render(entries, output, seed))
     (output / 'review-manifest.json').write_text(json.dumps(entries, indent=2)+'\n')
     csv_rows = [{k:v for k,v in r.items() if k != 'transcript'} for r in entries]
     write_csv(output / 'review-manifest.csv', csv_rows)
@@ -144,10 +137,10 @@ def build(source_manifest, exclusions, catalog_path, output, count=15, seed=2026
         'Source files must remain at their relative locations; this is not a self-contained image archive.\n'
         'JP2 uses existing full-resolution PNGs verified pixel-for-pixel; JPG uses original bytes.\n'
         'Use selector, Previous/Next, Fit width, Actual pixels and +/- controls.\n'
-        'Enter Accept / Needs correction / Unusable, reviewer and notes in decisions.csv.\n'
+        'Choose a decision, enter reviewer/notes, and Save page review. Export decisions.csv regularly.\n'
         'Accept: faithful usable transcription; Needs correction: errors/omissions require edits;\n'
         'Unusable: cannot support a reliable transcription. Leave pending decisions blank.\n'
-        'The viewer never saves decisions. Preserve original transcripts; record corrections in notes.\n'
+        'Reviews persist in browser localStorage; import/export CSV for backups or another browser. Existing CSV files are never edited. Preserve transcripts; put corrections in notes.\n'
         'Catalog page numbers are 1-based saved object order, not printed page labels.\n'
         'All text remains unverified; prior scan triage/agent warnings are not ground truth.\n'
         'Source links contact NARA only when clicked. See selection.json for seed/IDs/criteria.\n'

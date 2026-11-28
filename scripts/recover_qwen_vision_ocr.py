@@ -225,12 +225,11 @@ def review(rows, previous, output, data, saved_folders=None, review_notes=None):
         writer = csv.DictWriter(stream, fieldnames=list(csv_rows[0]))
         writer.writeheader()
         writer.writerows(csv_rows)
-    payload = json.dumps(entries).replace('<', '\\u003c').replace('>', '\\u003e').replace('&', '\\u0026')
-    template = Path(__file__).with_name('qwen_vision_review.html').read_text()
-    (target / 'index.html').write_text(template.replace('__PAYLOAD__', payload).replace('__COUNT__', str(len(entries))))
+    from qwen_review_viewer import render
+    (target / 'index.html').write_text(render(entries, target))
     (target / 'README.txt').write_text('Open index.html directly in a local browser. No server required.\n'
         'Copy review-manifest.csv to decisions.csv BEFORE entering Accept / Needs correction / Unusable, reviewer and review_notes.\n'
-        'Regeneration overwrites review-manifest.csv; decisions.csv is never touched. Viewer does not save notes.\n'
+        'Regeneration overwrites review-manifest.csv; decisions.csv is never touched. Viewer saves browser-local reviews; export CSV for backup.\n'
         'Catalog page ordinals are not printed page labels. All candidates require human review.\n')
     return entries
 

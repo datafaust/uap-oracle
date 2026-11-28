@@ -5,9 +5,11 @@ import os from 'node:os';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {spawn} from 'node:child_process';
-const [chrome,indexArg,expectedArg]=process.argv.slice(2);
+const [chrome,indexArg,expectedArg,reviewFlag,auditArg]=process.argv.slice(2);
 if(!chrome||!indexArg||!expectedArg)throw new Error('Usage: node scripts/check_qwen_review.mjs CHROME INDEX_HTML EXPECTED_COUNT');
 const indexPath=path.resolve(indexArg),dir=path.dirname(indexPath)+path.sep;
+const resultDir=reviewFlag==='--decisions'?path.resolve(auditArg||path.join(dir,'review-controls-validation')):dir;
+if(reviewFlag==='--decisions')fs.mkdirSync(resultDir);
 const profile=fs.mkdtempSync(path.join(os.tmpdir(),'qwen-review-'));
 const proc=spawn(chrome,['--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-gpu',
  '--disable-background-networking','--disable-default-apps','--disable-sync','--no-first-run',
@@ -25,7 +27,7 @@ await new Promise(resolve=>ws.addEventListener('open',resolve,{once:true}));
 let id=0; const pending=new Map(); const exceptions=[];
 ws.addEventListener('message',event=>{const m=JSON.parse(event.data);if(m.method==='Runtime.exceptionThrown')exceptions.push(m.params);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result)}});
 const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}))});
-const evaluate=async(expression)=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});assert(!r.exceptionDetails,JSON.stringify(r.exceptionDetails));return r.result.value};
+const evaluate=async(expression)=>{let r;try{r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true})}catch(error){throw Error(JSON.stringify(error)+' evaluating '+expression.slice(0,180))};assert(!r.exceptionDetails,JSON.stringify(r.exceptionDetails));return r.result.value};
 await send('Runtime.enable');await send('Page.enable');await send('Network.enable');
 await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
 await send('Network.setBlockedURLs',{urls:['http://*','https://*']});
@@ -42,14 +44,80 @@ await evaluate(`document.getElementById('zoomIn').click()`);
 assert(await evaluate(`document.getElementById('scan').getBoundingClientRect().width`)>before);
 await evaluate(`document.getElementById('zoomOut').click()`);
 assert(Math.abs(await evaluate(`document.getElementById('scan').getBoundingClientRect().width`)-before)<2);
+let reviewChecks=null;
+if(reviewFlag==='--decisions'){
+ const ready=()=>evaluate(`new Promise(resolve=>{const check=()=>document.readyState==='complete'&&typeof reviewState!=='undefined'?resolve(true):setTimeout(check,20);check()})`);
+ const pristine=await evaluate(`Object.keys(reviewState).length===0 && $('currentDecision').textContent.endsWith('Unreviewed')`);
+ assert(pristine,'Fresh profile must start unreviewed');
+ // Viewing every page above must not create any approval or storage entry.
+ assert(await evaluate(`localStorage.getItem(storageKey)===null`));
+ const notes='Test, "quoted"\nUnicode: café 日本語';
+ await evaluate(`show(0);$('decision').value='Accept';$('reviewer').value='Test reviewer';$('reviewNotes').value=${JSON.stringify(notes)};$('saveReview').click();show(1);show(0)`);
+ assert(await evaluate(`$('decision').value==='Accept' && $('reviewNotes').value===${JSON.stringify(notes)}`));
+ await send('Page.reload');await ready();
+ assert(await evaluate(`$('decision').value==='Accept' && $('reviewer').value==='Test reviewer' && $('reviewNotes').value===${JSON.stringify(notes)}`));
+ await evaluate(`show(1);$('decision').value='Needs correction';$('reviewer').value='Second reviewer';$('saveReview').click();show(2);$('decision').value='Unusable';$('reviewer').value='Third reviewer';$('saveReview').click()`);
+ assert(await evaluate(`$('progress').textContent.includes('Accepted: 1') && $('progress').textContent.includes('Needs correction: 1') && $('progress').textContent.includes('Unusable: 1') && $('progress').textContent.includes('Unreviewed: '+(pages.length-3))`));
+ assert(await evaluate(`pages.length>=3`));
+ await evaluate(`for(let i=3;i<pages.length;i++){show(i);$('decision').value=['Accept','Needs correction','Unusable'][i%3];$('reviewer').value='Reviewer '+i;$('reviewNotes').value='Notes for '+pages[i].object_id;$('saveReview').click()}`);
+ assert(await evaluate(`Object.keys(reviewState).length===pages.length && $('progress').textContent.endsWith('Unreviewed: 0')`));
+ const downloads=fs.mkdtempSync(path.join(profile,'downloads-'));
+ await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:downloads});
+ await evaluate(`$('exportDecisions').click()`);
+ for(let i=0;!fs.existsSync(path.join(downloads,'decisions.csv'));i++){
+  if(i>100)throw Error('CSV download did not complete');await new Promise(r=>setTimeout(r,50));
+ }
+ const csv=fs.readFileSync(path.join(downloads,'decisions.csv'),'utf8');
+ const originalState=await evaluate(`JSON.stringify(reviewState)`);
+ await evaluate(`localStorage.removeItem(storageKey)`);await send('Page.reload');await ready();
+ assert(await evaluate(`Object.keys(reviewState).length===0 && $('decision').value===''`));
+ // Drive actual file input and change handler via CDP, not the pure importer.
+ const doc=await send('DOM.getDocument');const input=await send('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'#importDecisions'});
+ await send('DOM.setFileInputFiles',{nodeId:input.nodeId,files:[path.join(downloads,'decisions.csv')]});
+ assert(await evaluate(`new Promise(resolve=>{let tries=0;const check=()=>Object.keys(reviewState).length===pages.length?resolve(true):++tries>100?resolve(false):setTimeout(check,20);check()})`));
+ assert.equal(await evaluate(`JSON.stringify(reviewState)`),originalState);
+ const reject=async(text)=>{
+  const file=path.join(downloads,'mismatch.csv');fs.writeFileSync(file,text);
+  await evaluate(`$('reviewMessage').textContent=''`);
+  await send('DOM.setFileInputFiles',{nodeId:input.nodeId,files:[file]});
+  assert(await evaluate(`new Promise(resolve=>{let tries=0;const check=()=>$('reviewMessage').textContent.includes('Import rejected')?resolve(true):++tries>100?resolve(false):setTimeout(check,20);check()})`));
+  assert.equal(await evaluate(`JSON.stringify(reviewState)`),originalState);
+ };
+ const hashes=await evaluate(`({image:pages[0].image_sha256,text:pages[0].transcript_sha256,set:reviewSetId})`);
+ await reject(csv.replaceAll(hashes.image,'0'.repeat(64)));
+ await reject(csv.replaceAll(hashes.text,'0'.repeat(64)));
+ await reject(csv.replaceAll(hashes.set,'other-set'));
+ // A stale approval in storage is rejected on reload, without overwriting it.
+ const stale=await evaluate(`(()=>{const saved=JSON.parse(localStorage.getItem(storageKey));saved.decisions[0].transcript_sha256='0'.repeat(64);const raw=JSON.stringify(saved);localStorage.setItem(storageKey,raw);return raw})()`);
+ await send('Page.reload');await ready();
+ assert(await evaluate(`Object.keys(reviewState).length===0 && $('decision').value==='' && $('reviewMessage').textContent.includes('Stale or mismatched')`));
+ assert.equal(await evaluate(`localStorage.getItem(storageKey)`),stale);
+ // Different set namespace in the same storage area must not restore approvals.
+ await evaluate(`localStorage.removeItem(storageKey);localStorage.setItem('qwen-ocr-review:v1:other-set',${JSON.stringify(stale)})`);
+ await send('Page.reload');await ready();
+ assert(await evaluate(`Object.keys(reviewState).length===0 && localStorage.getItem(storageKey)===null`));
+ // Simulate file:// privacy settings that disable localStorage: no approval,
+ // explicit warning, in-memory save and export still work.
+ // State loader itself is covered by pure tests; real unavailable storage is
+ // exercised using an injected getter before reloading the viewer.
+ const injected=await send('Page.addScriptToEvaluateOnNewDocument',{source:`Object.defineProperty(window,'localStorage',{configurable:true,get(){throw Error('storage disabled for test')}})`});
+ await send('Page.reload');await ready();
+ assert(await evaluate(`Object.keys(reviewState).length===0 && $('reviewMessage').textContent.includes('storage disabled for test')`));
+ await evaluate(`$('decision').value='Accept';$('reviewer').value='Memory reviewer';$('saveReview').click()`);
+ assert(await evaluate(`$('currentDecision').textContent.endsWith('Accept') && $('reviewMessage').textContent.includes('this tab only')`));
+ await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:injected.identifier});
+ await send('Page.reload');await ready();
+ reviewChecks={navigation_reload:true,all_pages_reviewed:true,csv_download_import_roundtrip:true,hash_mismatch_rejected:true,
+  stale_storage_rejected:true,set_namespace_isolated:true,no_implicit_approval:true,storage_unavailable:true};
+}
 const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
-fs.writeFileSync(dir+'viewer-desktop.png',Buffer.from(shot.data,'base64'));
+fs.writeFileSync(path.join(resultDir,'viewer-desktop.png'),Buffer.from(shot.data,'base64'));
 await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
 assert(await evaluate('document.documentElement.scrollWidth<=innerWidth'));
 assert.equal(exceptions.length,0,JSON.stringify(exceptions));
-fs.writeFileSync(dir+'browser-validation.json',JSON.stringify({pages:checks,controls_passed:true,
- mobile_width_passed:true,runtime_errors:exceptions,offline:true,external_requests_blocked:true},null,2)+'\n');
-console.log(`Browser checks passed: ${checks.length} images and exact transcripts, navigation, zoom, desktop/mobile, offline.`);
+fs.writeFileSync(path.join(resultDir,'browser-validation.json'),JSON.stringify({pages:checks,controls_passed:true,
+ mobile_width_passed:true,review_controls:reviewChecks,runtime_errors:exceptions,offline:true,external_requests_blocked:true},null,2)+'\n');
+console.log(`Browser checks passed: ${checks.length} images and exact transcripts, navigation, zoom, desktop/mobile, offline. Review controls: ${Boolean(reviewChecks)}.`);
 await send('Browser.close');ws.close();
 } finally {
  if(proc.exitCode===null)proc.kill();

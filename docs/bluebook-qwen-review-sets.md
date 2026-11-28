@@ -25,17 +25,82 @@ eligible, display their original bytes. Optional NARA links only contact NARA
 when clicked. Zoom, independent scrolling, identifiers and source links are
 preserved.
 
-Edit the separate `set-02/decisions.csv` to record **Accept / Needs correction /
-Unusable**, reviewer and notes. Blank means pending. Accept means a faithful,
-usable transcription; Needs correction means errors or omissions need edits;
-Unusable means it cannot support reliable transcription. Key decisions to the
-case/object and original/transcript hashes. Preserve the original TXT and put
-corrections in notes. The viewer does not save decisions. Existing scan triage
-and OCR warnings remain visible as prior agent judgments, not ground truth.
+## Review and save decisions
 
-Generation refuses an existing output directory, even if empty, to protect
-review decisions. All generated files remain under Git-ignored `data/`;
-commit only the reusable script, browser check, tests and documentation.
+Each page starts **Unreviewed**. Viewing, zooming or navigating never approves it.
+Choose **Accept / Needs correction / Unusable**, enter a reviewer name and notes,
+then click **Save page review**. The current saved decision is shown above the
+controls. Reviewer name is required for any reviewed decision; notes are optional.
+Changes in the form are not saved until you click Save. Save **Unreviewed** to
+remove a decision while retaining draft notes. Navigation restores that page's
+saved reviewer, notes and decision. Progress counts show accepted, needs
+correction, unusable and unreviewed pages.
+
+Accept means a faithful, usable transcription; Needs correction means errors or
+omissions require edits; Unusable means it cannot support reliable transcription.
+Keep corrections in notes and preserve the original TXT. A browser decision does
+not release source-provenance holds or authorize database ingestion. Prior scan
+triage and OCR warnings remain agent observations, not ground truth.
+
+Saved reviews use `localStorage`, isolated by an embedded review-set ID derived
+from the generated set's directory. They persist across navigation and reloads in
+the same browser/profile. Different sets do not share reviews, even when they
+contain the same page. This is browser storage, not a write to `decisions.csv`.
+Private mode, browser settings, clearing site data or moving local files can make
+storage unavailable. The viewer displays storage failures and preserves an
+invalid/stale saved store rather than overwriting it. You can still save in the
+current tab and export; do not rely on memory-only changes surviving a reload.
+
+## Export and import
+
+Click **Export decisions.csv** regularly and keep the downloaded file as a backup.
+The export contains all pages, with blank `review_decision` for Unreviewed pages.
+It includes the existing decision-template columns: `case_naid`, `object_id`,
+`page_number`, `image_sha256`, `transcript_sha256`, `decision_options`,
+`review_decision`, `reviewer`, and `review_notes`, plus `review_set_id`.
+CSV is UTF-8 with quoted fields; commas, quotes, Unicode and multiline notes are
+preserved. Export includes saved state, not unsaved form edits. Browsers may
+rename a download if a file with the same name already exists; keep the newest
+backup deliberately. The original generated `decisions.csv` is never edited.
+
+Use **Import decisions.csv** to choose a previous export. The viewer validates
+**every row before changing anything**: case NAID, object ID, original image
+SHA-256, Qwen transcript SHA-256, decision value, reviewer and (when present)
+review-set ID must match. Unknown/duplicate pages, malformed CSV, stale hashes,
+wrong sets and conflicting existing decisions reject the entire import with an
+explanation. Existing state is unchanged on rejection. Identical records merge;
+blank template rows never erase decisions or draft notes. A legacy decision CSV
+or full review-manifest CSV without `review_set_id` is accepted only when every
+page's IDs and both hashes match this set. Imports preserve reviewer/notes and
+save matching decisions locally when storage is available.
+
+To restore a backup, reopen the same viewer (or its unchanged directory tree) in
+a fresh browser/profile and import it. A regenerated viewer at a different
+output directory has a different set ID. Existing approvals are also checked
+against current page hashes on storage reload; stale approvals are not displayed
+as accepted. These bindings support later ingestion preflight checks; this tool
+does not implement or run ingestion.
+
+## Refresh an existing viewer safely
+
+Fresh sampling still refuses any existing output directory to protect decisions.
+To install the shared controls in an existing set, use the **index-only** refresh:
+
+```bash
+.venv/bin/python -B scripts/qwen_review_viewer.py \
+  --refresh data/experiments/vision-ocr/recovered-72-20261124/human-review/set-02 \
+  --catalog data/raw/nara/597821/catalog-export-597821-repaired.json
+```
+
+Refresh validates source/response/transcript hashes, catalog mappings and decoded
+image pixels, then atomically replaces only `index.html`. It never resamples,
+rewrites manifests or changes any decision CSV, source scan or transcription.
+The shared renderer is used by the existing sampler and recovery review generator;
+refresh also reads the original Set 1 manifest envelope in memory without changing
+it. Original Set 1 artifacts were left untouched in this update. Older generated
+`README.txt` files are historical package instructions; use this document and
+the refreshed viewer for the new controls. New sets receive updated instructions.
+All generated artifacts remain Git-ignored under `data/`.
 
 ## Sampling method and Set 2 result
 
@@ -92,24 +157,35 @@ PY
 Pass that file to `--exclude`, the same source manifest/catalog, and a fresh
 output to the sampler. Exclusions are JSON lists of records with `object_id`;
 other fields are ignored. Reproducing Set 2 uses its original exclusion file and
-seed with a fresh destination; regeneration never overwrites Set 2.
+seed with a fresh destination; sampling never overwrites Set 2. Index-only refresh
+preserves its selection and decision files.
 
 ## Validation
 
 ```bash
-.venv/bin/python -m pytest tests/test_qwen_review_set.py tests/test_qwen_vision_overlay.py tests/test_qwen_vision_recovery.py -q
+.venv/bin/python -m pytest tests/test_qwen_review_set.py tests/test_qwen_vision_overlay.py tests/test_qwen_vision_recovery.py tests/test_qwen_vision_experiment.py -q
+node tests/check_qwen_review_decisions.cjs
 # Node 22+ with WebSocket support; supply an already installed Chrome binary.
 node scripts/check_qwen_review.mjs /path/to/chrome \
-  data/experiments/vision-ocr/recovered-72-20261124/human-review/set-02/index.html 15
+  data/experiments/vision-ocr/recovered-72-20261124/human-review/set-02/index.html 15 --decisions \
+  data/audits/qwen-review-controls-NEW/chrome
+# Optional second installed engine; audit destination must be fresh.
+node scripts/check_qwen_review_firefox.mjs /usr/bin/firefox \
+  data/experiments/vision-ocr/recovered-72-20261124/human-review/set-02/index.html \
+  data/audits/qwen-review-controls-NEW/firefox
 ```
 
-The browser checker launches a temporary headless Chrome profile, sets network
+Create the audit parent directory first; each browser audit directory must be
+fresh. The browser checker launches a temporary headless Chrome profile, sets network
 offline, blocks HTTP(S), visits every page and checks image loading, exact
-transcript panels, navigation, zoom and desktop/mobile width. It saves a desktop
-screenshot and JSON results beside the generated viewer, then removes its
-browser profile. It does not download browsers or packages.
+transcript panels, navigation, zoom and desktop/mobile width. With `--decisions`, it saves a desktop screenshot and JSON
+results in the fresh audit directory, leaving prior viewer evidence intact, then removes its browser
+profile. It exercises explicit saving, navigation/reload persistence, actual CSV
+download and file import, hash/set mismatch rejection, stale stored approvals,
+set isolation, no implicit approval and unavailable storage. Firefox separately
+checks all images, save/navigation/reload persistence and File API CSV import. Neither checker downloads browsers or packages.
 
-Actual Set 2 validation: all 15 mappings, source proofs, exact transcripts and
+Initial sampler validation (before the review controls): all 15 mappings, source proofs, exact transcripts and
 JP2/PNG pixel comparisons passed. The same seed reproduced the same 15-page
 order with normal and reversed manifests. All 22 targeted tests passed,
 including mixed JPG/JP2 fixtures, quality-blind selection, mismatch rejection,
@@ -118,3 +194,16 @@ rendered all 15 pages offline and passed navigation/zoom/responsive checks;
 the desktop screenshot was visually inspected. JPG/JP2 browser display was
 also exercised on a two-page controlled fixture. No original scans, transcripts,
 Set 1 artifacts or prior decisions were written.
+
+Review-control validation (2026-11-28): Set 2's 15-page selection and original
+decision CSV were preserved; only its HTML was refreshed. Chrome 156 passed the
+full offline control suite. Firefox 159 passed file:// images, explicit saving,
+navigation/reload persistence and CSV import with reviewer/Unicode/multiline
+notes intact. Both used temporary profiles, so test approvals never entered the
+operator's browser state. **32 focused Python tests passed**, along with pure Node CSV/state checks.
+Chrome explicitly saved all 15 test-page decisions and restored them through the
+actual CSV download/import controls; these test decisions stayed in its temporary
+profile. A hash/mtime audit of **1,190 existing files** found only the authorized Set 2
+`index.html` change; original decision files, manifests, scans, transcriptions and
+Set 1 artifacts were unchanged. Detailed audit evidence stays under ignored
+`data/audits/qwen-review-controls-20261128/`.
