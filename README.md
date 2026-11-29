@@ -903,6 +903,15 @@ holds are preserved. The existing `index-bluebook-ocr` command accepts the new
 hash-bound Qwen contract; see the report for preflight, target checks and safe
 repeat instructions. Do not use the default FAA connection for this import.
 
+### Blue Book visual classification experiment
+
+The [20-page classification experiment](docs/bluebook-visual-classification-experiment.md)
+uses the existing local Qwen Vision model to label document structure and visual
+content separately. Results stay ignored under `data/experiments/`; a separate
+scan/label HTML review set supports explicit human decisions and CSV import/export.
+All classifications remain unverified. See the report for file-only validation
+and fresh-run commands; this experiment does not alter OCR or retrieval.
+
 ### NARA API OCR scaffold (offline first)
 
 `uap nara fetch`, `uap nara extract`, and `uap nara score` provide independent,
